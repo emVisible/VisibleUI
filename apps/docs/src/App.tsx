@@ -114,6 +114,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.mode = mode;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", mode === "dark" ? "#0E0E0D" : "#F7F6F4");
     try {
       localStorage.setItem("vis-docs-mode", mode);
     } catch {
@@ -199,7 +202,7 @@ export function App() {
           </div>
           <a className="docs-brand" href="#/overview">
             <span className="docs-brand__mark">
-              <VisibleMark size={18} aria-hidden="true" />
+              <VisibleMark size={20} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
             <span className="docs-brand__version">v0.1</span>

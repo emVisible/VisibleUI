@@ -2,7 +2,15 @@
   "name": "visible-ui",
   "private": true,
   "version": "0.1.0",
+  "description": "VisibleUI — a token-first cross-platform design system with one unified theme (Visible, Light / Dark).",
   "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git"
+  },
   "scripts": {
     "build:tokens": "pnpm --filter @visible-ui/tokens build",
     "build": "pnpm build:tokens && pnpm --filter @visible-ui/icons build && pnpm --filter @visible-ui/react build && pnpm --filter @visible-ui/native build && pnpm --filter @visible-ui/docs build",

@@ -138,11 +138,16 @@ export const Type = asIcon(LucideType);
 export const X = asIcon(LucideX);
 
 /**
- * VisibleUI brand mark — an open window frame holding a "V" and an iris pupil.
- * Inherits `currentColor`; decorative by default like the other icons.
+ * VisibleUI brand mark — "Vi": a sharp geometric V whose right arm carries the
+ * dot of an i above it. Read as the first two letters of "Visible", with the
+ * floating dot as the one visible point of light. A pure glyph (no container),
+ * inherits `currentColor`; decorative by default like the other icons.
+ *
+ * Geometry (24px grid): V `M4.4 6.5 11.7 19.6 19 6.5` at 2.5 stroke (butt ends,
+ * miter join) + dot at (19, 3.2) r 1.55.
  */
 export const VisibleMark = forwardRef<SVGSVGElement, IconProps>(function VisibleMark(
-  { size = 24, width, height, strokeWidth = 1.75, ...props },
+  { size = 24, width, height, strokeWidth = 2.5, ...props },
   ref
 ) {
   const w = width ?? size;
@@ -157,14 +162,13 @@ export const VisibleMark = forwardRef<SVGSVGElement, IconProps>(function Visible
       fill="none"
       stroke="currentColor"
       strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="butt"
+      strokeLinejoin="miter"
       aria-hidden={props["aria-label"] || props["aria-labelledby"] ? undefined : true}
       {...props}
     >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <path d="M7.75 8.5 12 15.5l4.25-7" />
-      <circle cx="12" cy="11.4" r="1.15" fill="currentColor" stroke="none" />
+      <path d="M4.4 6.5 11.7 19.6 19 6.5" />
+      <circle cx="19" cy="3.2" r="1.55" fill="currentColor" stroke="none" />
     </svg>
   );
 });

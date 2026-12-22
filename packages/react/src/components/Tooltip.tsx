@@ -1,7 +1,8 @@
-import { useId, useState } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { ComponentProps } from "react";
+import { modeFromElement } from "../utils/portalMode";
 
 export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>;
 
@@ -30,7 +31,8 @@ export interface TooltipProps {
 /**
  * Convenience wrapper around Base UI Tooltip: hover or keyboard focus on the
  * trigger shows `content`; Escape dismisses it. While open, the trigger points
- * at the tooltip through aria-describedby.
+ * at the tooltip through aria-describedby (merged with any existing value on
+ * the trigger), and the tooltip carries the nearest ancestor `data-mode`.
  */
 export function Tooltip({
   content,
@@ -48,6 +50,25 @@ export function Tooltip({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : uncontrolledOpen;
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (isOpen) setPortalMode(modeFromElement(triggerRef.current));
+  }, [isOpen]);
+
+  const childDescribedBy = isValidElement(children)
+    ? (children.props as { "aria-describedby"?: string })["aria-describedby"]
+    : undefined;
+  const describedBy = isOpen
+    ? [childDescribedBy, tooltipId].filter(Boolean).join(" ")
+    : childDescribedBy;
+  // Base UI's render merging lets the trigger's own props win, so write the
+  // merged description onto the child element itself.
+  const trigger = cloneElement(
+    children as ReactElement<{ "aria-describedby"?: string }>,
+    { "aria-describedby": describedBy }
+  );
 
   return (
     <TooltipPrimitive.Root
@@ -60,9 +81,12 @@ export function Tooltip({
       disabled={disabled}
     >
       <TooltipPrimitive.Trigger
+        ref={(node: HTMLElement | null) => {
+          triggerRef.current = node;
+        }}
         delay={delay}
-        render={children}
-        aria-describedby={isOpen ? tooltipId : undefined}
+        render={trigger}
+        aria-describedby={describedBy}
       />
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Positioner
@@ -70,6 +94,7 @@ export function Tooltip({
           align={align}
           sideOffset={sideOffset}
           className="vis-tooltip__positioner"
+          data-mode={portalMode}
         >
           <TooltipPrimitive.Popup
             id={tooltipId}

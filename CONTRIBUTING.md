@@ -37,13 +37,18 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 2. **No raw colors in component CSS.** `packages/react/src/styles/visible-ui.css` may only reference
    `var(--vis-*)` tokens (plus Base UI positioner runtime variables). The styles unit test enforces it.
 3. **One theme, two modes.** Visible is the only theme; Light and Dark are selected with
-   `data-mode="light" | "dark"`. Do not add theme presets or skins.
+   `data-mode="light" | "dark"`. Do not add theme presets or skins. Portaled layers
+   (`Select`, `Dialog`, `Tooltip`) read the nearest ancestor `data-mode` from their trigger and stamp
+   it on the portal layer so subtree theming works; preserve that behavior in changes.
 4. **Behavior comes from Base UI.** Focus management, keyboard interaction and ARIA come from
    `@base-ui/react` primitives; VisibleUI owns markup classes, tokens, states and docs.
-5. **Accessibility is a gate, not a polish step.** New color pairings must pass
+5. **Brand assets stay in sync.** The "Vi" mark lives in `VisibleMark`
+   (`packages/icons/src/index.tsx`); `apps/docs/public/favicon.svg` and `docs/assets/icon.svg` are
+   the tile version (`iris.default` background, `accent.on` glyph) with the same geometry.
+6. **Accessibility is a gate, not a polish step.** New color pairings must pass
    `pnpm check:contrast` (WCAG 2.2 AA: text >= 4.5:1, non-text/focus >= 3:1), and pages must have no
    critical or serious axe violations.
-6. **Keep the surface honest.** No fake data, no silent fallbacks, no placeholder text shipped as UI.
+7. **Keep the surface honest.** No fake data, no silent fallbacks, no placeholder text shipped as UI.
 
 ## Adding or changing a component
 

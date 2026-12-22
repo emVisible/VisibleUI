@@ -1,8 +1,9 @@
-import { forwardRef, useId } from "react";
+import { forwardRef, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
+import { assignRef, modeFromElement } from "../utils/portalMode";
 
 export interface SelectOption {
   value: string;
@@ -73,6 +74,14 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   const errorId = error ? `${triggerId}-error` : undefined;
   const describedBy = [descriptionId, errorId].filter(Boolean).join(" ") || undefined;
 
+  // Portaled listbox must keep the mode of the subtree that opened it.
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
+  const setTriggerRef = (node: HTMLButtonElement | null) => {
+    triggerRef.current = node;
+    assignRef(ref, node);
+  };
+
   return (
     <div
       className={cx("vis-field", className)}
@@ -97,12 +106,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         onValueChange={
           onValueChange ? (nextValue) => onValueChange(nextValue as string | null) : undefined
         }
+        onOpenChange={(open) => {
+          if (open) setPortalMode(modeFromElement(triggerRef.current));
+        }}
         disabled={disabled}
         required={required}
         name={name}
       >
         <SelectPrimitive.Trigger
-          ref={ref}
+          ref={setTriggerRef}
           id={triggerId}
           className={cx("vis-select-trigger", triggerClassName)}
           data-size={size}
@@ -122,6 +134,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             sideOffset={4}
             alignItemWithTrigger={alignItemWithTrigger}
             className="vis-select-positioner"
+            data-mode={portalMode}
           >
             <SelectPrimitive.Popup className="vis-select-popup">
               {options.length === 0 ? (

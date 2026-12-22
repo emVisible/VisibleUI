@@ -38,12 +38,21 @@ test("aria-label makes an icon accessible (not hidden)", () => {
   assert.match(html, /aria-label="Search"/);
 });
 
-test("VisibleMark renders brand geometry and inherits accessibility defaults", () => {
+test("VisibleMark renders the minimal Vi glyph and accessibility defaults", () => {
   const hidden = renderToStaticMarkup(createElement(mod.VisibleMark, {}));
   assert.match(hidden, /viewBox="0 0 24 24"/);
   assert.match(hidden, /aria-hidden="true"/);
   assert.match(hidden, /stroke="currentColor"/);
-  const labeled = renderToStaticMarkup(createElement(mod.VisibleMark, { "aria-label": "VisibleUI", size: 20 }));
+  assert.match(hidden, /stroke-width="2.5"/);
+  assert.match(hidden, /stroke-linecap="butt"/);
+  assert.match(hidden, /stroke-linejoin="miter"/);
+  // Pure glyph: a V stroke plus the i-dot, no container frame.
+  assert.match(hidden, /<path d="M4\.4 6\.5 11\.7 19\.6 19 6\.5"><\/path>/);
+  assert.match(hidden, /<circle cx="19" cy="3\.2" r="1\.55" fill="currentColor" stroke="none"><\/circle>/);
+  assert.doesNotMatch(hidden, /<rect/);
+  const labeled = renderToStaticMarkup(
+    createElement(mod.VisibleMark, { "aria-label": "VisibleUI", size: 20 })
+  );
   assert.match(labeled, /width="20"/);
   assert.match(labeled, /aria-label="VisibleUI"/);
   assert.doesNotMatch(labeled, /aria-hidden="true"/);

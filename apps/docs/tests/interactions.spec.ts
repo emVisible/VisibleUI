@@ -114,7 +114,7 @@ test.describe("component interactions", () => {
     await page.getByRole("option", { name: "衬线 · Serif" }).click();
     await expect(trigger).toContainText("衬线 · Serif");
     await expect(demo.locator(".docs-live")).toHaveText("value: serif");
-    await expect(listbox).toBeHidden();
+    await expect(listbox).toHaveCount(0);
     await expect(trigger).toBeFocused();
 
     // Keyboard selection (move the pointer away so hover cannot steer the highlight)
@@ -122,24 +122,25 @@ test.describe("component interactions", () => {
     await trigger.focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("listbox")).toBeVisible();
-    await expect(page.getByRole("option", { name: "衬线 · Serif" })).toHaveAttribute(
-      "data-highlighted",
-      ""
-    );
+    const serifOption = page.getByRole("option", { name: "衬线 · Serif" });
+    await expect(serifOption).toHaveAttribute("data-highlighted", "");
+    await expect(serifOption).toBeFocused();
     await page.keyboard.press("ArrowDown");
-    await expect(page.getByRole("option", { name: "等宽 · Mono" })).toHaveAttribute(
-      "data-highlighted",
-      ""
-    );
+    const monoOption = page.getByRole("option", { name: "等宽 · Mono" });
+    await expect(monoOption).toHaveAttribute("data-highlighted", "");
+    await expect(monoOption).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(trigger).toContainText("等宽 · Mono");
     await expect(demo.locator(".docs-live")).toHaveText("value: mono");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
 
     // Escape closes and keeps focus on trigger
+    await expect(trigger).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("listbox")).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("listbox")).toBeHidden();
+    await expect(page.getByRole("listbox")).toHaveCount(0);
     await expect(trigger).toBeFocused();
 
     // Error + disabled controls

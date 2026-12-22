@@ -67,6 +67,12 @@ export async function setMode(page: Page, mode: "light" | "dark"): Promise<void>
   const group = page.getByRole("group", { name: "颜色模式" });
   await group.getByRole("button", { name: mode === "light" ? "Light" : "Dark", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      })
+  );
 }
 
 export function collectPageErrors(page: Page): string[] {

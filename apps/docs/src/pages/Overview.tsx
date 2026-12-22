@@ -94,7 +94,7 @@ export function OverviewPage() {
       <div className="docs-hero">
         <div className="docs-hero__brandline">
           <span className="docs-hero__mark">
-            <VisibleMark size={28} aria-hidden="true" />
+            <VisibleMark size={34} aria-hidden="true" />
           </span>
           <div>
             <p className="docs-eyebrow">DESIGN SYSTEM · V0.1</p>
@@ -152,8 +152,45 @@ export function OverviewPage() {
       </Section>
 
       <Section
+        title="品牌标记 · Vi"
+        description="两笔写成一个锐利的 V，右臂上方悬着一点——那是 i 的点，也是被看见的那一点光。读作 Visible 的前两个字母：纯字形、无容器、单色先成立，在 16px 与放大尺寸下都保持清晰。"
+      >
+        <div className="docs-mark-grid">
+          <div className="docs-mark-card">
+            <span className="docs-mark-card__label">纯字形 · 纸面</span>
+            <span className="docs-mark-card__glyph">
+              <VisibleMark size={84} aria-hidden="true" />
+            </span>
+            <span className="docs-mark-card__meta">currentColor · 24 网格 · 2.5 描边</span>
+          </div>
+          <div className="docs-mark-card" data-mode="dark">
+            <span className="docs-mark-card__label">纯字形 · 墨面</span>
+            <span className="docs-mark-card__glyph">
+              <VisibleMark size={84} aria-hidden="true" />
+            </span>
+            <span className="docs-mark-card__meta">单色成立，不依赖渐变或发光</span>
+          </div>
+          <div className="docs-mark-card">
+            <span className="docs-mark-card__label">应用图标</span>
+            <span className="docs-mark-card__tile">
+              <VisibleMark size={40} aria-hidden="true" />
+            </span>
+            <span className="docs-mark-card__sizes">
+              <span className="docs-mark-card__tile docs-mark-card__tile--sm">
+                <VisibleMark size={18} aria-hidden="true" />
+              </span>
+              <span className="docs-mark-card__tile docs-mark-card__tile--md">
+                <VisibleMark size={22} aria-hidden="true" />
+              </span>
+            </span>
+            <span className="docs-mark-card__meta">iris.default 底 · accent.on 字形</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section
         title="快速开始"
-        description="安装令牌与 React 包，在应用入口引入样式，然后把 data-mode 设在任意根元素上。"
+        description="安装令牌与 React 包，在应用入口引入样式，然后把 data-mode 设在 <html> 或任意子树根元素上。Select、Dialog、Tooltip 的 Portal 弹层会自动携带最近祖先的模式。"
       >
         <CodeBlock code={installCode} filename="终端" />
         <CodeBlock code={usageCode} filename="src/Settings.tsx" />

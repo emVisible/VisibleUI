@@ -2,7 +2,18 @@
   "name": "@visible-ui/react",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI React components — unified Visible theme, built on Base UI behavior primitives.",
+  "description": "VisibleUI React components — one unified Visible theme (Light / Dark), Base UI behavior primitives and own token-only CSS.",
+  "keywords": ["react", "design-system", "ui-components", "base-ui", "accessible", "design-tokens"],
+  "homepage": "https://github.com/emVisible/VisibleUI#readme",
+  "bugs": {
+    "url": "https://github.com/emVisible/VisibleUI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git",
+    "directory": "packages/react"
+  },
+  "sideEffects": ["**/*.css"],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,7 +25,6 @@
     "./styles.css": "./dist/visible-ui.css"
   },
   "files": ["dist"],
-  "sideEffects": ["*.css"],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "test": "vitest run"

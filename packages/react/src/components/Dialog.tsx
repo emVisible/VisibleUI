@@ -1,8 +1,17 @@
-import { forwardRef } from "react";
-import type { ComponentProps, ComponentRef, HTMLAttributes } from "react";
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { ComponentProps, ComponentRef, HTMLAttributes, MutableRefObject } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
+import { assignRef, modeFromElement } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -10,8 +19,51 @@ export type DialogProps = ComponentProps<typeof DialogPrimitive.Root>;
 export type DialogTriggerProps = ComponentProps<typeof DialogPrimitive.Trigger>;
 export type DialogCloseProps = ComponentProps<typeof DialogPrimitive.Close>;
 
-export const Dialog = DialogPrimitive.Root;
-export const DialogTrigger = DialogPrimitive.Trigger;
+interface DialogContextValue {
+  open: boolean;
+  triggerRef: MutableRefObject<HTMLElement | null>;
+}
+
+const DialogContext = createContext<DialogContextValue | null>(null);
+
+/**
+ * Root of the dialog. Tracks open state so portaled content can carry the
+ * nearest ancestor `data-mode` from the trigger into the portal.
+ */
+export function Dialog({ open: openProp, defaultOpen, onOpenChange, ...props }: DialogProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
+  const isControlled = openProp !== undefined;
+  const open = isControlled ? openProp : uncontrolledOpen;
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const context = useMemo(() => ({ open, triggerRef }), [open]);
+
+  return (
+    <DialogContext.Provider value={context}>
+      <DialogPrimitive.Root
+        open={openProp}
+        defaultOpen={defaultOpen}
+        onOpenChange={(nextOpen, details) => {
+          if (!isControlled) setUncontrolledOpen(nextOpen);
+          onOpenChange?.(nextOpen, details);
+        }}
+        {...props}
+      />
+    </DialogContext.Provider>
+  );
+}
+
+export const DialogTrigger = forwardRef<
+  ComponentRef<typeof DialogPrimitive.Trigger>,
+  DialogTriggerProps
+>(function DialogTrigger(props, ref) {
+  const context = useContext(DialogContext);
+  const setRef = (node: HTMLElement | null) => {
+    if (context) context.triggerRef.current = node;
+    assignRef(ref, node);
+  };
+  return <DialogPrimitive.Trigger ref={setRef} {...props} />;
+});
+
 export const DialogClose = DialogPrimitive.Close;
 
 export const DialogTitle = forwardRef<
@@ -77,10 +129,17 @@ export const DialogContent = forwardRef<
   },
   ref
 ) {
+  const context = useContext(DialogContext);
+  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (context?.open) setPortalMode(modeFromElement(context.triggerRef.current));
+  }, [context?.open, context]);
+
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className="vis-dialog__backdrop" />
-      <DialogPrimitive.Viewport className="vis-dialog__viewport">
+      <DialogPrimitive.Backdrop className="vis-dialog__backdrop" data-mode={portalMode} />
+      <DialogPrimitive.Viewport className="vis-dialog__viewport" data-mode={portalMode}>
         <DialogPrimitive.Popup
           ref={ref}
           className={cx("vis-dialog__popup", className)}

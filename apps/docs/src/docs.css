@@ -1086,6 +1086,76 @@ kbd {
   font-weight: var(--vis-font-weight-medium);
 }
 
+.docs-mark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.docs-mark-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 14px;
+  border: 1px solid var(--vis-color-border-subtle);
+  border-radius: var(--vis-radius-lg);
+  background-color: var(--vis-color-bg-surface);
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-mark-card__label {
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-xs);
+  color: var(--vis-color-fg-tertiary);
+}
+
+.docs-mark-card__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-mark-card__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--vis-radius-xl);
+  background-color: var(--vis-color-accent-default);
+  color: var(--vis-color-accent-on);
+}
+
+.docs-mark-card__tile--sm {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--vis-radius-md);
+}
+
+.docs-mark-card__tile--md {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--vis-radius-md);
+}
+
+.docs-mark-card__sizes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-mark-card__meta {
+  font-family: var(--vis-font-family-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--vis-color-fg-tertiary);
+}
+
 .docs-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1772,6 +1842,7 @@ kbd {
   }
 
   .docs-mode-grid,
+  .docs-mark-grid,
   .docs-card-grid,
   .docs-spec-grid,
   .docs-duration-list,

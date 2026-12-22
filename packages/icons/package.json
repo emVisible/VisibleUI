@@ -2,7 +2,18 @@
   "name": "@visible-ui/icons",
   "version": "0.1.0",
   "type": "module",
-  "description": "Curated Lucide icons + VisibleUI brand mark, with a shared 24px grid and accessibility defaults.",
+  "description": "Curated icons on a 24px grid plus the VisibleUI Vi brand mark — decorative by default, currentColor, tree-shakeable.",
+  "keywords": ["icons", "svg-icons", "lucide", "react", "design-system"],
+  "homepage": "https://github.com/emVisible/VisibleUI#readme",
+  "bugs": {
+    "url": "https://github.com/emVisible/VisibleUI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git",
+    "directory": "packages/icons"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

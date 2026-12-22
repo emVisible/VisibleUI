@@ -1,0 +1,135 @@
+import { useState } from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  Select,
+  Tooltip,
+} from "../src";
+
+const options = [
+  { value: "alpha", label: "Alpha" },
+  { value: "beta", label: "Beta" },
+];
+
+describe("portaled layers inherit the nearest data-mode", () => {
+  it("Select listbox carries the trigger subtree mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-mode="dark">
+        <Select label="Font" options={options} />
+      </div>
+    );
+    await user.click(screen.getByRole("combobox", { name: "Font" }));
+    const listbox = await screen.findByRole("listbox");
+    expect(listbox.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
+  });
+
+  it("Dialog backdrop and viewport carry the trigger subtree mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-mode="dark">
+        <Dialog>
+          <DialogTrigger render={<Button />}>Open</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Settings</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </div>
+    );
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name: "Settings" });
+    expect(dialog.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
+    expect(document.querySelector(".vis-dialog__backdrop")).toHaveAttribute("data-mode", "dark");
+  });
+
+  it("Dialog adds no explicit mode when the trigger has none (root mode applies)", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger render={<Button />}>Open</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Plain</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name: "Plain" });
+    expect(dialog.closest("[data-mode]")).toBeNull();
+  });
+
+  it("Dialog keeps controlled open state and onOpenChange working", async () => {
+    const user = userEvent.setup();
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open controlled
+          </button>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent>
+              <DialogTitle>Controlled</DialogTitle>
+            </DialogContent>
+          </Dialog>
+        </>
+      );
+    }
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "Open controlled" }));
+    expect(await screen.findByRole("dialog", { name: "Controlled" })).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("Tooltip positioner carries the trigger subtree mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-mode="dark">
+        <Tooltip content="Hint" delay={0}>
+          <button type="button">Trigger</button>
+        </Tooltip>
+      </div>
+    );
+    await user.hover(screen.getByRole("button", { name: "Trigger" }));
+    const tooltip = await screen.findByRole("tooltip");
+    expect(tooltip.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
+  });
+});
+
+describe("Tooltip aria-describedby", () => {
+  it("merges the tooltip id with an existing description on the trigger", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <span id="existing-hint">Existing hint</span>
+        <Tooltip content="More detail" delay={0}>
+          <button type="button" aria-describedby="existing-hint">
+            Trigger
+          </button>
+        </Tooltip>
+      </>
+    );
+    const trigger = screen.getByRole("button", { name: "Trigger" });
+    expect(trigger).toHaveAttribute("aria-describedby", "existing-hint");
+
+    await user.hover(trigger);
+    const tooltip = await screen.findByRole("tooltip");
+    await waitFor(() => {
+      const ids = (trigger.getAttribute("aria-describedby") ?? "").split(" ");
+      expect(ids).toContain("existing-hint");
+      expect(ids).toContain(tooltip.id);
+    });
+    expect(trigger).toHaveAccessibleDescription("Existing hint More detail");
+
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-describedby", "existing-hint")
+    );
+  });
+});

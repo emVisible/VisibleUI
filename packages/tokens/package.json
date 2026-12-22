@@ -2,8 +2,19 @@
   "name": "@visible-ui/tokens",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI design tokens — unified Visible theme (Light / Dark), DTCG-compatible source.",
-  "files": ["generated", "tokens"],
+  "description": "VisibleUI design tokens — unified Visible theme (Light / Dark), DTCG-compatible single source.",
+  "keywords": ["design-tokens", "dtcg", "design-system", "theme", "css-variables"],
+  "homepage": "https://github.com/emVisible/VisibleUI#readme",
+  "bugs": {
+    "url": "https://github.com/emVisible/VisibleUI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git",
+    "directory": "packages/tokens"
+  },
+  "sideEffects": false,
+  "files": ["generated", "tokens", "scripts"],
   "exports": {
     ".": "./generated/tokens.ts",
     "./css": "./generated/tokens.css",

@@ -5,6 +5,11 @@ import { ROUTES, openRoute, setMode } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
+// Theme switches flip CSS variables; components animate color transitions for
+// 120ms. Reduced motion shortens those transitions to 0.01ms so axe never
+// samples an intermediate blended color.
+test.use({ reducedMotion: "reduce" });
+
 async function seriousViolations(page: Page): Promise<string[]> {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   return results.violations

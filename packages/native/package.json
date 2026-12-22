@@ -2,7 +2,18 @@
   "name": "@visible-ui/native",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI React Native theme — generated from the same tokens as Web.",
+  "description": "VisibleUI React Native theme — generated from the same tokens as Web (Light / Dark, numeric scales, no second color table).",
+  "keywords": ["react-native", "expo", "theme", "design-tokens", "design-system"],
+  "homepage": "https://github.com/emVisible/VisibleUI#readme",
+  "bugs": {
+    "url": "https://github.com/emVisible/VisibleUI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git",
+    "directory": "packages/native"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

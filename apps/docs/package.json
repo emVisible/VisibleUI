@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "VisibleUI docs showcase — self-built Vite + React docs using VisibleUI itself.",
   "scripts": {
     "dev": "vite --port 4173 --strictPort",
     "build": "vite build",
