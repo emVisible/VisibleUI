@@ -1,0 +1,147 @@
+export interface NavItem {
+  slug: string;
+  label: string;
+  keywords: string;
+  summary?: string;
+}
+
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+export const navGroups: NavGroup[] = [
+  {
+    title: "开始",
+    items: [
+      {
+        slug: "overview",
+        label: "概览",
+        keywords: "overview 介绍 安装 快速开始 开始 index",
+        summary: "设计原则、包结构与快速开始。",
+      },
+    ],
+  },
+  {
+    title: "Foundations 基础",
+    items: [
+      {
+        slug: "foundations/colors",
+        label: "颜色",
+        keywords: "colors color 色板 语义色 对比度 contrast light dark",
+        summary: "语义色随模式切换，primitive 色板与对比度门禁。",
+      },
+      {
+        slug: "foundations/typography",
+        label: "字体排印",
+        keywords: "typography font 字体 字号 行高 字重 serif sans mono",
+        summary: "衬线、无衬线、等宽三栈与字号/行高/字重阶梯。",
+      },
+      {
+        slug: "foundations/motion",
+        label: "动效",
+        keywords: "motion animation duration easing 动画 过渡 时长 缓动",
+        summary: "时长、缓动曲线与减少动效原则。",
+      },
+      {
+        slug: "foundations/tokens",
+        label: "令牌",
+        keywords: "tokens dtcg variables css 变量 manifest 生成 管线",
+        summary: "DTCG 单一令牌源、生成管线与完整令牌目录。",
+      },
+    ],
+  },
+  {
+    title: "Components 组件",
+    items: [
+      {
+        slug: "components/button",
+        label: "Button",
+        keywords: "按钮 主操作 次要 幽灵 危险 加载 button action",
+        summary: "触发操作。四种变体、三档高度、加载态与图标位。",
+      },
+      {
+        slug: "components/icon-button",
+        label: "IconButton",
+        keywords: "图标按钮 icon button 方形 工具条 可访问名称",
+        summary: "只有图标的方形操作按钮，必须提供可访问名称。",
+      },
+      {
+        slug: "components/text-field",
+        label: "TextField",
+        keywords: "输入框 input 表单 文本 字段 错误 前后缀",
+        summary: "单行输入，带标签、说明、错误与前后缀。",
+      },
+      {
+        slug: "components/text-area",
+        label: "TextArea",
+        keywords: "多行文本 textarea 表单 文本域 描述",
+        summary: "多行文本输入，沿用输入框的字段外壳与校验语义。",
+      },
+      {
+        slug: "components/select",
+        label: "Select",
+        keywords: "下拉选择 select combobox 选项 列表 表单",
+        summary: "下拉单选，支持键盘、类型查找与空状态。",
+      },
+      {
+        slug: "components/checkbox",
+        label: "Checkbox",
+        keywords: "复选框 checkbox 勾选 不确定 indeterminate 多选",
+        summary: "复选与不确定态，点击标签即可切换。",
+      },
+      {
+        slug: "components/switch",
+        label: "Switch",
+        keywords: "开关 switch 切换 设置 二元 启用",
+        summary: "即时生效的二元设置开关。",
+      },
+      {
+        slug: "components/badge",
+        label: "Badge",
+        keywords: "徽标 标签 badge 状态 色调 圆点",
+        summary: "紧凑的状态标签，六种语义色调与圆点/图标位。",
+      },
+      {
+        slug: "components/alert",
+        label: "Alert",
+        keywords: "提示 警告 通知 alert banner 反馈 关闭",
+        summary: "页内反馈条，四种色调、动作区与关闭按钮。",
+      },
+      {
+        slug: "components/card",
+        label: "Card",
+        keywords: "卡片 card 容器 面板 标题 页脚",
+        summary: "内容容器，组合标题、正文与操作区。",
+      },
+      {
+        slug: "components/tabs",
+        label: "Tabs",
+        keywords: "标签页 tabs 切换 面板 选项卡 键盘",
+        summary: "同级内容切换，方向键移动焦点并自动激活。",
+      },
+      {
+        slug: "components/dialog",
+        label: "Dialog",
+        keywords: "对话框 弹窗 modal dialog 焦点 Esc 遮罩",
+        summary: "模态对话框，带焦点陷阱、Esc 关闭与焦点归还。",
+      },
+      {
+        slug: "components/tooltip",
+        label: "Tooltip",
+        keywords: "提示气泡 tooltip 悬浮 hover 聚焦 说明",
+        summary: "悬浮或聚焦时的简短说明，Esc 可关闭。",
+      },
+    ],
+  },
+];
+
+export const allNavItems = navGroups.flatMap((group) => group.items);
+
+export const componentNavItems = allNavItems.filter((item) =>
+  item.slug.startsWith("components/")
+);
+
+export function findNavItem(slug: string): NavItem | undefined {
+  return allNavItems.find((item) => item.slug === slug);
+}

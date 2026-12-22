@@ -1,0 +1,23 @@
+{
+  "name": "visible-ui",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "build:tokens": "pnpm --filter @visible-ui/tokens build",
+    "build": "pnpm build:tokens && pnpm --filter @visible-ui/icons build && pnpm --filter @visible-ui/react build && pnpm --filter @visible-ui/native build && pnpm --filter @visible-ui/docs build",
+    "dev": "pnpm --filter @visible-ui/docs dev",
+    "test:tokens": "pnpm --filter @visible-ui/tokens test",
+    "test:icons": "pnpm --filter @visible-ui/icons test",
+    "test:react": "pnpm --filter @visible-ui/react test",
+    "test:native": "pnpm --filter @visible-ui/native test",
+    "test": "pnpm build:tokens && pnpm test:tokens && pnpm test:icons && pnpm test:react && pnpm test:native",
+    "test:e2e": "pnpm build && pnpm --filter @visible-ui/docs test:e2e",
+    "check:contrast": "pnpm --filter @visible-ui/tokens check:contrast",
+    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "typescript": "~7.1.2"
+  }
+}

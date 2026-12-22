@@ -1,0 +1,19 @@
+{
+  "name": "@visible-ui/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "VisibleUI design tokens — unified Visible theme (Light / Dark), DTCG-compatible source.",
+  "files": ["generated", "tokens"],
+  "exports": {
+    ".": "./generated/tokens.ts",
+    "./css": "./generated/tokens.css",
+    "./native": "./generated/native.ts",
+    "./manifest.json": "./generated/manifest.json",
+    "./tokens.json": "./tokens/visible.tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,68 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { ROUTES, openRoute, setMode } from "./helpers";
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function seriousViolations(page: Page): Promise<string[]> {
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  return results.violations
+    .filter((violation) => violation.impact === "critical" || violation.impact === "serious")
+    .map(
+      (violation) =>
+        `${violation.id} (${violation.impact}): ${violation.help} :: ${violation.nodes
+          .slice(0, 4)
+          .map((node) => node.target.join(" "))
+          .join(" | ")}`
+    );
+}
+
+for (const route of ROUTES) {
+  for (const mode of ["light", "dark"] as const) {
+    test(`axe ${mode}: ${route.slug} has no critical or serious violations`, async ({
+      page,
+    }) => {
+      await openRoute(page, route.slug);
+      if (mode === "dark") await setMode(page, "dark");
+      expect(await seriousViolations(page)).toEqual([]);
+    });
+  }
+}
+
+test.describe("axe in open overlays", () => {
+  test("dialog open in both modes", async ({ page }) => {
+    await openRoute(page, "components/dialog");
+    const trigger = page
+      .locator(".docs-demo")
+      .first()
+      .getByRole("button", { name: "重命名工作区" });
+    await trigger.click();
+    await expect(page.getByRole("dialog", { name: "重命名工作区" })).toBeVisible();
+    // Let the opacity enter transition finish before measuring color contrast.
+    await page.waitForTimeout(300);
+    expect(await seriousViolations(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+
+    await setMode(page, "dark");
+    await trigger.click();
+    await expect(page.getByRole("dialog", { name: "重命名工作区" })).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+
+  test("select listbox open", async ({ page }) => {
+    await openRoute(page, "components/select");
+    await page.getByRole("combobox", { name: "字体栈" }).click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+
+  test("tooltip open", async ({ page }) => {
+    await openRoute(page, "components/tooltip");
+    await page.getByRole("button", { name: "复制（上方提示）" }).hover();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+});

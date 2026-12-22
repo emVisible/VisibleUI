@@ -1,0 +1,135 @@
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { openRoute, setMode } from "./helpers";
+
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(250);
+}
+
+test.describe("visual baselines", () => {
+  test("overview light and dark", async ({ page }) => {
+    await openRoute(page, "overview");
+    await settle(page);
+    await expect(page).toHaveScreenshot("overview-light.png");
+
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("overview-dark.png");
+  });
+
+  test("foundations: colors light and dark", async ({ page }) => {
+    await openRoute(page, "foundations/colors");
+    await settle(page);
+    await expect(page).toHaveScreenshot("colors-light.png");
+
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("colors-dark.png");
+  });
+
+  test("foundations: typography, motion and tokens", async ({ page }) => {
+    await openRoute(page, "foundations/typography");
+    await settle(page);
+    await expect(page).toHaveScreenshot("typography-light.png");
+
+    await openRoute(page, "foundations/motion");
+    await settle(page);
+    await expect(page).toHaveScreenshot("motion-light.png");
+
+    await openRoute(page, "foundations/tokens");
+    await settle(page);
+    await expect(page).toHaveScreenshot("tokens-light.png");
+  });
+
+  test("Button page light and dark", async ({ page }) => {
+    await openRoute(page, "components/button");
+    await settle(page);
+    await expect(page).toHaveScreenshot("button-light.png");
+
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("button-dark.png");
+  });
+
+  test("form components: TextField, Select and Checkbox", async ({ page }) => {
+    await openRoute(page, "components/text-field");
+    await page.getByLabel("工作区名称").fill("Ametrine");
+    await page.getByRole("switch", { name: "错误态" }).click();
+    await settle(page);
+    await expect(page).toHaveScreenshot("text-field-error.png");
+
+    await openRoute(page, "components/select");
+    await page.getByRole("combobox", { name: "字体栈" }).click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("select-open.png");
+    await page.keyboard.press("Escape");
+
+    await openRoute(page, "components/checkbox");
+    await settle(page);
+    await expect(page).toHaveScreenshot("checkbox-light.png");
+  });
+
+  test("feedback components: Alert and Badge", async ({ page }) => {
+    await openRoute(page, "components/alert");
+    await settle(page);
+    await expect(page).toHaveScreenshot("alert-light.png");
+
+    await openRoute(page, "components/badge");
+    await settle(page);
+    await expect(page).toHaveScreenshot("badge-light.png");
+  });
+
+  test("Tabs with tokens tab active", async ({ page }) => {
+    await openRoute(page, "components/tabs");
+    const demo = page.locator(".docs-demo").first();
+    await demo.getByRole("tablist", { name: "令牌范围" }).getByRole("tab", { name: "令牌" }).click();
+    await expect(demo.getByText("color", { exact: true })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("tabs-tokens.png");
+  });
+
+  test("Dialog open in light and dark", async ({ page }) => {
+    await openRoute(page, "components/dialog");
+    const trigger = page
+      .locator(".docs-demo")
+      .first()
+      .getByRole("button", { name: "重命名工作区" });
+    await trigger.click();
+    await expect(page.getByRole("dialog", { name: "重命名工作区" })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("dialog-open-light.png");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+
+    await setMode(page, "dark");
+    await trigger.click();
+    await expect(page.getByRole("dialog", { name: "重命名工作区" })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("dialog-open-dark.png");
+  });
+
+  test("Tooltip open", async ({ page }) => {
+    await openRoute(page, "components/tooltip");
+    await page.getByRole("button", { name: "复制（上方提示）" }).hover();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("tooltip-open.png");
+  });
+});
+
+test.describe("mobile visual baselines", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("mobile overview and navigation drawer", async ({ page }) => {
+    await openRoute(page, "overview");
+    await settle(page);
+    await expect(page).toHaveScreenshot("mobile-overview.png");
+
+    await page.getByRole("button", { name: "打开导航" }).click();
+    await expect(page.locator("#docs-sidebar")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("mobile-nav-open.png");
+  });
+});

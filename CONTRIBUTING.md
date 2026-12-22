@@ -1,0 +1,88 @@
+# Contributing to VisibleUI
+
+VisibleUI v0.1 is a token-first design system with one unified theme (**Visible**, Light / Dark only).
+Thanks for helping keep it small, consistent and accessible.
+
+## Setup
+
+Requirements: Node >= 22 (developed on Node 24), pnpm 11.
+
+```bash
+pnpm install
+pnpm dev          # docs showcase at http://localhost:4173
+pnpm build        # tokens → icons → react → native → docs
+pnpm test         # tokens + icons + react + native unit tests
+pnpm test:e2e     # builds everything, then runs Playwright against the docs app
+```
+
+Playwright uses the locally installed Google Chrome by default (`channel: "chrome"`).
+To use Playwright's bundled Chromium instead, run `pnpm exec playwright install chromium` in
+`apps/docs` and set `PW_CHANNEL=chromium` when running the e2e tests.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `packages/tokens` | DTCG token source (`tokens/visible.tokens.json`), zero-dependency build script, contrast gate, generated CSS / TS / RN theme / manifest |
+| `packages/icons` | Curated Lucide icons + `VisibleMark`, decorative by default |
+| `packages/react` | React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
+| `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
+| `apps/docs` | Self-built Vite + React docs showcase, Playwright / axe / visual tests |
+| `docs/` | Research record and the v0.1 Forge blueprint |
+
+## Ground rules
+
+1. **One token source.** Edit `packages/tokens/tokens/visible.tokens.json`, then run
+   `pnpm build:tokens`. Never edit files under `packages/tokens/generated/` by hand.
+2. **No raw colors in component CSS.** `packages/react/src/styles/visible-ui.css` may only reference
+   `var(--vis-*)` tokens (plus Base UI positioner runtime variables). The styles unit test enforces it.
+3. **One theme, two modes.** Visible is the only theme; Light and Dark are selected with
+   `data-mode="light" | "dark"`. Do not add theme presets or skins.
+4. **Behavior comes from Base UI.** Focus management, keyboard interaction and ARIA come from
+   `@base-ui/react` primitives; VisibleUI owns markup classes, tokens, states and docs.
+5. **Accessibility is a gate, not a polish step.** New color pairings must pass
+   `pnpm check:contrast` (WCAG 2.2 AA: text >= 4.5:1, non-text/focus >= 3:1), and pages must have no
+   critical or serious axe violations.
+6. **Keep the surface honest.** No fake data, no silent fallbacks, no placeholder text shipped as UI.
+
+## Adding or changing a component
+
+- Build the behavior on a Base UI primitive when one exists (dialog, tabs, select, checkbox, switch,
+  tooltip); otherwise use a native element with explicit ARIA wiring.
+- Style it in `packages/react/src/styles/visible-ui.css` with component-scoped `vis-*` classes and
+  token variables; keep states on `data-*` attributes.
+- Export the component and its prop types from `packages/react/src/index.ts`.
+- Add unit tests in `packages/react/test/` covering render, keyboard, states and accessibility wiring.
+- Add a docs page under `apps/docs/src/pages/components/` with the standard sections: live demo,
+  states, Props, accessibility & keyboard, Do / Don't. Register it in `apps/docs/src/nav.ts` and
+  `apps/docs/src/App.tsx`.
+- Add a `minor` changeset (`pnpm changeset`). The four publishable packages are in a Changesets
+  fixed group and always version together; `@visible-ui/docs` is private.
+
+## Tests, contrast and visual baselines
+
+```bash
+pnpm check:contrast                      # 104 pairings across Light and Dark
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom)
+pnpm test:e2e                            # 69 Playwright tests incl. axe and screenshots
+```
+
+Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` and were captured on macOS with
+Chrome 159 (1280x860, plus 390x844 mobile). Rendering differs slightly across operating systems;
+regenerate baselines on your platform with:
+
+```bash
+cd apps/docs && pnpm exec playwright test tests/visual.spec.ts --update-snapshots
+```
+
+Review every changed screenshot before committing it.
+
+## Changelog & releases
+
+`pnpm changeset` records changes; `pnpm changeset version` applies them. Releases are not automated
+yet and nothing is published from this repository by default.
+
+## License
+
+The license is not decided yet — see `LICENSE`. Do not assume an open-source license until the
+project owner replaces that placeholder.

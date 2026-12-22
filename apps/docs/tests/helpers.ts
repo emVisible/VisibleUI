@@ -1,0 +1,79 @@
+import { expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+export interface RouteInfo {
+  slug: string;
+  heading: string;
+  navLabel: string;
+  isComponent?: boolean;
+}
+
+export const ROUTES: RouteInfo[] = [
+  { slug: "overview", heading: "VisibleUI", navLabel: "概览" },
+  { slug: "foundations/colors", heading: "颜色", navLabel: "颜色" },
+  { slug: "foundations/typography", heading: "字体排印", navLabel: "字体排印" },
+  { slug: "foundations/motion", heading: "动效", navLabel: "动效" },
+  { slug: "foundations/tokens", heading: "令牌", navLabel: "令牌" },
+  { slug: "components/button", heading: "Button", navLabel: "Button", isComponent: true },
+  {
+    slug: "components/icon-button",
+    heading: "IconButton",
+    navLabel: "IconButton",
+    isComponent: true,
+  },
+  {
+    slug: "components/text-field",
+    heading: "TextField",
+    navLabel: "TextField",
+    isComponent: true,
+  },
+  {
+    slug: "components/text-area",
+    heading: "TextArea",
+    navLabel: "TextArea",
+    isComponent: true,
+  },
+  { slug: "components/select", heading: "Select", navLabel: "Select", isComponent: true },
+  {
+    slug: "components/checkbox",
+    heading: "Checkbox",
+    navLabel: "Checkbox",
+    isComponent: true,
+  },
+  { slug: "components/switch", heading: "Switch", navLabel: "Switch", isComponent: true },
+  { slug: "components/badge", heading: "Badge", navLabel: "Badge", isComponent: true },
+  { slug: "components/alert", heading: "Alert", navLabel: "Alert", isComponent: true },
+  { slug: "components/card", heading: "Card", navLabel: "Card", isComponent: true },
+  { slug: "components/tabs", heading: "Tabs", navLabel: "Tabs", isComponent: true },
+  { slug: "components/dialog", heading: "Dialog", navLabel: "Dialog", isComponent: true },
+  { slug: "components/tooltip", heading: "Tooltip", navLabel: "Tooltip", isComponent: true },
+];
+
+export function routeInfo(slug: string): RouteInfo {
+  const info = ROUTES.find((route) => route.slug === slug);
+  if (!info) throw new Error(`Unknown route in test helper: ${slug}`);
+  return info;
+}
+
+export async function openRoute(page: Page, slug: string): Promise<void> {
+  const info = routeInfo(slug);
+  await page.goto(`/#/${slug}`);
+  await expect(
+    page.getByRole("heading", { level: 1, name: info.heading, exact: true })
+  ).toBeVisible();
+}
+
+export async function setMode(page: Page, mode: "light" | "dark"): Promise<void> {
+  const group = page.getByRole("group", { name: "颜色模式" });
+  await group.getByRole("button", { name: mode === "light" ? "Light" : "Dark", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
+}
+
+export function collectPageErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(`console.error: ${message.text()}`);
+  });
+  return errors;
+}

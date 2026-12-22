@@ -1,0 +1,182 @@
+import { expect, test } from "@playwright/test";
+import { ROUTES, collectPageErrors, openRoute, routeInfo, setMode } from "./helpers";
+
+test.describe("docs shell & routing", () => {
+  test("overview loads with hero, search, mode toggle and no console errors", async ({
+    page,
+  }) => {
+    const errors = collectPageErrors(page);
+    await openRoute(page, "overview");
+    await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
+    await expect(page.getByText("一个主题，两种模式。", { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
+    await expect(page.getByLabel("搜索文档")).toBeVisible();
+    await expect(page.locator(".docs-mode-card[data-mode='light']")).toBeVisible();
+    await expect(page.locator(".docs-mode-card[data-mode='dark']")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "快速开始" })).toBeVisible();
+    await expect(page.locator('.docs-link-card[href="#/components/button"]')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("renders all 18 pages with required sections and updates title/nav", async ({
+    page,
+  }) => {
+    const errors = collectPageErrors(page);
+    for (const route of ROUTES) {
+      await openRoute(page, route.slug);
+      if (route.slug !== "overview") {
+        await expect(page).toHaveTitle(`${route.navLabel} · VisibleUI`);
+      }
+      await expect(page.locator(".docs-nav__link[aria-current='page']")).toHaveAttribute(
+        "href",
+        `#/${route.slug}`
+      );
+      await expect(page.locator(".docs-nav__link[aria-current='page']")).toHaveCount(1);
+
+      if (route.isComponent) {
+        for (const heading of ["实时示例", "Props", "Do / Don't"]) {
+          await expect(
+            page.getByRole("heading", { level: 2, name: heading, exact: true })
+          ).toBeVisible();
+        }
+        await expect(
+          page.getByRole("heading", { level: 2, name: /^状态/ }).first()
+        ).toBeVisible();
+        await expect(
+          page.getByRole("heading", { level: 2, name: /^无障碍/ }).first()
+        ).toBeVisible();
+        await expect(page.locator(".docs-demo").first()).toBeVisible();
+        await expect(page.locator(".docs-table-wrap table").first()).toBeVisible();
+      }
+      if (route.slug.startsWith("foundations/")) {
+        await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test("unknown hash shows a 404 page with a way back", async ({ page }) => {
+    await page.goto("/#/does-not-exist");
+    await expect(page.getByRole("heading", { level: 1, name: "页面不存在" })).toBeVisible();
+    await expect(page).toHaveTitle("页面不存在 · VisibleUI");
+    await page.getByRole("link", { name: "回到概览" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
+    await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
+  });
+
+  test("hash navigation moves focus to main content", async ({ page }) => {
+    await openRoute(page, "overview");
+    await page.locator('.docs-nav__link[href="#/components/button"]').click();
+    const info = routeInfo("components/button");
+    await expect(
+      page.getByRole("heading", { level: 1, name: info.heading, exact: true })
+    ).toBeVisible();
+    await expect(page.locator("#docs-main")).toBeFocused();
+  });
+
+  test("theme toggle switches light/dark live and persists across reloads", async ({
+    page,
+  }) => {
+    await openRoute(page, "overview");
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-mode", "light");
+    await expect(page.getByRole("button", { name: "Light", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+
+    await setMode(page, "dark");
+    await expect(page.getByRole("button", { name: "Dark", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(14, 14, 13)");
+    const darkAccent = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--vis-color-accent-default").trim()
+    );
+    expect(darkAccent.toLowerCase()).toBe("#8c7fe8");
+    await expect(page.locator(".docs-mode-card[data-mode='dark']")).toHaveCSS(
+      "background-color",
+      "rgb(14, 14, 13)"
+    );
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+
+    await setMode(page, "light");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 246, 244)");
+    const lightAccent = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--vis-color-accent-default").trim()
+    );
+    expect(lightAccent.toLowerCase()).toBe("#5a4bd4");
+  });
+
+  test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
+    await openRoute(page, "overview");
+    const search = page.getByLabel("搜索文档");
+    await expect(page.locator(".docs-nav__link")).toHaveCount(18);
+
+    await search.fill("对话框");
+    await expect(page.locator(".docs-nav__link")).toHaveCount(1);
+    await expect(page.locator(".docs-nav__link")).toHaveText("Dialog");
+
+    await search.fill("颜色");
+    await expect(page.locator(".docs-nav__link")).toHaveCount(1);
+    await expect(page.locator(".docs-nav__link")).toHaveText("颜色");
+
+    await search.fill("zzzz");
+    await expect(page.locator(".docs-nav__link")).toHaveCount(0);
+    await expect(page.locator(".docs-nav__empty")).toContainText("没有匹配「zzzz」");
+
+    await page.getByRole("button", { name: "清空搜索" }).click();
+    await expect(search).toHaveValue("");
+    await expect(page.locator(".docs-nav__link")).toHaveCount(18);
+  });
+
+  test("tokens page filters the manifest table", async ({ page }) => {
+    await openRoute(page, "foundations/tokens");
+    const rows = page.locator(".docs-token-table tbody tr");
+    const countBefore = await rows.count();
+    expect(countBefore).toBeGreaterThan(150);
+    await expect(page.locator(".docs-token-count")).toContainText("当前模式 light");
+
+    await page.getByLabel("筛选令牌").fill("--vis-color-accent-default");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("color.semantic.light.accent.default");
+
+    await setMode(page, "dark");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("color.semantic.dark.accent.default");
+    await expect(rows.first()).toContainText("#8C7FE8");
+
+    await page.getByLabel("筛选令牌").fill("definitely-not-a-token");
+    await expect(page.locator(".docs-empty")).toBeVisible();
+  });
+});
+
+test.describe("mobile navigation", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("drawer opens, navigates, closes on selection and Escape", async ({ page }) => {
+    await openRoute(page, "overview");
+    const sidebar = page.locator("#docs-sidebar");
+    await expect(sidebar).toBeHidden();
+
+    const menuButton = page.getByRole("button", { name: "打开导航" });
+    await menuButton.click();
+    await expect(sidebar).toBeVisible();
+    await expect(page.getByRole("button", { name: "关闭导航" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+
+    await page.keyboard.press("Escape");
+    await expect(sidebar).toBeHidden();
+
+    await page.getByRole("button", { name: "打开导航" }).click();
+    await sidebar.getByRole("link", { name: "Select" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Select", exact: true })).toBeVisible();
+    await expect(sidebar).toBeHidden();
+  });
+});

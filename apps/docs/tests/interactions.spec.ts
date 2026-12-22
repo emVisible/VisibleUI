@@ -1,0 +1,386 @@
+import { expect, test } from "@playwright/test";
+import { openRoute } from "./helpers";
+
+test.describe("component interactions", () => {
+  test("Button playground switches variant, size, loading and disabled", async ({ page }) => {
+    await openRoute(page, "components/button");
+    const demo = page.locator(".docs-demo").first();
+    const primary = demo.getByRole("button", { name: "保存更改" });
+    await expect(primary).toHaveAttribute("data-variant", "primary");
+    await expect(primary).toHaveAttribute("data-size", "md");
+
+    await primary.click();
+    await expect(demo.locator(".docs-live")).toHaveText("已点击 1 次");
+
+    await demo.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "danger", exact: true }).click();
+    await expect(primary).toHaveAttribute("data-variant", "danger");
+
+    await demo.getByRole("combobox", { name: "size" }).click();
+    await page.getByRole("option", { name: "lg · 40px", exact: true }).click();
+    await expect(primary).toHaveAttribute("data-size", "lg");
+
+    const loading = demo.getByRole("switch", { name: "loading" });
+    await loading.click();
+    await expect(primary).toBeDisabled();
+    await expect(primary).toHaveAttribute("aria-busy", "true");
+    await expect(demo.locator(".vis-spin")).toBeVisible();
+
+    await loading.click();
+    await expect(primary).toBeEnabled();
+    await expect(primary).not.toHaveAttribute("aria-busy", "true");
+
+    await demo.getByRole("switch", { name: "disabled" }).click();
+    await expect(primary).toBeDisabled();
+    await expect(primary).not.toHaveAttribute("aria-busy", "true");
+  });
+
+  test("IconButton playground + Tooltip feedback", async ({ page }) => {
+    await openRoute(page, "components/icon-button");
+    const demo = page.locator(".docs-demo").first();
+    const copy = demo.getByRole("button", { name: "复制链接" });
+    await expect(copy).toHaveAttribute("data-variant", "ghost");
+
+    await demo.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "primary", exact: true }).click();
+    await expect(copy).toHaveAttribute("data-variant", "primary");
+
+    await copy.click();
+    await expect(demo.locator(".docs-live")).toHaveText("已复制（示例反馈）");
+
+    await page.mouse.move(0, 0);
+    await copy.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("复制链接");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+  });
+
+  test("TextField updates value, error wiring and disabled state", async ({ page }) => {
+    await openRoute(page, "components/text-field");
+    const input = page.getByLabel("工作区名称");
+    await input.fill("Ametrine");
+    await expect(page.locator(".docs-demo .docs-live")).toHaveText("当前输入：Ametrine");
+    await expect(input).not.toHaveAttribute("aria-invalid", "true");
+    await expect(input).toHaveAccessibleDescription("显示在侧边栏与邀请邮件中。");
+
+    await page.getByRole("switch", { name: "错误态" }).click();
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await expect(
+      page.getByText("名称不能为空，请输入 2–32 个字符。")
+    ).toBeVisible();
+    await expect(input).toHaveAccessibleDescription("名称不能为空，请输入 2–32 个字符。");
+    await expect(
+      page.locator(".docs-demo__preview").getByText("显示在侧边栏与邀请邮件中。")
+    ).toHaveCount(0);
+
+    await page.getByRole("switch", { name: "禁用" }).click();
+    await expect(input).toBeDisabled();
+    await page.getByRole("switch", { name: "禁用" }).click();
+    await expect(input).toBeEnabled();
+  });
+
+  test("TextArea counts characters, shows errors and disables", async ({ page }) => {
+    await openRoute(page, "components/text-area");
+    const textarea = page.getByLabel("使用说明");
+    await textarea.fill("令牌已更新");
+    await expect(page.locator(".docs-demo .docs-live")).toHaveText("5 个字符");
+
+    await page.getByRole("switch", { name: "错误态" }).click();
+    await expect(textarea).toHaveAttribute("aria-invalid", "true");
+    await expect(textarea).toHaveAccessibleDescription("说明不能少于 10 个字符。");
+
+    await page.getByRole("switch", { name: "禁用" }).click();
+    await expect(textarea).toBeDisabled();
+  });
+
+  test("Select supports mouse and keyboard selection, disabled option and Escape", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/select");
+    const demo = page.locator(".docs-demo").first();
+    const trigger = demo.getByRole("combobox", { name: "字体栈" });
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toContainText("选择字体栈");
+
+    // Mouse selection
+    await trigger.click();
+    const listbox = page.getByRole("listbox");
+    await expect(listbox).toBeVisible();
+    await expect(page.getByRole("option")).toHaveCount(4);
+    await expect(page.getByRole("option", { name: /手写体/ })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    await page.getByRole("option", { name: "衬线 · Serif" }).click();
+    await expect(trigger).toContainText("衬线 · Serif");
+    await expect(demo.locator(".docs-live")).toHaveText("value: serif");
+    await expect(listbox).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Keyboard selection (move the pointer away so hover cannot steer the highlight)
+    await page.mouse.move(0, 0);
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await expect(page.getByRole("option", { name: "衬线 · Serif" })).toHaveAttribute(
+      "data-highlighted",
+      ""
+    );
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("option", { name: "等宽 · Mono" })).toHaveAttribute(
+      "data-highlighted",
+      ""
+    );
+    await page.keyboard.press("Enter");
+    await expect(trigger).toContainText("等宽 · Mono");
+    await expect(demo.locator(".docs-live")).toHaveText("value: mono");
+
+    // Escape closes and keeps focus on trigger
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("listbox")).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Error + disabled controls
+    await page.getByRole("switch", { name: "错误态" }).click();
+    await expect(trigger).toHaveAttribute("aria-invalid", "true");
+    await expect(trigger).toHaveAccessibleDescription("请选择一个可用的字体栈。");
+    await page.getByRole("switch", { name: "禁用" }).click();
+    await expect(trigger).toBeDisabled();
+  });
+
+  test("Checkbox select-all, indeterminate, label click and Space", async ({ page }) => {
+    await openRoute(page, "components/checkbox");
+    const demo = page.locator(".docs-demo").first();
+    const all = demo.getByRole("checkbox", { name: /全部通知/ });
+    const mail = demo.getByRole("checkbox", { name: "邮件通知" });
+    const weekly = demo.getByRole("checkbox", { name: "每周摘要" });
+    const updates = demo.getByRole("checkbox", { name: "产品更新" });
+
+    await expect(all).toHaveAttribute("aria-checked", "mixed");
+    await expect(mail).toHaveAttribute("aria-checked", "true");
+    await expect(weekly).toHaveAttribute("aria-checked", "false");
+    await expect(demo.locator(".docs-live")).toHaveText("已选 1 / 3 项");
+
+    await all.click();
+    await expect(all).toHaveAttribute("aria-checked", "true");
+    await expect(weekly).toHaveAttribute("aria-checked", "true");
+    await expect(updates).toHaveAttribute("aria-checked", "true");
+    await expect(demo.locator(".docs-live")).toHaveText("已选 3 / 3 项");
+
+    await weekly.click();
+    await expect(all).toHaveAttribute("aria-checked", "mixed");
+    await expect(weekly).toHaveAttribute("aria-checked", "false");
+    await expect(demo.locator(".docs-live")).toHaveText("已选 2 / 3 项");
+
+    await demo.getByText("每周摘要", { exact: true }).click();
+    await expect(weekly).toHaveAttribute("aria-checked", "true");
+    await expect(demo.locator(".docs-live")).toHaveText("已选 3 / 3 项");
+
+    await updates.focus();
+    await page.keyboard.press("Space");
+    await expect(updates).toHaveAttribute("aria-checked", "false");
+    await expect(all).toHaveAttribute("aria-checked", "mixed");
+  });
+
+  test("Switch toggles by click, label and Space", async ({ page }) => {
+    await openRoute(page, "components/switch");
+    const demo = page.locator(".docs-demo").first();
+    const autoSave = demo.getByRole("switch", { name: /自动保存/ });
+    const digest = demo.getByRole("switch", { name: /每周摘要/ });
+    const updates = demo.getByRole("switch", { name: /产品更新/ });
+
+    await expect(autoSave).toHaveAttribute("aria-checked", "true");
+    await expect(demo.locator(".docs-live")).toHaveText("已启用 1 / 3 项");
+
+    await digest.click();
+    await expect(digest).toHaveAttribute("aria-checked", "true");
+    await expect(demo.locator(".docs-live")).toHaveText("已启用 2 / 3 项");
+
+    await demo.getByText("自动保存", { exact: true }).click();
+    await expect(autoSave).toHaveAttribute("aria-checked", "false");
+    await expect(demo.locator(".docs-live")).toHaveText("已启用 1 / 3 项");
+
+    await updates.focus();
+    await page.keyboard.press("Space");
+    await expect(updates).toHaveAttribute("aria-checked", "true");
+    await expect(demo.locator(".docs-live")).toHaveText("已启用 2 / 3 项");
+  });
+
+  test("Alert dismisses individually and restores all", async ({ page }) => {
+    await openRoute(page, "components/alert");
+    const demo = page.locator(".docs-demo").first();
+    await expect(demo.locator(".vis-alert")).toHaveCount(4);
+    await expect(demo.getByRole("status")).toHaveCount(2);
+    await expect(demo.getByRole("alert")).toHaveCount(2);
+
+    await demo.getByRole("button", { name: "关闭对比度提示" }).click();
+    await expect(demo.locator(".vis-alert")).toHaveCount(3);
+    await expect(demo.getByText("对比度门禁通过")).toHaveCount(0);
+
+    for (const label of ["关闭令牌构建提示", "关闭过期提示", "关闭失败提示"]) {
+      await demo.getByRole("button", { name: label }).click();
+    }
+    await expect(demo.locator(".vis-alert")).toHaveCount(0);
+    await expect(demo.getByText("全部提示已关闭")).toBeVisible();
+
+    await demo.getByRole("button", { name: "恢复全部" }).click();
+    await expect(demo.locator(".vis-alert")).toHaveCount(4);
+  });
+
+  test("Tabs activates on click, arrows (skipping disabled selection), Home and End", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/tabs");
+    const demo = page.locator(".docs-demo").first();
+    const tablist = demo.getByRole("tablist", { name: "令牌范围" });
+    const overview = tablist.getByRole("tab", { name: "概览" });
+    const tokens = tablist.getByRole("tab", { name: "令牌" });
+    const a11y = tablist.getByRole("tab", { name: "无障碍" });
+    const experimental = tablist.getByRole("tab", { name: "实验性" });
+
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+    await expect(overview).toHaveAttribute("aria-controls");
+    await expect(demo.getByText("VisibleUI 只有一个主题 Visible", { exact: false })).toBeVisible();
+
+    await tokens.click();
+    await expect(tokens).toHaveAttribute("aria-selected", "true");
+    await expect(overview).toHaveAttribute("aria-selected", "false");
+    await expect(demo.getByText("color", { exact: true })).toBeVisible();
+
+    await tokens.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(a11y).toBeFocused();
+    await expect(a11y).toHaveAttribute("aria-selected", "true");
+    await expect(demo.getByText("标签列表使用", { exact: false })).toBeVisible();
+
+    await page.keyboard.press("ArrowRight");
+    await expect(experimental).toBeFocused();
+    await expect(experimental).toHaveAttribute("aria-disabled", "true");
+    await expect(experimental).toHaveAttribute("aria-selected", "false");
+    await expect(demo.getByText("标签列表使用", { exact: false })).toBeVisible();
+
+    await page.keyboard.press("ArrowRight");
+    await expect(overview).toBeFocused();
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+
+    await page.keyboard.press("End");
+    await expect(experimental).toBeFocused();
+    await expect(experimental).toHaveAttribute("aria-selected", "false");
+    await page.keyboard.press("Home");
+    await expect(overview).toBeFocused();
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("Dialog traps focus, closes on Escape, Save, close button and backdrop", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/dialog");
+    const demo = page.locator(".docs-demo").first();
+    const trigger = demo.getByRole("button", { name: "重命名工作区" });
+
+    await trigger.click();
+    let dialog = page.getByRole("dialog", { name: "重命名工作区" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    await expect(dialog).toHaveAttribute("aria-describedby", /\S+/);
+    await expect(dialog).toContainText("所有成员都会看到新名称");
+
+    for (let index = 0; index < 8; index++) {
+      await page.keyboard.press("Tab");
+      const inside = await page.evaluate(() =>
+        Boolean(document.activeElement?.closest('[role="dialog"]'))
+      );
+      expect(inside).toBe(true);
+    }
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Save closes the dialog and reports the new name
+    await trigger.click();
+    dialog = page.getByRole("dialog", { name: "重命名工作区" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel("工作区名称").fill("Ametrine UI");
+    await dialog.getByRole("button", { name: "保存更改" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(demo.locator(".docs-live")).toHaveText("已保存：Ametrine UI");
+    await expect(trigger).toBeFocused();
+
+    // Built-in close button
+    await trigger.click();
+    dialog = page.getByRole("dialog", { name: "重命名工作区" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+
+    // Backdrop click
+    await trigger.click();
+    dialog = page.getByRole("dialog", { name: "重命名工作区" });
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(20, 400);
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Sizes
+    const sizesDemo = page.locator(".docs-demo").nth(1);
+    for (const size of ["sm", "md", "lg"] as const) {
+      await sizesDemo.getByRole("button", { name: `size ${size}`, exact: true }).click();
+      const sized = page.getByRole("dialog", { name: `尺寸 ${size}` });
+      await expect(sized).toBeVisible();
+      await expect(sized).toHaveAttribute("data-size", size);
+      await sized.getByRole("button", { name: "Close" }).click();
+      await expect(sized).toBeHidden();
+    }
+  });
+
+  test("Tooltip opens on hover and focus, links aria-describedby and closes with Escape", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/tooltip");
+    const demo = page.locator(".docs-demo").first();
+    const hoverTrigger = demo.getByRole("button", { name: "复制（上方提示）" });
+    const focusTrigger = demo.getByRole("button", { name: "设置（下方提示）" });
+
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await expect(hoverTrigger).not.toHaveAttribute("aria-describedby");
+
+    await hoverTrigger.hover();
+    const tooltip = page.getByRole("tooltip");
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toHaveText("上方：复制链接");
+    await expect(hoverTrigger).toHaveAttribute("aria-describedby", /\S+/);
+    const describedBy = await hoverTrigger.getAttribute("aria-describedby");
+    await expect(page.locator(`#${describedBy}`)).toHaveRole("tooltip");
+
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
+    await expect(hoverTrigger).not.toHaveAttribute("aria-describedby");
+
+    await focusTrigger.focus();
+    await expect(page.getByRole("tooltip")).toHaveText("下方：打开设置");
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await focusTrigger.blur();
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+  });
+
+  test("Button playground controls are keyboard accessible from the Select trigger", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/button");
+    const demo = page.locator(".docs-demo").first();
+    const variant = demo.getByRole("combobox", { name: "variant" });
+    await variant.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await expect(variant).toContainText("danger");
+    await expect(demo.getByRole("button", { name: "保存更改" })).toHaveAttribute(
+      "data-variant",
+      "danger"
+    );
+  });
+});

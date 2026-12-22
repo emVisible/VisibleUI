@@ -1,0 +1,315 @@
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import type { ElementType } from "react";
+import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
+import { IconButton, TextField } from "@visible-ui/react";
+import { findNavItem, navGroups } from "./nav";
+import { ModeContext } from "./mode";
+import type { TokenMode } from "./tokens";
+import { PageHeader } from "./components/PageBlocks";
+import { OverviewPage } from "./pages/Overview";
+
+const ColorsPage = lazy(() => import("./pages/Colors").then((m) => ({ default: m.ColorsPage })));
+const TypographyPage = lazy(() =>
+  import("./pages/Typography").then((m) => ({ default: m.TypographyPage }))
+);
+const MotionPage = lazy(() => import("./pages/Motion").then((m) => ({ default: m.MotionPage })));
+const TokensPage = lazy(() => import("./pages/Tokens").then((m) => ({ default: m.TokensPage })));
+const AlertPage = lazy(() =>
+  import("./pages/components/AlertPage").then((m) => ({ default: m.AlertPage }))
+);
+const BadgePage = lazy(() =>
+  import("./pages/components/BadgePage").then((m) => ({ default: m.BadgePage }))
+);
+const ButtonPage = lazy(() =>
+  import("./pages/components/ButtonPage").then((m) => ({ default: m.ButtonPage }))
+);
+const CardPage = lazy(() =>
+  import("./pages/components/CardPage").then((m) => ({ default: m.CardPage }))
+);
+const CheckboxPage = lazy(() =>
+  import("./pages/components/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))
+);
+const DialogPage = lazy(() =>
+  import("./pages/components/DialogPage").then((m) => ({ default: m.DialogPage }))
+);
+const IconButtonPage = lazy(() =>
+  import("./pages/components/IconButtonPage").then((m) => ({ default: m.IconButtonPage }))
+);
+const SelectPage = lazy(() =>
+  import("./pages/components/SelectPage").then((m) => ({ default: m.SelectPage }))
+);
+const SwitchPage = lazy(() =>
+  import("./pages/components/SwitchPage").then((m) => ({ default: m.SwitchPage }))
+);
+const TabsPage = lazy(() =>
+  import("./pages/components/TabsPage").then((m) => ({ default: m.TabsPage }))
+);
+const TextAreaPage = lazy(() =>
+  import("./pages/components/TextAreaPage").then((m) => ({ default: m.TextAreaPage }))
+);
+const TextFieldPage = lazy(() =>
+  import("./pages/components/TextFieldPage").then((m) => ({ default: m.TextFieldPage }))
+);
+const TooltipPage = lazy(() =>
+  import("./pages/components/TooltipPage").then((m) => ({ default: m.TooltipPage }))
+);
+
+const PAGES: Record<string, ElementType> = {
+  overview: OverviewPage,
+  "foundations/colors": ColorsPage,
+  "foundations/typography": TypographyPage,
+  "foundations/motion": MotionPage,
+  "foundations/tokens": TokensPage,
+  "components/button": ButtonPage,
+  "components/icon-button": IconButtonPage,
+  "components/text-field": TextFieldPage,
+  "components/text-area": TextAreaPage,
+  "components/select": SelectPage,
+  "components/checkbox": CheckboxPage,
+  "components/switch": SwitchPage,
+  "components/badge": BadgePage,
+  "components/alert": AlertPage,
+  "components/card": CardPage,
+  "components/tabs": TabsPage,
+  "components/dialog": DialogPage,
+  "components/tooltip": TooltipPage,
+};
+
+function parseHash(): string {
+  const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+  return raw || "overview";
+}
+
+function readInitialMode(): TokenMode {
+  if (typeof document !== "undefined" && document.documentElement.dataset.mode === "dark") {
+    return "dark";
+  }
+  return "light";
+}
+
+function NotFoundPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="404"
+        title="页面不存在"
+        lead="这个地址没有对应的文档页面。可以从左侧目录重新选择一个页面，或回到概览。"
+      />
+      <p>
+        <a className="vis-button" data-variant="primary" data-size="md" href="#/overview">
+          <span className="vis-button__label">回到概览</span>
+        </a>
+      </p>
+    </>
+  );
+}
+
+export function App() {
+  const [mode, setMode] = useState<TokenMode>(readInitialMode);
+  const [route, setRoute] = useState<string>(parseHash);
+  const [query, setQuery] = useState("");
+  const [navOpen, setNavOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const firstRoute = useRef(true);
+
+  useEffect(() => {
+    document.documentElement.dataset.mode = mode;
+    try {
+      localStorage.setItem("vis-docs-mode", mode);
+    } catch {
+      /* private mode or blocked storage: mode still applies for this session */
+    }
+  }, [mode]);
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(parseHash());
+      setNavOpen(false);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    const item = findNavItem(route);
+    document.title =
+      route === "overview"
+        ? "VisibleUI — 统一主题的设计系统"
+        : item
+          ? `${item.label} · VisibleUI`
+          : "页面不存在 · VisibleUI";
+    if (firstRoute.current) {
+      firstRoute.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+    mainRef.current?.focus({ preventScroll: true });
+  }, [route]);
+
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setNavOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [navOpen]);
+
+  const filteredGroups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return navGroups;
+    return navGroups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) =>
+          `${item.label} ${item.keywords} ${item.summary ?? ""}`.toLowerCase().includes(q)
+        ),
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [query]);
+
+  const Page = PAGES[route];
+  const isOverview = route === "overview";
+
+  return (
+    <ModeContext.Provider value={mode}>
+      <div className="docs-shell">
+        <a
+          className="docs-skip-link"
+          href="#docs-main"
+          onClick={(event) => {
+            event.preventDefault();
+            mainRef.current?.focus();
+          }}
+        >
+          跳到正文
+        </a>
+
+        <header className="docs-header">
+          <div className="docs-mobile-only">
+            <IconButton
+              icon={navOpen ? <X size={18} /> : <Menu size={18} />}
+              label={navOpen ? "关闭导航" : "打开导航"}
+              aria-expanded={navOpen}
+              aria-controls="docs-sidebar"
+              variant="ghost"
+              size="sm"
+              onClick={() => setNavOpen((open) => !open)}
+            />
+          </div>
+          <a className="docs-brand" href="#/overview">
+            <span className="docs-brand__mark">
+              <VisibleMark size={18} aria-hidden="true" />
+            </span>
+            <span className="docs-brand__name">VisibleUI</span>
+            <span className="docs-brand__version">v0.1</span>
+          </a>
+          <span className="docs-header__spacer" />
+          <span className="docs-header__hint">统一主题 · Visible</span>
+          <div className="docs-mode-toggle" role="group" aria-label="颜色模式">
+            <button
+              type="button"
+              className="docs-mode-toggle__btn"
+              aria-pressed={mode === "light"}
+              onClick={() => setMode("light")}
+            >
+              <Sun size={14} aria-hidden="true" />
+              Light
+            </button>
+            <button
+              type="button"
+              className="docs-mode-toggle__btn"
+              aria-pressed={mode === "dark"}
+              onClick={() => setMode("dark")}
+            >
+              <Moon size={14} aria-hidden="true" />
+              Dark
+            </button>
+          </div>
+        </header>
+
+        {navOpen ? (
+          <div className="docs-scrim" aria-hidden="true" onClick={() => setNavOpen(false)} />
+        ) : null}
+
+        <div className="docs-body">
+          <aside
+            id="docs-sidebar"
+            className="docs-sidebar"
+            data-open={navOpen ? "true" : undefined}
+            aria-label="文档导航"
+          >
+            <TextField
+              size="sm"
+              aria-label="搜索文档"
+              placeholder="搜索页面或组件…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              leading={<Search size={14} aria-hidden="true" />}
+              trailing={
+                query ? (
+                  <button
+                    type="button"
+                    className="docs-search-clear"
+                    aria-label="清空搜索"
+                    onClick={() => setQuery("")}
+                  >
+                    <X size={13} aria-hidden="true" />
+                  </button>
+                ) : undefined
+              }
+            />
+            <nav className="docs-nav" aria-label="站点目录">
+              {filteredGroups.length === 0 ? (
+                <p className="docs-nav__empty">
+                  没有匹配「{query.trim()}」的页面，试试「按钮」「颜色」或「令牌」。
+                </p>
+              ) : (
+                filteredGroups.map((group) => (
+                  <div className="docs-nav__group" key={group.title}>
+                    <p className="docs-nav__title">{group.title}</p>
+                    {group.items.map((item) => (
+                      <a
+                        key={item.slug}
+                        href={`#/${item.slug}`}
+                        className="docs-nav__link"
+                        aria-current={route === item.slug ? "page" : undefined}
+                        onClick={() => setNavOpen(false)}
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                ))
+              )}
+            </nav>
+            <div className="docs-sidebar__foot">
+              <span>Visible 统一主题</span>
+              <span>Light / Dark · v0.1</span>
+            </div>
+          </aside>
+
+          <main id="docs-main" ref={mainRef} tabIndex={-1} className="docs-main">
+            <div className="docs-page" key={route}>
+              <Suspense
+                fallback={
+                  <p className="docs-loading" role="status">
+                    正在载入页面…
+                  </p>
+                }
+              >
+                {Page ? <Page /> : <NotFoundPage />}
+              </Suspense>
+              {isOverview || Page ? (
+                <footer className="docs-footer">
+                  <span>VisibleUI v0.1 · 统一主题 Visible</span>
+                  <span>DTCG 令牌 · Base UI 行为层 · React 19</span>
+                </footer>
+              ) : null}
+            </div>
+          </main>
+        </div>
+      </div>
+    </ModeContext.Provider>
+  );
+}

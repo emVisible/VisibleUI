@@ -1,0 +1,298 @@
+{
+  "light": {
+    "colors": {
+      "bgCanvas": "#F7F6F4",
+      "bgSurface": "#FFFFFF",
+      "bgSubtle": "#EFEEEA",
+      "bgHover": "#E6E2DB",
+      "bgSelected": "#E6E2FB",
+      "bgOverlay": "#1A191780",
+      "fgPrimary": "#1A1917",
+      "fgSecondary": "#5C5852",
+      "fgTertiary": "#6E675E",
+      "fgDisabled": "#8E877C",
+      "fgInverse": "#FFFFFF",
+      "borderSubtle": "#DCD7CE",
+      "borderDefault": "#C7C1B6",
+      "borderStrong": "#ADA69A",
+      "borderControl": "#8E877C",
+      "accentDefault": "#5A4BD4",
+      "accentHover": "#4838C4",
+      "accentActive": "#3D2FAE",
+      "accentSoft": "#E6E2FB",
+      "accentSoftHover": "#CDC5F3",
+      "accentBorder": "#B3A7EE",
+      "accentFg": "#4838C4",
+      "accentOn": "#FFFFFF",
+      "focusRing": "#5A4BD4",
+      "statusSuccessFg": "#0F5F2D",
+      "statusSuccessSoft": "#EAF6EE",
+      "statusSuccessBorder": "#BFE5CC",
+      "statusWarningFg": "#6E4200",
+      "statusWarningSoft": "#FBF3E4",
+      "statusWarningBorder": "#F0DCB5",
+      "statusDangerFg": "#B42318",
+      "statusDangerSoft": "#FDECEB",
+      "statusDangerBorder": "#F6CFCB",
+      "statusInfoFg": "#4838C4",
+      "statusInfoSoft": "#F1EFFD",
+      "statusInfoBorder": "#CDC5F3"
+    },
+    "spacing": {
+      "0": 0,
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40,
+      "12": 48,
+      "16": 64
+    },
+    "radius": {
+      "none": 0,
+      "xs": 4,
+      "sm": 6,
+      "md": 8,
+      "lg": 10,
+      "xl": 12,
+      "full": 9999
+    },
+    "typography": {
+      "family": {
+        "sans": [
+          "Source Sans 3",
+          "PingFang SC",
+          "HarmonyOS Sans SC",
+          "Noto Sans SC",
+          "Microsoft YaHei",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        "serif": [
+          "Noto Serif SC",
+          "Songti SC",
+          "STSong",
+          "Georgia",
+          "serif"
+        ],
+        "mono": [
+          "JetBrains Mono",
+          "SF Mono",
+          "ui-monospace",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      },
+      "size": {
+        "xs": 11,
+        "sm": 12,
+        "md": 13,
+        "base": 14,
+        "lg": 15,
+        "xl": 17,
+        "2xl": 20,
+        "3xl": 24,
+        "4xl": 32
+      },
+      "leading": {
+        "tight": 1.2,
+        "snug": 1.3,
+        "normal": 1.45,
+        "relaxed": 1.55,
+        "loose": 1.7,
+        "prose": 1.8
+      },
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+      },
+      "tracking": {
+        "tight": -0.02,
+        "normal": 0,
+        "wide": 0.06
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": 0,
+        "fast": 120,
+        "base": 180,
+        "slow": 280
+      },
+      "ease": {
+        "out": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "inOut": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "standard": [
+          0.2,
+          0.8,
+          0.2,
+          1
+        ]
+      }
+    }
+  },
+  "dark": {
+    "colors": {
+      "bgCanvas": "#0E0E0D",
+      "bgSurface": "#171716",
+      "bgSubtle": "#121211",
+      "bgHover": "#20201E",
+      "bgSelected": "#221F35",
+      "bgOverlay": "#000000A6",
+      "fgPrimary": "#EBE8E2",
+      "fgSecondary": "#B8B2A8",
+      "fgTertiary": "#A39D93",
+      "fgDisabled": "#6A665E",
+      "fgInverse": "#141311",
+      "borderSubtle": "#242422",
+      "borderDefault": "#33322F",
+      "borderStrong": "#4E4C46",
+      "borderControl": "#7A766C",
+      "accentDefault": "#8C7FE8",
+      "accentHover": "#B3A7EE",
+      "accentActive": "#CDC5F3",
+      "accentSoft": "#221F35",
+      "accentSoftHover": "#2B2742",
+      "accentBorder": "#3B3560",
+      "accentFg": "#C9C2FC",
+      "accentOn": "#141311",
+      "focusRing": "#B0A5F8",
+      "statusSuccessFg": "#5FD398",
+      "statusSuccessSoft": "#132A20",
+      "statusSuccessBorder": "#1E4534",
+      "statusWarningFg": "#F0B96A",
+      "statusWarningSoft": "#2B2216",
+      "statusWarningBorder": "#4A3A20",
+      "statusDangerFg": "#F5817A",
+      "statusDangerSoft": "#2C1817",
+      "statusDangerBorder": "#4D2624",
+      "statusInfoFg": "#C9C2FC",
+      "statusInfoSoft": "#221F35",
+      "statusInfoBorder": "#3B3560"
+    },
+    "spacing": {
+      "0": 0,
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40,
+      "12": 48,
+      "16": 64
+    },
+    "radius": {
+      "none": 0,
+      "xs": 4,
+      "sm": 6,
+      "md": 8,
+      "lg": 10,
+      "xl": 12,
+      "full": 9999
+    },
+    "typography": {
+      "family": {
+        "sans": [
+          "Source Sans 3",
+          "PingFang SC",
+          "HarmonyOS Sans SC",
+          "Noto Sans SC",
+          "Microsoft YaHei",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        "serif": [
+          "Noto Serif SC",
+          "Songti SC",
+          "STSong",
+          "Georgia",
+          "serif"
+        ],
+        "mono": [
+          "JetBrains Mono",
+          "SF Mono",
+          "ui-monospace",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      },
+      "size": {
+        "xs": 11,
+        "sm": 12,
+        "md": 13,
+        "base": 14,
+        "lg": 15,
+        "xl": 17,
+        "2xl": 20,
+        "3xl": 24,
+        "4xl": 32
+      },
+      "leading": {
+        "tight": 1.2,
+        "snug": 1.3,
+        "normal": 1.45,
+        "relaxed": 1.55,
+        "loose": 1.7,
+        "prose": 1.8
+      },
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+      },
+      "tracking": {
+        "tight": -0.02,
+        "normal": 0,
+        "wide": 0.06
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": 0,
+        "fast": 120,
+        "base": 180,
+        "slow": 280
+      },
+      "ease": {
+        "out": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "inOut": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "standard": [
+          0.2,
+          0.8,
+          0.2,
+          1
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+VisibleUI LICENSE — 待定（决策占位）
+
+Copyright (c) 2026 VisibleUI contributors. All rights reserved.
+
+本仓库尚未选定开源许可证。在根目录出现正式的 LICENSE 文本之前，
+本文件仅作决策占位，不构成 MIT / Apache-2.0 / BSD 等任何开源授权；
+未经版权所有者书面许可，不得复制、修改、分发或用于商业项目。
+
+许可证由项目所有者决定。确定后请用正式许可证全文替换本文件，
+并同步更新各 package.json 的 license 字段与 README。

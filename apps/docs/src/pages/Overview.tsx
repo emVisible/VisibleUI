@@ -1,0 +1,207 @@
+import { ArrowRight, VisibleMark } from "@visible-ui/icons";
+import { Badge } from "@visible-ui/react";
+import { CodeBlock, Section } from "../components/PageBlocks";
+import { componentNavItems } from "../nav";
+import { tokenManifest, tokenValue } from "../tokens";
+
+const installCode = `pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons`;
+
+const usageCode = `import "@visible-ui/tokens/css";
+import "@visible-ui/react/styles.css";
+import { Button, TextField } from "@visible-ui/react";
+
+export function Settings() {
+  return (
+    <div data-mode="dark">
+      <TextField label="工作区名称" placeholder="例如：Ametrine" />
+      <Button>保存更改</Button>
+    </div>
+  );
+}`;
+
+const packages = [
+  {
+    name: "@visible-ui/tokens",
+    desc: "DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。",
+  },
+  {
+    name: "@visible-ui/icons",
+    desc: "精选 Lucide 图标与 VisibleMark 品牌标记，24px 网格。",
+  },
+  {
+    name: "@visible-ui/react",
+    desc: "13 个 React 19 组件：Base UI 行为原语 + 自有 CSS。",
+  },
+  {
+    name: "@visible-ui/native",
+    desc: "由同一令牌源生成的 React Native 主题，无第二份色表。",
+  },
+];
+
+const principles = [
+  {
+    title: "单一令牌源",
+    body: "一份 DTCG JSON 投影出 CSS 变量、TypeScript、RN 主题与清单；组件 CSS 不出现任何裸色值。",
+  },
+  {
+    title: "统一主题 Visible",
+    body: "只有 Light / Dark 两种模式，通过 data-mode 切换；不做多主题预设，每种状态只有一种正确表达。",
+  },
+  {
+    title: "行为交给 Base UI",
+    body: "焦点管理、键盘与 ARIA 由 Base UI 行为原语负责；视觉层完全自有，按 Visible 令牌重写。",
+  },
+  {
+    title: "质量有据",
+    body: "对比度门禁、组件单测、axe 可用性检查与截图基线共同守住发布底线。",
+  },
+];
+
+const stats = [
+  { value: String(tokenManifest.length), label: "令牌叶子" },
+  { value: "13", label: "核心组件" },
+  { value: "104", label: "对比度校验" },
+  { value: "2", label: "模式 Light / Dark" },
+];
+
+function ModeCard({ mode }: { mode: "light" | "dark" }) {
+  const label = mode === "light" ? "Light" : "Dark";
+  const canvas = tokenValue(`color.semantic.${mode}.bg.canvas`);
+  const accent = tokenValue(`color.semantic.${mode}.accent.default`);
+  return (
+    <div className="docs-mode-card" data-mode={mode}>
+      <div className="docs-mode-card__head">
+        <span className="docs-mode-card__name">{label}</span>
+        <span className="docs-mode-card__meta">
+          canvas {canvas} · accent {accent}
+        </span>
+      </div>
+      <div className="docs-mode-card__surface">
+        <span className="docs-mode-card__serif">清晰可见</span>
+        <span className="docs-mode-card__sans">衬线标题、无衬线界面、等宽数据。</span>
+        <div className="docs-mode-card__row">
+          <span className="docs-mode-card__pill">主要操作</span>
+          <span className="docs-mode-card__chip">accent.soft 选中态</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function OverviewPage() {
+  return (
+    <>
+      <div className="docs-hero">
+        <div className="docs-hero__brandline">
+          <span className="docs-hero__mark">
+            <VisibleMark size={28} aria-hidden="true" />
+          </span>
+          <div>
+            <p className="docs-eyebrow">DESIGN SYSTEM · V0.1</p>
+            <h1>VisibleUI</h1>
+          </div>
+        </div>
+        <p className="docs-hero__lead">
+          一个主题，两种模式。VisibleUI 以单一 DTCG 令牌源驱动 Web 与 React
+          Native：暖中性底色、克制的鸢尾紫强调、小圆角与发丝边框、衬线标题、无衬线界面与等宽数据。
+        </p>
+        <div className="docs-hero__meta">
+          <Badge tone="accent" dot>
+            Visible 统一主题
+          </Badge>
+          <Badge tone="neutral">Light / Dark</Badge>
+          <Badge tone="neutral">React 19</Badge>
+          <Badge tone="neutral">Base UI 行为层</Badge>
+          <Badge tone="neutral">DTCG 2025.10</Badge>
+        </div>
+        <div className="docs-hero__actions">
+          <a className="vis-button" data-variant="primary" data-size="md" href="#/components/button">
+            <span className="vis-button__label">浏览组件</span>
+            <span className="vis-button__icon" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
+          </a>
+          <a
+            className="vis-button"
+            data-variant="secondary"
+            data-size="md"
+            href="#/foundations/tokens"
+          >
+            <span className="vis-button__label">令牌参考</span>
+          </a>
+        </div>
+      </div>
+
+      <div className="docs-stats">
+        {stats.map((stat) => (
+          <div className="docs-stat" key={stat.label}>
+            <span className="docs-stat__value">{stat.value}</span>
+            <span className="docs-stat__label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <Section
+        title="一个主题，两种模式"
+        description="Light 与 Dark 只是同一套语义令牌的两种取值，没有主题预设、没有皮肤切换。切换右上角的模式开关，整站与所有浮层即时跟随。"
+      >
+        <div className="docs-mode-grid">
+          <ModeCard mode="light" />
+          <ModeCard mode="dark" />
+        </div>
+      </Section>
+
+      <Section
+        title="快速开始"
+        description="安装令牌与 React 包，在应用入口引入样式，然后把 data-mode 设在任意根元素上。"
+      >
+        <CodeBlock code={installCode} filename="终端" />
+        <CodeBlock code={usageCode} filename="src/Settings.tsx" />
+      </Section>
+
+      <Section
+        title="包结构"
+        description="四个可发布包 + 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。"
+      >
+        <div className="docs-card-grid docs-card-grid--two">
+          {packages.map((pkg) => (
+            <div className="docs-info-card" key={pkg.name}>
+              <h3>
+                <code>{pkg.name}</code>
+              </h3>
+              <p>{pkg.desc}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="设计原则">
+        <div className="docs-card-grid docs-card-grid--two">
+          {principles.map((item) => (
+            <div className="docs-info-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        title="组件索引"
+        description="每个组件页都包含实时示例、状态矩阵、Props、无障碍与键盘说明，以及 Do / Don't。"
+      >
+        <div className="docs-card-grid docs-card-grid--two">
+          {componentNavItems.map((item) => (
+            <a className="docs-link-card" href={`#/${item.slug}`} key={item.slug}>
+              <span className="docs-link-card__title">
+                {item.label}
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+              <span className="docs-link-card__desc">{item.summary}</span>
+            </a>
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}

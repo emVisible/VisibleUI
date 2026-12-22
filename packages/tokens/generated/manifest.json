@@ -1,0 +1,1694 @@
+[
+  {
+    "path": "color.neutral.0",
+    "cssVar": "--vis-color-neutral-0",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.25",
+    "cssVar": "--vis-color-neutral-25",
+    "type": "color",
+    "value": "#FCFBF9",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.50",
+    "cssVar": "--vis-color-neutral-50",
+    "type": "color",
+    "value": "#F7F6F4",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.100",
+    "cssVar": "--vis-color-neutral-100",
+    "type": "color",
+    "value": "#EFEEEA",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.150",
+    "cssVar": "--vis-color-neutral-150",
+    "type": "color",
+    "value": "#E6E2DB",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.200",
+    "cssVar": "--vis-color-neutral-200",
+    "type": "color",
+    "value": "#DCD7CE",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.300",
+    "cssVar": "--vis-color-neutral-300",
+    "type": "color",
+    "value": "#C7C1B6",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.400",
+    "cssVar": "--vis-color-neutral-400",
+    "type": "color",
+    "value": "#ADA69A",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.500",
+    "cssVar": "--vis-color-neutral-500",
+    "type": "color",
+    "value": "#8E877C",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.600",
+    "cssVar": "--vis-color-neutral-600",
+    "type": "color",
+    "value": "#6E675E",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.700",
+    "cssVar": "--vis-color-neutral-700",
+    "type": "color",
+    "value": "#5C5852",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.800",
+    "cssVar": "--vis-color-neutral-800",
+    "type": "color",
+    "value": "#3A3733",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.900",
+    "cssVar": "--vis-color-neutral-900",
+    "type": "color",
+    "value": "#1A1917",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.neutral.950",
+    "cssVar": "--vis-color-neutral-950",
+    "type": "color",
+    "value": "#111110",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.50",
+    "cssVar": "--vis-color-iris-50",
+    "type": "color",
+    "value": "#F1EFFD",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.100",
+    "cssVar": "--vis-color-iris-100",
+    "type": "color",
+    "value": "#E6E2FB",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.200",
+    "cssVar": "--vis-color-iris-200",
+    "type": "color",
+    "value": "#CDC5F3",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.300",
+    "cssVar": "--vis-color-iris-300",
+    "type": "color",
+    "value": "#B3A7EE",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.400",
+    "cssVar": "--vis-color-iris-400",
+    "type": "color",
+    "value": "#8C7FE8",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.500",
+    "cssVar": "--vis-color-iris-500",
+    "type": "color",
+    "value": "#6F60E0",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.600",
+    "cssVar": "--vis-color-iris-600",
+    "type": "color",
+    "value": "#5A4BD4",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.700",
+    "cssVar": "--vis-color-iris-700",
+    "type": "color",
+    "value": "#4838C4",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.800",
+    "cssVar": "--vis-color-iris-800",
+    "type": "color",
+    "value": "#3D2FAE",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.900",
+    "cssVar": "--vis-color-iris-900",
+    "type": "color",
+    "value": "#2E2385",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.iris.950",
+    "cssVar": "--vis-color-iris-950",
+    "type": "color",
+    "value": "#1D174F",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.50",
+    "cssVar": "--vis-color-green-50",
+    "type": "color",
+    "value": "#EAF6EE",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.100",
+    "cssVar": "--vis-color-green-100",
+    "type": "color",
+    "value": "#D6EEDC",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.200",
+    "cssVar": "--vis-color-green-200",
+    "type": "color",
+    "value": "#BFE5CC",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.300",
+    "cssVar": "--vis-color-green-300",
+    "type": "color",
+    "value": "#93D3AA",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.400",
+    "cssVar": "--vis-color-green-400",
+    "type": "color",
+    "value": "#5FBF83",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.500",
+    "cssVar": "--vis-color-green-500",
+    "type": "color",
+    "value": "#2FA562",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.600",
+    "cssVar": "--vis-color-green-600",
+    "type": "color",
+    "value": "#1B8F4C",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.700",
+    "cssVar": "--vis-color-green-700",
+    "type": "color",
+    "value": "#147A3D",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.800",
+    "cssVar": "--vis-color-green-800",
+    "type": "color",
+    "value": "#0F5F2D",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.green.900",
+    "cssVar": "--vis-color-green-900",
+    "type": "color",
+    "value": "#0B4A23",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.50",
+    "cssVar": "--vis-color-amber-50",
+    "type": "color",
+    "value": "#FBF3E4",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.100",
+    "cssVar": "--vis-color-amber-100",
+    "type": "color",
+    "value": "#F7E8CC",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.200",
+    "cssVar": "--vis-color-amber-200",
+    "type": "color",
+    "value": "#F0DCB5",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.300",
+    "cssVar": "--vis-color-amber-300",
+    "type": "color",
+    "value": "#E6C88A",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.400",
+    "cssVar": "--vis-color-amber-400",
+    "type": "color",
+    "value": "#D8AC57",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.500",
+    "cssVar": "--vis-color-amber-500",
+    "type": "color",
+    "value": "#C68C2A",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.600",
+    "cssVar": "--vis-color-amber-600",
+    "type": "color",
+    "value": "#AD7212",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.700",
+    "cssVar": "--vis-color-amber-700",
+    "type": "color",
+    "value": "#8A5200",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.800",
+    "cssVar": "--vis-color-amber-800",
+    "type": "color",
+    "value": "#6E4200",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.amber.900",
+    "cssVar": "--vis-color-amber-900",
+    "type": "color",
+    "value": "#563400",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.50",
+    "cssVar": "--vis-color-red-50",
+    "type": "color",
+    "value": "#FDECEB",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.100",
+    "cssVar": "--vis-color-red-100",
+    "type": "color",
+    "value": "#FAD9D6",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.200",
+    "cssVar": "--vis-color-red-200",
+    "type": "color",
+    "value": "#F6CFCB",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.300",
+    "cssVar": "--vis-color-red-300",
+    "type": "color",
+    "value": "#EDA9A3",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.400",
+    "cssVar": "--vis-color-red-400",
+    "type": "color",
+    "value": "#E07D75",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.500",
+    "cssVar": "--vis-color-red-500",
+    "type": "color",
+    "value": "#D45348",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.600",
+    "cssVar": "--vis-color-red-600",
+    "type": "color",
+    "value": "#C2342A",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.700",
+    "cssVar": "--vis-color-red-700",
+    "type": "color",
+    "value": "#B42318",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.800",
+    "cssVar": "--vis-color-red-800",
+    "type": "color",
+    "value": "#8E1B13",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.red.900",
+    "cssVar": "--vis-color-red-900",
+    "type": "color",
+    "value": "#70150F",
+    "description": "",
+    "group": "color",
+    "mode": null
+  },
+  {
+    "path": "color.semantic.light.bg.canvas",
+    "cssVar": "--vis-color-bg-canvas",
+    "type": "color",
+    "value": "#F7F6F4",
+    "description": "App / page canvas",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.surface",
+    "cssVar": "--vis-color-bg-surface",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "Cards, panels, inputs",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.subtle",
+    "cssVar": "--vis-color-bg-subtle",
+    "type": "color",
+    "value": "#EFEEEA",
+    "description": "Subtle fills, table headers, code blocks",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.hover",
+    "cssVar": "--vis-color-bg-hover",
+    "type": "color",
+    "value": "#E6E2DB",
+    "description": "Hover background on neutral surfaces",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.selected",
+    "cssVar": "--vis-color-bg-selected",
+    "type": "color",
+    "value": "#E6E2FB",
+    "description": "Selected rows / options",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.overlay",
+    "cssVar": "--vis-color-bg-overlay",
+    "type": "color",
+    "value": "#1A191780",
+    "description": "Modal scrim",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.fg.primary",
+    "cssVar": "--vis-color-fg-primary",
+    "type": "color",
+    "value": "#1A1917",
+    "description": "Primary text",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.fg.secondary",
+    "cssVar": "--vis-color-fg-secondary",
+    "type": "color",
+    "value": "#5C5852",
+    "description": "Secondary text",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.fg.tertiary",
+    "cssVar": "--vis-color-fg-tertiary",
+    "type": "color",
+    "value": "#6E675E",
+    "description": "Tertiary / meta text (still AA)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.fg.disabled",
+    "cssVar": "--vis-color-fg-disabled",
+    "type": "color",
+    "value": "#8E877C",
+    "description": "Disabled text (exempt)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.fg.inverse",
+    "cssVar": "--vis-color-fg-inverse",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "Text on accent / dark blocks",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.border.subtle",
+    "cssVar": "--vis-color-border-subtle",
+    "type": "color",
+    "value": "#DCD7CE",
+    "description": "Hairline dividers",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.border.default",
+    "cssVar": "--vis-color-border-default",
+    "type": "color",
+    "value": "#C7C1B6",
+    "description": "Default control / card borders",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.border.strong",
+    "cssVar": "--vis-color-border-strong",
+    "type": "color",
+    "value": "#ADA69A",
+    "description": "Emphasized borders",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.border.control",
+    "cssVar": "--vis-color-border-control",
+    "type": "color",
+    "value": "#8E877C",
+    "description": "Input outlines (non-text 3:1)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.default",
+    "cssVar": "--vis-color-accent-default",
+    "type": "color",
+    "value": "#5A4BD4",
+    "description": "Primary action / links",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.hover",
+    "cssVar": "--vis-color-accent-hover",
+    "type": "color",
+    "value": "#4838C4",
+    "description": "Primary action hover",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.active",
+    "cssVar": "--vis-color-accent-active",
+    "type": "color",
+    "value": "#3D2FAE",
+    "description": "Primary action active",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.soft",
+    "cssVar": "--vis-color-accent-soft",
+    "type": "color",
+    "value": "#E6E2FB",
+    "description": "Soft accent background",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.softHover",
+    "cssVar": "--vis-color-accent-soft-hover",
+    "type": "color",
+    "value": "#CDC5F3",
+    "description": "Soft accent hover",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.border",
+    "cssVar": "--vis-color-accent-border",
+    "type": "color",
+    "value": "#B3A7EE",
+    "description": "Accent border",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.fg",
+    "cssVar": "--vis-color-accent-fg",
+    "type": "color",
+    "value": "#4838C4",
+    "description": "Accent text on light surfaces",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.accent.on",
+    "cssVar": "--vis-color-accent-on",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "Text on solid accent",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.focus.ring",
+    "cssVar": "--vis-color-focus-ring",
+    "type": "color",
+    "value": "#5A4BD4",
+    "description": "Keyboard focus ring",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.successFg",
+    "cssVar": "--vis-color-status-success-fg",
+    "type": "color",
+    "value": "#0F5F2D",
+    "description": "Success text / icon",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.successSoft",
+    "cssVar": "--vis-color-status-success-soft",
+    "type": "color",
+    "value": "#EAF6EE",
+    "description": "Success soft background",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.successBorder",
+    "cssVar": "--vis-color-status-success-border",
+    "type": "color",
+    "value": "#BFE5CC",
+    "description": "Success border",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.warningFg",
+    "cssVar": "--vis-color-status-warning-fg",
+    "type": "color",
+    "value": "#6E4200",
+    "description": "Warning text / icon",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.warningSoft",
+    "cssVar": "--vis-color-status-warning-soft",
+    "type": "color",
+    "value": "#FBF3E4",
+    "description": "Warning soft background",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.warningBorder",
+    "cssVar": "--vis-color-status-warning-border",
+    "type": "color",
+    "value": "#F0DCB5",
+    "description": "Warning border",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.dangerFg",
+    "cssVar": "--vis-color-status-danger-fg",
+    "type": "color",
+    "value": "#B42318",
+    "description": "Danger text / icon",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.dangerSoft",
+    "cssVar": "--vis-color-status-danger-soft",
+    "type": "color",
+    "value": "#FDECEB",
+    "description": "Danger soft background",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.dangerBorder",
+    "cssVar": "--vis-color-status-danger-border",
+    "type": "color",
+    "value": "#F6CFCB",
+    "description": "Danger border",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.infoFg",
+    "cssVar": "--vis-color-status-info-fg",
+    "type": "color",
+    "value": "#4838C4",
+    "description": "Info text / icon",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.infoSoft",
+    "cssVar": "--vis-color-status-info-soft",
+    "type": "color",
+    "value": "#F1EFFD",
+    "description": "Info soft background",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.status.infoBorder",
+    "cssVar": "--vis-color-status-info-border",
+    "type": "color",
+    "value": "#CDC5F3",
+    "description": "Info border",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.dark.bg.canvas",
+    "cssVar": "--vis-color-bg-canvas",
+    "type": "color",
+    "value": "#0E0E0D",
+    "description": "App / page canvas",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.surface",
+    "cssVar": "--vis-color-bg-surface",
+    "type": "color",
+    "value": "#171716",
+    "description": "Cards, panels, inputs",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.subtle",
+    "cssVar": "--vis-color-bg-subtle",
+    "type": "color",
+    "value": "#121211",
+    "description": "Subtle fills, table headers, code blocks",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.hover",
+    "cssVar": "--vis-color-bg-hover",
+    "type": "color",
+    "value": "#20201E",
+    "description": "Hover background on neutral surfaces",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.selected",
+    "cssVar": "--vis-color-bg-selected",
+    "type": "color",
+    "value": "#221F35",
+    "description": "Selected rows / options",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.overlay",
+    "cssVar": "--vis-color-bg-overlay",
+    "type": "color",
+    "value": "#000000A6",
+    "description": "Modal scrim",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.fg.primary",
+    "cssVar": "--vis-color-fg-primary",
+    "type": "color",
+    "value": "#EBE8E2",
+    "description": "Primary text",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.fg.secondary",
+    "cssVar": "--vis-color-fg-secondary",
+    "type": "color",
+    "value": "#B8B2A8",
+    "description": "Secondary text",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.fg.tertiary",
+    "cssVar": "--vis-color-fg-tertiary",
+    "type": "color",
+    "value": "#A39D93",
+    "description": "Tertiary / meta text (still AA)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.fg.disabled",
+    "cssVar": "--vis-color-fg-disabled",
+    "type": "color",
+    "value": "#6A665E",
+    "description": "Disabled text (exempt)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.fg.inverse",
+    "cssVar": "--vis-color-fg-inverse",
+    "type": "color",
+    "value": "#141311",
+    "description": "Text on accent / light blocks",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.border.subtle",
+    "cssVar": "--vis-color-border-subtle",
+    "type": "color",
+    "value": "#242422",
+    "description": "Hairline dividers",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.border.default",
+    "cssVar": "--vis-color-border-default",
+    "type": "color",
+    "value": "#33322F",
+    "description": "Default control / card borders",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.border.strong",
+    "cssVar": "--vis-color-border-strong",
+    "type": "color",
+    "value": "#4E4C46",
+    "description": "Emphasized borders",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.border.control",
+    "cssVar": "--vis-color-border-control",
+    "type": "color",
+    "value": "#7A766C",
+    "description": "Input outlines (non-text 3:1)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.default",
+    "cssVar": "--vis-color-accent-default",
+    "type": "color",
+    "value": "#8C7FE8",
+    "description": "Primary action / links",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.hover",
+    "cssVar": "--vis-color-accent-hover",
+    "type": "color",
+    "value": "#B3A7EE",
+    "description": "Primary action hover",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.active",
+    "cssVar": "--vis-color-accent-active",
+    "type": "color",
+    "value": "#CDC5F3",
+    "description": "Primary action active",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.soft",
+    "cssVar": "--vis-color-accent-soft",
+    "type": "color",
+    "value": "#221F35",
+    "description": "Soft accent background",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.softHover",
+    "cssVar": "--vis-color-accent-soft-hover",
+    "type": "color",
+    "value": "#2B2742",
+    "description": "Soft accent hover",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.border",
+    "cssVar": "--vis-color-accent-border",
+    "type": "color",
+    "value": "#3B3560",
+    "description": "Accent border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.fg",
+    "cssVar": "--vis-color-accent-fg",
+    "type": "color",
+    "value": "#C9C2FC",
+    "description": "Accent text on dark surfaces",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.accent.on",
+    "cssVar": "--vis-color-accent-on",
+    "type": "color",
+    "value": "#141311",
+    "description": "Text on solid accent",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.focus.ring",
+    "cssVar": "--vis-color-focus-ring",
+    "type": "color",
+    "value": "#B0A5F8",
+    "description": "Keyboard focus ring",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.successFg",
+    "cssVar": "--vis-color-status-success-fg",
+    "type": "color",
+    "value": "#5FD398",
+    "description": "Success text / icon",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.successSoft",
+    "cssVar": "--vis-color-status-success-soft",
+    "type": "color",
+    "value": "#132A20",
+    "description": "Success soft background",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.successBorder",
+    "cssVar": "--vis-color-status-success-border",
+    "type": "color",
+    "value": "#1E4534",
+    "description": "Success border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.warningFg",
+    "cssVar": "--vis-color-status-warning-fg",
+    "type": "color",
+    "value": "#F0B96A",
+    "description": "Warning text / icon",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.warningSoft",
+    "cssVar": "--vis-color-status-warning-soft",
+    "type": "color",
+    "value": "#2B2216",
+    "description": "Warning soft background",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.warningBorder",
+    "cssVar": "--vis-color-status-warning-border",
+    "type": "color",
+    "value": "#4A3A20",
+    "description": "Warning border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.dangerFg",
+    "cssVar": "--vis-color-status-danger-fg",
+    "type": "color",
+    "value": "#F5817A",
+    "description": "Danger text / icon",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.dangerSoft",
+    "cssVar": "--vis-color-status-danger-soft",
+    "type": "color",
+    "value": "#2C1817",
+    "description": "Danger soft background",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.dangerBorder",
+    "cssVar": "--vis-color-status-danger-border",
+    "type": "color",
+    "value": "#4D2624",
+    "description": "Danger border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.infoFg",
+    "cssVar": "--vis-color-status-info-fg",
+    "type": "color",
+    "value": "#C9C2FC",
+    "description": "Info text / icon",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.infoSoft",
+    "cssVar": "--vis-color-status-info-soft",
+    "type": "color",
+    "value": "#221F35",
+    "description": "Info soft background",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.status.infoBorder",
+    "cssVar": "--vis-color-status-info-border",
+    "type": "color",
+    "value": "#3B3560",
+    "description": "Info border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "font.family.sans",
+    "cssVar": "--vis-font-family-sans",
+    "type": "fontFamily",
+    "value": "\"Source Sans 3\", \"PingFang SC\", \"HarmonyOS Sans SC\", \"Noto Sans SC\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.family.serif",
+    "cssVar": "--vis-font-family-serif",
+    "type": "fontFamily",
+    "value": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"Georgia\", serif",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.family.mono",
+    "cssVar": "--vis-font-family-mono",
+    "type": "fontFamily",
+    "value": "\"JetBrains Mono\", \"SF Mono\", ui-monospace, \"Menlo\", \"Consolas\", monospace",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.xs",
+    "cssVar": "--vis-font-size-xs",
+    "type": "dimension",
+    "value": "11px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.sm",
+    "cssVar": "--vis-font-size-sm",
+    "type": "dimension",
+    "value": "12px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.md",
+    "cssVar": "--vis-font-size-md",
+    "type": "dimension",
+    "value": "13px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.base",
+    "cssVar": "--vis-font-size-base",
+    "type": "dimension",
+    "value": "14px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.lg",
+    "cssVar": "--vis-font-size-lg",
+    "type": "dimension",
+    "value": "15px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.xl",
+    "cssVar": "--vis-font-size-xl",
+    "type": "dimension",
+    "value": "17px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.2xl",
+    "cssVar": "--vis-font-size-2xl",
+    "type": "dimension",
+    "value": "20px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.3xl",
+    "cssVar": "--vis-font-size-3xl",
+    "type": "dimension",
+    "value": "24px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.4xl",
+    "cssVar": "--vis-font-size-4xl",
+    "type": "dimension",
+    "value": "32px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.tight",
+    "cssVar": "--vis-font-leading-tight",
+    "type": "number",
+    "value": "1.2",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.snug",
+    "cssVar": "--vis-font-leading-snug",
+    "type": "number",
+    "value": "1.3",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.normal",
+    "cssVar": "--vis-font-leading-normal",
+    "type": "number",
+    "value": "1.45",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.relaxed",
+    "cssVar": "--vis-font-leading-relaxed",
+    "type": "number",
+    "value": "1.55",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.loose",
+    "cssVar": "--vis-font-leading-loose",
+    "type": "number",
+    "value": "1.7",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.leading.prose",
+    "cssVar": "--vis-font-leading-prose",
+    "type": "number",
+    "value": "1.8",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.weight.regular",
+    "cssVar": "--vis-font-weight-regular",
+    "type": "fontWeight",
+    "value": "400",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.weight.medium",
+    "cssVar": "--vis-font-weight-medium",
+    "type": "fontWeight",
+    "value": "500",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.weight.semibold",
+    "cssVar": "--vis-font-weight-semibold",
+    "type": "fontWeight",
+    "value": "600",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.tracking.tight",
+    "cssVar": "--vis-font-tracking-tight",
+    "type": "number",
+    "value": "-0.02em",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.tracking.normal",
+    "cssVar": "--vis-font-tracking-normal",
+    "type": "number",
+    "value": "0em",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.tracking.wide",
+    "cssVar": "--vis-font-tracking-wide",
+    "type": "number",
+    "value": "0.06em",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "space.0",
+    "cssVar": "--vis-space-0",
+    "type": "dimension",
+    "value": "0px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.1",
+    "cssVar": "--vis-space-1",
+    "type": "dimension",
+    "value": "4px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.2",
+    "cssVar": "--vis-space-2",
+    "type": "dimension",
+    "value": "8px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.3",
+    "cssVar": "--vis-space-3",
+    "type": "dimension",
+    "value": "12px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.4",
+    "cssVar": "--vis-space-4",
+    "type": "dimension",
+    "value": "16px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.5",
+    "cssVar": "--vis-space-5",
+    "type": "dimension",
+    "value": "20px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.6",
+    "cssVar": "--vis-space-6",
+    "type": "dimension",
+    "value": "24px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.8",
+    "cssVar": "--vis-space-8",
+    "type": "dimension",
+    "value": "32px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.10",
+    "cssVar": "--vis-space-10",
+    "type": "dimension",
+    "value": "40px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.12",
+    "cssVar": "--vis-space-12",
+    "type": "dimension",
+    "value": "48px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "space.16",
+    "cssVar": "--vis-space-16",
+    "type": "dimension",
+    "value": "64px",
+    "description": "",
+    "group": "space",
+    "mode": null
+  },
+  {
+    "path": "radius.none",
+    "cssVar": "--vis-radius-none",
+    "type": "dimension",
+    "value": "0px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.xs",
+    "cssVar": "--vis-radius-xs",
+    "type": "dimension",
+    "value": "4px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.sm",
+    "cssVar": "--vis-radius-sm",
+    "type": "dimension",
+    "value": "6px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.md",
+    "cssVar": "--vis-radius-md",
+    "type": "dimension",
+    "value": "8px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.lg",
+    "cssVar": "--vis-radius-lg",
+    "type": "dimension",
+    "value": "10px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.xl",
+    "cssVar": "--vis-radius-xl",
+    "type": "dimension",
+    "value": "12px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "radius.full",
+    "cssVar": "--vis-radius-full",
+    "type": "dimension",
+    "value": "9999px",
+    "description": "",
+    "group": "radius",
+    "mode": null
+  },
+  {
+    "path": "shadow.1",
+    "cssVar": "--vis-shadow-1",
+    "type": "shadow",
+    "value": "0px 1px 2px 0px #1A191710",
+    "description": "",
+    "group": "shadow",
+    "mode": null
+  },
+  {
+    "path": "shadow.2",
+    "cssVar": "--vis-shadow-2",
+    "type": "shadow",
+    "value": "0px 6px 16px -4px #1A19171F",
+    "description": "",
+    "group": "shadow",
+    "mode": null
+  },
+  {
+    "path": "shadow.3",
+    "cssVar": "--vis-shadow-3",
+    "type": "shadow",
+    "value": "0px 16px 40px -12px #1A191733",
+    "description": "",
+    "group": "shadow",
+    "mode": null
+  },
+  {
+    "path": "motion.duration.instant",
+    "cssVar": "--vis-motion-duration-instant",
+    "type": "duration",
+    "value": "0ms",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.duration.fast",
+    "cssVar": "--vis-motion-duration-fast",
+    "type": "duration",
+    "value": "120ms",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.duration.base",
+    "cssVar": "--vis-motion-duration-base",
+    "type": "duration",
+    "value": "180ms",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.duration.slow",
+    "cssVar": "--vis-motion-duration-slow",
+    "type": "duration",
+    "value": "280ms",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.ease.out",
+    "cssVar": "--vis-motion-ease-out",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.ease.inOut",
+    "cssVar": "--vis-motion-ease-in-out",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "motion.ease.standard",
+    "cssVar": "--vis-motion-ease-standard",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "description": "",
+    "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "layout.breakpoint.sm",
+    "cssVar": "--vis-layout-breakpoint-sm",
+    "type": "dimension",
+    "value": "640px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.breakpoint.md",
+    "cssVar": "--vis-layout-breakpoint-md",
+    "type": "dimension",
+    "value": "768px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.breakpoint.lg",
+    "cssVar": "--vis-layout-breakpoint-lg",
+    "type": "dimension",
+    "value": "1024px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.breakpoint.xl",
+    "cssVar": "--vis-layout-breakpoint-xl",
+    "type": "dimension",
+    "value": "1280px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.breakpoint.2xl",
+    "cssVar": "--vis-layout-breakpoint-2xl",
+    "type": "dimension",
+    "value": "1440px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.contentMax",
+    "cssVar": "--vis-layout-content-max",
+    "type": "dimension",
+    "value": "672px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.pageMax",
+    "cssVar": "--vis-layout-page-max",
+    "type": "dimension",
+    "value": "1152px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.sidebarWidth",
+    "cssVar": "--vis-layout-sidebar-width",
+    "type": "dimension",
+    "value": "240px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  },
+  {
+    "path": "layout.headerHeight",
+    "cssVar": "--vis-layout-header-height",
+    "type": "dimension",
+    "value": "56px",
+    "description": "",
+    "group": "layout",
+    "mode": null
+  }
+]

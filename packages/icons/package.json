@@ -1,0 +1,32 @@
+{
+  "name": "@visible-ui/icons",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Curated Lucide icons + VisibleUI brand mark, with a shared 24px grid and accessibility defaults.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist",
+    "test": "vite build && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@vitejs/plugin-react": "^6.4.0",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
