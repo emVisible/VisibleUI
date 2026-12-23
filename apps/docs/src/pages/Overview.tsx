@@ -26,7 +26,7 @@ const packages = [
   },
   {
     name: "@visible-ui/icons",
-    desc: "精选 Lucide 图标与 VisibleMark「Vi」：24px 网格、纯字形、单色先成立。",
+    desc: "精选 Lucide 图标与 VisibleMark 叠层 V：纯字形、单色先成立、2:1 宽幅。",
   },
   {
     name: "@visible-ui/react",
@@ -94,11 +94,7 @@ export function OverviewPage() {
       <div className="docs-hero">
         <div className="docs-hero__brandline">
           <span className="docs-hero__mark">
-            <VisibleMark
-              size={44}
-              dotColor="var(--vis-color-accent-default)"
-              aria-hidden="true"
-            />
+            <VisibleMark size={38} aria-hidden="true" />
           </span>
           <div>
             <p className="docs-eyebrow">DESIGN SYSTEM · V0.1</p>
@@ -156,58 +152,38 @@ export function OverviewPage() {
       </Section>
 
       <Section
-        title="品牌标记 · Vi"
-        description="两笔写成一个锐利的 V，右臂上方悬着一点——那是 i 的点，也是被看见的那一点光。读作 Visible 的前两个字母：纯字形、无容器、单色先成立，点可用强调色点亮；应用图标是一枚无圆角的暖黑方印。"
+        title="品牌标记 · 叠层 V"
+        description="四道锐利的 V 形翼带自上而下逐层收窄：最长的顶翼托住轮廓，谷底随层级轻微右移，底端以一笔短斜切收束，让静态图形带一点向前的动势。纯字形、无容器、单色先成立，2:1 宽幅在页眉、图标与放大展示中都保持清晰。"
       >
         <div className="docs-mark-grid">
           <div className="docs-mark-card">
             <span className="docs-mark-card__label">纯字形 · 纸面</span>
             <span className="docs-mark-card__glyph">
-              <VisibleMark
-                size={84}
-                dotColor="var(--vis-color-accent-default)"
-                aria-hidden="true"
-              />
+              <VisibleMark size={60} aria-hidden="true" />
             </span>
-            <span className="docs-mark-card__meta">锐利 V · 强调色一点 · 24 网格</span>
+            <span className="docs-mark-card__meta">四道翼带 · 2:1 宽幅 · currentColor</span>
           </div>
           <div className="docs-mark-card" data-mode="dark">
             <span className="docs-mark-card__label">纯字形 · 墨面</span>
             <span className="docs-mark-card__glyph">
-              <VisibleMark
-                size={84}
-                dotColor="var(--vis-color-accent-default)"
-                aria-hidden="true"
-              />
+              <VisibleMark size={60} aria-hidden="true" />
             </span>
             <span className="docs-mark-card__meta">单色成立，不依赖渐变或阴影</span>
           </div>
           <div className="docs-mark-card">
             <span className="docs-mark-card__label">应用图标</span>
             <span className="docs-mark-card__tile">
-              <VisibleMark
-                size={40}
-                dotColor="var(--vis-color-violet-400)"
-                aria-hidden="true"
-              />
+              <VisibleMark size={22} aria-hidden="true" />
             </span>
             <span className="docs-mark-card__sizes">
               <span className="docs-mark-card__tile docs-mark-card__tile--sm">
-                <VisibleMark
-                  size={18}
-                  dotColor="var(--vis-color-violet-400)"
-                  aria-hidden="true"
-                />
+                <VisibleMark size={10} aria-hidden="true" />
               </span>
               <span className="docs-mark-card__tile docs-mark-card__tile--md">
-                <VisibleMark
-                  size={22}
-                  dotColor="var(--vis-color-violet-400)"
-                  aria-hidden="true"
-                />
+                <VisibleMark size={12} aria-hidden="true" />
               </span>
             </span>
-            <span className="docs-mark-card__meta">无圆角方印 · 暖黑底 · 灰紫点</span>
+            <span className="docs-mark-card__meta">无圆角纸面方印 · 墨色叠层 V</span>
           </div>
         </div>
       </Section>

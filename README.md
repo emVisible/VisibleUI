@@ -36,7 +36,7 @@ Sharp by default: square corners, 1px hairline borders, flat surfaces without sh
 | Package | Path | Contents |
 | --- | --- | --- |
 | `@visible-ui/tokens` | `packages/tokens` | DTCG source, zero-dependency build script, contrast gate; outputs `tokens.css`, `tokens.ts`, `native.ts`, `native.json`, `manifest.json` |
-| `@visible-ui/icons` | `packages/icons` | Curated icons on a 24px grid + the `VisibleMark` "Vi" brand mark; bundled, `currentColor`, decorative by default |
+| `@visible-ui/icons` | `packages/icons` | Curated icons on a 24px grid + the `VisibleMark` layered-V brand mark; bundled, `currentColor`, decorative by default |
 | `@visible-ui/react` | `packages/react` | 21 React components, `dist/index.js`, `dist/visible-ui.css`, type declarations |
 | `@visible-ui/native` | `packages/native` | React Native theme generated from the same token source (theme only in v0.1) |
 | `@visible-ui/docs` (private) | `apps/docs` | Documentation showcase and Playwright / axe / visual tests |
@@ -125,7 +125,7 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | --- | --- |
 | Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), display/focus/layer tokens, RN parity |
 | Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
-| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry and two-tone `dotColor` |
+| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` layered-V geometry (2:1, four bands, 2× width from `size`) |
 | React tests | 82 / 82 across 13 files — behavior, keyboard, ARIA wiring, focus trap, portal mode inheritance, Link/Kbd/Separator/Skeleton, Popover/Menu/Accordion/Table, token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
 | Docs E2E | 96 / 96 — all 26 routes; 19 interaction / keyboard flows; 57 axe checks (26 routes × Light/Dark plus Dialog, Select, Tooltip, Popover and Menu open states) with 0 critical or serious findings; 28 screenshot baselines including mobile |
@@ -152,9 +152,9 @@ VisibleUI/
 
 <img src="docs/assets/icon.svg" alt="VisibleUI icon" width="56" align="right" />
 
-`VisibleMark` reads as **"Vi"** — the first two letters of *Visible*: a sharp geometric V whose right arm carries the dot of an i above it. The dot is also the one visible point of light; pass `dotColor` to tint it with the accent token.
+`VisibleMark` is a **layered V**: four sharp chevron bands stacked from the longest top wing down to a short slanted base stroke. Each valley drifts slightly right as the bands descend, giving the static glyph a quiet forward motion. Pure glyph, no container, single color first (`currentColor`), legible from 16px to large sizes.
 
-Geometry: 24px grid, V path `M4.4 6.5 11.7 19.6 19 6.5` at a 2.5 stroke (butt ends, miter join) with a dot at `(19, 3.2)` r `1.55`. The app icon is a square warm-black seal (`#0F0F0F`, zero radius) with the V in warm paper (`#F5F3EF`) and the dot in slate-violet (`#A99FC0`). Exported as `VisibleMark` from `@visible-ui/icons` and used for the docs favicon.
+Geometry: `viewBox="0 0 48 24"` (2:1). `size` sets the height and the width defaults to twice a numeric `size` (so `<VisibleMark size={24} />` renders 48×24); `width` / `height` can be passed explicitly. The app icon is a square paper seal (`#F7F6F4`, zero radius) with the glyph in ink (`#1A1917`). Exported as `VisibleMark` from `@visible-ui/icons` and used for the docs favicon.
 
 ## Boundaries and not yet verified
 
@@ -210,7 +210,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 | 包 | 路径 | 内容 |
 | --- | --- | --- |
 | `@visible-ui/tokens` | `packages/tokens` | DTCG 源、零依赖构建脚本、对比度门禁；产物 `tokens.css` / `tokens.ts` / `native.ts` / `native.json` / `manifest.json` |
-| `@visible-ui/icons` | `packages/icons` | 精选图标（24px 网格）+ `VisibleMark` "Vi" 品牌标记；已内联、`currentColor`、默认装饰性 |
+| `@visible-ui/icons` | `packages/icons` | 精选图标（24px 网格）+ `VisibleMark` 叠层 V 品牌标记；已内联、`currentColor`、默认装饰性 |
 | `@visible-ui/react` | `packages/react` | 21 个 React 组件、`dist/visible-ui.css`、类型声明 |
 | `@visible-ui/native` | `packages/native` | 同一令牌源生成的 React Native 主题（v0.1 仅主题） |
 | `@visible-ui/docs`（私有） | `apps/docs` | 文档陈列室与 Playwright / axe / 截图测试 |
@@ -299,7 +299,7 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | --- | --- |
 | 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、显示字号 / 焦点 / 层级令牌、RN 同源 |
 | 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
-| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何与双色 `dotColor` |
+| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 叠层 V 几何（2:1、四道翼带、`size` 推导双倍宽度） |
 | React 测试 | 82 / 82（13 个文件）—— 行为、键盘、ARIA 关联、焦点陷阱、Portal 模式继承、Link/Kbd/Separator/Skeleton、Popover/Menu/Accordion/Table、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
 | 文档 E2E | 96 / 96 —— 26 个路由全覆盖；19 项交互与键盘流程；57 次 axe（26 路由 × Light/Dark，加 Dialog、Select、Tooltip、Popover、Menu 打开态）0 critical/serious；28 张截图基线（含移动端） |
@@ -309,9 +309,9 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 
 ### 品牌标记
 
-`VisibleMark` 读作 **"Vi"** —— *Visible* 的前两个字母：一个锐利的几何 V，右臂上方悬着 i 的点；那一点也是被看见的光。传入 `dotColor` 可用强调色点亮它。
+`VisibleMark` 是一枚**叠层 V**：四道锐利的 V 形翼带自上而下逐层收窄，最长的顶翼托住轮廓，底端以一笔短斜切收束；谷底随层级轻微右移，让静态图形带一点向前的动势。纯字形、无容器、单色先成立（`currentColor`），从 16px 到放大尺寸都清晰。
 
-几何：24px 网格；V 路径 `M4.4 6.5 11.7 19.6 19 6.5`，2.5 描边（平头端点、尖角连接）；点位于 `(19, 3.2)`、半径 `1.55`。应用图标是一枚无圆角的暖黑方印（`#0F0F0F`），V 为暖纸色（`#F5F3EF`），点为灰紫（`#A99FC0`）。由 `@visible-ui/icons` 导出 `VisibleMark`，同时用于文档站 favicon。
+几何：`viewBox="0 0 48 24"`（2:1）。`size` 为高度，宽度按数字 `size` 的两倍推导（`<VisibleMark size={24} />` 渲染为 48×24），也可显式传 `width` / `height`。应用图标是一枚无圆角的纸面方印（`#F7F6F4` 底、`#1A1917` 墨色字形）。由 `@visible-ui/icons` 导出 `VisibleMark`，同时用于文档站 favicon。
 
 ### 边界与未验证项
 

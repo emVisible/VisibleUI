@@ -38,26 +38,33 @@ test("aria-label makes an icon accessible (not hidden)", () => {
   assert.match(html, /aria-label="Search"/);
 });
 
-test("VisibleMark renders the minimal Vi glyph and accessibility defaults", () => {
+test("VisibleMark renders the layered V glyph with 2:1 proportions and accessibility defaults", () => {
   const hidden = renderToStaticMarkup(createElement(mod.VisibleMark, {}));
-  assert.match(hidden, /viewBox="0 0 24 24"/);
+  assert.match(hidden, /viewBox="0 0 48 24"/);
   assert.match(hidden, /aria-hidden="true"/);
-  assert.match(hidden, /stroke="currentColor"/);
-  assert.match(hidden, /stroke-width="2.5"/);
-  assert.match(hidden, /stroke-linecap="butt"/);
-  assert.match(hidden, /stroke-linejoin="miter"/);
-  // Pure glyph: a V stroke plus the i-dot, no container frame.
-  assert.match(hidden, /<path d="M4\.4 6\.5 11\.7 19\.6 19 6\.5"><\/path>/);
-  assert.match(hidden, /<circle cx="19" cy="3\.2" r="1\.55" fill="currentColor" stroke="none"><\/circle>/);
+  assert.match(hidden, /fill="currentColor"/);
+  assert.match(hidden, /width="48"/);
+  assert.match(hidden, /height="24"/);
+  const d = hidden.match(/<path d="([^"]+)"><\/path>/)?.[1] ?? "";
+  // Four stacked chevron bands → four subpaths.
+  assert.equal((d.match(/M/g) ?? []).length, 4);
+  assert.match(d, /^M0 0\.02L11\.92 0\.02/);
   assert.doesNotMatch(hidden, /<rect/);
-  const twoTone = renderToStaticMarkup(
-    createElement(mod.VisibleMark, { dotColor: "#A99FC0" })
+  assert.doesNotMatch(hidden, /<circle/);
+
+  const sized = renderToStaticMarkup(createElement(mod.VisibleMark, { size: 20 }));
+  assert.match(sized, /width="40"/);
+  assert.match(sized, /height="20"/);
+
+  const explicit = renderToStaticMarkup(
+    createElement(mod.VisibleMark, { width: 96, height: 48 })
   );
-  assert.match(twoTone, /fill="#A99FC0" stroke="none"/);
+  assert.match(explicit, /width="96"/);
+  assert.match(explicit, /height="48"/);
+
   const labeled = renderToStaticMarkup(
     createElement(mod.VisibleMark, { "aria-label": "VisibleUI", size: 20 })
   );
-  assert.match(labeled, /width="20"/);
   assert.match(labeled, /aria-label="VisibleUI"/);
   assert.doesNotMatch(labeled, /aria-hidden="true"/);
   assert.equal(typeof mod.VisibleMark, "object");

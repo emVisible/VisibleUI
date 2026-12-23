@@ -2,7 +2,7 @@
   "name": "@visible-ui/icons",
   "version": "0.1.0",
   "type": "module",
-  "description": "Curated icons on a 24px grid plus the VisibleUI Vi brand mark — decorative by default, currentColor, tree-shakeable.",
+  "description": "Curated icons on a 24px grid plus the VisibleUI layered-V brand mark — decorative by default, currentColor, tree-shakeable.",
   "keywords": ["icons", "svg-icons", "lucide", "react", "design-system"],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {

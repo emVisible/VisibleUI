@@ -60,11 +60,7 @@ export function SkeletonPage() {
                 <>
                   <div className="docs-skeleton-demo__head">
                     <span className="docs-mark-card__tile docs-mark-card__tile--sm">
-                      <VisibleMark
-                        size={18}
-                        dotColor="var(--vis-color-violet-400)"
-                        aria-hidden="true"
-                      />
+                      <VisibleMark size={11} aria-hidden="true" />
                     </span>
                     <span className="docs-skeleton-demo__title">令牌管线</span>
                   </div>

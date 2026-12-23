@@ -234,11 +234,7 @@ export function App() {
           </div>
           <a className="docs-brand" href="#/overview">
             <span className="docs-brand__mark">
-              <VisibleMark
-                size={22}
-                dotColor="var(--vis-color-accent-default)"
-                aria-hidden="true"
-              />
+              <VisibleMark size={18} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
             <span className="docs-brand__version">v0.1</span>

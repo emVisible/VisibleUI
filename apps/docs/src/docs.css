@@ -148,10 +148,10 @@ a {
 .docs-brand__mark {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex: none;
-  width: 22px;
-  height: 24px;
+  width: 36px;
+  height: 20px;
   color: var(--vis-color-fg-primary);
 }
 
@@ -937,10 +937,11 @@ a {
 .docs-hero__mark {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex: none;
-  width: 50px;
-  height: 52px;
+  width: 82px;
+  height: 54px;
+  padding-top: 6px;
   color: var(--vis-color-fg-primary);
 }
 
@@ -1158,10 +1159,10 @@ a {
   justify-content: center;
   width: 60px;
   height: 60px;
-  border: 1px solid var(--vis-color-neutral-800);
+  border: 1px solid var(--vis-color-border-default);
   border-radius: 0;
-  background-color: var(--vis-color-neutral-950);
-  color: var(--vis-color-neutral-50);
+  background-color: var(--vis-color-neutral-50);
+  color: var(--vis-color-neutral-900);
 }
 
 .docs-mark-card__tile--sm {

@@ -46,10 +46,11 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
    and micro labels. Do not reintroduce rounded corners, soft shadows, gradients or bright accents.
 5. **Behavior comes from Base UI.** Focus management, keyboard interaction and ARIA come from
    `@base-ui/react` primitives; VisibleUI owns markup classes, tokens, states and docs.
-6. **Brand assets stay in sync.** The "Vi" mark lives in `VisibleMark`
-   (`packages/icons/src/index.tsx`, optional `dotColor`); `apps/docs/public/favicon.svg` and
-   `docs/assets/icon.svg` are the square warm-black app seal (`#0F0F0F`, paper V, violet dot) with
-   the same geometry.
+6. **Brand assets stay in sync.** The layered-V mark lives in `VisibleMark`
+   (`packages/icons/src/index.tsx`, 48×24 viewBox, four-band path); `apps/docs/public/favicon.svg`
+   and `docs/assets/icon.svg` are the square paper app seal (`#F7F6F4` tile, `#1A1917` glyph) with
+   the same geometry. If the mark changes, re-trace or update the path in all three places and
+   regenerate visual baselines.
 7. **Accessibility is a gate, not a polish step.** New color pairings must pass
    `pnpm check:contrast` (WCAG 2.2 AA: text >= 4.5:1, non-text/focus >= 3:1), and pages must have no
    critical or serious axe violations.

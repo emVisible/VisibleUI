@@ -37,7 +37,7 @@ tier: standard
 - [x] S1-T1 工作区与令牌：DTCG JSON、构建生成器、对比度门禁、RN/TS/CSS 产物 | Acceptance: `packages/tokens` 测试与对比度门禁先红后绿
 - [x] S1-T2 统一主题设计令牌：Axis × Stoa 锐利编辑风——暖纸/暖黑、灰紫强调（violet）、橄榄/赭石/砖红状态色、0 圆角、无阴影、衬线 500 + 无衬线 + 等宽三栈、140/220/320ms 动效 | Acceptance: tokens manifest/生成产物齐全（188 leaves），对比度 0 fail（128 组配对）
 - [x] S2-T1 React 基础与核心组件（Button/IconButton/TextField/TextArea/Select/Checkbox/Switch/Badge/Alert/Card/Tabs/Dialog/Tooltip + Shape 补足 Link/Kbd/Separator/Skeleton，共 17 个） | Acceptance: 组件单测行为/键盘/可访问性通过（64/64）；构建成功
-- [x] S2-T2 图标与品牌资产（Lucide 封装 + VisibleUI mark「Vi」） | Acceptance: 导出可用、无障碍属性正确（5/5）
+- [x] S2-T2 图标与品牌资产（Lucide 封装 + VisibleUI mark 叠层 V） | Acceptance: 导出可用、无障碍属性正确（5/5）
 - [x] S2-T3 Native 主题导出 | Acceptance: 由同一 tokens JSON 生成、测试与 Web 语义一致（4/4）
 - [x] S3-T1 文档 WebUI（Foundations + Components + Playground + Light/Dark + 搜索/导航） | Acceptance: 使用 VisibleUI 自身、构建成功、页面全覆盖（22 路由）
 - [x] S3-T2 自动验收（axe-core、截图基线、交互/键盘 E2E、对比度） | Acceptance: Playwright 测试全绿（81/81）；关键组件状态截图有基线（24 张）
@@ -51,7 +51,7 @@ tier: standard
 
 - `pnpm test` → **79 / 79 通过**：
   - tokens **6 / 6**：DTCG schema + 双模式语义条目（`font.size.5xl` / `6xl`、`focus.width` / `offset`、`layer.*` 层级令牌也纳入断言）、无未解析别名与裸 hex CSS、统一主题 Light/Dark 语义值、对比度门禁、锐利几何（0 圆角、仅 `shadow.none`、`bg.raised` 平面浮起层）、RN 主题同源。生成输出：`[tokens] 197 leaves → tokens.css, tokens.ts, native.ts, native.json, manifest.json`。
-  - icons **5 / 5**：导出集合、24px 网格 / currentColor / 默认 `aria-hidden`、`size`、`aria-label` 可访问、`VisibleMark`「Vi」几何（纯字形、无容器、`dotColor` 双色）与无障碍默认。
+  - icons **5 / 5**：导出集合、24px 网格 / currentColor / 默认 `aria-hidden`、`size`、`aria-label` 可访问、`VisibleMark` 叠层 V 几何（48×24 四道翼带、`size` 推导 2× 宽度、纯字形无容器，2026-12-22 最终替换，见 §4.9）与无障碍默认。
   - react **64 / 64**（Vitest + Testing Library + jsdom，11 个测试文件）：Button / IconButton、TextField / TextArea、Checkbox / Switch、Select、Badge / Alert / Card、Tabs、Dialog（焦点陷阱、Esc、焦点归还、`aria-modal`、受控 open）、Tooltip（hover/focus、`role="tooltip"`、`aria-describedby` 合并与 Esc）、Portal 模式继承、Link（外链 target/rel/图标/可访问名称合成与自定义提示、键盘）、Kbd（尺寸与语义）、Separator（语义/装饰、方向）、Skeleton（块尺寸、文本行与末行宽度）、样式表无裸色且只引用 `--vis-*`（白名单 Base UI 运行时变量）。
   - native **4 / 4**：Light/Dark 两模式同源、全部语义色与 manifest 一致、数值尺度（spacing/radius/typography/motion）、构建产物内联且与生成 JSON 一致。
 - `pnpm check:contrast` → `Contrast gate passed: 128 pairs.`（Light + Dark 各 64 组：文本 47、反色 7、非文本 10；覆盖 `bg.raised` 浮起层、反色 tooltip、危险 / 警告 / 成功 / 信息状态色；0 失败）。
@@ -154,6 +154,16 @@ tier: standard
    - `pnpm build`：全绿；`visible-ui.css` 32.11 kB（gzip 4.54 kB），`react` JS 26.46 kB（gzip 5.51 kB），native 5.84 kB（gzip 1.69 kB），docs CSS 67.01 kB（gzip 9.76 kB），docs 入口 JS 480.38 kB（gzip 150.32 kB）。
    - `pnpm test:e2e`：**81 / 81** 通过（docs 8 + interactions 15 + axe 47 + visual 11 用例 24 基线），axe 0 critical/serious，严格视觉基线全部通过。
    - 说明：§4.6 / §4.7 的 66 / 67 与 69 等数字为前几轮历史快照，当前口径以本节为准。
+
+### 4.9 品牌图标替换（2026-12-22）
+
+主人提供新图标（1254×1254，暖纸底 + 四道叠层 V 形翼带），要求替换为 VisibleUI 的 ICON：
+
+- **矢量化**：从源图提取暗色连通域（4 个：顶翼长带、第二带、第三带、底部斜切短笔）并用像素边界追踪 + RDP（ε=1.5px）简化为 **94 个节点 / 1.1 kB 的单路径**；与源图暗区 IoU ≈ **0.985**（差异来自抗锯齿边界）。归一化为 `viewBox="0 0 48 24"`（源 bbox 761×380，比例 2.0026 ≈ 2:1）。
+- **`VisibleMark`**：改为单一 `<path>`、`fill="currentColor"`、无描边；`size` 表示高度，数字 `size` 自动推导 `width = 2 × size`（默认 `size=24` → 48×24），支持显式 `width` / `height`。移除 `dotColor`（「Vi」圆点）属性与旧 24×24 描边几何；icons 测试更新为 4 段子路径、2:1 比例与尺寸推导断言（仍 5 / 5）。
+- **应用图标**：`favicon.svg` 与 `docs/assets/icon.svg` 改为无圆角纸面方印（`#F7F6F4` 底、`#1A1917` 墨色字形，`translate(8 20)` 精确放入 64×64，留 8 / 20px 边距）。
+- **文档站**：顶栏品牌改为裸字形（36×18）+ 衬线词标；概览 hero 改为 76×38 裸字形；「品牌标记 · 叠层 V」展区重写（纸面、墨面、应用图标纸面方印三卡）；Skeleton 示例中的图标同步。全部页面文案/README 中英/CONTRIBUTING 的「Vi 与圆点」描述替换为叠层 V 说明。
+- **复验**：`pnpm check` 全绿——单测 97 / 97（icons 5 / 5）、对比度 128 / 128、Playwright 96 / 96（28 张视觉基线因品牌图标变化全部重新生成并通过严格比对）。最终提交与推送见仓库 main。
 
 ## 5. 风险与假设
 
