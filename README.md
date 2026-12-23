@@ -171,6 +171,9 @@ Geometry: `viewBox="0 0 48 24"` (2:1). `size` sets the height and the width defa
 - [docs/research/PLAN-TODO.md](docs/research/PLAN-TODO.md) — research plan and decision cards
 - [docs/blueprint-v0.1.md](docs/blueprint-v0.1.md) — v0.1 Forge blueprint, tasks and verification evidence
 - [docs/blueprint-v0.2.md](docs/blueprint-v0.2.md) — v0.2 overlay & structure slice (Popover, Menu, Accordion, Table)
+- [docs/roadmap.md](docs/roadmap.md) — Shape roadmap blueprint: v0.3 foundation, v0.4 task loop, v0.5 cross-platform/ecosystem
+- [docs/research/roadmap-2026-12/REPORT.md](docs/research/roadmap-2026-12/REPORT.md) — 2026-12 roadmap research: white-box contracts, RSC/performance, v0.3–v0.5 route
+- [docs/research/roadmap-2026-12/EVIDENCE.md](docs/research/roadmap-2026-12/EVIDENCE.md) — roadmap evidence ledger
 - [CONTRIBUTING.md](CONTRIBUTING.md) — local development, component checklist, baseline updates
 
 ## License
@@ -328,4 +331,7 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 - [docs/research/PLAN-TODO.md](docs/research/PLAN-TODO.md) —— 研究计划与决策问题卡
 - [docs/blueprint-v0.1.md](docs/blueprint-v0.1.md) —— v0.1 Forge 蓝本、任务与验证证据
 - [docs/blueprint-v0.2.md](docs/blueprint-v0.2.md) —— v0.2 浮层与结构切片（Popover、Menu、Accordion、Table）
+- [docs/roadmap.md](docs/roadmap.md) —— Shape 路线 Blueprint：v0.3 基础契约、v0.4 任务闭环、v0.5 跨端与生态
+- [docs/research/roadmap-2026-12/REPORT.md](docs/research/roadmap-2026-12/REPORT.md) —— 2026-12 路线调研：白盒契约、RSC/性能、v0.3–v0.5 主线
+- [docs/research/roadmap-2026-12/EVIDENCE.md](docs/research/roadmap-2026-12/EVIDENCE.md) —— 路线调研证据账本
 - [CONTRIBUTING.md](CONTRIBUTING.md) —— 本地开发、组件新增流程与截图基线更新
