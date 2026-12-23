@@ -22,6 +22,8 @@ import {
   Contrast as LucideContrast,
   Copy as LucideCopy,
   Droplet as LucideDroplet,
+  Ellipsis as LucideEllipsis,
+  EllipsisVertical as LucideEllipsisVertical,
   ExternalLink as LucideExternalLink,
   Eye as LucideEye,
   EyeOff as LucideEyeOff,
@@ -105,6 +107,8 @@ export const Component = asIcon(LucideComponent);
 export const Contrast = asIcon(LucideContrast);
 export const Copy = asIcon(LucideCopy);
 export const Droplet = asIcon(LucideDroplet);
+export const Ellipsis = asIcon(LucideEllipsis);
+export const EllipsisVertical = asIcon(LucideEllipsisVertical);
 export const ExternalLink = asIcon(LucideExternalLink);
 export const Eye = asIcon(LucideEye);
 export const EyeOff = asIcon(LucideEyeOff);

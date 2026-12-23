@@ -30,7 +30,7 @@ const packages = [
   },
   {
     name: "@visible-ui/react",
-    desc: "17 个 React 19 组件：Base UI 行为原语 + 自有直角样式。",
+    desc: "21 个 React 19 组件：Base UI 行为原语 + 自有直角样式。",
   },
   {
     name: "@visible-ui/native",
@@ -59,7 +59,7 @@ const principles = [
 
 const stats = [
   { value: String(tokenManifest.length), label: "令牌叶子" },
-  { value: "17", label: "核心组件" },
+  { value: "21", label: "核心组件" },
   { value: "128", label: "对比度校验" },
   { value: "2", label: "模式 Light / Dark" },
 ];

@@ -1111,6 +1111,320 @@
 }
 
 /* --------------------------------------------------------------------------
+ * Popover — flat raised panel, sharp edges, no shadow
+ * ------------------------------------------------------------------------ */
+
+.vis-popover-positioner {
+  z-index: var(--vis-layer-popover);
+}
+
+.vis-popover {
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  padding: var(--vis-space-4);
+  background-color: var(--vis-color-bg-raised);
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: var(--vis-radius-md);
+  font-family: var(--vis-font-family-sans);
+  color: var(--vis-color-fg-primary);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
+}
+
+.vis-popover[data-starting-style],
+.vis-popover[data-ending-style] {
+  opacity: 0;
+}
+
+.vis-popover__title {
+  margin: 0 0 4px;
+  font-family: var(--vis-font-family-serif);
+  font-size: var(--vis-font-size-lg);
+  font-weight: var(--vis-font-weight-medium);
+  line-height: var(--vis-font-leading-snug);
+  letter-spacing: -0.005em;
+  color: var(--vis-color-fg-primary);
+}
+
+.vis-popover__description {
+  margin: 0 0 12px;
+  font-size: var(--vis-font-size-sm);
+  line-height: var(--vis-font-leading-normal);
+  color: var(--vis-color-fg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+ * Menu — flat raised action list, sharp edges
+ * ------------------------------------------------------------------------ */
+
+.vis-menu-positioner {
+  z-index: var(--vis-layer-popover);
+  outline: none;
+}
+
+.vis-menu {
+  min-width: max(180px, var(--anchor-width, 180px));
+  max-width: min(320px, var(--available-width, 320px));
+  max-height: min(360px, var(--available-height, 360px));
+  overflow-y: auto;
+  padding: var(--vis-space-1);
+  background-color: var(--vis-color-bg-raised);
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: var(--vis-radius-md);
+  font-family: var(--vis-font-family-sans);
+  color: var(--vis-color-fg-primary);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
+}
+
+.vis-menu[data-starting-style],
+.vis-menu[data-ending-style] {
+  opacity: 0;
+}
+
+.vis-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vis-space-4);
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: var(--vis-radius-xs);
+  font-size: var(--vis-font-size-md);
+  line-height: 1.35;
+  color: var(--vis-color-fg-primary);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.vis-menu__item[data-highlighted] {
+  background-color: var(--vis-color-bg-hover);
+}
+
+.vis-menu__item[data-tone="danger"] {
+  color: var(--vis-color-status-danger-fg);
+}
+
+.vis-menu__item[data-tone="danger"][data-highlighted] {
+  background-color: var(--vis-color-status-danger-soft);
+}
+
+.vis-menu__item[data-disabled] {
+  color: var(--vis-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.vis-menu__item[data-disabled][data-highlighted] {
+  background-color: transparent;
+}
+
+.vis-menu__item-hint {
+  flex: none;
+  font-family: var(--vis-font-family-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--vis-color-fg-tertiary);
+}
+
+.vis-menu__item[data-tone="danger"] .vis-menu__item-hint {
+  color: inherit;
+}
+
+.vis-menu__separator {
+  height: 1px;
+  margin: var(--vis-space-1) 0;
+  background-color: var(--vis-color-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+ * Accordion — editorial hairline disclosure list
+ * ------------------------------------------------------------------------ */
+
+.vis-accordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vis-color-border-default);
+  font-family: var(--vis-font-family-sans);
+  color: var(--vis-color-fg-primary);
+}
+
+.vis-accordion__item {
+  border-bottom: 1px solid var(--vis-color-border-subtle);
+}
+
+.vis-accordion__header {
+  margin: 0;
+}
+
+.vis-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vis-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 2px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: var(--vis-font-size-base);
+  font-weight: var(--vis-font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-align: left;
+  color: var(--vis-color-fg-primary);
+  cursor: pointer;
+  transition: color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+}
+
+.vis-accordion__trigger:hover:not([data-disabled]) {
+  color: var(--vis-color-accent-fg);
+}
+
+.vis-accordion__trigger:focus-visible {
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vis-accordion__trigger[data-disabled] {
+  color: var(--vis-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.vis-accordion__trigger-label {
+  min-width: 0;
+}
+
+.vis-accordion__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--vis-color-fg-tertiary);
+  transition:
+    transform var(--vis-motion-duration-base) var(--vis-motion-ease-out),
+    color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+}
+
+.vis-accordion__trigger:hover:not([data-disabled]) .vis-accordion__icon,
+.vis-accordion__trigger[data-panel-open] .vis-accordion__icon {
+  color: var(--vis-color-accent-default);
+}
+
+.vis-accordion__trigger[data-panel-open] .vis-accordion__icon {
+  transform: rotate(180deg);
+}
+
+.vis-accordion__panel {
+  overflow: hidden;
+  height: var(--accordion-panel-height);
+  transition: height var(--vis-motion-duration-base) var(--vis-motion-ease-out);
+}
+
+.vis-accordion__panel[data-starting-style],
+.vis-accordion__panel[data-ending-style] {
+  height: 0;
+}
+
+.vis-accordion__panel-inner {
+  max-width: 68ch;
+  padding: 0 2px 16px;
+  font-size: var(--vis-font-size-md);
+  line-height: var(--vis-font-leading-relaxed);
+  color: var(--vis-color-fg-secondary);
+}
+
+/* --------------------------------------------------------------------------
+ * Table — flat hairline data table
+ * ------------------------------------------------------------------------ */
+
+.vis-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: var(--vis-radius-lg);
+  background-color: var(--vis-color-bg-canvas);
+}
+
+.vis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--vis-font-family-sans);
+  font-size: var(--vis-font-size-md);
+  line-height: 1.55;
+  color: var(--vis-color-fg-primary);
+}
+
+.vis-table__caption {
+  caption-side: bottom;
+  padding: 10px 14px;
+  border-top: 1px solid var(--vis-color-border-subtle);
+  font-size: var(--vis-font-size-sm);
+  line-height: 1.5;
+  text-align: left;
+  color: var(--vis-color-fg-tertiary);
+}
+
+.vis-table__th,
+.vis-table__td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--vis-color-border-subtle);
+}
+
+.vis-table__head .vis-table__th {
+  padding: 9px 14px;
+  white-space: nowrap;
+  font-family: var(--vis-font-family-mono);
+  font-size: 10.5px;
+  font-weight: var(--vis-font-weight-medium);
+  letter-spacing: var(--vis-font-tracking-wide);
+  text-transform: uppercase;
+  color: var(--vis-color-fg-tertiary);
+  background-color: var(--vis-color-bg-surface);
+  border-bottom: 1px solid var(--vis-color-border-default);
+}
+
+.vis-table__td {
+  color: var(--vis-color-fg-secondary);
+}
+
+.vis-table__row .vis-table__td:first-child,
+.vis-table__row .vis-table__th:first-child {
+  color: var(--vis-color-fg-primary);
+}
+
+.vis-table__body .vis-table__row:last-child .vis-table__td {
+  border-bottom: 0;
+}
+
+.vis-table__body .vis-table__row:hover {
+  background-color: var(--vis-color-bg-surface);
+}
+
+.vis-table__footer .vis-table__td {
+  border-top: 1px solid var(--vis-color-border-default);
+  border-bottom: 0;
+  background-color: var(--vis-color-bg-surface);
+  color: var(--vis-color-fg-primary);
+  font-weight: var(--vis-font-weight-medium);
+}
+
+.vis-table__th[data-numeric],
+.vis-table__td[data-numeric] {
+  text-align: right;
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
  * Link, Kbd, Separator, Skeleton — typography & layout primitives
  * ------------------------------------------------------------------------ */
 
@@ -1257,6 +1571,11 @@
   .vis-tabs__tab,
   .vis-dialog__backdrop,
   .vis-dialog__popup,
+  .vis-popover,
+  .vis-menu,
+  .vis-accordion__trigger,
+  .vis-accordion__icon,
+  .vis-accordion__panel,
   .vis-tooltip__popup {
     transition-duration: 0.01ms;
   }

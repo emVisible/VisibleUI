@@ -115,6 +115,12 @@ export const navGroups: NavGroup[] = [
         summary: "键帽样式，用于快捷键与按键序列。",
       },
       {
+        slug: "components/table",
+        label: "Table",
+        keywords: "表格 table 数据 列表 行 列 caption numeric",
+        summary: "语义化数据表格，发丝网格与等宽数字列。",
+      },
+      {
         slug: "components/alert",
         label: "Alert",
         keywords: "提示 警告 通知 alert banner 反馈 关闭",
@@ -137,6 +143,24 @@ export const navGroups: NavGroup[] = [
         label: "Skeleton",
         keywords: "骨架屏 加载 loading placeholder skeleton 占位",
         summary: "安静的加载占位，支持方块与文本行。",
+      },
+      {
+        slug: "components/popover",
+        label: "Popover",
+        keywords: "浮层 气泡 弹出 popover 筛选 非模态",
+        summary: "带交互内容的非模态浮层，直角面板无阴影。",
+      },
+      {
+        slug: "components/menu",
+        label: "Menu",
+        keywords: "菜单 动作 menu 下拉 dropdown 危险项 快捷键",
+        summary: "键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。",
+      },
+      {
+        slug: "components/accordion",
+        label: "Accordion",
+        keywords: "折叠 手风琴 faq accordion 展开 收起",
+        summary: "发丝线折叠面板，方向键移动、单项或多项展开。",
       },
       {
         slug: "components/tabs",

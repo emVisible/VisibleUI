@@ -439,4 +439,132 @@ test.describe("component interactions", () => {
     await expect(region).toHaveAttribute("aria-busy", "true");
     await expect(demo.locator(".vis-skeleton").first()).toBeVisible();
   });
+
+  test("Popover demo applies filters, cancels, and closes with Escape", async ({ page }) => {
+    await openRoute(page, "components/popover");
+    const demo = page.locator(".docs-demo").first();
+    const trigger = demo.getByRole("button", { name: "筛选" });
+    const popover = page.locator(".vis-popover");
+
+    await trigger.click();
+    await expect(popover).toBeVisible();
+    await expect(popover.getByRole("heading", { name: "筛选组件" })).toBeVisible();
+    await expect(popover.getByRole("checkbox", { name: "表单" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+
+    await popover.getByRole("checkbox", { name: "浮层" }).click();
+    await popover.getByRole("button", { name: "应用" }).click();
+    await expect(popover).toHaveCount(0);
+    await expect(demo.locator(".docs-live")).toHaveText("已应用：表单、浮层");
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await expect(popover).toBeVisible();
+    await expect(popover.getByRole("checkbox", { name: "浮层" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+    await popover.getByRole("checkbox", { name: "表单" }).click();
+    await popover.getByRole("button", { name: "取消" }).click();
+    await expect(popover).toHaveCount(0);
+    await expect(demo.locator(".docs-live")).toHaveText("已应用：表单、浮层");
+
+    await trigger.click();
+    await expect(popover).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(popover).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test("Menu demo selects actions, skips disabled item and supports keyboard", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/menu");
+    const demo = page.locator(".docs-demo").first();
+    const trigger = demo.getByRole("button", { name: "操作" });
+
+    await trigger.click();
+    const menu = page.getByRole("menu");
+    await expect(menu).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "移动到归档" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    await page.getByRole("menuitem", { name: /重命名/ }).click();
+    await expect(menu).toHaveCount(0);
+    await expect(demo.locator(".docs-live")).toHaveText("上次动作：重命名");
+
+    await trigger.click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    await page.getByRole("menuitem", { name: /删除/ }).click();
+    await expect(demo.locator(".docs-live")).toHaveText("上次动作：删除");
+
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menu")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test("Accordion toggles items, respects disabled item and moves focus with arrows", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/accordion");
+    const demo = page.locator(".docs-demo").first();
+    const tokens = demo.getByRole("button", { name: "令牌从哪里来？" });
+    const theme = demo.getByRole("button", { name: "有哪些主题？" });
+    const shape = demo.getByRole("button", { name: "为什么所有组件都是直角？" });
+    const nested = demo.getByRole("button", { name: "支持嵌套子面板吗？" });
+
+    await expect(tokens).toHaveAttribute("aria-expanded", "true");
+    await expect(theme).toHaveAttribute("aria-expanded", "false");
+    const preview = demo.locator(".docs-demo__preview");
+    await expect(preview.getByText("唯一事实源是", { exact: false })).toBeVisible();
+    await expect(nested).toBeDisabled();
+
+    await theme.click();
+    await expect(theme).toHaveAttribute("aria-expanded", "true");
+    await expect(tokens).toHaveAttribute("aria-expanded", "false");
+    await expect(preview.getByText("只有 Visible 一个主题", { exact: false })).toBeVisible();
+
+    await tokens.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(theme).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(shape).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(tokens).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(shape).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(shape).toHaveAttribute("aria-expanded", "true");
+    await expect(preview.getByText("对齐 Axis × Stoa", { exact: false })).toBeVisible();
+  });
+
+  test("Table demo filters rows and updates live count", async ({ page }) => {
+    await openRoute(page, "components/table");
+    const demo = page.locator(".docs-demo").first();
+    const rows = demo.locator(".vis-table__body .vis-table__row");
+    await expect(rows).toHaveCount(4);
+    await expect(demo.locator(".docs-live")).toContainText("显示 4 / 4 行");
+
+    await demo.getByRole("combobox", { name: "状态筛选" }).click();
+    await page.getByRole("option", { name: "待生成", exact: true }).click();
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("native.ts");
+    await expect(rows.first()).toContainText("待生成");
+    await expect(demo.locator(".docs-live")).toContainText("显示 1 / 4 行");
+
+    await demo.getByRole("combobox", { name: "状态筛选" }).click();
+    await page.getByRole("option", { name: "已生成", exact: true }).click();
+    await expect(rows).toHaveCount(3);
+    await expect(demo.locator(".docs-live")).toContainText("显示 3 / 4 行");
+
+    await demo.getByRole("combobox", { name: "状态筛选" }).click();
+    await page.getByRole("option", { name: "全部", exact: true }).click();
+    await expect(rows).toHaveCount(4);
+  });
 });

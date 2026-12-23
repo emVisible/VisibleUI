@@ -104,7 +104,12 @@ export interface PropRow {
 
 export function PropsTable({ rows, caption }: { rows: PropRow[]; caption?: string }) {
   return (
-    <div className="docs-table-wrap">
+    <div
+      className="docs-table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={caption ? `${caption} 表格` : "参数表"}
+    >
       <table className="docs-table">
         {caption ? <caption className="docs-visually-hidden">{caption}</caption> : null}
         <thead>

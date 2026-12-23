@@ -18,7 +18,7 @@ test.describe("docs shell & routing", () => {
     expect(errors).toEqual([]);
   });
 
-  test("renders all 22 pages with required sections and updates title/nav", async ({
+  test("renders all 26 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     const errors = collectPageErrors(page);
@@ -115,7 +115,7 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(22);
+    await expect(page.locator(".docs-nav__link")).toHaveCount(26);
 
     await search.fill("对话框");
     await expect(page.locator(".docs-nav__link")).toHaveCount(1);
@@ -131,7 +131,7 @@ test.describe("docs shell & routing", () => {
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(22);
+    await expect(page.locator(".docs-nav__link")).toHaveCount(26);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

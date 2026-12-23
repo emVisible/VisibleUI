@@ -127,6 +127,30 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("skeleton-loaded.png");
   });
 
+  test("overlay and data slice: Popover, Menu, Accordion and Table", async ({ page }) => {
+    await openRoute(page, "components/popover");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "筛选" }).click();
+    await expect(page.locator(".vis-popover")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("popover-open.png");
+    await page.keyboard.press("Escape");
+
+    await openRoute(page, "components/menu");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "操作" }).click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("menu-open.png");
+    await page.keyboard.press("Escape");
+
+    await openRoute(page, "components/accordion");
+    await settle(page);
+    await expect(page).toHaveScreenshot("accordion-light.png");
+
+    await openRoute(page, "components/table");
+    await settle(page);
+    await expect(page).toHaveScreenshot("table-light.png");
+  });
+
   test("Tooltip open", async ({ page }) => {
     await openRoute(page, "components/tooltip");
     await page.getByRole("button", { name: "复制（上方提示）" }).hover();

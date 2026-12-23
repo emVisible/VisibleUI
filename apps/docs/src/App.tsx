@@ -50,6 +50,18 @@ const SeparatorPage = lazy(() =>
 const SkeletonPage = lazy(() =>
   import("./pages/components/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))
 );
+const TablePage = lazy(() =>
+  import("./pages/components/TablePage").then((m) => ({ default: m.TablePage }))
+);
+const PopoverPage = lazy(() =>
+  import("./pages/components/PopoverPage").then((m) => ({ default: m.PopoverPage }))
+);
+const MenuPage = lazy(() =>
+  import("./pages/components/MenuPage").then((m) => ({ default: m.MenuPage }))
+);
+const AccordionPage = lazy(() =>
+  import("./pages/components/AccordionPage").then((m) => ({ default: m.AccordionPage }))
+);
 const SwitchPage = lazy(() =>
   import("./pages/components/SwitchPage").then((m) => ({ default: m.SwitchPage }))
 );
@@ -81,6 +93,10 @@ const PAGES: Record<string, ElementType> = {
   "components/kbd": KbdPage,
   "components/separator": SeparatorPage,
   "components/skeleton": SkeletonPage,
+  "components/table": TablePage,
+  "components/popover": PopoverPage,
+  "components/menu": MenuPage,
+  "components/accordion": AccordionPage,
   "components/checkbox": CheckboxPage,
   "components/switch": SwitchPage,
   "components/badge": BadgePage,

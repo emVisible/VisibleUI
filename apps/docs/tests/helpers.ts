@@ -44,6 +44,7 @@ export const ROUTES: RouteInfo[] = [
   { slug: "components/switch", heading: "Switch", navLabel: "Switch", isComponent: true },
   { slug: "components/badge", heading: "Badge", navLabel: "Badge", isComponent: true },
   { slug: "components/kbd", heading: "Kbd", navLabel: "Kbd", isComponent: true },
+  { slug: "components/table", heading: "Table", navLabel: "Table", isComponent: true },
   { slug: "components/alert", heading: "Alert", navLabel: "Alert", isComponent: true },
   { slug: "components/card", heading: "Card", navLabel: "Card", isComponent: true },
   {
@@ -56,6 +57,19 @@ export const ROUTES: RouteInfo[] = [
     slug: "components/skeleton",
     heading: "Skeleton",
     navLabel: "Skeleton",
+    isComponent: true,
+  },
+  {
+    slug: "components/popover",
+    heading: "Popover",
+    navLabel: "Popover",
+    isComponent: true,
+  },
+  { slug: "components/menu", heading: "Menu", navLabel: "Menu", isComponent: true },
+  {
+    slug: "components/accordion",
+    heading: "Accordion",
+    navLabel: "Accordion",
     isComponent: true,
   },
   { slug: "components/tabs", heading: "Tabs", navLabel: "Tabs", isComponent: true },

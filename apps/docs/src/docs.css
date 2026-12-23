@@ -709,7 +709,13 @@ a {
   font-family: var(--vis-font-family-mono);
   font-size: var(--vis-font-size-sm);
   color: var(--vis-color-fg-primary);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.docs-table-wrap:focus-visible {
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: -2px;
 }
 
 .docs-table td.docs-table__type {
@@ -1895,6 +1901,42 @@ a {
   padding: 18px;
   border: 1px solid var(--vis-color-border-default);
   background-color: var(--vis-color-bg-raised);
+}
+
+.docs-popover-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.docs-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vis-color-border-subtle);
+}
+
+.docs-table-states {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docs-table-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-canvas);
+}
+
+.docs-table-empty {
+  padding: 24px 14px;
+  text-align: center;
+  color: var(--vis-color-fg-tertiary);
 }
 
 .docs-skeleton-demo__head {

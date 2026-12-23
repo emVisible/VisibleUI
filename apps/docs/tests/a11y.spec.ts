@@ -70,4 +70,18 @@ test.describe("axe in open overlays", () => {
     await expect(page.getByRole("tooltip")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
+
+  test("popover open", async ({ page }) => {
+    await openRoute(page, "components/popover");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "筛选" }).click();
+    await expect(page.locator(".vis-popover")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+
+  test("menu open", async ({ page }) => {
+    await openRoute(page, "components/menu");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "操作" }).click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
 });

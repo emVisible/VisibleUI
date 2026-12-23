@@ -75,3 +75,53 @@ export type { SeparatorProps } from "./components/Separator";
 
 export { Skeleton } from "./components/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton";
+
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "./components/Popover";
+export type {
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+} from "./components/Popover";
+
+export {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "./components/Menu";
+export type {
+  MenuContentProps,
+  MenuItemProps,
+  MenuProps,
+  MenuTriggerProps,
+} from "./components/Menu";
+
+export {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "./components/Accordion";
+export type { AccordionProps, AccordionTriggerProps } from "./components/Accordion";
+
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "./components/Table";
+export type { TableCellProps, TableHeadProps, TableProps } from "./components/Table";

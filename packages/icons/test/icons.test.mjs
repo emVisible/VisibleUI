@@ -10,7 +10,7 @@ test("curated icon set is exported", () => {
     "Search", "Sun", "Moon", "Check", "X", "ChevronDown", "Info",
     "CircleAlert", "CircleCheck", "CircleX", "Palette", "Type", "Sparkles",
     "Layers", "Box", "Component", "Code", "BookOpen", "ArrowRight", "Eye",
-    "Copy", "Menu", "VisibleMark",
+    "Copy", "Menu", "Ellipsis", "VisibleMark",
   ];
   for (const name of expected) {
     assert.ok(mod[name], `${name} missing`);

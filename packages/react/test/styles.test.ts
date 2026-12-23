@@ -11,6 +11,7 @@ const RUNTIME_VARS = new Set([
   "--available-width",
   "--available-height",
   "--transform-origin",
+  "--accordion-panel-height",
 ]);
 
 describe("VisibleUI stylesheet", () => {
