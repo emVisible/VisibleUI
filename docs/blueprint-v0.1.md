@@ -1,5 +1,5 @@
 ---
-status: delivered v0.1 + review pass
+status: delivered v0.1 + review pass + Axis × Stoa visual refactor
 date: 2026-12-22
 tier: standard
 ---
@@ -13,7 +13,7 @@ tier: standard
 | # | 目标 | 判据 |
 |---|---|---|
 | G1 | 单一令牌源 | 一份 DTCG 兼容 JSON → 生成 CSS vars / TS / RN theme；组件无裸 hex；对比度门禁 0 失败 |
-| G2 | 统一主题 Visible | 仅 Light/Dark 两模式（无多主题预设）；暖中性 + 鸢尾紫 + 小圆角/发丝边框 + 衬线展示/无衬线 UI/等宽数字 |
+| G2 | 统一主题 Visible | 仅 Light/Dark 两模式（无多主题预设）；Axis × Stoa 锐利编辑风：0 圆角、无阴影、1px 发丝线、暖纸/暖黑 + 灰紫强调 + 衬线 500 展示/无衬线 UI/等宽微标签 |
 | G3 | Web 核心组件 | React 19 + Base UI 行为原语 + 自有 CSS；首个垂直切片 13 个核心组件，覆盖全部状态与键盘可达 |
 | G4 | 跨端令牌 | `@visible-ui/native` 导出由同一 JSON 生成的 RN theme（无第二份手抄色表） |
 | G5 | WebUI 陈列室 | 自建 Vite + React 文档站，使用 VisibleUI 自身；Light/Dark 实时切换、组件实时示例/状态/Props/无障碍/键盘/Do-Don't |
@@ -35,7 +35,7 @@ tier: standard
 ## 3. 任务与验收
 
 - [x] S1-T1 工作区与令牌：DTCG JSON、构建生成器、对比度门禁、RN/TS/CSS 产物 | Acceptance: `packages/tokens` 测试与对比度门禁先红后绿
-- [x] S1-T2 统一主题设计令牌：暖中性 Light/Dark、iris 强调、状态色、字体三栈、间距/圆角/阴影/动效/断点 | Acceptance: tokens manifest/生成产物齐全（188 leaves），对比度 0 fail（104 组配对）
+- [x] S1-T2 统一主题设计令牌：Axis × Stoa 锐利编辑风——暖纸/暖黑、灰紫强调（violet）、橄榄/赭石/砖红状态色、0 圆角、无阴影、衬线 500 + 无衬线 + 等宽三栈、140/220/320ms 动效 | Acceptance: tokens manifest/生成产物齐全（188 leaves），对比度 0 fail（128 组配对）
 - [x] S2-T1 React 基础与核心组件（Button/IconButton/TextField/TextArea/Select/Checkbox/Switch/Badge/Alert/Card/Tabs/Dialog/Tooltip） | Acceptance: 组件单测行为/键盘/可访问性通过（52/52）；构建成功
 - [x] S2-T2 图标与品牌资产（Lucide 封装 + VisibleUI mark「Vi」） | Acceptance: 导出可用、无障碍属性正确（5/5）
 - [x] S2-T3 Native 主题导出 | Acceptance: 由同一 tokens JSON 生成、测试与 Web 语义一致（4/4）
@@ -49,12 +49,12 @@ tier: standard
 
 ### 4.1 单测与对比度
 
-- `pnpm test` → **66 / 66 通过**：
-  - tokens **5 / 5**：DTCG schema + 双模式语义条目、无未解析别名与裸 hex CSS、统一主题 Light/Dark 语义值、对比度门禁、RN 主题同源。生成输出：`[tokens] 188 leaves → tokens.css, tokens.ts, native.ts, native.json, manifest.json`。
-  - icons **5 / 5**：导出集合、24px 网格 / currentColor / 默认 `aria-hidden`、`size`、`aria-label` 可访问、`VisibleMark`「Vi」几何（纯字形、无容器）与无障碍默认。
+- `pnpm test` → **67 / 67 通过**：
+  - tokens **6 / 6**：DTCG schema + 双模式语义条目、无未解析别名与裸 hex CSS、统一主题 Light/Dark 语义值、对比度门禁、锐利几何（0 圆角、仅 `shadow.none`、`bg.raised` 平面浮起层）、RN 主题同源。生成输出：`[tokens] 188 leaves → tokens.css, tokens.ts, native.ts, native.json, manifest.json`。
+  - icons **5 / 5**：导出集合、24px 网格 / currentColor / 默认 `aria-hidden`、`size`、`aria-label` 可访问、`VisibleMark`「Vi」几何（纯字形、无容器、`dotColor` 双色）与无障碍默认。
   - react **52 / 52**（Vitest + Testing Library + jsdom，10 个测试文件）：Button / IconButton、TextField / TextArea、Checkbox / Switch、Select、Badge / Alert / Card、Tabs、Dialog（焦点陷阱、Esc、焦点归还、`aria-modal`、受控 open）、Tooltip（hover/focus、`role="tooltip"`、`aria-describedby` 合并与 Esc）、Portal 模式继承（Select / Dialog / Tooltip 携带最近祖先 `data-mode`）、样式表无裸色且只引用 `--vis-*`（白名单 Base UI 运行时变量）。
   - native **4 / 4**：Light/Dark 两模式同源、全部语义色与 manifest 一致、数值尺度（spacing/radius/typography/motion）、构建产物内联且与生成 JSON 一致。
-- `pnpm check:contrast` → `Contrast gate passed: 104 pairs.`（Light + Dark 各 52 组：文本 28、反色 6、非文本 8、组件样式实际配对 10；0 失败）。
+- `pnpm check:contrast` → `Contrast gate passed: 128 pairs.`（Light + Dark 各 64 组：文本 47、反色 7、非文本 10；覆盖 `bg.raised` 浮起层、反色 tooltip、危险 / 警告 / 成功 / 信息状态色；0 失败）。
 
 ### 4.2 构建产物
 
@@ -63,10 +63,10 @@ tier: standard
 | 包 | 产物 |
 |---|---|
 | tokens | `tokens.css`（`:root` + `[data-mode="light"]`/`[data-mode="dark"]`）、`tokens.ts`、`native.ts`、`native.json`、`manifest.json` |
-| icons | `dist/index.js` 41.44 kB（gzip 9.07 kB）+ `dist/index.d.ts`，所选图标已内联 |
-| react | `dist/index.js` 23.69 kB（gzip 4.73 kB）、`dist/visible-ui.css` 28.10 kB（gzip 3.67 kB）+ `dist/index.d.ts` 与组件 d.ts |
-| native | `dist/index.js` 5.94 kB（gzip 1.69 kB）+ `dist/index.d.ts` |
-| docs | `dist/index.html`、`dist/assets/index-*.css` 61.12 kB（gzip 8.92 kB）、入口 JS 475.67 kB（gzip 148.85 kB）+ 17 个按页面懒加载分包，无 chunk 体积告警 |
+| icons | `dist/index.js` 41.50 kB（gzip 9.11 kB）+ `dist/index.d.ts`，所选图标已内联 |
+| react | `dist/index.js` 23.69 kB（gzip 4.73 kB）、`dist/visible-ui.css` 28.91 kB（gzip 4.05 kB）+ `dist/index.d.ts` 与组件 d.ts |
+| native | `dist/index.js` 5.78 kB（gzip 1.68 kB）+ `dist/index.d.ts` |
+| docs | `dist/index.html`、`dist/assets/index-*.css` 62.25 kB（gzip 9.13 kB）、入口 JS 476.40 kB（gzip 149.09 kB）+ 17 个按页面懒加载分包，无 chunk 体积告警 |
 
 ### 4.3 E2E、axe 与视觉基线
 
@@ -75,7 +75,7 @@ tier: standard
 - `tests/docs.spec.ts` **8 条**：概览加载且无 console/page error；18 个路由全部渲染且组件页含「实时示例 / 状态 / Props / 无障碍 / Do / Don't」固定章节，标题、侧栏 `aria-current` 正确；未知 hash 显示 404 并可返回；hash 导航后焦点移到 `#docs-main`；Light/Dark 切换实时改变 CSS 变量与 body 背景并持久化到 `localStorage`；侧栏搜索过滤/空态/清空；令牌页筛选（切 Dark 后显示 dark 语义值 `#8C7FE8`）；390×844 移动端抽屉打开、Esc 关闭、选择后跳转并关闭。
 - `tests/interactions.spec.ts` **12 条**：Button（变体、尺寸、loading、disabled、点击反馈）、IconButton（变体、点击反馈、Tooltip）、TextField（输入、错误替换说明并设 `aria-invalid`/`aria-describedby`、禁用）、TextArea（字数、错误、禁用）、Select（鼠标与键盘选择、禁用项、Esc 归还焦点、错误/禁用）、Checkbox（全选/不确定态、标签点击、Space）、Switch（点击、标签、Space）、Alert（逐条关闭、恢复全部、`role="status"`/`"alert"` 数量）、Tabs（点击、方向键自动激活、禁用标签可聚焦不可选、Home/End 循环）、Dialog（焦点陷阱 8 次 Tab 不逃逸、Esc 归还焦点、保存、内置关闭、遮罩关闭、sm/md/lg）、Tooltip（hover/focus 打开、`role="tooltip"`、`aria-describedby` 关联、Esc/失焦关闭）、Button playground 的 Select 键盘操作。
 - `tests/a11y.spec.ts` **39 条**：18 个路由 × Light/Dark 共 36 次 axe（`wcag2a`、`wcag2aa`、`wcag21a`、`wcag21aa`、`wcag22aa`）critical/serious = **0**；另测 Dialog 打开（Light + Dark，等 180ms 入场过渡结束后测对比度）、Select listbox 打开、Tooltip 打开，均为 0。
-- `tests/visual.spec.ts` **10 条用例 / 20 张基线**（全量于品牌标记更新后重新生成）：overview（Light/Dark）、colors（Light/Dark）、typography、motion、tokens、Button（Light/Dark）、TextField 错误态、Select 打开、Checkbox、Alert、Badge、Tabs 选中令牌页、Dialog 打开（Light/Dark）、Tooltip 打开、移动端概览与导航抽屉。基线位于 `apps/docs/tests/visual.spec.ts-snapshots/`，使用 Playwright 默认严格像素阈值（`threshold: 0.2`、0 允许差异像素，仅 `animations: "disabled"`、`caret: "hide"`）。
+- `tests/visual.spec.ts` **10 条用例 / 20 张基线**（全量于 Axis × Stoa 视觉重构后重新生成）：overview（Light/Dark）、colors（Light/Dark）、typography、motion、tokens、Button（Light/Dark）、TextField 错误态、Select 打开、Checkbox、Alert、Badge、Tabs 选中令牌页、Dialog 打开（Light/Dark）、Tooltip 打开、移动端概览与导航抽屉。基线位于 `apps/docs/tests/visual.spec.ts-snapshots/`，使用 Playwright 默认严格像素阈值（`threshold: 0.2`、0 允许差异像素，仅 `animations: "disabled"`、`caret: "hide"`）。
 
 ### 4.4 过程中红→绿摘要
 
@@ -101,8 +101,34 @@ tier: standard
 3. **品牌标记重设计**：旧版「圆角方框 + V + 圆点」换成纯字形「**Vi**」——两笔锐利 V，右臂上方一点为 i 的点、也是被看见的那点光。无容器、单色先成立，16 / 20 / 24 / 32 / 64 / 128px 与明暗底、iris 方形图标下均清晰；与 Stoa / Axis / Thistelles / Amy 的私人标记谱系一致（几何字形 / 字母印记 / 墨与纸）。同步更新 `VisibleMark`、`icons` 测试、docs favicon、header / hero / 概览「品牌标记 · Vi」展区、README 与 `docs/assets/icon.svg`。
 4. **工程细节**：四个发布包补充 `sideEffects`、`repository` / `homepage` / `bugs` / `keywords` 元数据，根包补 `engines.node >= 22`；Docs 补 OG / Twitter / `theme-color` 元信息（随模式更新）；版权占位说明保留。
 5. **README 重写**：专业简约中英双语（默认英文 + 简体中文镜像），内含 Light/Dark 截图、特性、包表、快速开始、组件表、文档与脚本、质量结果、目录结构、品牌标记几何、边界与许可说明；截图取自严格视觉基线（`docs/assets/overview-light.png` / `overview-dark.png`）。
-6. **复验**：`pnpm check` 全绿——单测 66 / 66（tokens 5、icons 5、react 52、native 4）、对比度 104 / 104、构建全绿、Playwright 69 / 69；20 张截图基线重新生成并逐张确认（含深色 Dialog 打开态）。
+6. **复验（第二轮快照，最终计数见 §4.7）**：`pnpm check` 全绿——单测 66 / 66（tokens 5、icons 5、react 52、native 4）、对比度 104 / 104、构建全绿、Playwright 69 / 69；20 张截图基线重新生成并逐张确认（含深色 Dialog 打开态）。
 7. **E2E 稳定性**：axe 用例启用 `reducedMotion: "reduce"`，避免主题切换时 120ms 颜色过渡被 axe 采到中间态而误报对比度；Select 键盘用例等待关闭过渡结束（listbox 卸载）并确认高亮项聚焦后再发送方向键。`interactions.spec.ts` 重复 2 轮 24/24 通过，Select 用例重复 6/6 通过。
+
+### 4.7 第三轮：Axis × Stoa 视觉重构（2026-12-22）
+
+主人反馈：上一版暖纸 + 鸢尾紫 + 圆角的编辑风「不够有个人特点」，Ametrine 风格看着疲劳，最喜欢 **Axis** 的 UI 风格，希望以 **Axis + Stoa** 的 UI 视觉特色重构一轮，偏好**锐利的 shape**。本轮按此重做整套视觉（架构、令牌结构与组件 API 不变）：
+
+1. **设计令牌重校准（`packages/tokens`）**：
+   - 几何：所有圆角令牌（none/xs/sm/md/lg/xl）归 `0px`，仅 `radius.full = 9999px` 保留给极小指示点；移除软阴影，`shadow` 只保留 `shadow.none`（`0px 0px 0px 0px #00000000`）；新增 `bg.raised` 浮起层（Light `#FFFFFF` / Dark `#1E1E1C`），层次改由 `bg.canvas` → `bg.surface` → `bg.raised` 三层平面 + 1px 边框表达。
+   - 色彩：primitive `iris` 重命名为 `violet` 并重校为 Axis/Stoa 灰紫系（Light `#696179`、Dark `#A99FC0`，Stoa accent `#A99FC0`、Axis accent `#696179`）；neutral 对齐 Axis 暖纸（`#F7F6F4` / `#F0EFEC` / `#E8E6E1` / `#DCD9D2`）与 Stoa 暖黑（`#0E0E0D` / `#151514` / `#1B1B19` / `#232321`）；状态色改为 Stoa 气质的橄榄（success）、赭石（warning）、砖红（danger）与灰紫（info）；焦点环 Light `#6E6680` / Dark `#B0A8C4`。
+   - 排印：字体栈收紧为 Axis 同源（`Noto Serif SC/Songti SC`、`Source Sans 3/PingFang SC`、`JetBrains Mono/SF Mono`），`tracking.wide` 调到 `0.1em` 用于大写微标签；标题默认 serif **500**（不是 600）。
+   - 动效：`duration` 改为 140 / 220 / 320ms；`ease.out = cubic-bezier(0.16, 1, 0.3, 1)`（Axis ease-edge）、`ease.standard = cubic-bezier(0.2, 0.7, 0.2, 1)`（Stoa motion-ease）、`ease.inOut` 保留。
+   - 对比度门禁重新分组：Light + Dark 各 64 组（文本 47、反色 7、非文本 10），共 **128 组**全部通过；新增 `bg.raised` 与反色 tooltip 配对。tokens 测试增至 **6 / 6**（新增锐利几何断言：0 圆角、仅 `shadow.none`、`bg.raised` 两模式取值）；native 测试同步新时长（140/220/320）与 `radius.md = 0`。
+2. **组件样式重写（`packages/react/src/styles/visible-ui.css`）**：
+   - 全局：0 圆角、无阴影、1px 边框；焦点环 2px + 2px 偏移；换色过渡 140ms。
+   - Button：primary 灰紫实底；secondary 透明 + 1px 描边；ghost 无边框；danger 改为 Stoa 式砖红描边（悬停浅底）。
+   - TextField / TextArea / Select：浮起输入面 + `border.control` 1px；Select 弹层 `bg.raised` 直角面板、选中项 `bg.selected` + 2px 内嵌强调色左线。
+   - Checkbox 改为 16px 直角方框；Switch 改为 36×20 直角轨道 + 14×14 方片滑块（选中整块转灰紫）。
+   - Badge 改为 Stoa 式等宽描边标签（大写、0.06em 字距、5px 方点）；Alert 改为 1px 边框 + 3px 左侧状态色条；Card 头部 / 页脚以发丝线分隔，标题 serif 500；Tabs 改为下划线规则（底部 1px 边线 + 激活项 2px 灰紫下划线），取消胶囊背景；Dialog 改为 `bg.raised` 直角面板 + 1px 边框、220ms 淡入 + 4px 上移（不缩放）、头尾发丝线；Tooltip 改为反色墨块 + 11px 等宽字。
+3. **品牌资产**：`VisibleMark` 增加可选 `dotColor`（双色点），不改变「Vi」几何；favicon / `docs/assets/icon.svg` 改为 Axis favicon 式无圆角暖黑方印（`#0F0F0F` 底、`#F5F3EF` V、`#A99FC0` 点）；docs 顶栏改为裸字形 + 衬线词标（V 用墨色、点用强调色），概览「品牌标记 · Vi」展区同步并说明方印。
+4. **文档站重做（`apps/docs/src/docs.css` 全量重写 + 页面文案同步）**：去掉圆角、阴影与径向渐变；页头改为 Axis 式编辑部刊头（衬线 500 大标题 + 发丝底边）；统计数字以竖发丝线分栏；模式切换改为直角双格 + 激活项 2px 灰紫下划线；侧栏激活项改为表面底色 + 2px 内嵌强调色左线（Stoa）；分区 / 表头 / 控件标签 / 状态标签使用大写等宽 + 宽字距；Do/Don't、Alert、代码块、流水线、表格全部直角平面化；文案统一改为暖纸 / 暖黑 / 灰紫 / 橄榄 / 赭石 / 砖红与新时长，令牌示例 `radius.md = 0`、`motion.duration.base = 220ms`；meta/OG 描述同步。
+5. **文档与元数据**：中英双语 README 新增「Visual system — Axis × Stoa / 视觉系统」章节并更新全部计数（67 单测、128 对比度、69 E2E）与截图；`CONTRIBUTING.md` 增加「Sharp and flat (Axis × Stoa)」硬规则并更新品牌资产说明；包描述同步。
+6. **最终验证（第三轮）**：
+   - `pnpm test`：**67 / 67**（tokens 6、icons 5、react 52、native 4）。
+   - `pnpm check:contrast`：**128 / 128**。
+   - `pnpm build`：全绿；`visible-ui.css` 28.91 kB（gzip 4.05 kB），docs CSS 62.25 kB（gzip 9.13 kB），docs 入口 JS 476.40 kB（gzip 149.09 kB）。
+   - `pnpm test:e2e`：**69 / 69** 通过（含 axe 39 次 0 critical/serious 与 20 张严格视觉基线；全部基线在新主题下重新生成并人工核对 overview / button / colors / typography / motion / badge / alert / tabs / select-open / dialog-open / text-field-error / tooltip-open / mobile）。
+   - 说明：§4.6 的 66 / 104 为第二轮历史快照，当前口径以本节为准。
 
 ## 5. 风险与假设
 

@@ -35,7 +35,7 @@ export function IconButtonPage() {
       <PageHeader
         eyebrow="COMPONENTS · ACTIONS"
         title="IconButton"
-        lead="只有图标的方形操作按钮，用于工具条、卡片角标与紧凑列表。必须提供 label（成为 aria-label）；尺寸与 Button 完全一致。"
+        lead="只有图标的方形操作按钮，用于工具条、卡片角标与紧凑列表。直角无圆角；必须提供 label（成为 aria-label），尺寸与 Button 完全一致。"
       />
 
       <Section

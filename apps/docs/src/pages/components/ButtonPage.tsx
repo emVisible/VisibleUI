@@ -33,7 +33,7 @@ export function ButtonPage() {
       <PageHeader
         eyebrow="COMPONENTS · ACTIONS"
         title="Button"
-        lead="触发操作的主要入口。四种变体、三档高度（32 / 36 / 40px）、加载与禁用态；发丝边框与小圆角对齐密集界面，焦点环始终可见。"
+        lead="触发操作的主要入口。四种变体、三档高度（32 / 36 / 40px）、加载与禁用态；直角、1px 边框与 2px 焦点环，对齐 Axis × Stoa 的锐利工具感。"
       />
 
       <Section
@@ -155,7 +155,7 @@ export function ButtonPage() {
               name: "variant",
               type: '"primary" | "secondary" | "ghost" | "danger"',
               default: '"primary"',
-              description: "视觉层级。primary 用于页面唯一主操作。",
+              description: "视觉层级。primary 为灰紫实底；secondary 为 1px 描边；ghost 无边框；danger 为砖红描边。",
             },
             {
               name: "size",
@@ -225,7 +225,7 @@ export function ButtonPage() {
           dos={[
             "一屏只放一个 primary 主操作，其余使用 secondary 或 ghost。",
             "异步提交使用 loading，并保持文案不变（如「保存更改」），避免布局跳动。",
-            "破坏性操作使用 danger 变体，并配合确认对话框或清晰的后果说明。",
+            "破坏性操作使用 danger 变体（砖红描边，悬停转为浅底），并配合确认对话框或清晰的后果说明。",
           ]}
           donts={[
             "不要用 ghost 承载危险操作，也不要用 primary 堆满整个工具条。",

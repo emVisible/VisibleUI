@@ -9,8 +9,8 @@ const DURATIONS = [
 ];
 
 const EASINGS = [
-  { key: "out", usage: "进入、退出与位移，默认优先" },
-  { key: "standard", usage: "颜色、背景等微交互" },
+  { key: "out", usage: "进入、退出与位移；Axis 的 ease-edge，默认优先" },
+  { key: "standard", usage: "颜色、边框与背景微交互；Stoa 的 motion-ease" },
   { key: "inOut", usage: "屏内往返、展开与收起" },
 ];
 
@@ -28,7 +28,7 @@ export function MotionPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · MOTION"
         title="动效"
-        lead="短、轻、可关闭。动效只用于交代状态变化与空间关系，时长集中在 120–280ms，并尊重 prefers-reduced-motion。"
+        lead="短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms，使用 Axis 的 ease-edge 与 Stoa 的 motion-ease，并尊重 prefers-reduced-motion。"
       />
 
       <Section
@@ -47,7 +47,7 @@ export function MotionPage() {
                 <div className="docs-duration__track" aria-hidden="true">
                   <span
                     className="docs-duration__bar"
-                    style={{ width: `${Math.max(2, (ms / 280) * 100)}%` }}
+                    style={{ width: `${Math.max(2, (ms / 320) * 100)}%` }}
                   />
                 </div>
                 <p>{item.usage}</p>
@@ -90,7 +90,7 @@ export function MotionPage() {
 
       <Section
         title="过渡示例"
-        description="把指针悬停或键盘聚焦在卡片上，感受三档时长。VisibleUI 组件在所有组件样式中内置了同样的节奏。"
+        description="把指针悬停或键盘聚焦在卡片上，感受三档时长。VisibleUI 组件在全部样式中使用同样的节奏：140ms 换色、220ms 浮层、320ms 大布局。"
       >
         <div className="docs-motion-demos">
           {(["fast", "base", "slow"] as const).map((duration) => (
@@ -114,11 +114,11 @@ export function MotionPage() {
         <DoDont
           dos={[
             "只过渡 opacity、transform 与颜色，避免触发布局抖动。",
-            "浮层使用进出场样式：淡入 + 轻微位移或缩放，时长不超过 280ms。",
+            "浮层用淡入 + 4px 以内位移，时长不超过 220ms；不做缩放或回弹。",
             "为减少动效偏好提供降级，加载态保留可读的 aria-busy。",
           ]}
           donts={[
-            "不做弹跳、回弹或超过 400ms 的入场动画。",
+            "不做弹跳、缩放或超过 320ms 的入场动画。",
             "不用动效阻塞操作，或让用户等待动画结束才能继续。",
             "不让动效成为唯一的关键信息载体。",
           ]}

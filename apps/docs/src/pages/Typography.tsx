@@ -8,7 +8,7 @@ const STACKS = [
     token: "font.family.serif",
     cssVar: "--vis-font-family-serif",
     sample: "把重要的事说清楚。",
-    note: "文档 h1/h2、Card 与 Dialog 标题",
+    note: "文档 h1/h2、Card 与 Dialog 标题（500 字重）",
   },
   {
     key: "sans",
@@ -16,7 +16,7 @@ const STACKS = [
     token: "font.family.sans",
     cssVar: "--vis-font-family-sans",
     sample: "清晰可见，克制而可靠。",
-    note: "组件、表单、正文与导航",
+    note: "组件、表单、正文、导航与按钮",
   },
   {
     key: "mono",
@@ -24,14 +24,14 @@ const STACKS = [
     token: "font.family.mono",
     cssVar: "--vis-font-family-mono",
     sample: "const mode = 'visible';",
-    note: "令牌、代码、快捷键与数值",
+    note: "令牌、代码、标签、快捷键与数值",
   },
 ];
 
 const WEIGHTS = [
   { key: "regular", value: "400", sample: "正文 400" },
-  { key: "medium", value: "500", sample: "控件与强调 500" },
-  { key: "semibold", value: "600", sample: "标题 600" },
+  { key: "medium", value: "500", sample: "标题、控件与强调 500" },
+  { key: "semibold", value: "600", sample: "提示标题 600" },
 ];
 
 const LEADING = [
@@ -53,7 +53,7 @@ export function TypographyPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · TYPOGRAPHY"
         title="字体排印"
-        lead="衬线负责展示与文档标题，无衬线承担界面与正文，等宽用于代码与数据。三套字体栈在中英文环境各有所长，回退栈均已内置。"
+        lead="衬线负责展示与文档标题（500 字重，锐利而克制），无衬线承担界面与正文，等宽用于代码、数据与微标签。三套字体栈对齐 Axis 的排印纪律，回退栈均已内置。"
       />
 
       <Section
@@ -119,7 +119,7 @@ export function TypographyPage() {
 
       <Section
         title="字重、行高与字距"
-        description="字重只保留 400 / 500 / 600 三档；行高覆盖紧凑标题到舒展正文；字距只在标题收紧与等宽标签展宽时使用。"
+        description="字重保留 400 / 500 / 600 三档；标题默认 500 而不是 600，保持 Axis 式的克制。行高覆盖紧凑标题到舒展正文；字距只在标题收紧与等宽微标签展宽时使用。"
       >
         <div className="docs-spec-grid">
           <div className="docs-spec-card">
@@ -178,14 +178,14 @@ export function TypographyPage() {
       <Section title="使用规则">
         <DoDont
           dos={[
-            "页面标题与展示句使用衬线 600 + 收紧字距。",
-            "正文与控件以 14px / 13px 为主，行高 1.45–1.55。",
-            "代码、令牌名、数值与快捷键一律使用等宽栈。",
+            "页面标题与展示句使用衬线 500 + 收紧字距。",
+            "正文与控件以 14px / 13px 为主，行高 1.5–1.6；标题行高 1.1–1.3。",
+            "代码、令牌名、数值、标签与快捷键一律使用等宽栈。",
           ]}
           donts={[
             "用衬线排长段中文正文，小字号下可读性明显下降。",
             "在同一屏混用四种以上字号层级，破坏信息主次。",
-            "依赖 700 以上字重或全大写作为唯一区分手段。",
+            "依赖 700 以上粗体或全大写作为唯一区分手段。",
           ]}
         />
       </Section>

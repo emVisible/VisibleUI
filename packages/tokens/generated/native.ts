@@ -11,41 +11,42 @@ export const nativeTheme = {
   "light": {
     "colors": {
       "bgCanvas": "#F7F6F4",
-      "bgSurface": "#FFFFFF",
-      "bgSubtle": "#EFEEEA",
-      "bgHover": "#E6E2DB",
-      "bgSelected": "#E6E2FB",
-      "bgOverlay": "#1A191780",
+      "bgSurface": "#F0EFEC",
+      "bgSubtle": "#E8E6E1",
+      "bgRaised": "#FFFFFF",
+      "bgHover": "#DCD9D2",
+      "bgSelected": "#E9E6F1",
+      "bgOverlay": "#1A191799",
       "fgPrimary": "#1A1917",
       "fgSecondary": "#5C5852",
-      "fgTertiary": "#6E675E",
-      "fgDisabled": "#8E877C",
-      "fgInverse": "#FFFFFF",
-      "borderSubtle": "#DCD7CE",
-      "borderDefault": "#C7C1B6",
-      "borderStrong": "#ADA69A",
-      "borderControl": "#8E877C",
-      "accentDefault": "#5A4BD4",
-      "accentHover": "#4838C4",
-      "accentActive": "#3D2FAE",
-      "accentSoft": "#E6E2FB",
-      "accentSoftHover": "#CDC5F3",
-      "accentBorder": "#B3A7EE",
-      "accentFg": "#4838C4",
+      "fgTertiary": "#6B665D",
+      "fgDisabled": "#878178",
+      "fgInverse": "#FCFBF9",
+      "borderSubtle": "#DCD9D2",
+      "borderDefault": "#C7C3BA",
+      "borderStrong": "#A8A39A",
+      "borderControl": "#878178",
+      "accentDefault": "#696179",
+      "accentHover": "#58516A",
+      "accentActive": "#47415A",
+      "accentSoft": "#F2F0F6",
+      "accentSoftHover": "#E9E6F1",
+      "accentBorder": "#BDB4D0",
+      "accentFg": "#58516A",
       "accentOn": "#FFFFFF",
-      "focusRing": "#5A4BD4",
-      "statusSuccessFg": "#0F5F2D",
-      "statusSuccessSoft": "#EAF6EE",
-      "statusSuccessBorder": "#BFE5CC",
-      "statusWarningFg": "#6E4200",
-      "statusWarningSoft": "#FBF3E4",
-      "statusWarningBorder": "#F0DCB5",
-      "statusDangerFg": "#B42318",
-      "statusDangerSoft": "#FDECEB",
-      "statusDangerBorder": "#F6CFCB",
-      "statusInfoFg": "#4838C4",
-      "statusInfoSoft": "#F1EFFD",
-      "statusInfoBorder": "#CDC5F3"
+      "focusRing": "#6E6680",
+      "statusSuccessFg": "#476341",
+      "statusSuccessSoft": "#EEF3EC",
+      "statusSuccessBorder": "#A3BF9C",
+      "statusWarningFg": "#6E4F28",
+      "statusWarningSoft": "#F6F0E4",
+      "statusWarningBorder": "#CDB183",
+      "statusDangerFg": "#833630",
+      "statusDangerSoft": "#F7E9E7",
+      "statusDangerBorder": "#D4928B",
+      "statusInfoFg": "#58516A",
+      "statusInfoSoft": "#F2F0F6",
+      "statusInfoBorder": "#BDB4D0"
     },
     "spacing": {
       "0": 0,
@@ -62,11 +63,11 @@ export const nativeTheme = {
     },
     "radius": {
       "none": 0,
-      "xs": 4,
-      "sm": 6,
-      "md": 8,
-      "lg": 10,
-      "xl": 12,
+      "xs": 0,
+      "sm": 0,
+      "md": 0,
+      "lg": 0,
+      "xl": 0,
       "full": 9999
     },
     "typography": {
@@ -74,9 +75,6 @@ export const nativeTheme = {
         "sans": [
           "Source Sans 3",
           "PingFang SC",
-          "HarmonyOS Sans SC",
-          "Noto Sans SC",
-          "Microsoft YaHei",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"
@@ -85,7 +83,6 @@ export const nativeTheme = {
           "Noto Serif SC",
           "Songti SC",
           "STSong",
-          "Georgia",
           "serif"
         ],
         "mono": [
@@ -93,7 +90,6 @@ export const nativeTheme = {
           "SF Mono",
           "ui-monospace",
           "Menlo",
-          "Consolas",
           "monospace"
         ]
       },
@@ -124,15 +120,15 @@ export const nativeTheme = {
       "tracking": {
         "tight": -0.02,
         "normal": 0,
-        "wide": 0.06
+        "wide": 0.1
       }
     },
     "motion": {
       "duration": {
         "instant": 0,
-        "fast": 120,
-        "base": 180,
-        "slow": 280
+        "fast": 140,
+        "base": 220,
+        "slow": 320
       },
       "ease": {
         "out": [
@@ -149,7 +145,7 @@ export const nativeTheme = {
         ],
         "standard": [
           0.2,
-          0.8,
+          0.7,
           0.2,
           1
         ]
@@ -159,41 +155,42 @@ export const nativeTheme = {
   "dark": {
     "colors": {
       "bgCanvas": "#0E0E0D",
-      "bgSurface": "#171716",
-      "bgSubtle": "#121211",
-      "bgHover": "#20201E",
-      "bgSelected": "#221F35",
-      "bgOverlay": "#000000A6",
+      "bgSurface": "#151514",
+      "bgSubtle": "#1B1B19",
+      "bgRaised": "#1E1E1C",
+      "bgHover": "#242422",
+      "bgSelected": "#252230",
+      "bgOverlay": "#000000B3",
       "fgPrimary": "#EBE8E2",
-      "fgSecondary": "#B8B2A8",
-      "fgTertiary": "#A39D93",
-      "fgDisabled": "#6A665E",
-      "fgInverse": "#141311",
-      "borderSubtle": "#242422",
-      "borderDefault": "#33322F",
-      "borderStrong": "#4E4C46",
-      "borderControl": "#7A766C",
-      "accentDefault": "#8C7FE8",
-      "accentHover": "#B3A7EE",
-      "accentActive": "#CDC5F3",
-      "accentSoft": "#221F35",
-      "accentSoftHover": "#2B2742",
-      "accentBorder": "#3B3560",
-      "accentFg": "#C9C2FC",
-      "accentOn": "#141311",
-      "focusRing": "#B0A5F8",
-      "statusSuccessFg": "#5FD398",
-      "statusSuccessSoft": "#132A20",
-      "statusSuccessBorder": "#1E4534",
-      "statusWarningFg": "#F0B96A",
-      "statusWarningSoft": "#2B2216",
-      "statusWarningBorder": "#4A3A20",
-      "statusDangerFg": "#F5817A",
-      "statusDangerSoft": "#2C1817",
-      "statusDangerBorder": "#4D2624",
-      "statusInfoFg": "#C9C2FC",
-      "statusInfoSoft": "#221F35",
-      "statusInfoBorder": "#3B3560"
+      "fgSecondary": "#A6A29A",
+      "fgTertiary": "#8F8B83",
+      "fgDisabled": "#63605A",
+      "fgInverse": "#0E0E0D",
+      "borderSubtle": "#232321",
+      "borderDefault": "#2E2E2B",
+      "borderStrong": "#454540",
+      "borderControl": "#757168",
+      "accentDefault": "#A99FC0",
+      "accentHover": "#BDB4D0",
+      "accentActive": "#D6D0E3",
+      "accentSoft": "#211E2B",
+      "accentSoftHover": "#2A2637",
+      "accentBorder": "#463F5B",
+      "accentFg": "#CFC6E2",
+      "accentOn": "#0E0E0D",
+      "focusRing": "#B0A8C4",
+      "statusSuccessFg": "#9DBA95",
+      "statusSuccessSoft": "#182117",
+      "statusSuccessBorder": "#3E5439",
+      "statusWarningFg": "#D9B47C",
+      "statusWarningSoft": "#261F14",
+      "statusWarningBorder": "#5A4626",
+      "statusDangerFg": "#E08B82",
+      "statusDangerSoft": "#2A1917",
+      "statusDangerBorder": "#5C322D",
+      "statusInfoFg": "#CFC6E2",
+      "statusInfoSoft": "#211E2B",
+      "statusInfoBorder": "#514A69"
     },
     "spacing": {
       "0": 0,
@@ -210,11 +207,11 @@ export const nativeTheme = {
     },
     "radius": {
       "none": 0,
-      "xs": 4,
-      "sm": 6,
-      "md": 8,
-      "lg": 10,
-      "xl": 12,
+      "xs": 0,
+      "sm": 0,
+      "md": 0,
+      "lg": 0,
+      "xl": 0,
       "full": 9999
     },
     "typography": {
@@ -222,9 +219,6 @@ export const nativeTheme = {
         "sans": [
           "Source Sans 3",
           "PingFang SC",
-          "HarmonyOS Sans SC",
-          "Noto Sans SC",
-          "Microsoft YaHei",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"
@@ -233,7 +227,6 @@ export const nativeTheme = {
           "Noto Serif SC",
           "Songti SC",
           "STSong",
-          "Georgia",
           "serif"
         ],
         "mono": [
@@ -241,7 +234,6 @@ export const nativeTheme = {
           "SF Mono",
           "ui-monospace",
           "Menlo",
-          "Consolas",
           "monospace"
         ]
       },
@@ -272,15 +264,15 @@ export const nativeTheme = {
       "tracking": {
         "tight": -0.02,
         "normal": 0,
-        "wide": 0.06
+        "wide": 0.1
       }
     },
     "motion": {
       "duration": {
         "instant": 0,
-        "fast": 120,
-        "base": 180,
-        "slow": 280
+        "fast": 140,
+        "base": 220,
+        "slow": 320
       },
       "ease": {
         "out": [
@@ -297,7 +289,7 @@ export const nativeTheme = {
         ],
         "standard": [
           0.2,
-          0.8,
+          0.7,
           0.2,
           1
         ]

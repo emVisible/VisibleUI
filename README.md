@@ -9,18 +9,26 @@ English · [简体中文](#简体中文)
 | ![VisibleUI docs in Light mode](docs/assets/overview-light.png) | ![VisibleUI docs in Dark mode](docs/assets/overview-dark.png) |
 
 One source of truth for design tokens, 13 accessible React 19 components, a generated React Native theme, and a self-built documentation showcase.
-Warm neutral paper, restrained iris violet, small radii, hairline borders, serif display, sans UI, mono data.
+Sharp by default: square corners, 1px hairline borders, flat surfaces without shadows, warm paper and warm black, a muted slate-violet accent, serif 500 display, sans UI, mono micro labels.
 
 > **Status:** v0.1 · packages are not yet published to npm · license is pending (see [LICENSE](LICENSE)).
+
+## Visual system — Axis × Stoa
+
+- **Shape:** radius tokens are `0` — every panel, button, input, badge and overlay is square. No shadows at all; elevation is expressed with three flat surface steps (`bg.canvas` → `bg.surface` → `bg.raised`) plus a 1px border.
+- **Color:** warm paper in Light (`#F7F6F4` canvas, `#F0EFEC` surface, `#FFFFFF` raised, ink `#1A1917`) and warm black in Dark (`#0E0E0D` canvas, `#151514` surface, `#1E1E1C` raised, ink `#EBE8E2`). One muted slate-violet accent (`#696179` / `#A99FC0`) carries action and selection; olive, ochre and brick carry status.
+- **Type:** serif 500 for display and headings, sans for UI and body, mono for code, data, badges and micro labels. Section labels are uppercase mono with wide tracking, as in Axis and Stoa.
+- **States:** active navigation and selected options use a 2px inset accent bar; tabs use a 2px accent underline; alerts use a 3px left tone rule; badges are outlined mono tags.
+- **Motion:** 140ms for color and borders, 220ms for overlays, 320ms for large layout moves, with Axis's `ease-edge` and Stoa's `motion-ease`. Reduced motion collapses transitions to 0.01ms.
 
 ## Highlights
 
 - **One token source.** `packages/tokens/tokens/visible.tokens.json` (DTCG 2025.10 compatible) generates CSS variables, TypeScript, a React Native theme and a manifest. Component CSS never contains raw color literals.
 - **One theme, two modes.** `Visible` is the only theme; Light and Dark are selected with `data-mode="light" | "dark"` and `color-scheme` follows. No theme presets or skins.
-- **Accessible React components.** Behavior (focus management, keyboard interaction, ARIA) comes from Base UI primitives; markup, tokens, states and CSS are VisibleUI's own.
-- **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii, typography and motion as Web-ready values for React Native.
+- **Accessible React components.** Behavior (focus management, keyboard interaction, ARIA) comes from Base UI primitives; markup, tokens, states and CSS are VisibleUI's own. Portaled layers inherit the nearest ancestor `data-mode`.
+- **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
 - **Self-built docs.** A Vite + React 19 showcase built with VisibleUI itself: 18 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer.
-- **Verifiable quality.** 104-pair WCAG 2.2 contrast gate, 66 unit tests, 69 Playwright tests (routing, interaction, keyboard, axe-core, 20 visual baselines).
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 67 unit tests, 69 Playwright tests (routing, interaction, keyboard, axe-core, 20 visual baselines).
 
 ## Packages
 
@@ -65,10 +73,11 @@ import { getNativeTheme } from "@visible-ui/native";
 
 const theme = getNativeTheme("dark");
 theme.colors.bgCanvas;        // same semantic token as Web
+theme.colors.bgRaised;        // overlay surface (flat, use with a 1px border)
 theme.spacing[4];             // 16 (number)
-theme.radius.md;              // 8 (number)
+theme.radius.md;              // 0 (number) — square by default
 theme.typography.family.sans; // string[] fallback stack
-theme.motion.duration.base;   // 180 (ms)
+theme.motion.duration.base;   // 220 (ms)
 ```
 
 ## Components (v0.1)
@@ -99,8 +108,8 @@ Hash routes: `#/overview`, `#/foundations/{colors,typography,motion,tokens}`, `#
 | Command | Description |
 | --- | --- |
 | `pnpm build:tokens` | Generate CSS / TS / RN / manifest from the DTCG source |
-| `pnpm check:contrast` | WCAG 2.2 contrast gate (104 pairs) |
-| `pnpm test` | Unit tests: tokens 5, icons 5, react 52, native 4 |
+| `pnpm check:contrast` | WCAG 2.2 contrast gate (128 pairs) |
+| `pnpm test` | Unit tests: tokens 6, icons 5, react 52, native 4 |
 | `pnpm build` | Build tokens → icons → react → native → docs |
 | `pnpm test:e2e` | Build, then run the 69 docs Playwright tests |
 | `pnpm dev` | Start the docs dev server on port 4173 |
@@ -112,9 +121,9 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 
 | Gate | Result |
 | --- | --- |
-| Token tests (`packages/tokens`) | 5 / 5 — DTCG structure, alias resolution, Light/Dark semantics, contrast, RN parity |
-| Contrast gate | 104 / 104 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
-| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry |
+| Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), RN parity |
+| Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
+| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry and two-tone `dotColor` |
 | React tests | 52 / 52 across 10 files — behavior, keyboard, ARIA wiring, focus trap, portal mode inheritance, token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
 | Docs E2E | 69 / 69 — all 18 routes; 12 interaction / keyboard flows; 39 axe checks (18 routes × Light/Dark plus Dialog, Select, Tooltip open states) with 0 critical or serious findings; 20 screenshot baselines including mobile |
@@ -129,7 +138,7 @@ VisibleUI/
 ├─ packages/
 │  ├─ tokens/          DTCG JSON → CSS / TS / RN / manifest + contrast gate
 │  ├─ icons/           curated icons + VisibleMark
-│  ├─ react/           Base UI primitives + own CSS
+│  ├─ react/           Base UI primitives + own sharp CSS
 │  └─ native/          generated React Native theme
 ├─ apps/docs/          Vite + React docs showcase and Playwright tests
 ├─ docs/               research record, blueprint, README assets
@@ -141,9 +150,9 @@ VisibleUI/
 
 <img src="docs/assets/icon.svg" alt="VisibleUI icon" width="56" align="right" />
 
-`VisibleMark` reads as **"Vi"** — the first two letters of *Visible*: a sharp geometric V whose right arm carries the dot of an i above it. The dot is also the one visible point of light. Two strokes and a point: pure glyph, no container, single color first, legible from 16px to large sizes.
+`VisibleMark` reads as **"Vi"** — the first two letters of *Visible*: a sharp geometric V whose right arm carries the dot of an i above it. The dot is also the one visible point of light; pass `dotColor` to tint it with the accent token.
 
-Geometry: 24px grid, V path `M4.4 6.5 11.7 19.6 19 6.5` at 2.5 stroke (butt ends, miter join) with a dot at `(19, 3.2)` r `1.55`. The app icon places the glyph in `accent.on` on an `iris.default` tile — exported as `VisibleMark` from `@visible-ui/icons` and used for the docs favicon.
+Geometry: 24px grid, V path `M4.4 6.5 11.7 19.6 19 6.5` at a 2.5 stroke (butt ends, miter join) with a dot at `(19, 3.2)` r `1.55`. The app icon is a square warm-black seal (`#0F0F0F`, zero radius) with the V in warm paper (`#F5F3EF`) and the dot in slate-violet (`#A99FC0`). Exported as `VisibleMark` from `@visible-ui/icons` and used for the docs favicon.
 
 ## Boundaries and not yet verified
 
@@ -171,18 +180,26 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 
 **一个统一主题（Visible · Light / Dark）的令牌优先跨端设计系统。**
 
-一个主题，两种模式。VisibleUI 以单一 DTCG 令牌源驱动 Web 与 React Native：暖中性纸面、克制的鸢尾紫、小圆角与发丝边框、衬线标题、无衬线界面与等宽数据。
+一个主题，两种模式。直角、发丝线、无阴影的平面系统：暖纸与暖黑、克制的灰紫强调、衬线 500 标题、无衬线界面与等宽微标签。
 
 > **状态：** v0.1 · 包尚未发布到 npm · 许可证待定（见 [LICENSE](LICENSE)）。
+
+### 视觉系统 —— Axis × Stoa
+
+- **形状：** 圆角令牌全部为 `0`，面板、按钮、输入框、徽标与浮层一律直角；完全不用阴影，层次只由三层平面底色（`bg.canvas` → `bg.surface` → `bg.raised`）加 1px 边框表达。
+- **颜色：** Light 是暖纸（画布 `#F7F6F4`、表面 `#F0EFEC`、浮起 `#FFFFFF`、墨色 `#1A1917`），Dark 是暖黑（画布 `#0E0E0D`、表面 `#151514`、浮起 `#1E1E1C`、墨色 `#EBE8E2`）。唯一强调色是克制的灰紫（`#696179` / `#A99FC0`）；状态色用橄榄、赭石与砖红。
+- **字体：** 衬线 500 用于展示与标题，无衬线用于界面与正文，等宽用于代码、数据、徽标与微标签；分区标题采用大写等宽 + 宽字距，对齐 Axis 与 Stoa 的排印纪律。
+- **状态：** 激活导航与选中项用 2px 内嵌强调色竖线；标签页用 2px 强调色下划线；提示条用 3px 左侧状态色条；徽标是等宽描边标签。
+- **动效：** 换色与边框 140ms、浮层 220ms、大布局 320ms，使用 Axis 的 `ease-edge` 与 Stoa 的 `motion-ease`；减少动效偏好下过渡缩短为 0.01ms。
 
 ### 特性
 
 - **单一令牌源。** `packages/tokens/tokens/visible.tokens.json`（DTCG 2025.10 兼容）生成 CSS 变量、TypeScript、React Native 主题与清单；组件 CSS 不出现裸色值。
 - **统一主题 Visible。** 只有 Light / Dark 两种模式，通过 `data-mode` 切换，不设主题预设。
-- **可访问的 React 组件。** 焦点、键盘与 ARIA 行为来自 Base UI 原语；标记、令牌、状态与 CSS 完全自有。
-- **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
+- **可访问的 React 组件。** 焦点、键盘与 ARIA 行为来自 Base UI 原语；标记、令牌、状态与 CSS 完全自有；Portal 弹层自动继承最近祖先的 `data-mode`。
+- **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
 - **自建文档站。** Vite + React 19 的陈列室，使用 VisibleUI 自身：18 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。
-- **可验证的质量。** 104 组 WCAG 2.2 对比度门禁、66 条单元测试、69 条 Playwright 测试（路由、交互、键盘、axe-core、20 张截图基线）。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、67 条单元测试、69 条 Playwright 测试（路由、交互、键盘、axe-core、20 张截图基线）。
 
 ### 包结构
 
@@ -227,10 +244,11 @@ import { getNativeTheme } from "@visible-ui/native";
 
 const theme = getNativeTheme("dark");
 theme.colors.bgCanvas;        // 与 Web 同一语义令牌
+theme.colors.bgRaised;        // 浮起层表面（平面，配 1px 边框使用）
 theme.spacing[4];             // 16（number）
-theme.radius.md;              // 8（number）
+theme.radius.md;              // 0（number）—— 默认直角
 theme.typography.family.sans; // string[] 回退栈
-theme.motion.duration.base;   // 180（ms）
+theme.motion.duration.base;   // 220（ms）
 ```
 
 ### 组件（v0.1）
@@ -261,8 +279,8 @@ Hash 路由：`#/overview`、`#/foundations/{colors,typography,motion,tokens}`�
 | 命令 | 说明 |
 | --- | --- |
 | `pnpm build:tokens` | 由 DTCG JSON 生成 CSS / TS / RN / manifest |
-| `pnpm check:contrast` | WCAG 2.2 对比度门禁（104 组） |
-| `pnpm test` | 单元测试：tokens 5、icons 5、react 52、native 4 |
+| `pnpm check:contrast` | WCAG 2.2 对比度门禁（128 组） |
+| `pnpm test` | 单元测试：tokens 6、icons 5、react 52、native 4 |
 | `pnpm build` | 依次构建 tokens → icons → react → native → docs |
 | `pnpm test:e2e` | 构建后运行 69 条 docs Playwright 测试 |
 | `pnpm dev` | 启动文档开发服务器（4173） |
@@ -274,9 +292,9 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 
 | 门禁 | 结果 |
 | --- | --- |
-| 令牌测试 | 5 / 5 —— DTCG 结构、别名解析、双模式语义、对比度、RN 同源 |
-| 对比度门禁 | 104 / 104 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
-| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何 |
+| 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、RN 同源 |
+| 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
+| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何与双色 `dotColor` |
 | React 测试 | 52 / 52（10 个文件）—— 行为、键盘、ARIA 关联、焦点陷阱、Portal 模式继承、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
 | 文档 E2E | 69 / 69 —— 18 个路由全覆盖；12 项交互与键盘流程；39 次 axe（18 路由 × Light/Dark，加 Dialog、Select、Tooltip 打开态）0 critical/serious；20 张截图基线（含移动端） |
@@ -286,9 +304,9 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 
 ### 品牌标记
 
-`VisibleMark` 读作 **"Vi"** —— *Visible* 的前两个字母：一个锐利的几何 V，右臂上方悬着 i 的点；那一点也是被看见的光。两笔一点，纯字形、无容器、单色先成立，从 16px 到放大尺寸都保持清晰。
+`VisibleMark` 读作 **"Vi"** —— *Visible* 的前两个字母：一个锐利的几何 V，右臂上方悬着 i 的点；那一点也是被看见的光。传入 `dotColor` 可用强调色点亮它。
 
-几何：24px 网格；V 路径 `M4.4 6.5 11.7 19.6 19 6.5`，2.5 描边（平头端点、尖角连接）；点位于 `(19, 3.2)`、半径 `1.55`。应用图标把字形以 `accent.on` 放在 `iris.default` 方形底上。由 `@visible-ui/icons` 导出 `VisibleMark`，同时用于文档站 favicon。
+几何：24px 网格；V 路径 `M4.4 6.5 11.7 19.6 19 6.5`，2.5 描边（平头端点、尖角连接）；点位于 `(19, 3.2)`、半径 `1.55`。应用图标是一枚无圆角的暖黑方印（`#0F0F0F`），V 为暖纸色（`#F5F3EF`），点为灰紫（`#A99FC0`）。由 `@visible-ui/icons` 导出 `VisibleMark`，同时用于文档站 favicon。
 
 ### 边界与未验证项
 

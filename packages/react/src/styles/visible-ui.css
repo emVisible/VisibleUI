@@ -1,5 +1,10 @@
 /*
  * VisibleUI component styles — unified "Visible" theme (Light / Dark).
+ * Visual direction: sharp editorial tool (Axis × Stoa).
+ *   · square corners (radius tokens are 0), 1px hairline borders, no shadows
+ *   · flat paper / warm-black surfaces; elevation = surface step + border
+ *   · muted slate-violet accent; olive / ochre / brick status colors
+ *   · serif 500 display, sans UI, mono data & micro labels
  * Every color, space, radius, shadow, font and motion value comes from
  * @visible-ui/tokens CSS variables (--vis-*). Switch modes by setting
  * data-mode="light" | "dark" on a root element (defaults to light).
@@ -21,13 +26,14 @@
   justify-content: center;
   gap: 6px;
   height: var(--vis-button-height);
-  padding: 0 var(--vis-space-3);
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--vis-radius-sm);
   font-family: var(--vis-font-family-sans);
   font-size: var(--vis-font-size-base);
   font-weight: var(--vis-font-weight-medium);
   line-height: 1;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -41,14 +47,14 @@
 
 .vis-button[data-size="sm"] {
   --vis-button-height: 32px;
-  padding: 0 var(--vis-space-2);
+  padding: 0 10px;
   font-size: var(--vis-font-size-md);
   gap: 4px;
 }
 
 .vis-button[data-size="lg"] {
   --vis-button-height: 40px;
-  padding: 0 var(--vis-space-4);
+  padding: 0 18px;
   font-size: var(--vis-font-size-lg);
   gap: var(--vis-space-2);
 }
@@ -91,7 +97,7 @@
 }
 
 .vis-button[data-variant="secondary"] {
-  background-color: var(--vis-color-bg-surface);
+  background-color: transparent;
   border-color: var(--vis-color-border-default);
   color: var(--vis-color-fg-primary);
 }
@@ -103,6 +109,7 @@
 
 .vis-button[data-variant="secondary"]:active:not(:disabled) {
   background-color: var(--vis-color-bg-hover);
+  border-color: var(--vis-color-fg-secondary);
 }
 
 .vis-button[data-variant="ghost"] {
@@ -121,38 +128,25 @@
 }
 
 .vis-button[data-variant="danger"] {
-  background-color: var(--vis-color-status-danger-fg);
-  border-color: var(--vis-color-status-danger-fg);
-  color: var(--vis-color-status-danger-soft);
+  background-color: transparent;
+  border-color: var(--vis-color-status-danger-border);
+  color: var(--vis-color-status-danger-fg);
 }
 
 .vis-button[data-variant="danger"]:hover:not(:disabled) {
-  filter: brightness(0.92);
+  background-color: var(--vis-color-status-danger-soft);
+  border-color: var(--vis-color-status-danger-fg);
 }
 
 .vis-button[data-variant="danger"]:active:not(:disabled) {
-  filter: brightness(0.86);
+  background-color: var(--vis-color-status-danger-soft);
+  border-color: var(--vis-color-status-danger-fg);
 }
 
 .vis-button:disabled {
   cursor: not-allowed;
-}
-
-.vis-button[data-variant="primary"]:disabled,
-.vis-button[data-variant="danger"]:disabled {
-  background-color: var(--vis-color-bg-subtle);
-  border-color: var(--vis-color-border-subtle);
-  color: var(--vis-color-fg-disabled);
-}
-
-.vis-button[data-variant="secondary"]:disabled {
-  background-color: var(--vis-color-bg-subtle);
-  border-color: var(--vis-color-border-subtle);
-  color: var(--vis-color-fg-disabled);
-}
-
-.vis-button[data-variant="ghost"]:disabled {
   background-color: transparent;
+  border-color: var(--vis-color-border-subtle);
   color: var(--vis-color-fg-disabled);
 }
 
@@ -189,6 +183,7 @@
   font-size: var(--vis-font-size-md);
   font-weight: var(--vis-font-weight-medium);
   line-height: var(--vis-font-leading-snug);
+  letter-spacing: 0.01em;
   color: var(--vis-color-fg-primary);
 }
 
@@ -198,14 +193,14 @@
 
 .vis-field__description {
   margin: 0;
-  font-size: var(--vis-font-size-md);
+  font-size: var(--vis-font-size-sm);
   line-height: var(--vis-font-leading-normal);
   color: var(--vis-color-fg-secondary);
 }
 
 .vis-field__error {
   margin: 0;
-  font-size: var(--vis-font-size-md);
+  font-size: var(--vis-font-size-sm);
   line-height: var(--vis-font-leading-normal);
   color: var(--vis-color-status-danger-fg);
 }
@@ -220,7 +215,7 @@
   gap: 6px;
   height: 36px;
   padding: 0 10px;
-  background-color: var(--vis-color-bg-surface);
+  background-color: var(--vis-color-bg-raised);
   border: 1px solid var(--vis-color-border-control);
   border-radius: var(--vis-radius-sm);
   transition:
@@ -238,7 +233,7 @@
 }
 
 .vis-input-wrap:focus-within {
-  border-color: var(--vis-color-focus-ring);
+  border-color: var(--vis-color-accent-default);
   outline: 2px solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
@@ -301,7 +296,7 @@
 .vis-textarea {
   display: block;
   width: 100%;
-  min-height: 64px;
+  min-height: 68px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -326,7 +321,7 @@
   width: 100%;
   height: 36px;
   padding: 0 10px;
-  background-color: var(--vis-color-bg-surface);
+  background-color: var(--vis-color-bg-raised);
   border: 1px solid var(--vis-color-border-control);
   border-radius: var(--vis-radius-sm);
   font-family: var(--vis-font-family-sans);
@@ -352,7 +347,7 @@
 
 .vis-select-trigger:focus-visible,
 .vis-select-trigger[data-popup-open] {
-  border-color: var(--vis-color-focus-ring);
+  border-color: var(--vis-color-accent-default);
   outline: 2px solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
@@ -365,10 +360,6 @@
 .vis-field[data-invalid] .vis-select-trigger[data-popup-open] {
   border-color: var(--vis-color-status-danger-fg);
   outline-color: var(--vis-color-status-danger-fg);
-}
-
-.vis-select-trigger[data-popup-open] {
-  background-color: var(--vis-color-bg-surface);
 }
 
 .vis-select-trigger[data-placeholder] {
@@ -387,7 +378,7 @@
   align-items: center;
   flex: none;
   color: var(--vis-color-fg-tertiary);
-  transition: transform var(--vis-motion-duration-base) var(--vis-motion-ease-standard);
+  transition: transform var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
 }
 
 .vis-select-trigger[data-popup-open] .vis-select-trigger__icon {
@@ -404,28 +395,24 @@
   max-height: min(320px, var(--available-height, 320px));
   overflow-y: auto;
   padding: var(--vis-space-1);
-  background-color: var(--vis-color-bg-surface);
+  background-color: var(--vis-color-bg-raised);
   border: 1px solid var(--vis-color-border-default);
   border-radius: var(--vis-radius-md);
-  box-shadow: var(--vis-shadow-2);
   font-family: var(--vis-font-family-sans);
   transform-origin: var(--transform-origin);
   outline: none;
-  transition:
-    opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out),
-    transform var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
+  transition: opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
 }
 
 .vis-select-popup[data-starting-style],
 .vis-select-popup[data-ending-style] {
   opacity: 0;
-  transform: scale(0.97);
 }
 
 .vis-select-list {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 0;
   outline: none;
 }
 
@@ -435,7 +422,7 @@
   justify-content: space-between;
   gap: var(--vis-space-2);
   min-height: 32px;
-  padding: 4px var(--vis-space-2);
+  padding: 5px 10px;
   border-radius: var(--vis-radius-xs);
   font-size: var(--vis-font-size-base);
   line-height: var(--vis-font-leading-snug);
@@ -450,8 +437,14 @@
 }
 
 .vis-select-item[data-selected] {
+  background-color: var(--vis-color-bg-selected);
+  box-shadow: inset 2px 0 0 var(--vis-color-accent-default);
   color: var(--vis-color-accent-fg);
   font-weight: var(--vis-font-weight-medium);
+}
+
+.vis-select-item[data-selected][data-highlighted] {
+  background-color: var(--vis-color-bg-selected);
 }
 
 .vis-select-item[data-disabled] {
@@ -467,7 +460,7 @@
 }
 
 .vis-select-empty {
-  padding: var(--vis-space-2);
+  padding: var(--vis-space-2) 10px;
   font-size: var(--vis-font-size-md);
   color: var(--vis-color-fg-secondary);
 }
@@ -505,7 +498,7 @@
 }
 
 .vis-choice__description {
-  font-size: var(--vis-font-size-md);
+  font-size: var(--vis-font-size-sm);
   line-height: var(--vis-font-leading-normal);
   color: var(--vis-color-fg-secondary);
 }
@@ -519,11 +512,11 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
   padding: 0;
-  background-color: var(--vis-color-bg-surface);
+  background-color: var(--vis-color-bg-raised);
   border: 1px solid var(--vis-color-border-control);
   border-radius: var(--vis-radius-xs);
   color: var(--vis-color-accent-on);
@@ -572,24 +565,28 @@
   height: 20px;
   margin-top: 1px;
   padding: 2px;
-  border: 0;
-  border-radius: var(--vis-radius-full);
-  background-color: var(--vis-color-border-control);
+  border: 1px solid var(--vis-color-border-control);
+  border-radius: var(--vis-radius-xs);
+  background-color: var(--vis-color-bg-raised);
   cursor: pointer;
   outline: none;
-  transition: background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+  transition:
+    background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
+    border-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
 }
 
 .vis-switch:hover:not([data-disabled]) {
-  background-color: var(--vis-color-fg-tertiary);
+  border-color: var(--vis-color-fg-secondary);
 }
 
 .vis-switch[data-checked] {
   background-color: var(--vis-color-accent-default);
+  border-color: var(--vis-color-accent-default);
 }
 
 .vis-switch[data-checked]:hover:not([data-disabled]) {
   background-color: var(--vis-color-accent-hover);
+  border-color: var(--vis-color-accent-hover);
 }
 
 .vis-switch:focus-visible {
@@ -598,17 +595,17 @@
 }
 
 .vis-switch[data-disabled] {
-  background-color: var(--vis-color-bg-hover);
+  background-color: var(--vis-color-bg-subtle);
+  border-color: var(--vis-color-border-subtle);
   cursor: not-allowed;
 }
 
 .vis-switch__thumb {
   display: block;
-  width: 16px;
-  height: 16px;
-  border-radius: var(--vis-radius-full);
-  background-color: var(--vis-color-bg-surface);
-  box-shadow: var(--vis-shadow-1);
+  width: 14px;
+  height: 14px;
+  border-radius: var(--vis-radius-xs);
+  background-color: var(--vis-color-fg-secondary);
   transition:
     transform var(--vis-motion-duration-base) var(--vis-motion-ease-out),
     background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
@@ -624,70 +621,68 @@
 }
 
 /* --------------------------------------------------------------------------
- * Badge
+ * Badge — sharp mono label (Stoa-style outlined tag)
  * ------------------------------------------------------------------------ */
 
 .vis-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   height: 20px;
-  padding: 0 7px;
+  padding: 0 6px;
   border: 1px solid transparent;
-  border-radius: var(--vis-radius-full);
-  font-family: var(--vis-font-family-sans);
-  font-size: var(--vis-font-size-sm);
+  border-radius: var(--vis-radius-xs);
+  background-color: transparent;
+  font-family: var(--vis-font-family-mono);
+  font-size: 10.5px;
   font-weight: var(--vis-font-weight-medium);
   line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .vis-badge[data-size="md"] {
   height: 24px;
-  padding: 0 9px;
-  font-size: var(--vis-font-size-md);
+  padding: 0 8px;
+  font-size: var(--vis-font-size-xs);
 }
 
 .vis-badge[data-tone="neutral"] {
-  background-color: var(--vis-color-bg-subtle);
-  border-color: var(--vis-color-border-subtle);
+  border-color: var(--vis-color-border-default);
   color: var(--vis-color-fg-secondary);
 }
 
 .vis-badge[data-tone="accent"] {
-  background-color: var(--vis-color-accent-soft);
   border-color: var(--vis-color-accent-border);
+  background-color: var(--vis-color-accent-soft);
   color: var(--vis-color-accent-fg);
 }
 
 .vis-badge[data-tone="success"] {
-  background-color: var(--vis-color-status-success-soft);
   border-color: var(--vis-color-status-success-border);
   color: var(--vis-color-status-success-fg);
 }
 
 .vis-badge[data-tone="warning"] {
-  background-color: var(--vis-color-status-warning-soft);
   border-color: var(--vis-color-status-warning-border);
   color: var(--vis-color-status-warning-fg);
 }
 
 .vis-badge[data-tone="danger"] {
-  background-color: var(--vis-color-status-danger-soft);
   border-color: var(--vis-color-status-danger-border);
   color: var(--vis-color-status-danger-fg);
 }
 
 .vis-badge[data-tone="info"] {
-  background-color: var(--vis-color-status-info-soft);
   border-color: var(--vis-color-status-info-border);
   color: var(--vis-color-status-info-fg);
 }
 
 .vis-badge__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--vis-radius-full);
+  width: 5px;
+  height: 5px;
+  border-radius: var(--vis-radius-xs);
   background-color: currentColor;
 }
 
@@ -697,15 +692,16 @@
 }
 
 /* --------------------------------------------------------------------------
- * Alert
+ * Alert — sharp callout with a 3px left rule
  * ------------------------------------------------------------------------ */
 
 .vis-alert {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: var(--vis-space-3);
+  padding: 12px 14px;
   border: 1px solid transparent;
+  border-left-width: 3px;
   border-radius: var(--vis-radius-md);
   font-family: var(--vis-font-family-sans);
 }
@@ -713,24 +709,28 @@
 .vis-alert[data-tone="info"] {
   background-color: var(--vis-color-status-info-soft);
   border-color: var(--vis-color-status-info-border);
+  border-left-color: var(--vis-color-status-info-fg);
   color: var(--vis-color-status-info-fg);
 }
 
 .vis-alert[data-tone="success"] {
   background-color: var(--vis-color-status-success-soft);
   border-color: var(--vis-color-status-success-border);
+  border-left-color: var(--vis-color-status-success-fg);
   color: var(--vis-color-status-success-fg);
 }
 
 .vis-alert[data-tone="warning"] {
   background-color: var(--vis-color-status-warning-soft);
   border-color: var(--vis-color-status-warning-border);
+  border-left-color: var(--vis-color-status-warning-fg);
   color: var(--vis-color-status-warning-fg);
 }
 
 .vis-alert[data-tone="danger"] {
   background-color: var(--vis-color-status-danger-soft);
   border-color: var(--vis-color-status-danger-border);
+  border-left-color: var(--vis-color-status-danger-fg);
   color: var(--vis-color-status-danger-fg);
 }
 
@@ -795,7 +795,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * Card
+ * Card — flat bordered panel
  * ------------------------------------------------------------------------ */
 
 .vis-card {
@@ -829,15 +829,17 @@
   flex-direction: column;
   gap: 4px;
   margin-bottom: var(--vis-space-3);
+  padding-bottom: var(--vis-space-3);
+  border-bottom: 1px solid var(--vis-color-border-subtle);
 }
 
 .vis-card__title {
   margin: 0;
   font-family: var(--vis-font-family-serif);
   font-size: var(--vis-font-size-xl);
-  font-weight: var(--vis-font-weight-semibold);
+  font-weight: var(--vis-font-weight-medium);
   line-height: var(--vis-font-leading-snug);
-  letter-spacing: var(--vis-font-tracking-tight);
+  letter-spacing: -0.01em;
   color: var(--vis-color-fg-primary);
 }
 
@@ -861,30 +863,33 @@
   flex-wrap: wrap;
   gap: var(--vis-space-2);
   margin-top: var(--vis-space-4);
+  padding-top: var(--vis-space-3);
+  border-top: 1px solid var(--vis-color-border-subtle);
 }
 
 /* --------------------------------------------------------------------------
- * Tabs
+ * Tabs — underline rule, no pills
  * ------------------------------------------------------------------------ */
 
 .vis-tabs {
   display: flex;
   flex-direction: column;
-  gap: var(--vis-space-3);
+  gap: var(--vis-space-4);
   font-family: var(--vis-font-family-sans);
   min-width: 0;
 }
 
 .vis-tabs__list {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   align-self: flex-start;
-  gap: 2px;
+  gap: 0;
   max-width: 100%;
-  padding: 3px;
+  padding: 0;
   overflow-x: auto;
-  background-color: var(--vis-color-bg-subtle);
-  border: 1px solid var(--vis-color-border-subtle);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--vis-color-border-default);
   border-radius: var(--vis-radius-md);
 }
 
@@ -893,7 +898,7 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  height: 28px;
+  height: 36px;
   padding: 0 var(--vis-space-3);
   border: 0;
   border-radius: var(--vis-radius-sm);
@@ -902,6 +907,7 @@
   font-size: var(--vis-font-size-md);
   font-weight: var(--vis-font-weight-medium);
   line-height: 1;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   color: var(--vis-color-fg-secondary);
   cursor: pointer;
@@ -911,18 +917,18 @@
 }
 
 .vis-tabs__tab:hover:not([data-disabled]):not([data-active]) {
+  background-color: var(--vis-color-bg-surface);
   color: var(--vis-color-fg-primary);
 }
 
 .vis-tabs__tab[data-active] {
-  background-color: var(--vis-color-bg-surface);
   color: var(--vis-color-fg-primary);
-  box-shadow: var(--vis-shadow-1);
+  box-shadow: inset 0 -2px 0 var(--vis-color-accent-default);
 }
 
 .vis-tabs__tab:focus-visible {
   outline: 2px solid var(--vis-color-focus-ring);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 .vis-tabs__tab[data-disabled] {
@@ -945,7 +951,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * Dialog
+ * Dialog — flat raised panel, sharp edges, no shadow
  * ------------------------------------------------------------------------ */
 
 .vis-dialog__backdrop {
@@ -981,10 +987,9 @@
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
   padding: var(--vis-space-6);
-  background-color: var(--vis-color-bg-surface);
-  border: 1px solid var(--vis-color-border-subtle);
+  background-color: var(--vis-color-bg-raised);
+  border: 1px solid var(--vis-color-border-default);
   border-radius: var(--vis-radius-xl);
-  box-shadow: var(--vis-shadow-3);
   font-family: var(--vis-font-family-sans);
   color: var(--vis-color-fg-primary);
   outline: none;
@@ -1004,7 +1009,7 @@
 .vis-dialog__popup[data-starting-style],
 .vis-dialog__popup[data-ending-style] {
   opacity: 0;
-  transform: translateY(6px) scale(0.98);
+  transform: translateY(4px);
 }
 
 .vis-dialog__header {
@@ -1018,9 +1023,9 @@
   margin: 0;
   font-family: var(--vis-font-family-serif);
   font-size: var(--vis-font-size-2xl);
-  font-weight: var(--vis-font-weight-semibold);
+  font-weight: var(--vis-font-weight-medium);
   line-height: var(--vis-font-leading-snug);
-  letter-spacing: var(--vis-font-tracking-tight);
+  letter-spacing: -0.01em;
   color: var(--vis-color-fg-primary);
 }
 
@@ -1045,19 +1050,21 @@
   flex-wrap: wrap;
   gap: var(--vis-space-2);
   padding-top: var(--vis-space-5);
+  margin-top: var(--vis-space-5);
+  border-top: 1px solid var(--vis-color-border-subtle);
 }
 
 .vis-dialog__close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--vis-radius-sm);
   background-color: transparent;
   color: var(--vis-color-fg-secondary);
@@ -1066,6 +1073,7 @@
 
 .vis-dialog__close:hover {
   background-color: var(--vis-color-bg-hover);
+  border-color: var(--vis-color-border-subtle);
   color: var(--vis-color-fg-primary);
 }
 
@@ -1075,7 +1083,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * Tooltip
+ * Tooltip — inverted ink label, mono type
  * ------------------------------------------------------------------------ */
 
 .vis-tooltip__positioner {
@@ -1086,22 +1094,20 @@
   max-width: 260px;
   padding: 5px var(--vis-space-2);
   background-color: var(--vis-color-fg-primary);
+  border: 1px solid var(--vis-color-fg-primary);
   border-radius: var(--vis-radius-sm);
-  box-shadow: var(--vis-shadow-2);
-  font-family: var(--vis-font-family-sans);
-  font-size: var(--vis-font-size-sm);
-  line-height: 1.4;
-  color: var(--vis-color-bg-surface);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-xs);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--vis-color-fg-inverse);
   transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out),
-    transform var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
+  transition: opacity var(--vis-motion-duration-fast) var(--vis-motion-ease-out);
 }
 
 .vis-tooltip__popup[data-starting-style],
 .vis-tooltip__popup[data-ending-style] {
   opacity: 0;
-  transform: scale(0.96);
 }
 
 /* --------------------------------------------------------------------------

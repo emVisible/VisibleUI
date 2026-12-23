@@ -13,8 +13,8 @@ import { Button, TextField } from "@visible-ui/react";
 export function Settings() {
   return (
     <div data-mode="dark">
-      <TextField label="工作区名称" placeholder="例如：Ametrine" />
-      <Button>保存更改</Button>
+      <TextField label="Workspace name" placeholder="Ametrine" />
+      <Button>Save changes</Button>
     </div>
   );
 }`;
@@ -26,11 +26,11 @@ const packages = [
   },
   {
     name: "@visible-ui/icons",
-    desc: "精选 Lucide 图标与 VisibleMark 品牌标记，24px 网格。",
+    desc: "精选 Lucide 图标与 VisibleMark「Vi」：24px 网格、纯字形、单色先成立。",
   },
   {
     name: "@visible-ui/react",
-    desc: "13 个 React 19 组件：Base UI 行为原语 + 自有 CSS。",
+    desc: "13 个 React 19 组件：Base UI 行为原语 + 自有直角样式。",
   },
   {
     name: "@visible-ui/native",
@@ -40,27 +40,27 @@ const packages = [
 
 const principles = [
   {
+    title: "直角与发丝线",
+    body: "没有圆角、没有阴影。层次只由纸面 / 表面 / 浮起三层底色与 1px 边框表达，像 Axis 与 Stoa 一样锋利、安静。",
+  },
+  {
     title: "单一令牌源",
     body: "一份 DTCG JSON 投影出 CSS 变量、TypeScript、RN 主题与清单；组件 CSS 不出现任何裸色值。",
   },
   {
     title: "统一主题 Visible",
-    body: "只有 Light / Dark 两种模式，通过 data-mode 切换；不做多主题预设，每种状态只有一种正确表达。",
+    body: "只有 Light / Dark 两种模式，暖纸与暖黑对齐，灰紫只做强调；不设主题预设，每种状态只有一种正确表达。",
   },
   {
-    title: "行为交给 Base UI",
-    body: "焦点管理、键盘与 ARIA 由 Base UI 行为原语负责；视觉层完全自有，按 Visible 令牌重写。",
-  },
-  {
-    title: "质量有据",
-    body: "对比度门禁、组件单测、axe 可用性检查与截图基线共同守住发布底线。",
+    title: "行为与质量有据",
+    body: "焦点、键盘与 ARIA 交给 Base UI；对比度门禁、组件单测、axe 与截图基线共同守住发布底线。",
   },
 ];
 
 const stats = [
   { value: String(tokenManifest.length), label: "令牌叶子" },
   { value: "13", label: "核心组件" },
-  { value: "104", label: "对比度校验" },
+  { value: "128", label: "对比度校验" },
   { value: "2", label: "模式 Light / Dark" },
 ];
 
@@ -94,7 +94,11 @@ export function OverviewPage() {
       <div className="docs-hero">
         <div className="docs-hero__brandline">
           <span className="docs-hero__mark">
-            <VisibleMark size={34} aria-hidden="true" />
+            <VisibleMark
+              size={44}
+              dotColor="var(--vis-color-accent-default)"
+              aria-hidden="true"
+            />
           </span>
           <div>
             <p className="docs-eyebrow">DESIGN SYSTEM · V0.1</p>
@@ -102,8 +106,8 @@ export function OverviewPage() {
           </div>
         </div>
         <p className="docs-hero__lead">
-          一个主题，两种模式。VisibleUI 以单一 DTCG 令牌源驱动 Web 与 React
-          Native：暖中性底色、克制的鸢尾紫强调、小圆角与发丝边框、衬线标题、无衬线界面与等宽数据。
+          一个主题，两种模式。直角、发丝线、纸面与暖黑、克制的灰紫强调；衬线标题、无衬线界面与等宽数据。
+          VisibleUI 以单一 DTCG 令牌源驱动 Web 与 React Native。
         </p>
         <div className="docs-hero__meta">
           <Badge tone="accent" dot>
@@ -143,7 +147,7 @@ export function OverviewPage() {
 
       <Section
         title="一个主题，两种模式"
-        description="Light 与 Dark 只是同一套语义令牌的两种取值，没有主题预设、没有皮肤切换。切换右上角的模式开关，整站与所有浮层即时跟随。"
+        description="Light 与 Dark 是同一套语义令牌的两种取值：暖纸与暖黑对齐，灰紫只做强调，状态色用橄榄、赭石与砖红。没有圆角与阴影，层次只来自表面色阶和 1px 发丝线。切换右上角模式开关，整站与所有浮层即时跟随。"
       >
         <div className="docs-mode-grid">
           <ModeCard mode="light" />
@@ -153,37 +157,57 @@ export function OverviewPage() {
 
       <Section
         title="品牌标记 · Vi"
-        description="两笔写成一个锐利的 V，右臂上方悬着一点——那是 i 的点，也是被看见的那一点光。读作 Visible 的前两个字母：纯字形、无容器、单色先成立，在 16px 与放大尺寸下都保持清晰。"
+        description="两笔写成一个锐利的 V，右臂上方悬着一点——那是 i 的点，也是被看见的那一点光。读作 Visible 的前两个字母：纯字形、无容器、单色先成立，点可用强调色点亮；应用图标是一枚无圆角的暖黑方印。"
       >
         <div className="docs-mark-grid">
           <div className="docs-mark-card">
             <span className="docs-mark-card__label">纯字形 · 纸面</span>
             <span className="docs-mark-card__glyph">
-              <VisibleMark size={84} aria-hidden="true" />
+              <VisibleMark
+                size={84}
+                dotColor="var(--vis-color-accent-default)"
+                aria-hidden="true"
+              />
             </span>
-            <span className="docs-mark-card__meta">currentColor · 24 网格 · 2.5 描边</span>
+            <span className="docs-mark-card__meta">锐利 V · 强调色一点 · 24 网格</span>
           </div>
           <div className="docs-mark-card" data-mode="dark">
             <span className="docs-mark-card__label">纯字形 · 墨面</span>
             <span className="docs-mark-card__glyph">
-              <VisibleMark size={84} aria-hidden="true" />
+              <VisibleMark
+                size={84}
+                dotColor="var(--vis-color-accent-default)"
+                aria-hidden="true"
+              />
             </span>
-            <span className="docs-mark-card__meta">单色成立，不依赖渐变或发光</span>
+            <span className="docs-mark-card__meta">单色成立，不依赖渐变或阴影</span>
           </div>
           <div className="docs-mark-card">
             <span className="docs-mark-card__label">应用图标</span>
             <span className="docs-mark-card__tile">
-              <VisibleMark size={40} aria-hidden="true" />
+              <VisibleMark
+                size={40}
+                dotColor="var(--vis-color-violet-400)"
+                aria-hidden="true"
+              />
             </span>
             <span className="docs-mark-card__sizes">
               <span className="docs-mark-card__tile docs-mark-card__tile--sm">
-                <VisibleMark size={18} aria-hidden="true" />
+                <VisibleMark
+                  size={18}
+                  dotColor="var(--vis-color-violet-400)"
+                  aria-hidden="true"
+                />
               </span>
               <span className="docs-mark-card__tile docs-mark-card__tile--md">
-                <VisibleMark size={22} aria-hidden="true" />
+                <VisibleMark
+                  size={22}
+                  dotColor="var(--vis-color-violet-400)"
+                  aria-hidden="true"
+                />
               </span>
             </span>
-            <span className="docs-mark-card__meta">iris.default 底 · accent.on 字形</span>
+            <span className="docs-mark-card__meta">无圆角方印 · 暖黑底 · 灰紫点</span>
           </div>
         </div>
       </Section>

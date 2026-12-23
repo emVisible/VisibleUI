@@ -94,7 +94,7 @@ function SizeDialog({ size, label }: { size: "sm" | "md" | "lg"; label: string }
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <p>对话框表面使用 bg.surface、radius.xl 与 shadow.3，遮罩使用 bg.overlay。</p>
+          <p>对话框表面使用 bg.raised、0 圆角与 1px 边框，不投阴影；遮罩使用 bg.overlay。</p>
         </DialogBody>
         <DialogFooter>
           <DialogClose render={<Button variant="secondary" />}>关闭</DialogClose>
@@ -110,7 +110,7 @@ export function DialogPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAY"
         title="Dialog"
-        lead="模态对话框，用于需要聚焦完成的任务与确认。基于 Base UI Dialog：焦点陷阱、Esc 关闭、遮罩点击关闭、滚动锁定与关闭后的焦点归还全部内置；视觉层使用表面、radius.xl 与 shadow.3。"
+        lead="模态对话框，用于需要聚焦完成的任务与确认。基于 Base UI Dialog：焦点陷阱、Esc 关闭、遮罩点击关闭、滚动锁定与关闭后的焦点归还全部内置；视觉层是 bg.raised 直角面板、1px 边框，不投阴影。"
       />
 
       <Section
@@ -124,7 +124,7 @@ export function DialogPage() {
 
       <Section
         title="尺寸"
-        description="三档最大宽度：sm 400px、md 480px（默认）、lg 640px。内容超出视口高度时在对话框内滚动。"
+        description="三档最大宽度：sm 400px、md 480px（默认）、lg 640px。内容超出视口高度时在对话框内滚动；表面始终直角、无阴影。"
       >
         <Demo layout="column" code={sizeCode} label="Dialog 尺寸示例">
           <div className="docs-row">
@@ -159,7 +159,7 @@ export function DialogPage() {
               label: "进入 / 退出",
               children: (
                 <span className="docs-state__text">
-                  遮罩淡入 180ms，表面淡入并从下方 6px 轻微上移；退出反向。
+                  遮罩与表面 220ms 淡入，表面从下方 4px 上移；退出反向，不做缩放。
                 </span>
               ),
             },

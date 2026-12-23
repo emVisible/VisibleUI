@@ -31,7 +31,7 @@ export function TextFieldPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="TextField"
-        lead="单行输入字段，把标签、说明、错误、必填标记与前后缀收在同一个字段外壳里。错误时替换说明并设置 aria-invalid 与 aria-describedby。"
+        lead="单行输入字段，把标签、说明、错误、必填标记与前后缀收在同一个字段外壳里。直角 1px 边框、浮起输入面；错误时替换说明并设置 aria-invalid 与 aria-describedby。"
       />
 
       <Section

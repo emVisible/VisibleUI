@@ -28,7 +28,7 @@ export function SwitchPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="Switch"
-        lead="即时生效的二元设置开关。角色为 switch，带 aria-checked；点击标签同样切换。适合设置面板，而不是需要提交的表单多选。"
+        lead="即时生效的二元设置开关：36×20 的直角轨道配 14×14 方片滑块，选中时整块转为灰紫强调色。角色为 switch，带 aria-checked；点击标签同样切换。"
       />
 
       <Section
@@ -131,8 +131,8 @@ export function SwitchPage() {
           items={[
             "渲染 role=\"switch\" 与 aria-checked，名称由 aria-labelledby 指向可见标签。",
             "点击标签文字与点击轨道都会切换状态；description 经 aria-describedby 关联。",
-            "轨道使用 border.control（未选）与 accent.default（选中），对表面背景均满足 ≥ 3:1。",
-            "滑块颜色在选中态使用 accent.on，两种模式下与轨道对比度 ≥ 5.5:1。",
+            "轨道边框使用 border.control（未选）与 accent.default（选中），对画布与浮起层均满足 ≥ 3:1。",
+            "滑块在选中态使用 accent.on，未选态使用 fg.secondary，两种模式下与轨道的对比度均 ≥ 5.5:1。",
             "禁用态设置 aria-disabled=\"true\"，标签变灰且不再切换。",
           ]}
           keys={[

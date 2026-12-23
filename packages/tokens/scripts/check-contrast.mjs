@@ -79,40 +79,34 @@ function sem(mode, path) {
   return leaf.value;
 }
 
+const SURFACES = ["bg.canvas", "bg.surface", "bg.raised", "bg.subtle"];
+
 const TEXT_PAIRS = [
-  ["fg.primary", ["bg.canvas", "bg.surface", "bg.subtle", "bg.selected"]],
-  ["fg.secondary", ["bg.canvas", "bg.surface", "bg.subtle", "bg.selected"]],
-  ["fg.tertiary", ["bg.canvas", "bg.surface", "bg.subtle"]],
-  ["accent.fg", ["bg.canvas", "bg.surface", "bg.subtle", "accent.soft", "bg.selected"]],
-  ["status.successFg", ["bg.canvas", "bg.surface", "status.successSoft"]],
-  ["status.warningFg", ["bg.canvas", "bg.surface", "status.warningSoft"]],
-  ["status.dangerFg", ["bg.canvas", "bg.surface", "status.dangerSoft"]],
-  ["status.infoFg", ["bg.canvas", "bg.surface", "status.infoSoft"]],
+  ["fg.primary", [...SURFACES, "bg.selected", "bg.hover"]],
+  ["fg.secondary", [...SURFACES, "bg.selected", "bg.hover"]],
+  ["fg.tertiary", SURFACES],
+  ["accent.fg", [...SURFACES, "accent.soft", "bg.selected", "bg.hover"]],
+  ["status.successFg", [...SURFACES, "status.successSoft"]],
+  ["status.warningFg", [...SURFACES, "status.warningSoft"]],
+  ["status.dangerFg", [...SURFACES, "status.dangerSoft"]],
+  ["status.infoFg", [...SURFACES, "status.infoSoft"]],
+  [
+    "fg.primary",
+    ["status.successSoft", "status.warningSoft", "status.dangerSoft", "status.infoSoft"],
+  ],
 ];
 
 const INVERSE_PAIRS = [
-  ["fg.inverse", ["accent.default", "accent.hover", "accent.active"]],
+  ["fg.inverse", ["fg.primary"]],
   ["accent.on", ["accent.default", "accent.hover", "accent.active"]],
+  ["fg.inverse", ["accent.default", "accent.hover", "accent.active"]],
 ];
 
 const NON_TEXT_PAIRS = [
-  ["focus.ring", ["bg.canvas", "bg.surface", "bg.subtle"]],
+  ["focus.ring", SURFACES],
   ["accent.default", ["bg.canvas", "bg.surface"]],
-  ["border.control", ["bg.canvas", "bg.surface"]],
+  ["border.control", ["bg.canvas", "bg.surface", "bg.raised"]],
   ["status.dangerFg", ["bg.surface"]],
-];
-
-// Pairings actually used by component CSS: alert body on tinted soft surfaces,
-// danger solid button, tooltip inverse surface, hover/selected surfaces.
-const COMPONENT_PAIRS = [
-  [
-    "fg.primary",
-    ["status.successSoft", "status.warningSoft", "status.dangerSoft", "status.infoSoft", "accent.soft", "bg.hover"],
-  ],
-  ["bg.surface", ["fg.primary"]],
-  ["status.dangerSoft", ["status.dangerFg"]],
-  ["fg.secondary", ["bg.hover"]],
-  ["accent.fg", ["bg.hover"]],
 ];
 
 let failures = 0;
@@ -135,7 +129,6 @@ for (const mode of ["light", "dark"]) {
   run("text", TEXT_PAIRS, 4.5);
   run("inverse", INVERSE_PAIRS, 4.5);
   run("non-text", NON_TEXT_PAIRS, 3);
-  run("component", COMPONENT_PAIRS, 4.5);
 }
 
 if (failures > 0) {

@@ -45,7 +45,7 @@ export function CardPage() {
       <PageHeader
         eyebrow="COMPONENTS · LAYOUT"
         title="Card"
-        lead="内容容器，把标题、说明、正文与操作区组合成一张可扫读的卡片。表面使用 bg.surface、发丝边框 border.subtle 与 radius.lg；标题默认为衬线栈。"
+        lead="内容容器，把标题、说明、正文与操作区组合成一张可扫读的卡片。bg.surface 平面、1px border.subtle、0 圆角；标题默认衬线 500，头部与页脚以发丝线分隔。"
       />
 
       <Section title="实时示例" description="切换内边距档位；卡片标题为衬线 17px，操作区右对齐。">
@@ -183,7 +183,7 @@ export function CardPage() {
           items={[
             "标题通过 CardTitle 的 as 属性输出真实标题元素，默认 h3；文档页应选择与大纲匹配的层级。",
             "卡片本身不是可点击区域，不设置 tabIndex 与 role；交互只放在内部按钮或链接上，避免嵌套交互。",
-            "标题使用衬线栈 + 600 字重，与正文形成明确层级，同时保持文本对比度 ≥ 4.5:1。",
+            "标题使用衬线栈 + 500 字重与收紧字距，与正文形成明确层级，同时保持文本对比度 ≥ 4.5:1。",
             "边框 border.subtle 与表面 bg.surface 在画布上形成低噪音但可辨的边界。",
             "卡片内代码使用等宽字体与 bg.subtle 底色，不依赖颜色传达信息。",
           ]}

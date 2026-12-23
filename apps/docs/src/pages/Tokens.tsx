@@ -16,9 +16,9 @@ const nativeSnippet = `import { getNativeTheme } from "@visible-ui/native";
 const theme = getNativeTheme("dark");
 theme.colors.bgCanvas;          // 与 Web 同一语义令牌
 theme.spacing[4];               // 16（number）
-theme.radius.md;                // 8（number）
+theme.radius.md;                // 0（直角，number）
 theme.typography.family.sans;   // string[]，供 RN 按平台回退
-theme.motion.duration.base;     // 180（ms）`;
+theme.motion.duration.base;     // 220（ms）`;
 
 const OUTPUTS = [
   { file: "tokens.css", desc: "CSS 变量与 data-mode 模式选择器" },
@@ -60,7 +60,7 @@ export function TokensPage() {
 
       <Section
         title="生成管线"
-        description="零依赖构建脚本解析别名、展开语义色并输出四类产物；任何一处令牌修改都从这里流向全部平台。"
+        description="零依赖构建脚本解析别名、展开语义色并输出四类产物；任何一处令牌修改都从这里流向全部平台。圆角全部为 0，阴影只有 shadow.none——层次由 bg.canvas / bg.surface / bg.raised 与 1px 边框表达。"
       >
         <div className="docs-pipeline">
           <div className="docs-pipeline__source">

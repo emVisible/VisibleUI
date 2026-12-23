@@ -73,6 +73,11 @@ export type IconProps = SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
+export interface VisibleMarkProps extends IconProps {
+  /** Fill for the i-dot; defaults to currentColor. Use the accent token for the two-tone mark. */
+  dotColor?: string;
+}
+
 export type IconComponent = ForwardRefExoticComponent<
   IconProps & RefAttributes<SVGSVGElement>
 >;
@@ -140,14 +145,15 @@ export const X = asIcon(LucideX);
 /**
  * VisibleUI brand mark — "Vi": a sharp geometric V whose right arm carries the
  * dot of an i above it. Read as the first two letters of "Visible", with the
- * floating dot as the one visible point of light. A pure glyph (no container),
- * inherits `currentColor`; decorative by default like the other icons.
+ * floating dot as the one visible point of light (optionally tinted with
+ * `dotColor`). A pure glyph (no container), inherits `currentColor`;
+ * decorative by default like the other icons.
  *
  * Geometry (24px grid): V `M4.4 6.5 11.7 19.6 19 6.5` at 2.5 stroke (butt ends,
  * miter join) + dot at (19, 3.2) r 1.55.
  */
-export const VisibleMark = forwardRef<SVGSVGElement, IconProps>(function VisibleMark(
-  { size = 24, width, height, strokeWidth = 2.5, ...props },
+export const VisibleMark = forwardRef<SVGSVGElement, VisibleMarkProps>(function VisibleMark(
+  { size = 24, width, height, strokeWidth = 2.5, dotColor, ...props },
   ref
 ) {
   const w = width ?? size;
@@ -168,7 +174,7 @@ export const VisibleMark = forwardRef<SVGSVGElement, IconProps>(function Visible
       {...props}
     >
       <path d="M4.4 6.5 11.7 19.6 19 6.5" />
-      <circle cx="19" cy="3.2" r="1.55" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="3.2" r="1.55" fill={dotColor ?? "currentColor"} stroke="none" />
     </svg>
   );
 });

@@ -15,66 +15,66 @@ export const primitives = {
       "0": "#FFFFFF",
       "25": "#FCFBF9",
       "50": "#F7F6F4",
-      "100": "#EFEEEA",
-      "150": "#E6E2DB",
-      "200": "#DCD7CE",
-      "300": "#C7C1B6",
-      "400": "#ADA69A",
-      "500": "#8E877C",
-      "600": "#6E675E",
+      "100": "#F0EFEC",
+      "150": "#E8E6E1",
+      "200": "#DCD9D2",
+      "300": "#C7C3BA",
+      "400": "#A8A39A",
+      "500": "#878178",
+      "600": "#6B665D",
       "700": "#5C5852",
       "800": "#3A3733",
       "900": "#1A1917",
-      "950": "#111110"
+      "950": "#0F0F0F"
     },
-    "iris": {
-      "50": "#F1EFFD",
-      "100": "#E6E2FB",
-      "200": "#CDC5F3",
-      "300": "#B3A7EE",
-      "400": "#8C7FE8",
-      "500": "#6F60E0",
-      "600": "#5A4BD4",
-      "700": "#4838C4",
-      "800": "#3D2FAE",
-      "900": "#2E2385",
-      "950": "#1D174F"
+    "violet": {
+      "50": "#F2F0F6",
+      "100": "#E9E6F1",
+      "200": "#D6D0E3",
+      "300": "#BDB4D0",
+      "400": "#A99FC0",
+      "500": "#8E84A6",
+      "600": "#696179",
+      "700": "#58516A",
+      "800": "#47415A",
+      "900": "#353046",
+      "950": "#1F1B2A"
     },
     "green": {
-      "50": "#EAF6EE",
-      "100": "#D6EEDC",
-      "200": "#BFE5CC",
-      "300": "#93D3AA",
-      "400": "#5FBF83",
-      "500": "#2FA562",
-      "600": "#1B8F4C",
-      "700": "#147A3D",
-      "800": "#0F5F2D",
-      "900": "#0B4A23"
+      "50": "#EEF3EC",
+      "100": "#DDE8DA",
+      "200": "#C3D6BE",
+      "300": "#A3BF9C",
+      "400": "#88A881",
+      "500": "#6F8F68",
+      "600": "#5A7954",
+      "700": "#476341",
+      "800": "#374F32",
+      "900": "#283B24"
     },
     "amber": {
-      "50": "#FBF3E4",
-      "100": "#F7E8CC",
-      "200": "#F0DCB5",
-      "300": "#E6C88A",
-      "400": "#D8AC57",
-      "500": "#C68C2A",
-      "600": "#AD7212",
-      "700": "#8A5200",
-      "800": "#6E4200",
-      "900": "#563400"
+      "50": "#F6F0E4",
+      "100": "#EDE2CC",
+      "200": "#DFCDAA",
+      "300": "#CDB183",
+      "400": "#B99460",
+      "500": "#A17B46",
+      "600": "#866235",
+      "700": "#6E4F28",
+      "800": "#573D1F",
+      "900": "#3F2C16"
     },
     "red": {
-      "50": "#FDECEB",
-      "100": "#FAD9D6",
-      "200": "#F6CFCB",
-      "300": "#EDA9A3",
-      "400": "#E07D75",
-      "500": "#D45348",
-      "600": "#C2342A",
-      "700": "#B42318",
-      "800": "#8E1B13",
-      "900": "#70150F"
+      "50": "#F7E9E7",
+      "100": "#EFD5D1",
+      "200": "#E2B7B2",
+      "300": "#D4928B",
+      "400": "#C56F66",
+      "500": "#B4564D",
+      "600": "#9C433C",
+      "700": "#833630",
+      "800": "#6A2B27",
+      "900": "#4F201D"
     }
   }
 } as const;
@@ -82,110 +82,112 @@ export const semanticColors = {
   "light": {
     "bg": {
       "canvas": "#F7F6F4",
-      "surface": "#FFFFFF",
-      "subtle": "#EFEEEA",
-      "hover": "#E6E2DB",
-      "selected": "#E6E2FB",
-      "overlay": "#1A191780"
+      "surface": "#F0EFEC",
+      "subtle": "#E8E6E1",
+      "raised": "#FFFFFF",
+      "hover": "#DCD9D2",
+      "selected": "#E9E6F1",
+      "overlay": "#1A191799"
     },
     "fg": {
       "primary": "#1A1917",
       "secondary": "#5C5852",
-      "tertiary": "#6E675E",
-      "disabled": "#8E877C",
-      "inverse": "#FFFFFF"
+      "tertiary": "#6B665D",
+      "disabled": "#878178",
+      "inverse": "#FCFBF9"
     },
     "border": {
-      "subtle": "#DCD7CE",
-      "default": "#C7C1B6",
-      "strong": "#ADA69A",
-      "control": "#8E877C"
+      "subtle": "#DCD9D2",
+      "default": "#C7C3BA",
+      "strong": "#A8A39A",
+      "control": "#878178"
     },
     "accent": {
-      "default": "#5A4BD4",
-      "hover": "#4838C4",
-      "active": "#3D2FAE",
-      "soft": "#E6E2FB",
-      "softHover": "#CDC5F3",
-      "border": "#B3A7EE",
-      "fg": "#4838C4",
+      "default": "#696179",
+      "hover": "#58516A",
+      "active": "#47415A",
+      "soft": "#F2F0F6",
+      "softHover": "#E9E6F1",
+      "border": "#BDB4D0",
+      "fg": "#58516A",
       "on": "#FFFFFF"
     },
     "focus": {
-      "ring": "#5A4BD4"
+      "ring": "#6E6680"
     },
     "status": {
-      "successFg": "#0F5F2D",
-      "successSoft": "#EAF6EE",
-      "successBorder": "#BFE5CC",
-      "warningFg": "#6E4200",
-      "warningSoft": "#FBF3E4",
-      "warningBorder": "#F0DCB5",
-      "dangerFg": "#B42318",
-      "dangerSoft": "#FDECEB",
-      "dangerBorder": "#F6CFCB",
-      "infoFg": "#4838C4",
-      "infoSoft": "#F1EFFD",
-      "infoBorder": "#CDC5F3"
+      "successFg": "#476341",
+      "successSoft": "#EEF3EC",
+      "successBorder": "#A3BF9C",
+      "warningFg": "#6E4F28",
+      "warningSoft": "#F6F0E4",
+      "warningBorder": "#CDB183",
+      "dangerFg": "#833630",
+      "dangerSoft": "#F7E9E7",
+      "dangerBorder": "#D4928B",
+      "infoFg": "#58516A",
+      "infoSoft": "#F2F0F6",
+      "infoBorder": "#BDB4D0"
     }
   },
   "dark": {
     "bg": {
       "canvas": "#0E0E0D",
-      "surface": "#171716",
-      "subtle": "#121211",
-      "hover": "#20201E",
-      "selected": "#221F35",
-      "overlay": "#000000A6"
+      "surface": "#151514",
+      "subtle": "#1B1B19",
+      "raised": "#1E1E1C",
+      "hover": "#242422",
+      "selected": "#252230",
+      "overlay": "#000000B3"
     },
     "fg": {
       "primary": "#EBE8E2",
-      "secondary": "#B8B2A8",
-      "tertiary": "#A39D93",
-      "disabled": "#6A665E",
-      "inverse": "#141311"
+      "secondary": "#A6A29A",
+      "tertiary": "#8F8B83",
+      "disabled": "#63605A",
+      "inverse": "#0E0E0D"
     },
     "border": {
-      "subtle": "#242422",
-      "default": "#33322F",
-      "strong": "#4E4C46",
-      "control": "#7A766C"
+      "subtle": "#232321",
+      "default": "#2E2E2B",
+      "strong": "#454540",
+      "control": "#757168"
     },
     "accent": {
-      "default": "#8C7FE8",
-      "hover": "#B3A7EE",
-      "active": "#CDC5F3",
-      "soft": "#221F35",
-      "softHover": "#2B2742",
-      "border": "#3B3560",
-      "fg": "#C9C2FC",
-      "on": "#141311"
+      "default": "#A99FC0",
+      "hover": "#BDB4D0",
+      "active": "#D6D0E3",
+      "soft": "#211E2B",
+      "softHover": "#2A2637",
+      "border": "#463F5B",
+      "fg": "#CFC6E2",
+      "on": "#0E0E0D"
     },
     "focus": {
-      "ring": "#B0A5F8"
+      "ring": "#B0A8C4"
     },
     "status": {
-      "successFg": "#5FD398",
-      "successSoft": "#132A20",
-      "successBorder": "#1E4534",
-      "warningFg": "#F0B96A",
-      "warningSoft": "#2B2216",
-      "warningBorder": "#4A3A20",
-      "dangerFg": "#F5817A",
-      "dangerSoft": "#2C1817",
-      "dangerBorder": "#4D2624",
-      "infoFg": "#C9C2FC",
-      "infoSoft": "#221F35",
-      "infoBorder": "#3B3560"
+      "successFg": "#9DBA95",
+      "successSoft": "#182117",
+      "successBorder": "#3E5439",
+      "warningFg": "#D9B47C",
+      "warningSoft": "#261F14",
+      "warningBorder": "#5A4626",
+      "dangerFg": "#E08B82",
+      "dangerSoft": "#2A1917",
+      "dangerBorder": "#5C322D",
+      "infoFg": "#CFC6E2",
+      "infoSoft": "#211E2B",
+      "infoBorder": "#514A69"
     }
   }
 } as const;
 export const scales = {
   "font": {
     "family": {
-      "sans": "\"Source Sans 3\", \"PingFang SC\", \"HarmonyOS Sans SC\", \"Noto Sans SC\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
-      "serif": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"Georgia\", serif",
-      "mono": "\"JetBrains Mono\", \"SF Mono\", ui-monospace, \"Menlo\", \"Consolas\", monospace"
+      "sans": "\"Source Sans 3\", \"PingFang SC\", ui-sans-serif, system-ui, sans-serif",
+      "serif": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", serif",
+      "mono": "\"JetBrains Mono\", \"SF Mono\", ui-monospace, \"Menlo\", monospace"
     },
     "size": {
       "xs": "11px",
@@ -214,7 +216,7 @@ export const scales = {
     "tracking": {
       "tight": "-0.02em",
       "normal": "0em",
-      "wide": "0.06em"
+      "wide": "0.1em"
     }
   },
   "space": {
@@ -232,29 +234,27 @@ export const scales = {
   },
   "radius": {
     "none": "0px",
-    "xs": "4px",
-    "sm": "6px",
-    "md": "8px",
-    "lg": "10px",
-    "xl": "12px",
+    "xs": "0px",
+    "sm": "0px",
+    "md": "0px",
+    "lg": "0px",
+    "xl": "0px",
     "full": "9999px"
   },
   "shadow": {
-    "1": "0px 1px 2px 0px #1A191710",
-    "2": "0px 6px 16px -4px #1A19171F",
-    "3": "0px 16px 40px -12px #1A191733"
+    "none": "0px 0px 0px 0px #00000000"
   },
   "motion": {
     "duration": {
       "instant": "0ms",
-      "fast": "120ms",
-      "base": "180ms",
-      "slow": "280ms"
+      "fast": "140ms",
+      "base": "220ms",
+      "slow": "320ms"
     },
     "ease": {
       "out": "cubic-bezier(0.16, 1, 0.3, 1)",
-      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)",
-      "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      "standard": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)"
     }
   },
   "layout": {
@@ -303,7 +303,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.100",
     "cssVar": "--vis-color-neutral-100",
     "type": "color",
-    "value": "#EFEEEA",
+    "value": "#F0EFEC",
     "description": "",
     "group": "color",
     "mode": null
@@ -312,7 +312,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.150",
     "cssVar": "--vis-color-neutral-150",
     "type": "color",
-    "value": "#E6E2DB",
+    "value": "#E8E6E1",
     "description": "",
     "group": "color",
     "mode": null
@@ -321,7 +321,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.200",
     "cssVar": "--vis-color-neutral-200",
     "type": "color",
-    "value": "#DCD7CE",
+    "value": "#DCD9D2",
     "description": "",
     "group": "color",
     "mode": null
@@ -330,7 +330,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.300",
     "cssVar": "--vis-color-neutral-300",
     "type": "color",
-    "value": "#C7C1B6",
+    "value": "#C7C3BA",
     "description": "",
     "group": "color",
     "mode": null
@@ -339,7 +339,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.400",
     "cssVar": "--vis-color-neutral-400",
     "type": "color",
-    "value": "#ADA69A",
+    "value": "#A8A39A",
     "description": "",
     "group": "color",
     "mode": null
@@ -348,7 +348,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.500",
     "cssVar": "--vis-color-neutral-500",
     "type": "color",
-    "value": "#8E877C",
+    "value": "#878178",
     "description": "",
     "group": "color",
     "mode": null
@@ -357,7 +357,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.600",
     "cssVar": "--vis-color-neutral-600",
     "type": "color",
-    "value": "#6E675E",
+    "value": "#6B665D",
     "description": "",
     "group": "color",
     "mode": null
@@ -393,106 +393,106 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.neutral.950",
     "cssVar": "--vis-color-neutral-950",
     "type": "color",
-    "value": "#111110",
+    "value": "#0F0F0F",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.50",
-    "cssVar": "--vis-color-iris-50",
+    "path": "color.violet.50",
+    "cssVar": "--vis-color-violet-50",
     "type": "color",
-    "value": "#F1EFFD",
+    "value": "#F2F0F6",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.100",
-    "cssVar": "--vis-color-iris-100",
+    "path": "color.violet.100",
+    "cssVar": "--vis-color-violet-100",
     "type": "color",
-    "value": "#E6E2FB",
+    "value": "#E9E6F1",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.200",
-    "cssVar": "--vis-color-iris-200",
+    "path": "color.violet.200",
+    "cssVar": "--vis-color-violet-200",
     "type": "color",
-    "value": "#CDC5F3",
+    "value": "#D6D0E3",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.300",
-    "cssVar": "--vis-color-iris-300",
+    "path": "color.violet.300",
+    "cssVar": "--vis-color-violet-300",
     "type": "color",
-    "value": "#B3A7EE",
+    "value": "#BDB4D0",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.400",
-    "cssVar": "--vis-color-iris-400",
+    "path": "color.violet.400",
+    "cssVar": "--vis-color-violet-400",
     "type": "color",
-    "value": "#8C7FE8",
+    "value": "#A99FC0",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.500",
-    "cssVar": "--vis-color-iris-500",
+    "path": "color.violet.500",
+    "cssVar": "--vis-color-violet-500",
     "type": "color",
-    "value": "#6F60E0",
+    "value": "#8E84A6",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.600",
-    "cssVar": "--vis-color-iris-600",
+    "path": "color.violet.600",
+    "cssVar": "--vis-color-violet-600",
     "type": "color",
-    "value": "#5A4BD4",
+    "value": "#696179",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.700",
-    "cssVar": "--vis-color-iris-700",
+    "path": "color.violet.700",
+    "cssVar": "--vis-color-violet-700",
     "type": "color",
-    "value": "#4838C4",
+    "value": "#58516A",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.800",
-    "cssVar": "--vis-color-iris-800",
+    "path": "color.violet.800",
+    "cssVar": "--vis-color-violet-800",
     "type": "color",
-    "value": "#3D2FAE",
+    "value": "#47415A",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.900",
-    "cssVar": "--vis-color-iris-900",
+    "path": "color.violet.900",
+    "cssVar": "--vis-color-violet-900",
     "type": "color",
-    "value": "#2E2385",
+    "value": "#353046",
     "description": "",
     "group": "color",
     "mode": null
   },
   {
-    "path": "color.iris.950",
-    "cssVar": "--vis-color-iris-950",
+    "path": "color.violet.950",
+    "cssVar": "--vis-color-violet-950",
     "type": "color",
-    "value": "#1D174F",
+    "value": "#1F1B2A",
     "description": "",
     "group": "color",
     "mode": null
@@ -501,7 +501,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.50",
     "cssVar": "--vis-color-green-50",
     "type": "color",
-    "value": "#EAF6EE",
+    "value": "#EEF3EC",
     "description": "",
     "group": "color",
     "mode": null
@@ -510,7 +510,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.100",
     "cssVar": "--vis-color-green-100",
     "type": "color",
-    "value": "#D6EEDC",
+    "value": "#DDE8DA",
     "description": "",
     "group": "color",
     "mode": null
@@ -519,7 +519,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.200",
     "cssVar": "--vis-color-green-200",
     "type": "color",
-    "value": "#BFE5CC",
+    "value": "#C3D6BE",
     "description": "",
     "group": "color",
     "mode": null
@@ -528,7 +528,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.300",
     "cssVar": "--vis-color-green-300",
     "type": "color",
-    "value": "#93D3AA",
+    "value": "#A3BF9C",
     "description": "",
     "group": "color",
     "mode": null
@@ -537,7 +537,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.400",
     "cssVar": "--vis-color-green-400",
     "type": "color",
-    "value": "#5FBF83",
+    "value": "#88A881",
     "description": "",
     "group": "color",
     "mode": null
@@ -546,7 +546,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.500",
     "cssVar": "--vis-color-green-500",
     "type": "color",
-    "value": "#2FA562",
+    "value": "#6F8F68",
     "description": "",
     "group": "color",
     "mode": null
@@ -555,7 +555,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.600",
     "cssVar": "--vis-color-green-600",
     "type": "color",
-    "value": "#1B8F4C",
+    "value": "#5A7954",
     "description": "",
     "group": "color",
     "mode": null
@@ -564,7 +564,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.700",
     "cssVar": "--vis-color-green-700",
     "type": "color",
-    "value": "#147A3D",
+    "value": "#476341",
     "description": "",
     "group": "color",
     "mode": null
@@ -573,7 +573,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.800",
     "cssVar": "--vis-color-green-800",
     "type": "color",
-    "value": "#0F5F2D",
+    "value": "#374F32",
     "description": "",
     "group": "color",
     "mode": null
@@ -582,7 +582,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.green.900",
     "cssVar": "--vis-color-green-900",
     "type": "color",
-    "value": "#0B4A23",
+    "value": "#283B24",
     "description": "",
     "group": "color",
     "mode": null
@@ -591,7 +591,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.50",
     "cssVar": "--vis-color-amber-50",
     "type": "color",
-    "value": "#FBF3E4",
+    "value": "#F6F0E4",
     "description": "",
     "group": "color",
     "mode": null
@@ -600,7 +600,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.100",
     "cssVar": "--vis-color-amber-100",
     "type": "color",
-    "value": "#F7E8CC",
+    "value": "#EDE2CC",
     "description": "",
     "group": "color",
     "mode": null
@@ -609,7 +609,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.200",
     "cssVar": "--vis-color-amber-200",
     "type": "color",
-    "value": "#F0DCB5",
+    "value": "#DFCDAA",
     "description": "",
     "group": "color",
     "mode": null
@@ -618,7 +618,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.300",
     "cssVar": "--vis-color-amber-300",
     "type": "color",
-    "value": "#E6C88A",
+    "value": "#CDB183",
     "description": "",
     "group": "color",
     "mode": null
@@ -627,7 +627,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.400",
     "cssVar": "--vis-color-amber-400",
     "type": "color",
-    "value": "#D8AC57",
+    "value": "#B99460",
     "description": "",
     "group": "color",
     "mode": null
@@ -636,7 +636,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.500",
     "cssVar": "--vis-color-amber-500",
     "type": "color",
-    "value": "#C68C2A",
+    "value": "#A17B46",
     "description": "",
     "group": "color",
     "mode": null
@@ -645,7 +645,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.600",
     "cssVar": "--vis-color-amber-600",
     "type": "color",
-    "value": "#AD7212",
+    "value": "#866235",
     "description": "",
     "group": "color",
     "mode": null
@@ -654,7 +654,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.700",
     "cssVar": "--vis-color-amber-700",
     "type": "color",
-    "value": "#8A5200",
+    "value": "#6E4F28",
     "description": "",
     "group": "color",
     "mode": null
@@ -663,7 +663,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.800",
     "cssVar": "--vis-color-amber-800",
     "type": "color",
-    "value": "#6E4200",
+    "value": "#573D1F",
     "description": "",
     "group": "color",
     "mode": null
@@ -672,7 +672,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.amber.900",
     "cssVar": "--vis-color-amber-900",
     "type": "color",
-    "value": "#563400",
+    "value": "#3F2C16",
     "description": "",
     "group": "color",
     "mode": null
@@ -681,7 +681,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.50",
     "cssVar": "--vis-color-red-50",
     "type": "color",
-    "value": "#FDECEB",
+    "value": "#F7E9E7",
     "description": "",
     "group": "color",
     "mode": null
@@ -690,7 +690,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.100",
     "cssVar": "--vis-color-red-100",
     "type": "color",
-    "value": "#FAD9D6",
+    "value": "#EFD5D1",
     "description": "",
     "group": "color",
     "mode": null
@@ -699,7 +699,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.200",
     "cssVar": "--vis-color-red-200",
     "type": "color",
-    "value": "#F6CFCB",
+    "value": "#E2B7B2",
     "description": "",
     "group": "color",
     "mode": null
@@ -708,7 +708,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.300",
     "cssVar": "--vis-color-red-300",
     "type": "color",
-    "value": "#EDA9A3",
+    "value": "#D4928B",
     "description": "",
     "group": "color",
     "mode": null
@@ -717,7 +717,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.400",
     "cssVar": "--vis-color-red-400",
     "type": "color",
-    "value": "#E07D75",
+    "value": "#C56F66",
     "description": "",
     "group": "color",
     "mode": null
@@ -726,7 +726,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.500",
     "cssVar": "--vis-color-red-500",
     "type": "color",
-    "value": "#D45348",
+    "value": "#B4564D",
     "description": "",
     "group": "color",
     "mode": null
@@ -735,7 +735,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.600",
     "cssVar": "--vis-color-red-600",
     "type": "color",
-    "value": "#C2342A",
+    "value": "#9C433C",
     "description": "",
     "group": "color",
     "mode": null
@@ -744,7 +744,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.700",
     "cssVar": "--vis-color-red-700",
     "type": "color",
-    "value": "#B42318",
+    "value": "#833630",
     "description": "",
     "group": "color",
     "mode": null
@@ -753,7 +753,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.800",
     "cssVar": "--vis-color-red-800",
     "type": "color",
-    "value": "#8E1B13",
+    "value": "#6A2B27",
     "description": "",
     "group": "color",
     "mode": null
@@ -762,7 +762,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.red.900",
     "cssVar": "--vis-color-red-900",
     "type": "color",
-    "value": "#70150F",
+    "value": "#4F201D",
     "description": "",
     "group": "color",
     "mode": null
@@ -780,8 +780,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.bg.surface",
     "cssVar": "--vis-color-bg-surface",
     "type": "color",
-    "value": "#FFFFFF",
-    "description": "Cards, panels, inputs",
+    "value": "#F0EFEC",
+    "description": "Flat cards, panels, table headers",
     "group": "color",
     "mode": "light"
   },
@@ -789,8 +789,17 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.bg.subtle",
     "cssVar": "--vis-color-bg-subtle",
     "type": "color",
-    "value": "#EFEEEA",
-    "description": "Subtle fills, table headers, code blocks",
+    "value": "#E8E6E1",
+    "description": "Inset wells, controls, code blocks",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.bg.raised",
+    "cssVar": "--vis-color-bg-raised",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "Overlays: dialogs, popovers, menus (no shadow, 1px border)",
     "group": "color",
     "mode": "light"
   },
@@ -798,8 +807,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.bg.hover",
     "cssVar": "--vis-color-bg-hover",
     "type": "color",
-    "value": "#E6E2DB",
-    "description": "Hover background on neutral surfaces",
+    "value": "#DCD9D2",
+    "description": "Hover background",
     "group": "color",
     "mode": "light"
   },
@@ -807,7 +816,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.bg.selected",
     "cssVar": "--vis-color-bg-selected",
     "type": "color",
-    "value": "#E6E2FB",
+    "value": "#E9E6F1",
     "description": "Selected rows / options",
     "group": "color",
     "mode": "light"
@@ -816,7 +825,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.bg.overlay",
     "cssVar": "--vis-color-bg-overlay",
     "type": "color",
-    "value": "#1A191780",
+    "value": "#1A191799",
     "description": "Modal scrim",
     "group": "color",
     "mode": "light"
@@ -843,7 +852,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.fg.tertiary",
     "cssVar": "--vis-color-fg-tertiary",
     "type": "color",
-    "value": "#6E675E",
+    "value": "#6B665D",
     "description": "Tertiary / meta text (still AA)",
     "group": "color",
     "mode": "light"
@@ -852,7 +861,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.fg.disabled",
     "cssVar": "--vis-color-fg-disabled",
     "type": "color",
-    "value": "#8E877C",
+    "value": "#878178",
     "description": "Disabled text (exempt)",
     "group": "color",
     "mode": "light"
@@ -861,8 +870,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.fg.inverse",
     "cssVar": "--vis-color-fg-inverse",
     "type": "color",
-    "value": "#FFFFFF",
-    "description": "Text on accent / dark blocks",
+    "value": "#FCFBF9",
+    "description": "Text on solid ink blocks",
     "group": "color",
     "mode": "light"
   },
@@ -870,8 +879,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.border.subtle",
     "cssVar": "--vis-color-border-subtle",
     "type": "color",
-    "value": "#DCD7CE",
-    "description": "Hairline dividers",
+    "value": "#DCD9D2",
+    "description": "Hairline dividers and card edges",
     "group": "color",
     "mode": "light"
   },
@@ -879,8 +888,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.border.default",
     "cssVar": "--vis-color-border-default",
     "type": "color",
-    "value": "#C7C1B6",
-    "description": "Default control / card borders",
+    "value": "#C7C3BA",
+    "description": "Default control and panel borders",
     "group": "color",
     "mode": "light"
   },
@@ -888,8 +897,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.border.strong",
     "cssVar": "--vis-color-border-strong",
     "type": "color",
-    "value": "#ADA69A",
-    "description": "Emphasized borders",
+    "value": "#A8A39A",
+    "description": "Emphasized borders, active states",
     "group": "color",
     "mode": "light"
   },
@@ -897,7 +906,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.border.control",
     "cssVar": "--vis-color-border-control",
     "type": "color",
-    "value": "#8E877C",
+    "value": "#878178",
     "description": "Input outlines (non-text 3:1)",
     "group": "color",
     "mode": "light"
@@ -906,8 +915,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.default",
     "cssVar": "--vis-color-accent-default",
     "type": "color",
-    "value": "#5A4BD4",
-    "description": "Primary action / links",
+    "value": "#696179",
+    "description": "Primary action, links, active rules",
     "group": "color",
     "mode": "light"
   },
@@ -915,7 +924,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.hover",
     "cssVar": "--vis-color-accent-hover",
     "type": "color",
-    "value": "#4838C4",
+    "value": "#58516A",
     "description": "Primary action hover",
     "group": "color",
     "mode": "light"
@@ -924,7 +933,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.active",
     "cssVar": "--vis-color-accent-active",
     "type": "color",
-    "value": "#3D2FAE",
+    "value": "#47415A",
     "description": "Primary action active",
     "group": "color",
     "mode": "light"
@@ -933,7 +942,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.soft",
     "cssVar": "--vis-color-accent-soft",
     "type": "color",
-    "value": "#E6E2FB",
+    "value": "#F2F0F6",
     "description": "Soft accent background",
     "group": "color",
     "mode": "light"
@@ -942,7 +951,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.softHover",
     "cssVar": "--vis-color-accent-soft-hover",
     "type": "color",
-    "value": "#CDC5F3",
+    "value": "#E9E6F1",
     "description": "Soft accent hover",
     "group": "color",
     "mode": "light"
@@ -951,7 +960,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.border",
     "cssVar": "--vis-color-accent-border",
     "type": "color",
-    "value": "#B3A7EE",
+    "value": "#BDB4D0",
     "description": "Accent border",
     "group": "color",
     "mode": "light"
@@ -960,7 +969,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.accent.fg",
     "cssVar": "--vis-color-accent-fg",
     "type": "color",
-    "value": "#4838C4",
+    "value": "#58516A",
     "description": "Accent text on light surfaces",
     "group": "color",
     "mode": "light"
@@ -978,7 +987,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.focus.ring",
     "cssVar": "--vis-color-focus-ring",
     "type": "color",
-    "value": "#5A4BD4",
+    "value": "#6E6680",
     "description": "Keyboard focus ring",
     "group": "color",
     "mode": "light"
@@ -987,8 +996,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.successFg",
     "cssVar": "--vis-color-status-success-fg",
     "type": "color",
-    "value": "#0F5F2D",
-    "description": "Success text / icon",
+    "value": "#476341",
+    "description": "Success text / icon (olive)",
     "group": "color",
     "mode": "light"
   },
@@ -996,7 +1005,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.successSoft",
     "cssVar": "--vis-color-status-success-soft",
     "type": "color",
-    "value": "#EAF6EE",
+    "value": "#EEF3EC",
     "description": "Success soft background",
     "group": "color",
     "mode": "light"
@@ -1005,7 +1014,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.successBorder",
     "cssVar": "--vis-color-status-success-border",
     "type": "color",
-    "value": "#BFE5CC",
+    "value": "#A3BF9C",
     "description": "Success border",
     "group": "color",
     "mode": "light"
@@ -1014,8 +1023,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.warningFg",
     "cssVar": "--vis-color-status-warning-fg",
     "type": "color",
-    "value": "#6E4200",
-    "description": "Warning text / icon",
+    "value": "#6E4F28",
+    "description": "Warning text / icon (ochre)",
     "group": "color",
     "mode": "light"
   },
@@ -1023,7 +1032,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.warningSoft",
     "cssVar": "--vis-color-status-warning-soft",
     "type": "color",
-    "value": "#FBF3E4",
+    "value": "#F6F0E4",
     "description": "Warning soft background",
     "group": "color",
     "mode": "light"
@@ -1032,7 +1041,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.warningBorder",
     "cssVar": "--vis-color-status-warning-border",
     "type": "color",
-    "value": "#F0DCB5",
+    "value": "#CDB183",
     "description": "Warning border",
     "group": "color",
     "mode": "light"
@@ -1041,8 +1050,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.dangerFg",
     "cssVar": "--vis-color-status-danger-fg",
     "type": "color",
-    "value": "#B42318",
-    "description": "Danger text / icon",
+    "value": "#833630",
+    "description": "Danger text / icon (brick)",
     "group": "color",
     "mode": "light"
   },
@@ -1050,7 +1059,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.dangerSoft",
     "cssVar": "--vis-color-status-danger-soft",
     "type": "color",
-    "value": "#FDECEB",
+    "value": "#F7E9E7",
     "description": "Danger soft background",
     "group": "color",
     "mode": "light"
@@ -1059,7 +1068,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.dangerBorder",
     "cssVar": "--vis-color-status-danger-border",
     "type": "color",
-    "value": "#F6CFCB",
+    "value": "#D4928B",
     "description": "Danger border",
     "group": "color",
     "mode": "light"
@@ -1068,7 +1077,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.infoFg",
     "cssVar": "--vis-color-status-info-fg",
     "type": "color",
-    "value": "#4838C4",
+    "value": "#58516A",
     "description": "Info text / icon",
     "group": "color",
     "mode": "light"
@@ -1077,7 +1086,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.infoSoft",
     "cssVar": "--vis-color-status-info-soft",
     "type": "color",
-    "value": "#F1EFFD",
+    "value": "#F2F0F6",
     "description": "Info soft background",
     "group": "color",
     "mode": "light"
@@ -1086,7 +1095,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.light.status.infoBorder",
     "cssVar": "--vis-color-status-info-border",
     "type": "color",
-    "value": "#CDC5F3",
+    "value": "#BDB4D0",
     "description": "Info border",
     "group": "color",
     "mode": "light"
@@ -1096,7 +1105,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "cssVar": "--vis-color-bg-canvas",
     "type": "color",
     "value": "#0E0E0D",
-    "description": "App / page canvas",
+    "description": "App / page canvas (warm black)",
     "group": "color",
     "mode": "dark"
   },
@@ -1104,8 +1113,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.bg.surface",
     "cssVar": "--vis-color-bg-surface",
     "type": "color",
-    "value": "#171716",
-    "description": "Cards, panels, inputs",
+    "value": "#151514",
+    "description": "Flat cards, panels, table headers",
     "group": "color",
     "mode": "dark"
   },
@@ -1113,8 +1122,17 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.bg.subtle",
     "cssVar": "--vis-color-bg-subtle",
     "type": "color",
-    "value": "#121211",
-    "description": "Subtle fills, table headers, code blocks",
+    "value": "#1B1B19",
+    "description": "Inset wells, controls, code blocks",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.bg.raised",
+    "cssVar": "--vis-color-bg-raised",
+    "type": "color",
+    "value": "#1E1E1C",
+    "description": "Overlays: dialogs, popovers, menus (no shadow, 1px border)",
     "group": "color",
     "mode": "dark"
   },
@@ -1122,8 +1140,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.bg.hover",
     "cssVar": "--vis-color-bg-hover",
     "type": "color",
-    "value": "#20201E",
-    "description": "Hover background on neutral surfaces",
+    "value": "#242422",
+    "description": "Hover background",
     "group": "color",
     "mode": "dark"
   },
@@ -1131,7 +1149,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.bg.selected",
     "cssVar": "--vis-color-bg-selected",
     "type": "color",
-    "value": "#221F35",
+    "value": "#252230",
     "description": "Selected rows / options",
     "group": "color",
     "mode": "dark"
@@ -1140,7 +1158,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.bg.overlay",
     "cssVar": "--vis-color-bg-overlay",
     "type": "color",
-    "value": "#000000A6",
+    "value": "#000000B3",
     "description": "Modal scrim",
     "group": "color",
     "mode": "dark"
@@ -1158,7 +1176,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.fg.secondary",
     "cssVar": "--vis-color-fg-secondary",
     "type": "color",
-    "value": "#B8B2A8",
+    "value": "#A6A29A",
     "description": "Secondary text",
     "group": "color",
     "mode": "dark"
@@ -1167,7 +1185,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.fg.tertiary",
     "cssVar": "--vis-color-fg-tertiary",
     "type": "color",
-    "value": "#A39D93",
+    "value": "#8F8B83",
     "description": "Tertiary / meta text (still AA)",
     "group": "color",
     "mode": "dark"
@@ -1176,7 +1194,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.fg.disabled",
     "cssVar": "--vis-color-fg-disabled",
     "type": "color",
-    "value": "#6A665E",
+    "value": "#63605A",
     "description": "Disabled text (exempt)",
     "group": "color",
     "mode": "dark"
@@ -1185,8 +1203,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.fg.inverse",
     "cssVar": "--vis-color-fg-inverse",
     "type": "color",
-    "value": "#141311",
-    "description": "Text on accent / light blocks",
+    "value": "#0E0E0D",
+    "description": "Text on light accent blocks",
     "group": "color",
     "mode": "dark"
   },
@@ -1194,8 +1212,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.border.subtle",
     "cssVar": "--vis-color-border-subtle",
     "type": "color",
-    "value": "#242422",
-    "description": "Hairline dividers",
+    "value": "#232321",
+    "description": "Hairline dividers and card edges",
     "group": "color",
     "mode": "dark"
   },
@@ -1203,8 +1221,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.border.default",
     "cssVar": "--vis-color-border-default",
     "type": "color",
-    "value": "#33322F",
-    "description": "Default control / card borders",
+    "value": "#2E2E2B",
+    "description": "Default control and panel borders",
     "group": "color",
     "mode": "dark"
   },
@@ -1212,8 +1230,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.border.strong",
     "cssVar": "--vis-color-border-strong",
     "type": "color",
-    "value": "#4E4C46",
-    "description": "Emphasized borders",
+    "value": "#454540",
+    "description": "Emphasized borders, active states",
     "group": "color",
     "mode": "dark"
   },
@@ -1221,7 +1239,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.border.control",
     "cssVar": "--vis-color-border-control",
     "type": "color",
-    "value": "#7A766C",
+    "value": "#757168",
     "description": "Input outlines (non-text 3:1)",
     "group": "color",
     "mode": "dark"
@@ -1230,8 +1248,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.default",
     "cssVar": "--vis-color-accent-default",
     "type": "color",
-    "value": "#8C7FE8",
-    "description": "Primary action / links",
+    "value": "#A99FC0",
+    "description": "Primary action, links, active rules",
     "group": "color",
     "mode": "dark"
   },
@@ -1239,7 +1257,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.hover",
     "cssVar": "--vis-color-accent-hover",
     "type": "color",
-    "value": "#B3A7EE",
+    "value": "#BDB4D0",
     "description": "Primary action hover",
     "group": "color",
     "mode": "dark"
@@ -1248,7 +1266,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.active",
     "cssVar": "--vis-color-accent-active",
     "type": "color",
-    "value": "#CDC5F3",
+    "value": "#D6D0E3",
     "description": "Primary action active",
     "group": "color",
     "mode": "dark"
@@ -1257,7 +1275,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.soft",
     "cssVar": "--vis-color-accent-soft",
     "type": "color",
-    "value": "#221F35",
+    "value": "#211E2B",
     "description": "Soft accent background",
     "group": "color",
     "mode": "dark"
@@ -1266,7 +1284,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.softHover",
     "cssVar": "--vis-color-accent-soft-hover",
     "type": "color",
-    "value": "#2B2742",
+    "value": "#2A2637",
     "description": "Soft accent hover",
     "group": "color",
     "mode": "dark"
@@ -1275,7 +1293,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.border",
     "cssVar": "--vis-color-accent-border",
     "type": "color",
-    "value": "#3B3560",
+    "value": "#463F5B",
     "description": "Accent border",
     "group": "color",
     "mode": "dark"
@@ -1284,7 +1302,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.fg",
     "cssVar": "--vis-color-accent-fg",
     "type": "color",
-    "value": "#C9C2FC",
+    "value": "#CFC6E2",
     "description": "Accent text on dark surfaces",
     "group": "color",
     "mode": "dark"
@@ -1293,7 +1311,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.accent.on",
     "cssVar": "--vis-color-accent-on",
     "type": "color",
-    "value": "#141311",
+    "value": "#0E0E0D",
     "description": "Text on solid accent",
     "group": "color",
     "mode": "dark"
@@ -1302,7 +1320,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.focus.ring",
     "cssVar": "--vis-color-focus-ring",
     "type": "color",
-    "value": "#B0A5F8",
+    "value": "#B0A8C4",
     "description": "Keyboard focus ring",
     "group": "color",
     "mode": "dark"
@@ -1311,8 +1329,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.successFg",
     "cssVar": "--vis-color-status-success-fg",
     "type": "color",
-    "value": "#5FD398",
-    "description": "Success text / icon",
+    "value": "#9DBA95",
+    "description": "Success text / icon (olive)",
     "group": "color",
     "mode": "dark"
   },
@@ -1320,7 +1338,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.successSoft",
     "cssVar": "--vis-color-status-success-soft",
     "type": "color",
-    "value": "#132A20",
+    "value": "#182117",
     "description": "Success soft background",
     "group": "color",
     "mode": "dark"
@@ -1329,7 +1347,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.successBorder",
     "cssVar": "--vis-color-status-success-border",
     "type": "color",
-    "value": "#1E4534",
+    "value": "#3E5439",
     "description": "Success border",
     "group": "color",
     "mode": "dark"
@@ -1338,8 +1356,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.warningFg",
     "cssVar": "--vis-color-status-warning-fg",
     "type": "color",
-    "value": "#F0B96A",
-    "description": "Warning text / icon",
+    "value": "#D9B47C",
+    "description": "Warning text / icon (ochre)",
     "group": "color",
     "mode": "dark"
   },
@@ -1347,7 +1365,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.warningSoft",
     "cssVar": "--vis-color-status-warning-soft",
     "type": "color",
-    "value": "#2B2216",
+    "value": "#261F14",
     "description": "Warning soft background",
     "group": "color",
     "mode": "dark"
@@ -1356,7 +1374,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.warningBorder",
     "cssVar": "--vis-color-status-warning-border",
     "type": "color",
-    "value": "#4A3A20",
+    "value": "#5A4626",
     "description": "Warning border",
     "group": "color",
     "mode": "dark"
@@ -1365,8 +1383,8 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.dangerFg",
     "cssVar": "--vis-color-status-danger-fg",
     "type": "color",
-    "value": "#F5817A",
-    "description": "Danger text / icon",
+    "value": "#E08B82",
+    "description": "Danger text / icon (brick)",
     "group": "color",
     "mode": "dark"
   },
@@ -1374,7 +1392,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.dangerSoft",
     "cssVar": "--vis-color-status-danger-soft",
     "type": "color",
-    "value": "#2C1817",
+    "value": "#2A1917",
     "description": "Danger soft background",
     "group": "color",
     "mode": "dark"
@@ -1383,7 +1401,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.dangerBorder",
     "cssVar": "--vis-color-status-danger-border",
     "type": "color",
-    "value": "#4D2624",
+    "value": "#5C322D",
     "description": "Danger border",
     "group": "color",
     "mode": "dark"
@@ -1392,7 +1410,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.infoFg",
     "cssVar": "--vis-color-status-info-fg",
     "type": "color",
-    "value": "#C9C2FC",
+    "value": "#CFC6E2",
     "description": "Info text / icon",
     "group": "color",
     "mode": "dark"
@@ -1401,7 +1419,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.infoSoft",
     "cssVar": "--vis-color-status-info-soft",
     "type": "color",
-    "value": "#221F35",
+    "value": "#211E2B",
     "description": "Info soft background",
     "group": "color",
     "mode": "dark"
@@ -1410,7 +1428,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "color.semantic.dark.status.infoBorder",
     "cssVar": "--vis-color-status-info-border",
     "type": "color",
-    "value": "#3B3560",
+    "value": "#514A69",
     "description": "Info border",
     "group": "color",
     "mode": "dark"
@@ -1419,7 +1437,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "font.family.sans",
     "cssVar": "--vis-font-family-sans",
     "type": "fontFamily",
-    "value": "\"Source Sans 3\", \"PingFang SC\", \"HarmonyOS Sans SC\", \"Noto Sans SC\", \"Microsoft YaHei\", ui-sans-serif, system-ui, sans-serif",
+    "value": "\"Source Sans 3\", \"PingFang SC\", ui-sans-serif, system-ui, sans-serif",
     "description": "",
     "group": "font",
     "mode": null
@@ -1428,7 +1446,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "font.family.serif",
     "cssVar": "--vis-font-family-serif",
     "type": "fontFamily",
-    "value": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"Georgia\", serif",
+    "value": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", serif",
     "description": "",
     "group": "font",
     "mode": null
@@ -1437,7 +1455,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "font.family.mono",
     "cssVar": "--vis-font-family-mono",
     "type": "fontFamily",
-    "value": "\"JetBrains Mono\", \"SF Mono\", ui-monospace, \"Menlo\", \"Consolas\", monospace",
+    "value": "\"JetBrains Mono\", \"SF Mono\", ui-monospace, \"Menlo\", monospace",
     "description": "",
     "group": "font",
     "mode": null
@@ -1626,7 +1644,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "font.tracking.wide",
     "cssVar": "--vis-font-tracking-wide",
     "type": "number",
-    "value": "0.06em",
+    "value": "0.1em",
     "description": "",
     "group": "font",
     "mode": null
@@ -1743,7 +1761,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "radius.xs",
     "cssVar": "--vis-radius-xs",
     "type": "dimension",
-    "value": "4px",
+    "value": "0px",
     "description": "",
     "group": "radius",
     "mode": null
@@ -1752,7 +1770,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "radius.sm",
     "cssVar": "--vis-radius-sm",
     "type": "dimension",
-    "value": "6px",
+    "value": "0px",
     "description": "",
     "group": "radius",
     "mode": null
@@ -1761,7 +1779,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "radius.md",
     "cssVar": "--vis-radius-md",
     "type": "dimension",
-    "value": "8px",
+    "value": "0px",
     "description": "",
     "group": "radius",
     "mode": null
@@ -1770,7 +1788,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "radius.lg",
     "cssVar": "--vis-radius-lg",
     "type": "dimension",
-    "value": "10px",
+    "value": "0px",
     "description": "",
     "group": "radius",
     "mode": null
@@ -1779,7 +1797,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "radius.xl",
     "cssVar": "--vis-radius-xl",
     "type": "dimension",
-    "value": "12px",
+    "value": "0px",
     "description": "",
     "group": "radius",
     "mode": null
@@ -1794,28 +1812,10 @@ export const tokenManifest: TokenManifestEntry[] = [
     "mode": null
   },
   {
-    "path": "shadow.1",
-    "cssVar": "--vis-shadow-1",
+    "path": "shadow.none",
+    "cssVar": "--vis-shadow-none",
     "type": "shadow",
-    "value": "0px 1px 2px 0px #1A191710",
-    "description": "",
-    "group": "shadow",
-    "mode": null
-  },
-  {
-    "path": "shadow.2",
-    "cssVar": "--vis-shadow-2",
-    "type": "shadow",
-    "value": "0px 6px 16px -4px #1A19171F",
-    "description": "",
-    "group": "shadow",
-    "mode": null
-  },
-  {
-    "path": "shadow.3",
-    "cssVar": "--vis-shadow-3",
-    "type": "shadow",
-    "value": "0px 16px 40px -12px #1A191733",
+    "value": "0px 0px 0px 0px #00000000",
     "description": "",
     "group": "shadow",
     "mode": null
@@ -1833,7 +1833,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "motion.duration.fast",
     "cssVar": "--vis-motion-duration-fast",
     "type": "duration",
-    "value": "120ms",
+    "value": "140ms",
     "description": "",
     "group": "motion",
     "mode": null
@@ -1842,7 +1842,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "motion.duration.base",
     "cssVar": "--vis-motion-duration-base",
     "type": "duration",
-    "value": "180ms",
+    "value": "220ms",
     "description": "",
     "group": "motion",
     "mode": null
@@ -1851,7 +1851,7 @@ export const tokenManifest: TokenManifestEntry[] = [
     "path": "motion.duration.slow",
     "cssVar": "--vis-motion-duration-slow",
     "type": "duration",
-    "value": "280ms",
+    "value": "320ms",
     "description": "",
     "group": "motion",
     "mode": null
@@ -1866,19 +1866,19 @@ export const tokenManifest: TokenManifestEntry[] = [
     "mode": null
   },
   {
-    "path": "motion.ease.inOut",
-    "cssVar": "--vis-motion-ease-in-out",
+    "path": "motion.ease.standard",
+    "cssVar": "--vis-motion-ease-standard",
     "type": "cubicBezier",
-    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
     "description": "",
     "group": "motion",
     "mode": null
   },
   {
-    "path": "motion.ease.standard",
-    "cssVar": "--vis-motion-ease-standard",
+    "path": "motion.ease.inOut",
+    "cssVar": "--vis-motion-ease-in-out",
     "type": "cubicBezier",
-    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
     "description": "",
     "group": "motion",
     "mode": null

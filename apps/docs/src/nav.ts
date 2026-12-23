@@ -99,8 +99,8 @@ export const navGroups: NavGroup[] = [
       {
         slug: "components/badge",
         label: "Badge",
-        keywords: "徽标 标签 badge 状态 色调 圆点",
-        summary: "紧凑的状态标签，六种语义色调与圆点/图标位。",
+        keywords: "徽标 标签 badge 状态 色调 方点 等宽",
+        summary: "锐利等宽标签，六种语义色调与方点/图标位。",
       },
       {
         slug: "components/alert",
@@ -117,8 +117,8 @@ export const navGroups: NavGroup[] = [
       {
         slug: "components/tabs",
         label: "Tabs",
-        keywords: "标签页 tabs 切换 面板 选项卡 键盘",
-        summary: "同级内容切换，方向键移动焦点并自动激活。",
+        keywords: "标签页 tabs 切换 面板 选项卡 键盘 下划线",
+        summary: "下划线标签页，方向键移动焦点并自动激活。",
       },
       {
         slug: "components/dialog",

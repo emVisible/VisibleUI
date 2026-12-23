@@ -32,7 +32,7 @@ export function CheckboxPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="Checkbox"
-        lead="多选与不确定态。基于 Base UI Checkbox：角色为 checkbox，支持 Space 切换、点击标签切换、受控/非受控与表单提交。"
+        lead="多选与不确定态。16px 直角方框，选中时整块转为灰紫并显示对勾；基于 Base UI Checkbox：角色为 checkbox，支持 Space 切换、点击标签切换、受控与非受控。"
       />
 
       <Section

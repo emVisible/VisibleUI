@@ -44,7 +44,8 @@ test("scales are numeric where React Native expects numbers", () => {
   const { light } = mod.themes;
   assert.equal(light.spacing[4], 16);
   assert.equal(light.spacing[8], 32);
-  assert.equal(light.radius.md, 8);
+  assert.equal(light.radius.md, 0);
+  assert.equal(light.radius.xl, 0);
   assert.equal(light.radius.full, 9999);
   assert.equal(light.typography.size.base, 14);
   assert.equal(light.typography.size["4xl"], 32);
@@ -55,8 +56,10 @@ test("scales are numeric where React Native expects numbers", () => {
   assert.equal(light.typography.weight.semibold, 600);
   assert.equal(light.typography.weight.regular, 400);
   assert.equal(light.typography.tracking.tight, -0.02);
-  assert.deepEqual(light.motion.duration, { instant: 0, fast: 120, base: 180, slow: 280 });
+  assert.deepEqual(light.motion.duration, { instant: 0, fast: 140, base: 220, slow: 320 });
   assert.deepEqual(light.motion.ease.out, [0.16, 1, 0.3, 1]);
+  assert.deepEqual(light.motion.ease.standard, [0.2, 0.7, 0.2, 1]);
+  assert.equal(light.colors.bgRaised, "#FFFFFF");
 });
 
 test("built theme is inlined and matches generated output", () => {

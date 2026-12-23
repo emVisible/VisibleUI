@@ -94,7 +94,7 @@ test.describe("docs shell & routing", () => {
     const darkAccent = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--vis-color-accent-default").trim()
     );
-    expect(darkAccent.toLowerCase()).toBe("#8c7fe8");
+    expect(darkAccent.toLowerCase()).toBe("#a99fc0");
     await expect(page.locator(".docs-mode-card[data-mode='dark']")).toHaveCSS(
       "background-color",
       "rgb(14, 14, 13)"
@@ -109,7 +109,7 @@ test.describe("docs shell & routing", () => {
     const lightAccent = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue("--vis-color-accent-default").trim()
     );
-    expect(lightAccent.toLowerCase()).toBe("#5a4bd4");
+    expect(lightAccent.toLowerCase()).toBe("#696179");
   });
 
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
@@ -148,7 +148,7 @@ test.describe("docs shell & routing", () => {
     await setMode(page, "dark");
     await expect(rows).toHaveCount(1);
     await expect(rows.first()).toContainText("color.semantic.dark.accent.default");
-    await expect(rows.first()).toContainText("#8C7FE8");
+    await expect(rows.first()).toContainText("#A99FC0");
 
     await page.getByLabel("筛选令牌").fill("definitely-not-a-token");
     await expect(page.locator(".docs-empty")).toBeVisible();

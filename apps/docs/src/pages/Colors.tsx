@@ -21,15 +21,18 @@ const GROUPS = [
 ];
 
 const CONTRAST_PAIRS: { label: string; fg: string; bg: string; threshold: number }[] = [
-  { label: "正文 / 卡片表面", fg: "fg.primary", bg: "bg.surface", threshold: 4.5 },
   { label: "正文 / 画布", fg: "fg.primary", bg: "bg.canvas", threshold: 4.5 },
-  { label: "次要文字 / 卡片表面", fg: "fg.secondary", bg: "bg.surface", threshold: 4.5 },
-  { label: "强调文字 / 强调浅底", fg: "accent.fg", bg: "accent.soft", threshold: 4.5 },
+  { label: "正文 / 表面", fg: "fg.primary", bg: "bg.surface", threshold: 4.5 },
+  { label: "正文 / 浮起层", fg: "fg.primary", bg: "bg.raised", threshold: 4.5 },
+  { label: "次要文字 / 浮起层", fg: "fg.secondary", bg: "bg.raised", threshold: 4.5 },
+  { label: "元信息 / 表面", fg: "fg.tertiary", bg: "bg.surface", threshold: 4.5 },
+  { label: "强调文字 / 画布", fg: "accent.fg", bg: "bg.canvas", threshold: 4.5 },
   { label: "强调实底文字 / 强调实底", fg: "accent.on", bg: "accent.default", threshold: 4.5 },
   { label: "危险文字 / 危险浅底", fg: "status.dangerFg", bg: "status.dangerSoft", threshold: 4.5 },
   { label: "成功文字 / 成功浅底", fg: "status.successFg", bg: "status.successSoft", threshold: 4.5 },
-  { label: "焦点环 / 卡片表面", fg: "focus.ring", bg: "bg.surface", threshold: 3 },
-  { label: "控件边框 / 卡片表面", fg: "border.control", bg: "bg.surface", threshold: 3 },
+  { label: "提示气泡文字 / 墨底", fg: "fg.inverse", bg: "fg.primary", threshold: 4.5 },
+  { label: "焦点环 / 浮起层", fg: "focus.ring", bg: "bg.raised", threshold: 3 },
+  { label: "控件边框 / 画布", fg: "border.control", bg: "bg.canvas", threshold: 3 },
 ];
 
 function semValue(mode: TokenMode, rel: string): string {
@@ -75,7 +78,7 @@ export function ColorsPage() {
 
       <Section
         title={`当前模式语义色 · ${mode === "light" ? "Light" : "Dark"}`}
-        description="以下色块直接读取当前模式下的 --vis-* 变量；切换右上角的模式开关，可以看到语义映射如何随模式变化。"
+        description="以下色块直接读取当前模式下的 --vis-* 变量：暖纸与暖黑对齐，灰紫强调，橄榄 / 赭石 / 砖红表达状态。切换右上角的模式开关，可以看到语义映射如何随模式变化。"
       >
         <div className="docs-swatch-groups">
           {GROUPS.map((group) => (
@@ -93,7 +96,7 @@ export function ColorsPage() {
 
       <Section
         title="Primitive 色板"
-        description="Primitive 是语义层的原料，不随模式变化。业务代码与组件 CSS 应始终使用语义色，而不是直接消费 primitive。"
+        description="Primitive 是语义层的原料，不随模式变化（neutral / violet / green / amber / red）。业务代码与组件 CSS 应始终使用语义色，而不是直接消费 primitive。"
       >
         <div className="docs-table-wrap docs-scale-wrap" tabIndex={0} role="region" aria-label="Primitive 色板">
           <div className="docs-scales">
@@ -163,7 +166,7 @@ export function ColorsPage() {
           </table>
         </div>
         <p className="docs-caption">
-          完整门禁覆盖 104 组配对（含文本、反色、非文本、组件样式实际配对），通过 <code>pnpm check:contrast</code> 执行。
+          完整门禁覆盖 128 组配对（含文本、反色、非文本配对），通过 <code>pnpm check:contrast</code> 执行。
         </p>
       </Section>
     </>

@@ -2,8 +2,8 @@
   "name": "@visible-ui/tokens",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI design tokens — unified Visible theme (Light / Dark), DTCG-compatible single source.",
-  "keywords": ["design-tokens", "dtcg", "design-system", "theme", "css-variables"],
+  "description": "VisibleUI design tokens — unified Visible theme (Light / Dark): flat, square-cornered editorial system with a muted slate-violet accent.",
+  "keywords": ["design-tokens", "dtcg", "design-system", "theme", "css-variables", "sharp", "editorial"],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {
     "url": "https://github.com/emVisible/VisibleUI/issues"

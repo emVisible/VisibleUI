@@ -33,17 +33,17 @@ test("no unresolved aliases and no raw hex leaks in ungenerated CSS", () => {
   assert.match(css, /--vis-color-bg-canvas:\s*#F7F6F4/);
 });
 
-test("unified theme has warm neutral + iris accent in both modes", () => {
+test("unified theme has warm neutral + muted slate-violet accent in both modes", () => {
   const manifest = JSON.parse(read("generated/manifest.json"));
   const get = (mode, rel) =>
     manifest.find((t) => t.mode === mode && t.path === `color.semantic.${mode}.${rel}`)?.value;
   assert.equal(get("light", "bg.canvas"), "#F7F6F4");
-  assert.equal(get("light", "accent.default"), "#5A4BD4");
+  assert.equal(get("light", "accent.default"), "#696179");
   assert.equal(get("dark", "bg.canvas"), "#0E0E0D");
-  assert.equal(get("dark", "accent.default"), "#8C7FE8");
+  assert.equal(get("dark", "accent.default"), "#A99FC0");
   assert.notEqual(get("light", "accent.default"), get("dark", "accent.default"));
-  assert.equal(get("light", "focus.ring"), "#5A4BD4");
-  assert.equal(get("dark", "focus.ring"), "#B0A5F8");
+  assert.equal(get("light", "focus.ring"), "#6E6680");
+  assert.equal(get("dark", "focus.ring"), "#B0A8C4");
 });
 
 test("contrast gate passes all pairs", () => {
@@ -52,6 +52,24 @@ test("contrast gate passes all pairs", () => {
   });
   assert.match(out, /Contrast gate passed: \d+ pairs/);
   assert.doesNotMatch(out, /✗/);
+});
+
+test("sharp editorial geometry: zero radii, no shadows, flat raised surface", () => {
+  const manifest = JSON.parse(read("generated/manifest.json"));
+  const radius = Object.fromEntries(
+    manifest.filter((t) => t.group === "radius").map((t) => [t.path, t.value])
+  );
+  for (const key of ["none", "xs", "sm", "md", "lg", "xl"]) {
+    assert.equal(radius[`radius.${key}`], "0px", `radius.${key} must be square`);
+  }
+  assert.equal(radius["radius.full"], "9999px");
+  const shadow = manifest.filter((t) => t.group === "shadow");
+  assert.deepEqual(shadow.map((t) => t.path), ["shadow.none"]);
+  assert.match(shadow[0].value, /0px 0px 0px 0px #00000000/);
+  const color = (mode, rel) =>
+    manifest.find((t) => t.mode === mode && t.path === `color.semantic.${mode}.${rel}`)?.value;
+  assert.equal(color("light", "bg.raised"), "#FFFFFF");
+  assert.equal(color("dark", "bg.raised"), "#1E1E1C");
 });
 
 test("RN theme is generated from same semantic values", () => {
@@ -65,7 +83,7 @@ test("RN theme is generated from same semantic values", () => {
     assert.equal(native[mode].colors.accentDefault, get(mode, "accent.default"));
     assert.equal(native[mode].colors.focusRing, get(mode, "focus.ring"));
     assert.equal(native[mode].spacing[4], 16);
-    assert.equal(native[mode].radius.md, 8);
+    assert.equal(native[mode].radius.md, 0);
     assert.equal(native[mode].typography.size.base, 14);
   }
   assert.notEqual(native.light.colors.bgCanvas, native.dark.colors.bgCanvas);

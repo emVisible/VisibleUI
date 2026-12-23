@@ -50,6 +50,10 @@ test("VisibleMark renders the minimal Vi glyph and accessibility defaults", () =
   assert.match(hidden, /<path d="M4\.4 6\.5 11\.7 19\.6 19 6\.5"><\/path>/);
   assert.match(hidden, /<circle cx="19" cy="3\.2" r="1\.55" fill="currentColor" stroke="none"><\/circle>/);
   assert.doesNotMatch(hidden, /<rect/);
+  const twoTone = renderToStaticMarkup(
+    createElement(mod.VisibleMark, { dotColor: "#A99FC0" })
+  );
+  assert.match(twoTone, /fill="#A99FC0" stroke="none"/);
   const labeled = renderToStaticMarkup(
     createElement(mod.VisibleMark, { "aria-label": "VisibleUI", size: 20 })
   );

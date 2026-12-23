@@ -26,7 +26,7 @@ export function TooltipPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAY"
         title="Tooltip"
-        lead="悬浮或键盘聚焦时的简短说明，基于 Base UI Tooltip。打开时触发器通过 aria-describedby 指向气泡，Escape 可关闭；只承载一两个短句，不放交互内容，也不替代可访问名称。"
+        lead="悬浮或键盘聚焦时的简短说明，基于 Base UI Tooltip。视觉是直角反色墨块配 11px 等宽小字；打开时触发器通过 aria-describedby 指向气泡，Escape 可关闭；只承载一两个短句，不替代可访问名称。"
       />
 
       <Section
@@ -151,7 +151,7 @@ export function TooltipPage() {
             "悬停与键盘聚焦都可触发；按 Esc 关闭；disabled 时不渲染气泡。",
             "触发器本身必须有可访问名称（如 IconButton 的 label）；Tooltip 只是补充说明，不替代名称。",
             "气泡内容只放简短文字，不放链接、按钮或表单控件——交互元素请放入 Popover 或 Dialog。",
-            "气泡使用反色表面（fg.primary 底、bg.surface 文字），两种模式对比度 ≥ 8.5:1。",
+            "气泡使用反色墨块（fg.primary 底、fg.inverse 文字），两种模式对比度 ≥ 12:1；等宽 11px 小字。",
           ]}
           keys={[
             { keys: ["Tab"], action: "聚焦触发器立即显示气泡" },

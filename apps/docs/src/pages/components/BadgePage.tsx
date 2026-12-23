@@ -28,7 +28,7 @@ export function BadgePage() {
       <PageHeader
         eyebrow="COMPONENTS · DATA DISPLAY"
         title="Badge"
-        lead="紧凑的状态标签，用于元数据、计数与状态标记。六种语义色调、两档尺寸，可选状态圆点或图标；文本对比度在浅色底上全部 ≥ 4.5:1。"
+        lead="锐利的等宽标签，用于元数据、计数与状态标记。六种语义色调、两档尺寸；1px 描边、大写字母与 0.06em 字距，对齐 Stoa 的徽标语言，可选方点或图标。"
       />
 
       <Section title="实时示例" description="切换右上角模式，观察浅色底与文字在两种模式下的映射。">
@@ -71,24 +71,22 @@ export function BadgePage() {
               <tr>
                 <th scope="col">色调</th>
                 <th scope="col">前景</th>
-                <th scope="col">浅底</th>
                 <th scope="col">边框</th>
                 <th scope="col">典型用途</th>
               </tr>
             </thead>
             <tbody>
               {[
-                ["neutral", "fg.secondary", "bg.subtle", "border.subtle", "草稿、标签、分类"],
-                ["accent", "accent.fg", "accent.soft", "accent.border", "新功能、选中、强调"],
-                ["success", "status.successFg", "status.successSoft", "status.successBorder", "已发布、通过、完成"],
-                ["warning", "status.warningFg", "status.warningSoft", "status.warningBorder", "待审核、将过期"],
-                ["danger", "status.dangerFg", "status.dangerSoft", "status.dangerBorder", "失败、阻塞、破坏性"],
-                ["info", "status.infoFg", "status.infoSoft", "status.infoBorder", "提示、说明、链接态"],
-              ].map(([tone, fg, bg, border, usage]) => (
+                ["neutral", "fg.secondary", "border.default", "草稿、标签、分类"],
+                ["accent", "accent.fg", "accent.border（+ accent.soft 底）", "新功能、选中、强调"],
+                ["success", "status.successFg", "status.successBorder", "已发布、通过、完成"],
+                ["warning", "status.warningFg", "status.warningBorder", "待审核、将过期"],
+                ["danger", "status.dangerFg", "status.dangerBorder", "失败、阻塞、破坏性"],
+                ["info", "status.infoFg", "status.infoBorder", "提示、说明、链接态"],
+              ].map(([tone, fg, border, usage]) => (
                 <tr key={tone}>
                   <td>{tone}</td>
                   <td className="docs-table__type">{fg}</td>
-                  <td className="docs-table__type">{bg}</td>
                   <td className="docs-table__type">{border}</td>
                   <td className="docs-table__plain">{usage}</td>
                 </tr>
@@ -97,7 +95,7 @@ export function BadgePage() {
           </table>
         </div>
         <p className="docs-caption">
-          尺寸：sm 高 20px / 字号 12px；md 高 24px / 字号 13px。圆角使用 radius.full。
+          尺寸：sm 高 20px / 字号 10.5px；md 高 24px / 字号 11px。等宽字体、大写、字距 0.06em，圆角为 0。
         </p>
       </Section>
 
@@ -142,8 +140,8 @@ export function BadgePage() {
         <A11y
           items={[
             "Badge 是纯展示的 <span>，不可聚焦也不响应点击；需要操作时请使用 Button 或链接。",
-            "六种色调的文字在各自浅底上对比度全部 ≥ 4.5:1，并同时被对比度门禁覆盖。",
-            "状态圆点与图标为装饰元素，标记 aria-hidden=\"true\"，不重复朗读。",
+            "六种色调的文字在画布、表面与浮起层上的对比度全部 ≥ 4.5:1，并同时被对比度门禁覆盖。",
+            "状态方点（5px，0 圆角）与图标为装饰元素，标记 aria-hidden=\"true\"，不重复朗读。",
             "颜色不是唯一的信息载体：保留明确的文字标签（如「已发布」而非只有绿点）。",
             "尺寸小、字重中等，适合与标题或表格单元格并排；不要单独承担操作入口。",
           ]}

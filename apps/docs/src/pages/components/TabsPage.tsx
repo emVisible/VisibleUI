@@ -26,12 +26,12 @@ export function TabsPage() {
       <PageHeader
         eyebrow="COMPONENTS · NAVIGATION"
         title="Tabs"
-        lead="在同一区域切换同级内容。基于 Base UI Tabs：方向键移动焦点并自动激活（activateOnFocus 默认开启），Home / End 跳转首尾；禁用标签可被读屏发现但不会被激活。"
+        lead="在同一区域切换同级内容。视觉是一条发丝下划线配 2px 强调色激活线，不用胶囊背景；行为基于 Base UI Tabs：方向键移动焦点并自动激活（activateOnFocus 默认开启），Home / End 跳转首尾。"
       />
 
       <Section
         title="实时示例"
-        description="点击标签，或聚焦标签后用 ← → 切换。试试第四个被禁用的标签。"
+        description="点击标签，或聚焦标签后用 ← → 切换。激活态是 2px 灰紫下划线；试试第四个被禁用的标签。"
       >
         <Demo layout="column" code={code} label="Tabs 示例">
           <Tabs defaultValue="overview">

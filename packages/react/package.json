@@ -2,7 +2,7 @@
   "name": "@visible-ui/react",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI React components — one unified Visible theme (Light / Dark), Base UI behavior primitives and own token-only CSS.",
+  "description": "VisibleUI React components — one sharp editorial Visible theme (Light / Dark), Base UI behavior primitives and own token-only CSS.",
   "keywords": ["react", "design-system", "ui-components", "base-ui", "accessible", "design-tokens"],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {

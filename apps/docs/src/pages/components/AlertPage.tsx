@@ -30,7 +30,7 @@ export function AlertPage() {
       <PageHeader
         eyebrow="COMPONENTS · FEEDBACK"
         title="Alert"
-        lead='页内反馈条，用于说明结果、风险与需要用户注意的状态。四种语义色调、可选标题、动作区与关闭按钮；警告与危险默认使用 role="alert"。'
+        lead='页内反馈条，用于说明结果、风险与需要用户注意的状态。直角浅底、1px 边框配 3px 左侧色条，四种语义色调（橄榄 / 赭石 / 砖红 / 灰紫）；警告与危险默认使用 role="alert"。'
       />
 
       <Section
@@ -69,7 +69,7 @@ export function AlertPage() {
                   dismissLabel="关闭对比度提示"
                   onDismiss={() => dismiss("success")}
                 >
-                  104 组配对全部满足 WCAG 2.2 AA 阈值。
+                  128 组配对全部满足 WCAG 2.2 AA 阈值。
                 </Alert>
               )}
               {visible.includes("warning") && (
