@@ -50,13 +50,17 @@ describe("VisibleUI stylesheet", () => {
       "button",
       "card",
       "checkbox",
+      "combobox",
+      "data-table",
       "dialog",
+      "drawer",
       "field",
       "fieldset",
       "icon-button",
       "kbd",
       "link",
       "menu",
+      "number-field",
       "popover",
       "select",
       "separator",
@@ -66,6 +70,7 @@ describe("VisibleUI stylesheet", () => {
       "tabs",
       "text-area",
       "text-field",
+      "toast",
       "tooltip",
     ];
     for (const family of families) {
@@ -97,6 +102,11 @@ describe("VisibleUI stylesheet", () => {
       ".vis-menu",
       ".vis-accordion",
       ".vis-table",
+      ".vis-combobox__control",
+      ".vis-number-field__group",
+      ".vis-toast",
+      ".vis-drawer__panel",
+      ".vis-data-table",
     ]) {
       expect(css).toContain(selector);
     }

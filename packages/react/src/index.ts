@@ -13,6 +13,12 @@ export type { TextAreaProps } from "./components/TextArea";
 export { Select } from "./components/Select";
 export type { SelectOption, SelectProps } from "./components/Select";
 
+export { Combobox } from "./components/Combobox";
+export type { ComboboxOption, ComboboxProps, ComboboxValue } from "./components/Combobox";
+
+export { NumberField } from "./components/NumberField";
+export type { NumberFieldProps } from "./components/NumberField";
+
 export { Checkbox } from "./components/Checkbox";
 export type { CheckboxProps } from "./components/Checkbox";
 
@@ -61,8 +67,43 @@ export type {
   DialogTriggerProps,
 } from "./components/Dialog";
 
+export {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "./components/Drawer";
+export type {
+  DrawerContentProps,
+  DrawerPlacement,
+  DrawerProps,
+  DrawerSize,
+} from "./components/Drawer";
+
 export { Tooltip, TooltipProvider } from "./components/Tooltip";
 export type { TooltipProps, TooltipProviderProps } from "./components/Tooltip";
+
+export {
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastContent,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+  useToast,
+} from "./components/Toast";
+export type {
+  ToastManager,
+  ToastPosition,
+  ToastProviderProps,
+} from "./components/Toast";
 
 export { Link } from "./components/Link";
 export type { LinkProps } from "./components/Link";
@@ -125,6 +166,14 @@ export {
   TableRow,
 } from "./components/Table";
 export type { TableCellProps, TableHeadProps, TableProps } from "./components/Table";
+
+export { DataTable } from "./components/DataTable";
+export type {
+  DataTableColumn,
+  DataTableFilter,
+  DataTableProps,
+  DataTableSort,
+} from "./components/DataTable";
 
 export { DEFAULT_MESSAGES, VisibleUIProvider, useMessage, useMessages } from "./provider";
 export type {

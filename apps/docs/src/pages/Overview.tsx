@@ -30,7 +30,7 @@ const packages = [
   },
   {
     name: "@visible-ui/react",
-    desc: "22 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field/Fieldset 表单底座。",
+    desc: "27 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer 与 DataTable 组合层。",
   },
   {
     name: "@visible-ui/native",
@@ -59,7 +59,7 @@ const principles = [
 
 const stats = [
   { value: String(tokenManifest.length), label: "令牌叶子" },
-  { value: "22", label: "核心组件" },
+  { value: "27", label: "核心组件" },
   { value: "128", label: "对比度校验" },
   { value: "2", label: "模式 Light / Dark" },
 ];

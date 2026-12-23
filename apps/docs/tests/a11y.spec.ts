@@ -84,4 +84,32 @@ test.describe("axe in open overlays", () => {
     await expect(page.getByRole("menu")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
+
+  test("combobox listbox open", async ({ page }) => {
+    await openRoute(page, "components/combobox");
+    await page
+      .locator(".docs-demo")
+      .first()
+      .getByRole("button", { name: "展开选项" })
+      .first()
+      .click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+
+  test("drawer open", async ({ page }) => {
+    await openRoute(page, "components/drawer");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "邀请成员" }).click();
+    await expect(page.getByRole("dialog", { name: "邀请成员" })).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+
+  test("toast open", async ({ page }) => {
+    await openRoute(page, "components/toast");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "保存成功" }).click();
+    await expect(page.getByRole("dialog", { name: "设置已保存" })).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await seriousViolations(page)).toEqual([]);
+  });
 });

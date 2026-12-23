@@ -43,6 +43,18 @@ export const ROUTES: RouteInfo[] = [
   },
   { slug: "components/select", heading: "Select", navLabel: "Select", isComponent: true },
   {
+    slug: "components/combobox",
+    heading: "Combobox",
+    navLabel: "Combobox",
+    isComponent: true,
+  },
+  {
+    slug: "components/number-field",
+    heading: "NumberField",
+    navLabel: "NumberField",
+    isComponent: true,
+  },
+  {
     slug: "components/checkbox",
     heading: "Checkbox",
     navLabel: "Checkbox",
@@ -52,7 +64,14 @@ export const ROUTES: RouteInfo[] = [
   { slug: "components/badge", heading: "Badge", navLabel: "Badge", isComponent: true },
   { slug: "components/kbd", heading: "Kbd", navLabel: "Kbd", isComponent: true },
   { slug: "components/table", heading: "Table", navLabel: "Table", isComponent: true },
+  {
+    slug: "components/data-table",
+    heading: "DataTable",
+    navLabel: "DataTable",
+    isComponent: true,
+  },
   { slug: "components/alert", heading: "Alert", navLabel: "Alert", isComponent: true },
+  { slug: "components/toast", heading: "Toast", navLabel: "Toast", isComponent: true },
   { slug: "components/card", heading: "Card", navLabel: "Card", isComponent: true },
   {
     slug: "components/separator",
@@ -81,7 +100,16 @@ export const ROUTES: RouteInfo[] = [
   },
   { slug: "components/tabs", heading: "Tabs", navLabel: "Tabs", isComponent: true },
   { slug: "components/dialog", heading: "Dialog", navLabel: "Dialog", isComponent: true },
+  { slug: "components/drawer", heading: "Drawer", navLabel: "Drawer", isComponent: true },
   { slug: "components/tooltip", heading: "Tooltip", navLabel: "Tooltip", isComponent: true },
+  { slug: "patterns/settings", heading: "设置页", navLabel: "设置页" },
+  { slug: "patterns/form-errors", heading: "表单错误与提交", navLabel: "表单错误与提交" },
+  { slug: "patterns/confirm-undo", heading: "确认与撤销", navLabel: "确认与撤销" },
+  {
+    slug: "patterns/table-toolbar",
+    heading: "表格工具栏与筛选",
+    navLabel: "表格工具栏与筛选",
+  },
 ];
 
 export function routeInfo(slug: string): RouteInfo {

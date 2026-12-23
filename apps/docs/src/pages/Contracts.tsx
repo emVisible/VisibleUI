@@ -5,13 +5,21 @@ import { CodeBlock, PageHeader, Section } from "../components/PageBlocks";
 const layerCode = `@layer vis-tokens, vis-base, vis-components, vis-utils;
 
 /* 组件覆盖用 --vis-<component>-* 变量，不改主题： */
-.my-toolbar .vis-button { --vis-button-height: 44px; }`;
+.my-toolbar .vis-button { --vis-button-height: 44px; }
+.my-form .vis-combobox__control { --vis-combobox-height: 40px; }`;
 
 const messageCode = `<VisibleUIProvider
   messages={{
     alertDismiss: "关闭",
     dialogClose: "关闭对话框",
     linkExternalHint: "（在新标签页打开）",
+    numberFieldDecrement: "减少",
+    numberFieldIncrement: "增加",
+    comboboxClear: "清除",
+    comboboxToggle: "展开选项",
+    comboboxRemove: "移除",
+    toastDismiss: "关闭通知",
+    toastRegion: "通知",
   }}
 >
   <App />
@@ -36,17 +44,22 @@ const VARIABLES = [
   ["TextField", "--vis-text-field-height · padding-x"],
   ["TextArea", "--vis-text-area-min-height · padding-y · padding-x"],
   ["Select", "--vis-select-height · padding-x · item-min-height · item-padding-y/x"],
+  ["Combobox", "--vis-combobox-height · padding-x · button-size · item-min-height · item-padding-y/x"],
+  ["NumberField", "--vis-number-field-height · padding-x · step-width"],
   ["Checkbox / Switch", "--vis-checkbox-size · --vis-switch-width · height · thumb-size · travel"],
   ["Badge", "--vis-badge-height · padding-x"],
   ["Alert", "--vis-alert-padding-y · padding-x · rule-width"],
   ["Card", "--vis-card-padding"],
   ["Tabs", "--vis-tabs-gap · tab-height · tab-padding-x"],
   ["Dialog", "--vis-dialog-max-width · padding"],
+  ["Drawer", "--vis-drawer-width · sheet-height · padding · max-width"],
+  ["Toast", "--vis-toast-max-width · padding-y · padding-x"],
   ["Tooltip", "--vis-tooltip-max-width · padding-y · padding-x"],
   ["Popover", "--vis-popover-width · padding"],
   ["Menu", "--vis-menu-min-width · max-width · padding · item-min-height · item-padding-y/x"],
   ["Accordion", "--vis-accordion-trigger-min-height · trigger-padding-y · content-max-width"],
   ["Table", "--vis-table-radius · cell-padding-y · cell-padding-x"],
+  ["DataTable", "--vis-data-table-gap · radius · toolbar-gap · cell-padding-y/x"],
   ["Link / Kbd", "--vis-link-color · underline-offset · --vis-kbd-height · min-width · padding-x"],
   ["Separator / Skeleton", "--vis-separator-thickness · --vis-skeleton-line-height"],
 ];
@@ -84,6 +97,8 @@ export function ContractsPage() {
             alertDismiss: "关闭",
             dialogClose: "关闭对话框",
             linkExternalHint: "（在新标签页打开）",
+            toastDismiss: "关闭通知",
+            toastRegion: "通知",
           }}
         >
           <div className="docs-row docs-contract-demo">
@@ -146,8 +161,10 @@ export function ContractsPage() {
         <CodeBlock code={messageCode} filename="@visible-ui/react/provider" />
         <ul className="docs-note-list">
           <li>
-            键：alertDismiss（默认 Dismiss）、dialogClose（Close）、linkExternalHint（(opens in a new
-            tab)）。
+            键：alertDismiss（Dismiss）、dialogClose（Close）、linkExternalHint（(opens in a new tab)）、
+            numberFieldDecrement / numberFieldIncrement（Decrease / Increase）、comboboxClear /
+            comboboxToggle / comboboxRemove（Clear / Toggle options / Remove）、toastDismiss / toastRegion
+            （Dismiss notification / Notifications）。
           </li>
           <li>无 Provider 时保持默认英文；可在应用根部包一层，也可按子树/页面局部覆写。</li>
           <li>应用负责 lang/dir 与文案翻译；表单错误文案属于应用校验逻辑，由 FieldError 传入。</li>
@@ -156,7 +173,7 @@ export function ContractsPage() {
 
       <Section
         title="表单与导入边界"
-        description="Field/Fieldset 位于 /field 子路径与根入口；表单库集成见 Field 文档。每个组件都可从 /button、/dialog 等子路径按需导入；需要 RSC 时由 Next App Router 直接消费。"
+        description="Field/Fieldset 位于 /field；新组件提供 /combobox、/number-field、/toast、/drawer、/data-table 子路径与根入口导出。每个组件都可按需导入；需要 RSC 时由 Next App Router 直接消费。"
       >
         <ul className="docs-note-list">
           <li>
@@ -170,6 +187,32 @@ export function ContractsPage() {
           </li>
           <li>
             体积门禁：整包 JS ≤ 45 kB min / 8.5 kB gzip、CSS ≤ 48 kB min / 6.5 kB gzip；超出需在设计记录中说明。
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        title="v0.4 组合与行为边界"
+        description="新组件继续遵守同一白盒契约：Base UI 原语在内部，公开 API 与样式槽位稳定；Pattern、表单库与复杂数据组合只做组合，不另造行为层。"
+      >
+        <ul className="docs-note-list">
+          <li>
+            <strong>表单闭环：</strong> NumberField（step/min/max/格式化/禁用/只读）与 Combobox（单选/多选、异步
+            loading/loadError、标签移除）可独立带字段壳或配合 Field/Fieldset；字段错误统一通过 error /
+            FieldError 关联。
+          </li>
+          <li>
+            <strong>反馈与浮层：</strong> ToastProvider + useToast 提供队列、live region、自动关闭、撤销 action 与
+            promise；Drawer 提供四个 placement（bottom 即 Sheet）与焦点陷阱/滚动锁；破坏性确认复用 Dialog 的{" "}
+            <code>role="alertdialog"</code>。
+          </li>
+          <li>
+            <strong>数据组合：</strong> DataTable 仅组合 Table + TextField/Select/Checkbox/Button/Skeleton，不改变
+            Table 语义，不引入虚拟滚动或重型数据依赖；大数据与服务端筛选按 loading/error/onRetry/受控选择接入。
+          </li>
+          <li>
+            <strong>决策与延后：</strong> DatePicker/Calendar、OTP/Password、Command Palette 未触发真实任务需求，保持延后并记录
+           触发条件；不产生半成品 API；表单状态由 React Hook Form / TanStack Form 或应用管理。
           </li>
         </ul>
       </Section>

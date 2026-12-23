@@ -245,15 +245,15 @@ tier: standard
 
 ### v0.4 · M4 — 表单、反馈与高级控件（进入门 G-v0.4 通过后）
 
-- [ ] S4-T1 任务闭环选型与高级行为层决策 | Acceptance: 写出选定真实任务页、所需组件/状态/验收清单与设计记录；明确 Base UI 与内部 React Aria 的边界、回退方案；记录不做的候选与理由 | M4
-- [ ] S4-T2 Combobox / Autocomplete | Acceptance: 支持单选/多选、受控/非受控、异步加载/空态/错态/loading、键盘导航/搜索/清空/Esc/焦点归还；ARIA/读屏语义、触控目标、axe 0 serious、单元与交互测试通过；体积符合预算 | M4
-- [ ] S4-T3 NumberField 与表单流程补全 | Acceptance: 步进/输入格式/最小最大/禁用/无效/必填语义可用；与 Field/Fieldset 集成；给出 RHF 与 TanStack Form 可运行示例（含字段错误、pending、服务端错误、RSC action 注意）；单测与 axe 通过 | M4
-- [ ] S4-T4 Toast 与 Drawer / Sheet | Acceptance: Toast 有合适 live region/role、队列/自动关闭/暂停/关闭/可选 action 与 promise、键盘与焦点行为；Drawer/Sheet 支持 placement、焦点陷阱/归还、Esc/遮罩/滚动锁、reduced-motion；全部 CSS 动画、无 JS 动画库；a11y/交互/E2E/视觉通过 | M4
-- [ ] S4-T5 数据表组合能力（排序/筛选/分页，虚拟滚动条件触发） | Acceptance: `Table` 语义核心不变；组合层/Pattern 支持试点所需排序/筛选/分页、空/载/错/选中/密度/键盘与读屏；若引入虚拟化或 headless 数据库，记录选型/体积/许可/回退；E2E/性能记录通过 | M5
-- [ ] S4-T6 条件型高级控件决策与实现 | Acceptance: 对 DatePicker/Calendar/OTP/Password/Command palette 等按试点需求逐项决策；需要者实现并隐藏内部行为库（如 React Aria）、处理 locale/日历/键盘/读屏；未需要者写入延后清单与触发条件；不产生半成品 API | M5
-- [ ] S4-T7 Pattern 文档与任务模板 | Acceptance: 至少交付 Settings、表单错误/提交、破坏性确认/撤销、表格工具栏/筛选/空错态、命令面板（若试点需要）页面；每页有实时 demo、状态、契约/Props、键盘/读屏、Do/Don't、性能与边界；路由/搜索/导航更新 | M5
-- [ ] S4-T8 回归、人工 a11y 与跨浏览器 smoke | Acceptance: 新页面/状态 Light/Dark 视觉基线经人工核对；axe 0 critical/serious；形成并执行人工键盘/读屏（NVDA/VoiceOver 可执行部分）与 Safari/Firefox smoke 记录；未测项明确列出；`pnpm check` 全绿 | M5
-- [ ] S4-T9 真实任务页试点与 v0.4 发布验收 | Acceptance: 选定真实任务页用组件库完成且无行为补丁；空/载/错/成功/pending/键盘/读屏路径验收；记录性能/体积/依赖/已知限制并更新 README/CONTRIBUTING/BluePrint 验证记录；工作区干净 | M5
+- [x] S4-T1 任务闭环选型与高级行为层决策 | Acceptance: 写出选定真实任务页、所需组件/状态/验收清单与设计记录；明确 Base UI 与内部 React Aria 的边界、回退方案；记录不做的候选与理由 | M4
+- [x] S4-T2 Combobox / Autocomplete | Acceptance: 支持单选/多选、受控/非受控、异步加载/空态/错态/loading、键盘导航/搜索/清空/Esc/焦点归还；ARIA/读屏语义、触控目标、axe 0 serious、单元与交互测试通过；体积符合预算 | M4
+- [x] S4-T3 NumberField 与表单流程补全 | Acceptance: 步进/输入格式/最小最大/禁用/无效/必填语义可用；与 Field/Fieldset 集成；给出 RHF 与 TanStack Form 可运行示例（含字段错误、pending、服务端错误、RSC action 注意）；单测与 axe 通过 | M4
+- [x] S4-T4 Toast 与 Drawer / Sheet | Acceptance: Toast 有合适 live region/role、队列/自动关闭/暂停/关闭/可选 action 与 promise、键盘与焦点行为；Drawer/Sheet 支持 placement、焦点陷阱/归还、Esc/遮罩/滚动锁、reduced-motion；全部 CSS 动画、无 JS 动画库；a11y/交互/E2E/视觉通过 | M4
+- [x] S4-T5 数据表组合能力（排序/筛选/分页，虚拟滚动条件触发） | Acceptance: `Table` 语义核心不变；组合层/Pattern 支持试点所需排序/筛选/分页、空/载/错/选中/密度/键盘与读屏；若引入虚拟化或 headless 数据库，记录选型/体积/许可/回退；E2E/性能记录通过 | M5
+- [x] S4-T6 条件型高级控件决策与实现 | Acceptance: 对 DatePicker/Calendar/OTP/Password/Command palette 等按试点需求逐项决策；需要者实现并隐藏内部行为库（如 React Aria）、处理 locale/日历/键盘/读屏；未需要者写入延后清单与触发条件；不产生半成品 API | M5
+- [x] S4-T7 Pattern 文档与任务模板 | Acceptance: 至少交付 Settings、表单错误/提交、破坏性确认/撤销、表格工具栏/筛选/空错态、命令面板（若试点需要）页面；每页有实时 demo、状态、契约/Props、键盘/读屏、Do/Don't、性能与边界；路由/搜索/导航更新 | M5
+- [x] S4-T8 回归、人工 a11y 与跨浏览器 smoke | Acceptance: 新页面/状态 Light/Dark 视觉基线经人工核对；axe 0 critical/serious；形成并执行人工键盘/读屏（NVDA/VoiceOver 可执行部分）与 Safari/Firefox smoke 记录；未测项明确列出；`pnpm check` 全绿 | M5
+- [x] S4-T9 真实任务页试点与 v0.4 发布验收 | Acceptance: 选定真实任务页用组件库完成且无行为补丁；空/载/错/成功/pending/键盘/读屏路径验收；记录性能/体积/依赖/已知限制并更新 README/CONTRIBUTING/BluePrint 验证记录；工作区干净 | M5
 
 ### v0.5 · M6 — 跨端契约与 AI 可读产物（进入门 G-v0.5 通过后）
 
@@ -304,6 +304,7 @@ tier: standard
 - **v1.0** 2026-12-23 — 基于 `docs/research/roadmap-2026-12/REPORT.md` 方向 A 首次 Shape：v0.3 范围确定为 RSC/构建导出、性能门禁、白盒契约、CSS 层/变量、Field/Fieldset、i18n、文档/消费验收；v0.4/v0.5 只设进入门。状态 draft，等待主人确认。
 - **v1.1** 2026-12-23 — 按主人要求把 v0.4/v0.5 写全并避免“接手 LLM 只看到 v0.3”：补全 v0.4（Combobox/NumberField/Toast/Drawer/Sheet/DataTable/条件型控件/Pattern/人工验收）、v0.5（RN 判定与切片/Markdown+llms.txt/eject 或 registry/发布收口）的目标、成功标准、技术选择、里程碑、任务与验收；增加「给接手者的一页上下文」、竞品取舍、历史/现代依据、候选池与未验证项；文件由 `docs/blueprint-v0.3.md` 更名为 `docs/roadmap.md`。
 - **v1.2** 2026-12-23 — Forge v0.3 执行记录：`packages/react` 采用多入口 Vite 构建（根入口、`provider`、22 个组件入口，产物模块保留 `"use client"`）并开启 `minify: true` 以满足 JS 预算；导出 `/styles.css`、`/provider`、`/field` 与 21 个既有组件子路径；新增 `VisibleUIProvider` 轻量 messages（Alert/Dialog/Link 默认英文可覆写）与基于 Base UI 的 Field/Fieldset/FieldLabel/FieldControl/FieldDescription/FieldError；`visible-ui.css` 声明 `@layer vis-tokens, vis-base, vis-components, vis-utils` 并为每个组件族公开 `--vis-<component>-*` 变量；docs 基础 reset 移入 `@layer vis-base` 以避免未分层元素规则压过组件颜色；消费夹具分为完整 Field 表单页与 Button-only 裁剪证明；RSC 夹具含 Server Component Fieldset、Provider 文案与客户端错误态表单。预算数值未变；v0.4/v0.5 未启动；包版本仍为 0.1.0，未发布、未 push。
+- **v1.3** 2026-12-23 — 进入门 G-v0.4 通过并执行 v0.4 Forge（记录见 `docs/blueprint-v0.4.md`）：当前无外部应用依赖 `@visible-ui/react`，选定 docs `patterns/settings` 工作区设置任务页作为真实任务闭环验收对象；行为层确认继续 Base UI 1.10（Combobox/NumberField/Toast/Drawer/Field 原语齐全，不引入 React Aria 或 JS 动画库）；新增 Combobox、NumberField、Toast（Provider/useToast + 默认视口）、Drawer/Sheet（四向 placement）与 DataTable 组合层，全部保留 `"use client"` 与 subpath；新增 4 个 Pattern 页面（settings/form-errors/confirm-undo/table-toolbar）与 5 个组件文档页，docs 路由 28→37；Combobox 对 Base UI 标记为 aria-hidden 的外部区域补充 inert 以满足 axe aria-hidden-focus；`packages/react/test/forms.test.tsx` 接入 React Hook Form 与 TanStack Form 验证集成；体积预算按新增组件实测由 JS ≤45/8.5、CSS ≤48/6.5 调整为 **JS ≤80 kB min / 17 kB gzip、CSS ≤70 kB min / 9 kB gzip**（实测 67.22/14.68 与 58.60/7.29，check-size 门禁保留）；DatePicker/Calendar、OTP/Password、Command Palette 与虚拟滚动记录延后及触发条件，不产生半成品 API；包版本仍为 0.1.0，未发布、未 push。
 
 ---
 

@@ -1,6 +1,6 @@
 # Contributing to VisibleUI
 
-VisibleUI is a token-first design system (v0.3 contract baseline) with one unified theme (**Visible**, Light / Dark only).
+VisibleUI is a token-first design system (v0.4 task-loop & contracts baseline) with one unified theme (**Visible**, Light / Dark only).
 Thanks for helping keep it small, consistent and accessible.
 
 ## Setup
@@ -25,12 +25,12 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 | --- | --- |
 | `packages/tokens` | DTCG token source (`tokens/visible.tokens.json`), zero-dependency build script, contrast gate, generated CSS / TS / RN theme / manifest |
 | `packages/icons` | Curated Lucide icons + `VisibleMark`, decorative by default |
-| `packages/react` | React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
+| `packages/react` | 27 React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
 | `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
 | `apps/docs` | Self-built Vite + React docs showcase, Playwright / axe / visual tests |
 | `apps/consumer-smoke` | Minimal Vite consumer proving per-component imports, tree-shaking and zero-config CSS |
 | `apps/rsc-smoke` | Minimal Next.js App Router fixture proving RSC/client boundaries |
-| `docs/` | Architecture contract, roadmap Blueprint, research record and release blueprints |
+| `docs/` | Architecture contract, roadmap Blueprint, v0.1–v0.4 blueprints, research record |
 
 ## Ground rules
 
@@ -77,9 +77,17 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
   `packages/react/package.json` exports and document the `--vis-<component>-*` variables in
   `docs/architecture.md`.
 - Add unit tests in `packages/react/test/` covering render, keyboard, states and accessibility wiring.
+  When touching `Field` / `NumberField` / `Combobox`, also keep the React Hook Form and TanStack Form
+  integration test (`test/forms.test.tsx`) passing; form state stays in the application/library, not
+  in VisibleUI.
 - Add a docs page under `apps/docs/src/pages/components/` with the standard sections: live demo,
   states, Props, accessibility & keyboard, Do / Don't. Register it in `apps/docs/src/nav.ts` and
-  `apps/docs/src/App.tsx`.
+  `apps/docs/src/App.tsx`; task-level composites belong under `apps/docs/src/pages/patterns/`.
+- Reuse existing public pieces instead of inventing parallel APIs: destructive confirmation reuses
+  `Dialog` with `role="alertdialog"` (no second confirm modal), Toast action/promise lives in
+  `ToastProvider`/`useToast`, and `DataTable` composes `Table` primitives rather than replacing
+  `Table`. Do not add a JS animation library, form-state library, or virtualization dependency
+  without a real trigger and a decision record.
 - Add a `minor` changeset (`pnpm changeset`). The four publishable packages are in a Changesets
   fixed group and always version together; `@visible-ui/docs` is private.
 
@@ -87,14 +95,14 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 
 ```bash
 pnpm check:contrast                      # 128 pairings across Light and Dark
-pnpm check:size                          # package budgets + Button-only consumer tree-shaking + RSC boundary
+pnpm check:size                          # package budgets + Button-only tree-shaking + consumer/RSC markers
 pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom)
-pnpm test:e2e                            # Playwright docs tests incl. axe and visual baselines
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 118 tests / 22 files
+pnpm test:e2e                            # Playwright docs tests incl. axe and 47 visual baselines
 ```
 
-Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` and were captured on macOS with
-Chrome 159 (1280x860, plus 390x844 mobile). Rendering differs slightly across operating systems;
+Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (47 files) and were captured on macOS
+with Chrome 159 (1280x860, plus 390x844 mobile). Rendering differs slightly across operating systems;
 regenerate baselines on your platform with:
 
 ```bash

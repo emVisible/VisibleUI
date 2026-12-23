@@ -103,6 +103,18 @@ export const navGroups: NavGroup[] = [
         summary: "下拉单选，支持键盘、类型查找与空状态。",
       },
       {
+        slug: "components/combobox",
+        label: "Combobox",
+        keywords: "combobox autocomplete 组合框 搜索 多选 异步 chips 标签 输入",
+        summary: "可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。",
+      },
+      {
+        slug: "components/number-field",
+        label: "NumberField",
+        keywords: "number field 数字 步进 数值 格式化 输入 表单 预算 席位",
+        summary: "数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。",
+      },
+      {
         slug: "components/checkbox",
         label: "Checkbox",
         keywords: "复选框 checkbox 勾选 不确定 indeterminate 多选",
@@ -133,10 +145,22 @@ export const navGroups: NavGroup[] = [
         summary: "语义化数据表格，发丝网格与等宽数字列。",
       },
       {
+        slug: "components/data-table",
+        label: "DataTable",
+        keywords: "datatable data table 数据表 排序 筛选 分页 选择 密度 组合 工具栏",
+        summary: "数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。",
+      },
+      {
         slug: "components/alert",
         label: "Alert",
         keywords: "提示 警告 通知 alert banner 反馈 关闭",
         summary: "页内反馈条，四种色调、动作区与关闭按钮。",
+      },
+      {
+        slug: "components/toast",
+        label: "Toast",
+        keywords: "toast 通知 提示 反馈 live region 撤销 队列 promise",
+        summary: "全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。",
       },
       {
         slug: "components/card",
@@ -187,10 +211,45 @@ export const navGroups: NavGroup[] = [
         summary: "模态对话框，带焦点陷阱、Esc 关闭与焦点归还。",
       },
       {
+        slug: "components/drawer",
+        label: "Drawer",
+        keywords: "drawer sheet 抽屉 侧边 面板 底部 浮层 模态 滑动",
+        summary: "边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。",
+      },
+      {
         slug: "components/tooltip",
         label: "Tooltip",
         keywords: "提示气泡 tooltip 悬浮 hover 聚焦 说明",
         summary: "悬浮或聚焦时的简短说明，Esc 可关闭。",
+      },
+    ],
+  },
+  {
+    title: "Patterns 模式",
+    items: [
+      {
+        slug: "patterns/settings",
+        label: "设置页",
+        keywords: "settings 设置 工作区 任务 闭环 pattern 示例 成员 保存 撤销",
+        summary: "v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。",
+      },
+      {
+        slug: "patterns/form-errors",
+        label: "表单错误与提交",
+        keywords: "form errors 表单 错误 提交 校验 服务端 pending rhf tanstack rsc action",
+        summary: "字段校验、服务端错误映射、pending/成功状态与表单库集成示例。",
+      },
+      {
+        slug: "patterns/confirm-undo",
+        label: "确认与撤销",
+        keywords: "confirm undo 确认 撤销 破坏性 删除 吊销 alertdialog toast 恢复",
+        summary: "危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。",
+      },
+      {
+        slug: "patterns/table-toolbar",
+        label: "表格工具栏与筛选",
+        keywords: "table toolbar filter 表格 工具栏 筛选 搜索 分页 空态 错误 密度 datatable",
+        summary: "数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。",
       },
     ],
   },

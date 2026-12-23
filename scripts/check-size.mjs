@@ -11,10 +11,10 @@ const rscHtml = join(root, "apps/rsc-smoke/.next/server/app/index.html");
 const KB = 1000;
 let failed = false;
 const budgets = {
-  jsRaw: 45 * KB,
-  jsGzip: 8.5 * KB,
-  cssRaw: 48 * KB,
-  cssGzip: 6.5 * KB,
+  jsRaw: 80 * KB,
+  jsGzip: 17 * KB,
+  cssRaw: 70 * KB,
+  cssGzip: 9 * KB,
 };
 
 function walk(dir) {
@@ -42,7 +42,7 @@ if (missingDirective.length > 0) {
   );
   failed = true;
 }
-if (componentOutputs.length < 22) {
+if (componentOutputs.length < 27) {
   console.error(`FAIL: expected component outputs, found ${componentOutputs.length}`);
   failed = true;
 }
@@ -83,6 +83,11 @@ const requiredConsumerMarkers = [
   "vis-field__control",
   "vis-field__error",
   "Enter a valid email address.",
+  "vis-combobox__control",
+  "vis-number-field__group",
+  "vis-toast__viewport",
+  "vis-drawer__panel",
+  "vis-data-table",
   "关闭",
 ];
 const missingConsumerMarkers = requiredConsumerMarkers.filter(
@@ -105,6 +110,11 @@ if (!existsSync(buttonOnlyJs) || !existsSync(buttonOnlyCss)) {
 const buttonOnlySource = readFileSync(buttonOnlyJs, "utf8");
 const forbidden = [
   "vis-field",
+  "vis-combobox__control",
+  "vis-number-field__group",
+  "vis-toast__viewport",
+  "vis-drawer__panel",
+  "vis-data-table",
   "vis-dialog__popup",
   "vis-accordion__trigger",
   "vis-table__caption",
@@ -133,7 +143,12 @@ if (!existsSync(rscBuild)) {
   failed = true;
 } else {
   const rscSource = readFileSync(rscHtml, "utf8");
-  const rscMarkers = ["vis-field__control", "Server-rendered fieldset", "关闭"];
+  const rscMarkers = [
+    "vis-field__control",
+    "vis-number-field__group",
+    "Server-rendered fieldset",
+    "关闭",
+  ];
   const missingRscMarkers = rscMarkers.filter((marker) => !rscSource.includes(marker));
   if (missingRscMarkers.length > 0) {
     console.error(`FAIL: RSC smoke HTML missing markers: ${missingRscMarkers.join(", ")}`);

@@ -169,6 +169,83 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("table-light.png");
   });
 
+  test("v0.4 forms: Combobox and NumberField", async ({ page }) => {
+    await openRoute(page, "components/combobox");
+    await settle(page);
+    await expect(page).toHaveScreenshot("combobox-light.png");
+    await page
+      .locator(".docs-demo")
+      .first()
+      .getByRole("button", { name: "展开选项" })
+      .first()
+      .click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("combobox-open.png");
+    await page.keyboard.press("Escape");
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("combobox-dark.png");
+    await setMode(page, "light");
+
+    await openRoute(page, "components/number-field");
+    await settle(page);
+    await expect(page).toHaveScreenshot("number-field-light.png");
+  });
+
+  test("v0.4 feedback and overlay: Toast and Drawer", async ({ page }) => {
+    await openRoute(page, "components/toast");
+    await settle(page);
+    await page.locator(".docs-demo").first().getByRole("button", { name: "保存成功" }).click();
+    await expect(page.getByRole("dialog", { name: "设置已保存" })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("toast-open.png");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "全部关闭" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    await openRoute(page, "components/drawer");
+    await settle(page);
+    await expect(page).toHaveScreenshot("drawer-light.png");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "邀请成员" }).click();
+    await expect(page.getByRole("dialog", { name: "邀请成员" })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("drawer-open.png");
+    await page.keyboard.press("Escape");
+  });
+
+  test("v0.4 DataTable page", async ({ page }) => {
+    await openRoute(page, "components/data-table");
+    await settle(page);
+    await expect(page).toHaveScreenshot("data-table-light.png");
+  });
+
+  test("v0.4 patterns: settings, form errors, confirm undo, table toolbar", async ({ page }) => {
+    await openRoute(page, "patterns/settings");
+    await settle(page);
+    await expect(page).toHaveScreenshot("settings-light.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("settings-dark.png");
+    await setMode(page, "light");
+
+    await openRoute(page, "patterns/form-errors");
+    await settle(page);
+    await expect(page).toHaveScreenshot("form-errors-light.png");
+
+    await openRoute(page, "patterns/confirm-undo");
+    await settle(page);
+    await expect(page).toHaveScreenshot("confirm-undo-light.png");
+    await page.locator(".docs-demo").first().getByRole("button", { name: "吊销" }).first().click();
+    await expect(page.getByRole("alertdialog", { name: "吊销「生产部署令牌」？" })).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("confirm-dialog.png");
+    await page.keyboard.press("Escape");
+
+    await openRoute(page, "patterns/table-toolbar");
+    await settle(page);
+    await expect(page).toHaveScreenshot("table-toolbar-light.png");
+  });
+
   test("Tooltip open", async ({ page }) => {
     await openRoute(page, "components/tooltip");
     await page.getByRole("button", { name: "复制（上方提示）" }).hover();

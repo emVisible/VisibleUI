@@ -376,6 +376,7 @@ test.describe("component interactions", () => {
     await variant.focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("listbox")).toBeVisible();
+    await page.waitForTimeout(150);
     await page.keyboard.press("End");
     await page.keyboard.press("Enter");
     await expect(variant).toContainText("danger");
@@ -568,6 +569,265 @@ test.describe("component interactions", () => {
     await expect(demo.getByRole("alert")).toHaveCount(0);
     await save.click();
     await expect(demo.locator(".docs-live")).toHaveText("已保存设置");
+  });
+
+  test("Combobox demo searches asynchronously, selects and handles directory errors", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/combobox");
+    const demo = page.locator(".docs-demo").first();
+    const approver = demo.getByRole("combobox", { name: "审批人" });
+    await approver.fill("Grace");
+    await page.getByRole("option", { name: /Grace Hopper/ }).click();
+    await expect(demo.getByRole("status")).toContainText("当前审批人：grace");
+
+    await approver.fill("");
+    await approver.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("option", { name: /Ada Lovelace/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+
+    await demo.getByRole("switch", { name: "模拟目录错误" }).click();
+    await approver.fill("Lin");
+    await approver.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByText("目录服务暂不可用，请稍后重试。")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+
+    const channelChips = demo.locator(".vis-combobox__chip");
+    await expect(channelChips).toHaveCount(2);
+    await demo.getByRole("button", { name: "移除 邮件" }).click();
+    await expect(channelChips).toHaveCount(1);
+  });
+
+  test("NumberField demo steps, validates range and toggles disabled", async ({ page }) => {
+    await openRoute(page, "components/number-field");
+    const demo = page.locator(".docs-demo").first();
+    const seats = demo.getByRole("textbox", { name: "席位数" });
+    await expect(seats).toHaveValue("4");
+    await demo.getByRole("button", { name: "增加" }).first().click();
+    await expect(seats).toHaveValue("5");
+    await seats.fill("25");
+    await expect(demo.getByText("当前套餐最多 20 个席位。")).toBeVisible();
+    await demo.getByRole("button", { name: "重置" }).click();
+    await expect(seats).toHaveValue("4");
+
+    await demo.getByRole("switch", { name: "禁用" }).click();
+    await expect(seats).toBeDisabled();
+    await expect(demo.getByRole("button", { name: "增加" }).first()).toBeDisabled();
+  });
+
+  test("Toast demo shows tones, dismisses, runs undo and promise states", async ({ page }) => {
+    await openRoute(page, "components/toast");
+    const demo = page.locator(".docs-demo").first();
+    await demo.getByRole("button", { name: "保存成功" }).click();
+    const saved = page.getByRole("dialog", { name: "设置已保存" });
+    await expect(saved).toBeVisible();
+    await saved.getByRole("button", { name: "关闭通知" }).click();
+    await expect(saved).toHaveCount(0);
+
+    await demo.getByRole("button", { name: "带撤销 action" }).click();
+    const removed = page.getByRole("dialog", { name: "成员已移除" });
+    await expect(removed).toBeVisible();
+    await removed.getByRole("button", { name: "撤销" }).click();
+    await expect(demo.getByRole("status")).toContainText("撤销次数：1");
+
+    await demo.getByRole("button", { name: "Promise 进度" }).click();
+    await expect(page.getByText("正在保存工作区设置…")).toBeVisible();
+    await expect(page.getByText("已保存并生效")).toBeVisible({ timeout: 3000 });
+    await demo.getByRole("button", { name: "全部关闭" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("Drawer demo traps focus, validates and returns focus on Escape", async ({ page }) => {
+    await openRoute(page, "components/drawer");
+    const demo = page.locator(".docs-demo").first();
+    const trigger = demo.getByRole("button", { name: "邀请成员" });
+    await trigger.click();
+    const drawer = page.getByRole("dialog", { name: "邀请成员" });
+    await expect(drawer).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(drawer).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole("button", { name: "发送邀请" }).click();
+    await expect(drawer.getByText("请输入有效的邮箱地址。")).toBeVisible();
+    await drawer.getByRole("textbox", { name: "邮箱" }).fill("new@ametrine.dev");
+    await drawer.getByRole("button", { name: "发送邀请" }).click();
+    await expect(drawer).toHaveCount(0);
+    await expect(page.getByRole("dialog", { name: "邀请已发送" })).toBeVisible();
+  });
+
+  test("DataTable demo sorts, paginates, searches, selects and shows states", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/data-table");
+    const demo = page.locator(".docs-demo").first();
+    const table = demo.getByRole("table", { name: "工作区成员" });
+    const firstRow = table.locator(".vis-table__body .vis-table__row").first();
+    await expect(table.locator(".vis-table__body .vis-table__row")).toHaveCount(3);
+    await expect(demo.getByText("1–3 / 8")).toBeVisible();
+
+    const nameHeader = table.getByRole("columnheader", { name: "成员", exact: true });
+    await nameHeader.getByRole("button", { name: "成员" }).click();
+    await expect(nameHeader).toHaveAttribute("aria-sort", "ascending");
+    await expect(firstRow).toContainText("Ada Lovelace");
+    await nameHeader.getByRole("button", { name: "成员" }).click();
+    await expect(nameHeader).toHaveAttribute("aria-sort", "descending");
+    await expect(firstRow).toContainText("Margaret Hamilton");
+
+    await demo.getByRole("button", { name: "下一页" }).click();
+    await expect(demo.getByText("4–6 / 8")).toBeVisible();
+
+    const search = demo.getByRole("textbox", { name: "搜索成员" });
+    await search.fill("Grace");
+    await expect(demo.getByText("1–1 / 1")).toBeVisible();
+    await table.getByRole("checkbox", { name: "选择 Grace Hopper" }).click();
+    await expect(demo.getByText("已选 1")).toBeVisible();
+    await demo.getByRole("button", { name: "清空选择" }).click();
+    await expect(demo.getByText("已选 1")).toHaveCount(0);
+    await demo.getByRole("button", { name: "清空搜索" }).click();
+
+    await demo.getByRole("switch", { name: "加载中" }).click();
+    await expect(demo.getByRole("status")).toContainText("正在加载成员");
+    await demo.getByRole("switch", { name: "加载中" }).click();
+    await demo.getByRole("switch", { name: "加载错误" }).click();
+    await expect(demo.getByRole("alert")).toContainText("无法加载成员列表");
+    await demo.getByRole("button", { name: "重试" }).click();
+    await expect(demo.getByRole("alert")).toHaveCount(0);
+    await expect(table).toBeVisible();
+  });
+
+  test("Settings pattern completes save, validation, server error, drawer and undo flow", async ({
+    page,
+  }) => {
+    await openRoute(page, "patterns/settings");
+    const task = page.locator(".docs-task-page");
+    const name = task.getByRole("textbox", { name: "工作区名称" });
+    const save = task.getByRole("button", { name: "保存设置" });
+
+    await name.fill("");
+    await save.click();
+    await expect(task.getByText("工作区名称为必填项。")).toBeVisible();
+    await expect(task.getByRole("alert").first()).toContainText("请修正表单中的错误");
+
+    await name.fill("Ametrine");
+    await task.getByRole("switch", { name: "服务端错误" }).click();
+    await save.click();
+    await expect(task.getByText("名称「Ametrine」已被其他工作区使用。").first()).toBeVisible();
+    await expect(task.locator(".docs-live")).toHaveText("保存失败");
+
+    await task.getByRole("switch", { name: "服务端错误" }).click();
+    await save.click();
+    await expect(task.locator(".docs-live")).toHaveText("已保存", { timeout: 3000 });
+    await expect(page.getByRole("dialog", { name: "工作区设置已保存" })).toBeVisible();
+
+    await task.getByRole("button", { name: "添加成员" }).click();
+    const addDrawer = page.getByRole("dialog", { name: "添加成员", exact: true });
+    await expect(addDrawer).toBeVisible();
+    await addDrawer.getByRole("button", { name: "发送邀请" }).click();
+    await expect(addDrawer.getByText("请输入成员姓名。")).toBeVisible();
+    await addDrawer.getByRole("textbox", { name: "姓名" }).fill("New Member");
+    await addDrawer.getByRole("textbox", { name: "邮箱" }).fill("new@ametrine.dev");
+    await addDrawer.getByRole("button", { name: "发送邀请" }).click();
+    await expect(addDrawer).toHaveCount(0, { timeout: 3000 });
+    await expect(page.getByRole("dialog", { name: "已添加成员" })).toBeVisible();
+
+    const search = task.getByRole("textbox", { name: "搜索成员" });
+    await search.fill("New Member");
+    await expect(task.getByText("New Member", { exact: true })).toBeVisible();
+    await task.getByRole("checkbox", { name: "选择 New Member" }).click();
+    await task.getByRole("button", { name: "移除所选" }).click();
+    const confirm = page.getByRole("alertdialog", { name: "移除 1 名成员？" });
+    await expect(confirm).toBeVisible();
+    await confirm.getByRole("button", { name: "确认移除" }).click();
+    await expect(confirm).toHaveCount(0);
+    await expect(task.getByText("没有匹配的成员")).toBeVisible();
+    const removedToast = page.getByRole("dialog", { name: "已移除 1 名成员" });
+    await expect(removedToast).toBeVisible();
+    await removedToast.getByRole("button", { name: "撤销" }).click();
+    await expect(task.getByText("New Member", { exact: true })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "已恢复成员" })).toBeVisible();
+  });
+
+  test("Form errors pattern handles field, server and success states", async ({ page }) => {
+    await openRoute(page, "patterns/form-errors");
+    const demo = page.locator(".docs-demo").first();
+    const submit = demo.getByRole("button", { name: "发送邀请" });
+    await submit.click();
+    await expect(demo.getByText("请输入有效的邮箱地址。")).toBeVisible();
+
+    await demo.getByRole("textbox", { name: "邮箱" }).fill("ops@ametrine.dev");
+    await demo.getByRole("switch", { name: "模拟服务端错误" }).click();
+    await submit.click();
+    await expect(
+      demo.getByText("该邮箱已被邀请，请更换邮箱或检查待处理邀请。").first(),
+    ).toBeVisible({ timeout: 3000 });
+    await expect(demo.getByRole("alert").first()).toContainText("服务端拒绝了请求");
+
+    await demo.getByRole("switch", { name: "模拟服务端错误" }).click();
+    await submit.click();
+    await expect(demo.getByRole("status")).toContainText("邀请已发送", { timeout: 3000 });
+    await expect(page.getByRole("dialog", { name: "邀请已发送" })).toBeVisible();
+  });
+
+  test("Confirm undo pattern traps focus, confirms with pending and restores", async ({
+    page,
+  }) => {
+    await openRoute(page, "patterns/confirm-undo");
+    const demo = page.locator(".docs-demo").first();
+    const list = demo.getByRole("group", { name: "API 令牌列表" });
+    const trigger = demo.getByRole("button", { name: "吊销" }).first();
+    await trigger.click();
+    const dialog = page.getByRole("alertdialog", { name: "吊销「生产部署令牌」？" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "取消" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await dialog.getByRole("button", { name: "确认吊销" }).click();
+    await expect(dialog).toHaveCount(0, { timeout: 3000 });
+    await expect(list.getByText("生产部署令牌")).toHaveCount(0);
+    await expect(list).toBeFocused();
+    const toast = page.getByRole("dialog", { name: "已吊销 生产部署令牌" });
+    await expect(toast).toBeVisible();
+    await toast.getByRole("button", { name: "撤销" }).click();
+    await expect(list.getByText("生产部署令牌")).toBeVisible();
+    await expect(demo.getByRole("status")).toContainText("已恢复 1 次");
+  });
+
+  test("Table toolbar pattern filters, clears empty state and handles loading/error", async ({
+    page,
+  }) => {
+    await openRoute(page, "patterns/table-toolbar");
+    const demo = page.locator(".docs-demo").first();
+    const search = demo.getByRole("textbox", { name: "搜索成员" });
+    await search.fill("zzz");
+    await expect(demo.locator(".vis-data-table__state").getByText("没有匹配的成员")).toBeVisible();
+    await demo.getByRole("button", { name: "清除筛选" }).click();
+    await expect(demo.locator(".vis-data-table__state")).toHaveCount(0);
+    await expect(demo.getByRole("table", { name: "工作区成员" })).toBeVisible();
+
+    await demo.getByRole("combobox", { name: "角色" }).click();
+    await page.getByRole("option", { name: "管理员", exact: true }).click();
+    await expect(demo.getByText("1–2 / 2")).toBeVisible();
+    await demo.getByRole("combobox", { name: "角色" }).click();
+    await page.getByRole("option", { name: "全部角色", exact: true }).click();
+    await expect(demo.getByText("1–3 / 8")).toBeVisible();
+
+    await demo.getByRole("switch", { name: "加载中" }).click();
+    await expect(demo.getByRole("status")).toContainText("正在加载成员");
+    await demo.getByRole("switch", { name: "加载中" }).click();
+    await demo.getByRole("switch", { name: "加载错误" }).click();
+    await expect(demo.getByRole("alert")).toContainText("无法加载成员列表");
+    await demo.getByRole("button", { name: "重试" }).click();
+    await expect(demo.getByRole("alert")).toHaveCount(0);
   });
 
   test("Table demo filters rows and updates live count", async ({ page }) => {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Alert } from "@visible-ui/react/alert";
 import { Button } from "@visible-ui/react/button";
+import { Combobox } from "@visible-ui/react/combobox";
 import {
   Field,
   FieldControl,
@@ -13,11 +14,18 @@ import {
   FieldsetLegend,
 } from "@visible-ui/react/field";
 import { Link } from "@visible-ui/react/link";
+import { NumberField } from "@visible-ui/react/number-field";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CHANNELS = [
+  { value: "email", label: "Email" },
+  { value: "slack", label: "Slack" },
+];
 
 export function FieldForm() {
   const [email, setEmail] = useState("ada@");
+  const [seats, setSeats] = useState<number | null>(3);
+  const [channel, setChannel] = useState<string | null>("email");
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -30,7 +38,7 @@ export function FieldForm() {
         onSubmit={(event) => {
           event.preventDefault();
           setSubmitted(true);
-          setSaved(!invalid);
+          setSaved(!invalid && Boolean(channel));
         }}
       >
         <Fieldset>
@@ -49,6 +57,27 @@ export function FieldForm() {
             <FieldDescription>Used for deployment and billing notifications.</FieldDescription>
             <FieldError match={invalid}>Enter a valid email address.</FieldError>
           </Field>
+          <NumberField
+            label="Seats"
+            min={1}
+            max={20}
+            value={seats}
+            onValueChange={(value) => {
+              setSeats(value);
+              setSaved(false);
+            }}
+          />
+          <Combobox
+            label="Channel"
+            required
+            options={CHANNELS}
+            value={channel}
+            onValueChange={(value) => {
+              setChannel(typeof value === "string" ? value : null);
+              setSaved(false);
+            }}
+            error={submitted && !channel ? "Choose a channel." : undefined}
+          />
           <Field name="organization" disabled>
             <FieldLabel>Organization</FieldLabel>
             <FieldControl defaultValue="Ametrine" disabled />

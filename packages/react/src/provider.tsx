@@ -8,6 +8,13 @@ export interface VisibleUIMessages {
   alertDismiss: string;
   dialogClose: string;
   linkExternalHint: string;
+  numberFieldDecrement: string;
+  numberFieldIncrement: string;
+  comboboxClear: string;
+  comboboxToggle: string;
+  comboboxRemove: string;
+  toastDismiss: string;
+  toastRegion: string;
 }
 
 export type PartialVisibleUIMessages = Partial<VisibleUIMessages>;
@@ -16,6 +23,13 @@ export const DEFAULT_MESSAGES: VisibleUIMessages = {
   alertDismiss: "Dismiss",
   dialogClose: "Close",
   linkExternalHint: "(opens in a new tab)",
+  numberFieldDecrement: "Decrease",
+  numberFieldIncrement: "Increase",
+  comboboxClear: "Clear",
+  comboboxToggle: "Toggle options",
+  comboboxRemove: "Remove",
+  toastDismiss: "Dismiss notification",
+  toastRegion: "Notifications",
 };
 
 const MessagesContext = createContext<VisibleUIMessages | null>(null);
@@ -35,8 +49,28 @@ export function VisibleUIProvider({ messages, children }: VisibleUIProviderProps
       alertDismiss: messages?.alertDismiss ?? DEFAULT_MESSAGES.alertDismiss,
       dialogClose: messages?.dialogClose ?? DEFAULT_MESSAGES.dialogClose,
       linkExternalHint: messages?.linkExternalHint ?? DEFAULT_MESSAGES.linkExternalHint,
+      numberFieldDecrement:
+        messages?.numberFieldDecrement ?? DEFAULT_MESSAGES.numberFieldDecrement,
+      numberFieldIncrement:
+        messages?.numberFieldIncrement ?? DEFAULT_MESSAGES.numberFieldIncrement,
+      comboboxClear: messages?.comboboxClear ?? DEFAULT_MESSAGES.comboboxClear,
+      comboboxToggle: messages?.comboboxToggle ?? DEFAULT_MESSAGES.comboboxToggle,
+      comboboxRemove: messages?.comboboxRemove ?? DEFAULT_MESSAGES.comboboxRemove,
+      toastDismiss: messages?.toastDismiss ?? DEFAULT_MESSAGES.toastDismiss,
+      toastRegion: messages?.toastRegion ?? DEFAULT_MESSAGES.toastRegion,
     }),
-    [messages?.alertDismiss, messages?.dialogClose, messages?.linkExternalHint],
+    [
+      messages?.alertDismiss,
+      messages?.dialogClose,
+      messages?.linkExternalHint,
+      messages?.numberFieldDecrement,
+      messages?.numberFieldIncrement,
+      messages?.comboboxClear,
+      messages?.comboboxToggle,
+      messages?.comboboxRemove,
+      messages?.toastDismiss,
+      messages?.toastRegion,
+    ],
   );
   return <MessagesContext.Provider value={value}>{children}</MessagesContext.Provider>;
 }

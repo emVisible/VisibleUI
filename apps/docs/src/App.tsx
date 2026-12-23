@@ -1,7 +1,12 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import type { ElementType } from "react";
 import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
-import { IconButton, TextField } from "@visible-ui/react";
+import {
+  IconButton,
+  TextField,
+  ToastProvider,
+  VisibleUIProvider,
+} from "@visible-ui/react";
 import { findNavItem, navGroups } from "./nav";
 import { ModeContext } from "./mode";
 import type { TokenMode } from "./tokens";
@@ -83,6 +88,41 @@ const TextFieldPage = lazy(() =>
 const TooltipPage = lazy(() =>
   import("./pages/components/TooltipPage").then((m) => ({ default: m.TooltipPage }))
 );
+const ComboboxPage = lazy(() =>
+  import("./pages/components/ComboboxPage").then((m) => ({ default: m.ComboboxPage }))
+);
+const NumberFieldPage = lazy(() =>
+  import("./pages/components/NumberFieldPage").then((m) => ({ default: m.NumberFieldPage }))
+);
+const ToastPage = lazy(() =>
+  import("./pages/components/ToastPage").then((m) => ({ default: m.ToastPage }))
+);
+const DrawerPage = lazy(() =>
+  import("./pages/components/DrawerPage").then((m) => ({ default: m.DrawerPage }))
+);
+const DataTablePage = lazy(() =>
+  import("./pages/components/DataTablePage").then((m) => ({ default: m.DataTablePage }))
+);
+const SettingsPatternPage = lazy(() =>
+  import("./pages/patterns/SettingsPatternPage").then((m) => ({
+    default: m.SettingsPatternPage,
+  }))
+);
+const FormErrorsPatternPage = lazy(() =>
+  import("./pages/patterns/FormErrorsPatternPage").then((m) => ({
+    default: m.FormErrorsPatternPage,
+  }))
+);
+const ConfirmUndoPatternPage = lazy(() =>
+  import("./pages/patterns/ConfirmUndoPatternPage").then((m) => ({
+    default: m.ConfirmUndoPatternPage,
+  }))
+);
+const TableToolbarPatternPage = lazy(() =>
+  import("./pages/patterns/TableToolbarPatternPage").then((m) => ({
+    default: m.TableToolbarPatternPage,
+  }))
+);
 
 const PAGES: Record<string, ElementType> = {
   overview: OverviewPage,
@@ -113,6 +153,15 @@ const PAGES: Record<string, ElementType> = {
   "components/tabs": TabsPage,
   "components/dialog": DialogPage,
   "components/tooltip": TooltipPage,
+  "components/combobox": ComboboxPage,
+  "components/number-field": NumberFieldPage,
+  "components/toast": ToastPage,
+  "components/drawer": DrawerPage,
+  "components/data-table": DataTablePage,
+  "patterns/settings": SettingsPatternPage,
+  "patterns/form-errors": FormErrorsPatternPage,
+  "patterns/confirm-undo": ConfirmUndoPatternPage,
+  "patterns/table-toolbar": TableToolbarPatternPage,
 };
 
 function parseHash(): string {
@@ -216,7 +265,19 @@ export function App() {
 
   return (
     <ModeContext.Provider value={mode}>
-      <div className="docs-shell">
+      <VisibleUIProvider
+        messages={{
+          toastDismiss: "关闭通知",
+          toastRegion: "通知",
+          numberFieldDecrement: "减少",
+          numberFieldIncrement: "增加",
+          comboboxClear: "清除",
+          comboboxToggle: "展开选项",
+          comboboxRemove: "移除",
+        }}
+      >
+        <ToastProvider position="bottom-right">
+          <div className="docs-shell">
         <a
           className="docs-skip-link"
           href="#docs-main"
@@ -245,7 +306,7 @@ export function App() {
               <VisibleMark size={18} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
-            <span className="docs-brand__version">v0.1</span>
+            <span className="docs-brand__version">v0.4</span>
           </a>
           <span className="docs-header__spacer" />
           <span className="docs-header__hint">统一主题 · Visible</span>
@@ -328,7 +389,7 @@ export function App() {
             </nav>
             <div className="docs-sidebar__foot">
               <span>Visible 统一主题</span>
-              <span>Light / Dark · v0.1</span>
+              <span>Light / Dark · v0.4</span>
             </div>
           </aside>
 
@@ -345,14 +406,16 @@ export function App() {
               </Suspense>
               {isOverview || Page ? (
                 <footer className="docs-footer">
-                  <span>VisibleUI v0.1 · 统一主题 Visible</span>
+                  <span>VisibleUI v0.4 · 统一主题 Visible</span>
                   <span>DTCG 令牌 · Base UI 行为层 · React 19</span>
                 </footer>
               ) : null}
             </div>
           </main>
         </div>
-      </div>
+          </div>
+        </ToastProvider>
+      </VisibleUIProvider>
     </ModeContext.Provider>
   );
 }
