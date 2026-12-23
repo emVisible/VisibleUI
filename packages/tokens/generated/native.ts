@@ -102,7 +102,9 @@ export const nativeTheme = {
         "xl": 17,
         "2xl": 20,
         "3xl": 24,
-        "4xl": 32
+        "4xl": 32,
+        "5xl": 40,
+        "6xl": 48
       },
       "leading": {
         "tight": 1.2,
@@ -246,7 +248,9 @@ export const nativeTheme = {
         "xl": 17,
         "2xl": 20,
         "3xl": 24,
-        "4xl": 32
+        "4xl": 32,
+        "5xl": 40,
+        "6xl": 48
       },
       "leading": {
         "tight": 1.2,

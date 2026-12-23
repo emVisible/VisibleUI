@@ -18,6 +18,11 @@ test("DTCG source declares schema and builds all modes", () => {
   assert.ok(manifest.filter((t) => t.mode === "light").length > 30);
   assert.ok(manifest.some((t) => t.cssVar === "--vis-color-bg-canvas"));
   assert.ok(manifest.some((t) => t.cssVar === "--vis-font-family-serif"));
+  assert.ok(manifest.some((t) => t.cssVar === "--vis-font-size-5xl" && t.value === "40px"));
+  assert.ok(manifest.some((t) => t.cssVar === "--vis-font-size-6xl" && t.value === "48px"));
+  assert.ok(manifest.some((t) => t.cssVar === "--vis-focus-width" && t.value === "2px"));
+  assert.ok(manifest.some((t) => t.cssVar === "--vis-focus-offset" && t.value === "2px"));
+  assert.ok(manifest.some((t) => t.cssVar === "--vis-layer-tooltip" && t.value === "1200"));
   assert.ok(manifest.some((t) => t.cssVar === "--vis-motion-duration-base"));
 });
 

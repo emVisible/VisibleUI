@@ -1269,6 +1269,24 @@
     "mode": null
   },
   {
+    "path": "font.size.5xl",
+    "cssVar": "--vis-font-size-5xl",
+    "type": "dimension",
+    "value": "40px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.6xl",
+    "cssVar": "--vis-font-size-6xl",
+    "type": "dimension",
+    "value": "48px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
     "path": "font.leading.tight",
     "cssVar": "--vis-font-leading-tight",
     "type": "number",
@@ -1608,6 +1626,69 @@
     "value": "cubic-bezier(0.65, 0, 0.35, 1)",
     "description": "",
     "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "focus.width",
+    "cssVar": "--vis-focus-width",
+    "type": "dimension",
+    "value": "2px",
+    "description": "Focus outline width",
+    "group": "focus",
+    "mode": null
+  },
+  {
+    "path": "focus.offset",
+    "cssVar": "--vis-focus-offset",
+    "type": "dimension",
+    "value": "2px",
+    "description": "Focus outline offset",
+    "group": "focus",
+    "mode": null
+  },
+  {
+    "path": "layer.sticky",
+    "cssVar": "--vis-layer-sticky",
+    "type": "number",
+    "value": "50",
+    "description": "Sticky headers / sidebars",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.overlay",
+    "cssVar": "--vis-layer-overlay",
+    "type": "number",
+    "value": "1000",
+    "description": "Modal scrim",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.modal",
+    "cssVar": "--vis-layer-modal",
+    "type": "number",
+    "value": "1001",
+    "description": "Dialog viewport",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.popover",
+    "cssVar": "--vis-layer-popover",
+    "type": "number",
+    "value": "1100",
+    "description": "Select listbox and popovers",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.tooltip",
+    "cssVar": "--vis-layer-tooltip",
+    "type": "number",
+    "value": "1200",
+    "description": "Tooltips",
+    "group": "layer",
     "mode": null
   },
   {

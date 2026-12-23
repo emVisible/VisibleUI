@@ -1,5 +1,5 @@
 ---
-status: delivered v0.1 + review pass + Axis × Stoa visual refactor
+status: delivered v0.1 + review pass + Axis × Stoa visual refactor + Shape gap-fill
 date: 2026-12-22
 tier: standard
 ---
@@ -36,11 +36,11 @@ tier: standard
 
 - [x] S1-T1 工作区与令牌：DTCG JSON、构建生成器、对比度门禁、RN/TS/CSS 产物 | Acceptance: `packages/tokens` 测试与对比度门禁先红后绿
 - [x] S1-T2 统一主题设计令牌：Axis × Stoa 锐利编辑风——暖纸/暖黑、灰紫强调（violet）、橄榄/赭石/砖红状态色、0 圆角、无阴影、衬线 500 + 无衬线 + 等宽三栈、140/220/320ms 动效 | Acceptance: tokens manifest/生成产物齐全（188 leaves），对比度 0 fail（128 组配对）
-- [x] S2-T1 React 基础与核心组件（Button/IconButton/TextField/TextArea/Select/Checkbox/Switch/Badge/Alert/Card/Tabs/Dialog/Tooltip） | Acceptance: 组件单测行为/键盘/可访问性通过（52/52）；构建成功
+- [x] S2-T1 React 基础与核心组件（Button/IconButton/TextField/TextArea/Select/Checkbox/Switch/Badge/Alert/Card/Tabs/Dialog/Tooltip + Shape 补足 Link/Kbd/Separator/Skeleton，共 17 个） | Acceptance: 组件单测行为/键盘/可访问性通过（64/64）；构建成功
 - [x] S2-T2 图标与品牌资产（Lucide 封装 + VisibleUI mark「Vi」） | Acceptance: 导出可用、无障碍属性正确（5/5）
 - [x] S2-T3 Native 主题导出 | Acceptance: 由同一 tokens JSON 生成、测试与 Web 语义一致（4/4）
-- [x] S3-T1 文档 WebUI（Foundations + Components + Playground + Light/Dark + 搜索/导航） | Acceptance: 使用 VisibleUI 自身、构建成功、页面全覆盖（18 路由）
-- [x] S3-T2 自动验收（axe-core、截图基线、交互/键盘 E2E、对比度） | Acceptance: Playwright 测试全绿（69/69）；关键组件状态截图有基线（20 张）
+- [x] S3-T1 文档 WebUI（Foundations + Components + Playground + Light/Dark + 搜索/导航） | Acceptance: 使用 VisibleUI 自身、构建成功、页面全覆盖（22 路由）
+- [x] S3-T2 自动验收（axe-core、截图基线、交互/键盘 E2E、对比度） | Acceptance: Playwright 测试全绿（81/81）；关键组件状态截图有基线（24 张）
 - [x] S3-T3 工程与开源基础（Changesets、双语 README、LICENSE/贡献说明、Forge 证据回填） | Acceptance: `pnpm build` / `pnpm test` / `pnpm test:e2e` 全绿，工作区干净，已推送 GitHub `emVisible/VisibleUI`
 
 ## 4. 验证记录
@@ -49,10 +49,10 @@ tier: standard
 
 ### 4.1 单测与对比度
 
-- `pnpm test` → **67 / 67 通过**：
-  - tokens **6 / 6**：DTCG schema + 双模式语义条目、无未解析别名与裸 hex CSS、统一主题 Light/Dark 语义值、对比度门禁、锐利几何（0 圆角、仅 `shadow.none`、`bg.raised` 平面浮起层）、RN 主题同源。生成输出：`[tokens] 188 leaves → tokens.css, tokens.ts, native.ts, native.json, manifest.json`。
+- `pnpm test` → **79 / 79 通过**：
+  - tokens **6 / 6**：DTCG schema + 双模式语义条目（`font.size.5xl` / `6xl`、`focus.width` / `offset`、`layer.*` 层级令牌也纳入断言）、无未解析别名与裸 hex CSS、统一主题 Light/Dark 语义值、对比度门禁、锐利几何（0 圆角、仅 `shadow.none`、`bg.raised` 平面浮起层）、RN 主题同源。生成输出：`[tokens] 197 leaves → tokens.css, tokens.ts, native.ts, native.json, manifest.json`。
   - icons **5 / 5**：导出集合、24px 网格 / currentColor / 默认 `aria-hidden`、`size`、`aria-label` 可访问、`VisibleMark`「Vi」几何（纯字形、无容器、`dotColor` 双色）与无障碍默认。
-  - react **52 / 52**（Vitest + Testing Library + jsdom，10 个测试文件）：Button / IconButton、TextField / TextArea、Checkbox / Switch、Select、Badge / Alert / Card、Tabs、Dialog（焦点陷阱、Esc、焦点归还、`aria-modal`、受控 open）、Tooltip（hover/focus、`role="tooltip"`、`aria-describedby` 合并与 Esc）、Portal 模式继承（Select / Dialog / Tooltip 携带最近祖先 `data-mode`）、样式表无裸色且只引用 `--vis-*`（白名单 Base UI 运行时变量）。
+  - react **64 / 64**（Vitest + Testing Library + jsdom，11 个测试文件）：Button / IconButton、TextField / TextArea、Checkbox / Switch、Select、Badge / Alert / Card、Tabs、Dialog（焦点陷阱、Esc、焦点归还、`aria-modal`、受控 open）、Tooltip（hover/focus、`role="tooltip"`、`aria-describedby` 合并与 Esc）、Portal 模式继承、Link（外链 target/rel/图标/可访问名称合成与自定义提示、键盘）、Kbd（尺寸与语义）、Separator（语义/装饰、方向）、Skeleton（块尺寸、文本行与末行宽度）、样式表无裸色且只引用 `--vis-*`（白名单 Base UI 运行时变量）。
   - native **4 / 4**：Light/Dark 两模式同源、全部语义色与 manifest 一致、数值尺度（spacing/radius/typography/motion）、构建产物内联且与生成 JSON 一致。
 - `pnpm check:contrast` → `Contrast gate passed: 128 pairs.`（Light + Dark 各 64 组：文本 47、反色 7、非文本 10；覆盖 `bg.raised` 浮起层、反色 tooltip、危险 / 警告 / 成功 / 信息状态色；0 失败）。
 
@@ -64,18 +64,18 @@ tier: standard
 |---|---|
 | tokens | `tokens.css`（`:root` + `[data-mode="light"]`/`[data-mode="dark"]`）、`tokens.ts`、`native.ts`、`native.json`、`manifest.json` |
 | icons | `dist/index.js` 41.50 kB（gzip 9.11 kB）+ `dist/index.d.ts`，所选图标已内联 |
-| react | `dist/index.js` 23.69 kB（gzip 4.73 kB）、`dist/visible-ui.css` 28.91 kB（gzip 4.05 kB）+ `dist/index.d.ts` 与组件 d.ts |
-| native | `dist/index.js` 5.78 kB（gzip 1.68 kB）+ `dist/index.d.ts` |
-| docs | `dist/index.html`、`dist/assets/index-*.css` 62.25 kB（gzip 9.13 kB）、入口 JS 476.40 kB（gzip 149.09 kB）+ 17 个按页面懒加载分包，无 chunk 体积告警 |
+| react | `dist/index.js` 26.46 kB（gzip 5.51 kB）、`dist/visible-ui.css` 32.11 kB（gzip 4.54 kB）+ `dist/index.d.ts` 与组件 d.ts |
+| native | `dist/index.js` 5.84 kB（gzip 1.69 kB）+ `dist/index.d.ts` |
+| docs | `dist/index.html`、`dist/assets/index-*.css` 67.01 kB（gzip 9.76 kB）、入口 JS 480.38 kB（gzip 150.32 kB）+ 21 个按页面懒加载分包，无 chunk 体积告警 |
 
 ### 4.3 E2E、axe 与视觉基线
 
-`pnpm test:e2e` → **69 passed（1.3m）**：
+`pnpm test:e2e` → **81 passed（1.4m）**（第四轮 Shape 补足后的最终数字）：
 
-- `tests/docs.spec.ts` **8 条**：概览加载且无 console/page error；18 个路由全部渲染且组件页含「实时示例 / 状态 / Props / 无障碍 / Do / Don't」固定章节，标题、侧栏 `aria-current` 正确；未知 hash 显示 404 并可返回；hash 导航后焦点移到 `#docs-main`；Light/Dark 切换实时改变 CSS 变量与 body 背景并持久化到 `localStorage`；侧栏搜索过滤/空态/清空；令牌页筛选（切 Dark 后显示 dark 语义值 `#8C7FE8`）；390×844 移动端抽屉打开、Esc 关闭、选择后跳转并关闭。
-- `tests/interactions.spec.ts` **12 条**：Button（变体、尺寸、loading、disabled、点击反馈）、IconButton（变体、点击反馈、Tooltip）、TextField（输入、错误替换说明并设 `aria-invalid`/`aria-describedby`、禁用）、TextArea（字数、错误、禁用）、Select（鼠标与键盘选择、禁用项、Esc 归还焦点、错误/禁用）、Checkbox（全选/不确定态、标签点击、Space）、Switch（点击、标签、Space）、Alert（逐条关闭、恢复全部、`role="status"`/`"alert"` 数量）、Tabs（点击、方向键自动激活、禁用标签可聚焦不可选、Home/End 循环）、Dialog（焦点陷阱 8 次 Tab 不逃逸、Esc 归还焦点、保存、内置关闭、遮罩关闭、sm/md/lg）、Tooltip（hover/focus 打开、`role="tooltip"`、`aria-describedby` 关联、Esc/失焦关闭）、Button playground 的 Select 键盘操作。
-- `tests/a11y.spec.ts` **39 条**：18 个路由 × Light/Dark 共 36 次 axe（`wcag2a`、`wcag2aa`、`wcag21a`、`wcag21aa`、`wcag22aa`）critical/serious = **0**；另测 Dialog 打开（Light + Dark，等 180ms 入场过渡结束后测对比度）、Select listbox 打开、Tooltip 打开，均为 0。
-- `tests/visual.spec.ts` **10 条用例 / 20 张基线**（全量于 Axis × Stoa 视觉重构后重新生成）：overview（Light/Dark）、colors（Light/Dark）、typography、motion、tokens、Button（Light/Dark）、TextField 错误态、Select 打开、Checkbox、Alert、Badge、Tabs 选中令牌页、Dialog 打开（Light/Dark）、Tooltip 打开、移动端概览与导航抽屉。基线位于 `apps/docs/tests/visual.spec.ts-snapshots/`，使用 Playwright 默认严格像素阈值（`threshold: 0.2`、0 允许差异像素，仅 `animations: "disabled"`、`caret: "hide"`）。
+- `tests/docs.spec.ts` **8 条**：概览加载且无 console/page error；22 个路由全部渲染且组件页含「实时示例 / 状态 / Props / 无障碍 / Do / Don't」固定章节，标题、侧栏 `aria-current` 正确；未知 hash 显示 404 并可返回；hash 导航后焦点移到 `#docs-main`；Light/Dark 切换实时改变 CSS 变量与 body 背景并持久化到 `localStorage`；侧栏搜索过滤/空态/清空（22 个链接）；令牌页筛选（切 Dark 后显示 dark 语义值 `#A99FC0`）；390×844 移动端抽屉打开、Esc 关闭、选择后跳转并关闭。
+- `tests/interactions.spec.ts` **15 条**：Button（变体、尺寸、loading、disabled、点击反馈）、IconButton（变体、点击反馈、Tooltip）、Link（外链模式切换 target/rel/图标与 aria-label）、TextField（输入、错误替换说明并设 `aria-invalid`/`aria-describedby`、禁用）、TextArea（字数、错误、禁用）、Select（鼠标与键盘选择、禁用项、Esc 归还焦点、错误/禁用）、Checkbox（全选/不确定态、标签点击、Space）、Switch（点击、标签、Space）、Alert（逐条关闭、恢复全部、`role="status"`/`"alert"` 数量）、Tabs（点击、方向键自动激活、禁用标签可聚焦不可选、Home/End 循环）、Dialog（焦点陷阱 8 次 Tab 不逃逸、Esc 归还焦点、保存、内置关闭、遮罩关闭、sm/md/lg）、Tooltip（hover/focus 打开、`role="tooltip"`、`aria-describedby` 关联、Esc/失焦关闭）、Kbd（按键捕获 K / ↑ / Esc 与尺寸切换）、Skeleton（加载/完成切换、aria-busy、骨架计数）、Button playground 的 Select 键盘操作。
+- `tests/a11y.spec.ts` **47 条**：22 个路由 × Light/Dark 共 44 次 axe（`wcag2a`、`wcag2aa`、`wcag21a`、`wcag21aa`、`wcag22aa`）critical/serious = **0**；另测 Dialog 打开（Light + Dark）、Select listbox 打开、Tooltip 打开，均为 0。axe 用例启用 `reducedMotion: "reduce"` 避免主题切换过渡的中间态误报。
+- `tests/visual.spec.ts` **11 条用例 / 24 张基线**（全量于 Shape 补足后重新生成）：overview（Light/Dark）、colors（Light/Dark）、typography、motion、tokens、Button（Light/Dark）、TextField 错误态、Select 打开、Checkbox、Alert、Badge、Tabs 选中令牌页、Dialog 打开（Light/Dark）、Tooltip 打开、Link、Kbd、Skeleton（加载 / 已载入）、移动端概览与导航抽屉。基线位于 `apps/docs/tests/visual.spec.ts-snapshots/`，使用 Playwright 默认严格像素阈值（`threshold: 0.2`、0 允许差异像素，仅 `animations: "disabled"`、`caret: "hide"`）。
 
 ### 4.4 过程中红→绿摘要
 
@@ -129,6 +129,31 @@ tier: standard
    - `pnpm build`：全绿；`visible-ui.css` 28.91 kB（gzip 4.05 kB），docs CSS 62.25 kB（gzip 9.13 kB），docs 入口 JS 476.40 kB（gzip 149.09 kB）。
    - `pnpm test:e2e`：**69 / 69** 通过（含 axe 39 次 0 critical/serious 与 20 张严格视觉基线；全部基线在新主题下重新生成并人工核对 overview / button / colors / typography / motion / badge / alert / tabs / select-open / dialog-open / text-field-error / tooltip-open / mobile）。
    - 说明：§4.6 的 66 / 104 为第二轮历史快照，当前口径以本节为准。
+
+### 4.8 第四轮：Shape 补足（2026-12-22）
+
+主人确认 Axis × Stoa 锐利方向后，要求「继续补足一轮，Shape」。本轮做差距审计并补齐设计系统完整性缺口，不改变方向与架构：
+
+1. **令牌补全（`packages/tokens`）**：
+   - 新增显示字号 `font.size.5xl = 40px`、`font.size.6xl = 48px`（docs 页头 h1 与刊头改由令牌驱动，不再写死 40 / 46px）。
+   - 新增焦点几何 `focus.width = 2px`、`focus.offset = 2px` 与层级顺序 `layer.sticky = 50`、`layer.overlay = 1000`、`layer.modal = 1001`、`layer.popover = 1100`、`layer.tooltip = 1200`；`visible-ui.css` 中所有焦点外框宽度、默认偏移与 Dialog / Select / Tooltip 的 z-index 改用令牌（`--vis-focus-width`、`--vis-focus-offset`、`--vis-layer-*`）。
+   - 构建器 `scales` 导出补上 `focus` / `layer`；令牌总数 **188 → 197 leaves**；tokens 测试补充断言（5xl/6xl、focus、layer）；native 主题自动带上 5xl/6xl 字号。对比度配对保持 128 组全过。
+2. **补齐 4 个基础组件（`@visible-ui/react`，13 → 17 个）**：
+   - **Link**：原生 `<a>`；始终带下划线（1px + 3px 偏移，悬停加深）；`tone="default" | "subtle"`；`external` 自动附加 `target="_blank"`、`rel="noopener noreferrer"`、12px 外链图标（`aria-hidden`）与读屏提示；纯文本子节点自动合成「文案 (opens in a new tab)」的 aria-label，支持 `externalHint` 与消费者 `aria-label` 覆盖。
+   - **Kbd**：渲染原生 `<kbd>`，直角 1px 边框 + 2px 底边，等宽 11px，`size="sm" | "md"`；文档页提供键盘捕获示例（按下任意键即时显示 Kbd 键帽）。
+   - **Separator**：水平 / 垂直 1px 发丝线；默认 `role="separator"` + `aria-orientation`，`decorative` 时 `role="none"` + `aria-hidden="true"`。
+   - **Skeleton**：等宽/等高方块与多行文本（`lines`、`lastLineWidth`），固定 `aria-hidden`；1.6s 透明度脉冲（无渐变扫光），`prefers-reduced-motion` 下停用；文档页演示 `role="status"` + `aria-busy` + 视觉隐藏加载文案的完整加载切换。
+   - 组件 CSS 追加 `.vis-link` / `.vis-kbd` / `.vis-separator` / `.vis-skeleton` 与 `.vis-visually-hidden` 工具类；`packages/react` 导出与 d.ts 同步；新增 `test/primitives.test.tsx` 12 条测试；React 单测 52 → **64**。
+3. **文档站与测试补足**：
+   - 新增 4 个文档页（Link / Kbd / Separator / Skeleton），均含实时示例、状态、Props、无障碍与键盘、Do / Don't；侧栏 18 → 22 个链接，Overview 计数更新为 17 组件 / 197 令牌 / 128 对比度；PageBlocks 的按键提示改用自家 `Kbd`，移除 docs.css 中手写 `kbd` 样式（单一来源）。
+   - e2e 扩展：ROUTES 增加 4 个路由（docs 覆盖 22 页；axe 22×2+3 = 47 次）；交互新增 Link 外链切换、Kbd 按键捕获与尺寸切换、Skeleton 加载切换 3 条；视觉新增 Link / Kbd / Skeleton（加载与已载入）4 张基线（共 24 张）。修复 Kbd 按键捕获按钮的 `label-content-name-mismatch`（直接用可见文案作为可访问名称）。
+4. **文档更新**：中英 README 更新组件表（新增排印与数据 / 反馈与布局分组）、令牌完整性说明、路由、脚本与质量计数（79 单测、81 E2E、24 基线、197 令牌）；`CONTRIBUTING.md` 计数同步；概览截图重拍。
+5. **最终验证（第四轮，当前口径）**：
+   - `pnpm test`：**79 / 79**（tokens 6、icons 5、react 64、native 4）。
+   - `pnpm check:contrast`：**128 / 128**。
+   - `pnpm build`：全绿；`visible-ui.css` 32.11 kB（gzip 4.54 kB），`react` JS 26.46 kB（gzip 5.51 kB），native 5.84 kB（gzip 1.69 kB），docs CSS 67.01 kB（gzip 9.76 kB），docs 入口 JS 480.38 kB（gzip 150.32 kB）。
+   - `pnpm test:e2e`：**81 / 81** 通过（docs 8 + interactions 15 + axe 47 + visual 11 用例 24 基线），axe 0 critical/serious，严格视觉基线全部通过。
+   - 说明：§4.6 / §4.7 的 66 / 67 与 69 等数字为前几轮历史快照，当前口径以本节为准。
 
 ## 5. 风险与假设
 

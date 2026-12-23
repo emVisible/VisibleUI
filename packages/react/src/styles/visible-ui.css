@@ -64,8 +64,8 @@
 }
 
 .vis-button:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
-  outline-offset: 2px;
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
 }
 
 .vis-button__icon {
@@ -234,7 +234,7 @@
 
 .vis-input-wrap:focus-within {
   border-color: var(--vis-color-accent-default);
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
 
@@ -348,7 +348,7 @@
 .vis-select-trigger:focus-visible,
 .vis-select-trigger[data-popup-open] {
   border-color: var(--vis-color-accent-default);
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
 
@@ -386,7 +386,7 @@
 }
 
 .vis-select-positioner {
-  z-index: 1100;
+  z-index: var(--vis-layer-popover);
 }
 
 .vis-select-popup {
@@ -532,8 +532,8 @@
 }
 
 .vis-checkbox:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
-  outline-offset: 2px;
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
 }
 
 .vis-checkbox[data-checked],
@@ -590,8 +590,8 @@
 }
 
 .vis-switch:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
-  outline-offset: 2px;
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
 }
 
 .vis-switch[data-disabled] {
@@ -790,7 +790,7 @@
 }
 
 .vis-alert__dismiss:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
 
@@ -927,7 +927,7 @@
 }
 
 .vis-tabs__tab:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: -2px;
 }
 
@@ -946,7 +946,7 @@
 }
 
 .vis-tabs__panel:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: 4px;
 }
 
@@ -957,7 +957,7 @@
 .vis-dialog__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--vis-layer-overlay);
   background-color: var(--vis-color-bg-overlay);
   transition: opacity var(--vis-motion-duration-base) var(--vis-motion-ease-out);
 }
@@ -970,7 +970,7 @@
 .vis-dialog__viewport {
   position: fixed;
   inset: 0;
-  z-index: 1001;
+  z-index: var(--vis-layer-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1078,7 +1078,7 @@
 }
 
 .vis-dialog__close:focus-visible {
-  outline: 2px solid var(--vis-color-focus-ring);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
   outline-offset: 1px;
 }
 
@@ -1087,7 +1087,7 @@
  * ------------------------------------------------------------------------ */
 
 .vis-tooltip__positioner {
-  z-index: 1200;
+  z-index: var(--vis-layer-tooltip);
 }
 
 .vis-tooltip__popup {
@@ -1111,6 +1111,137 @@
 }
 
 /* --------------------------------------------------------------------------
+ * Link, Kbd, Separator, Skeleton — typography & layout primitives
+ * ------------------------------------------------------------------------ */
+
+.vis-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vis-link {
+  display: inline;
+  color: var(--vis-color-accent-fg);
+  font-family: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--vis-color-border-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
+    text-decoration-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+}
+
+.vis-link:hover {
+  color: var(--vis-color-accent-hover);
+  text-decoration-color: var(--vis-color-accent-default);
+}
+
+.vis-link:focus-visible {
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
+}
+
+.vis-link[data-tone="subtle"] {
+  color: var(--vis-color-fg-secondary);
+  text-decoration-color: var(--vis-color-border-default);
+}
+
+.vis-link[data-tone="subtle"]:hover {
+  color: var(--vis-color-fg-primary);
+  text-decoration-color: var(--vis-color-fg-primary);
+}
+
+.vis-link__external {
+  display: inline-block;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+}
+
+.vis-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--vis-color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--vis-radius-xs);
+  background-color: var(--vis-color-bg-raised);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-xs);
+  line-height: 1;
+  color: var(--vis-color-fg-primary);
+  white-space: nowrap;
+}
+
+.vis-kbd[data-size="sm"] {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  font-size: 10.5px;
+}
+
+.vis-separator {
+  flex: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--vis-color-border-default);
+}
+
+.vis-separator[data-orientation="horizontal"] {
+  display: block;
+  width: 100%;
+  height: 1px;
+}
+
+.vis-separator[data-orientation="vertical"] {
+  display: inline-block;
+  width: 1px;
+  min-height: 1em;
+  align-self: stretch;
+}
+
+.vis-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.vis-skeleton {
+  display: block;
+  border-radius: var(--vis-radius-xs);
+  background-color: var(--vis-color-bg-subtle);
+  animation: vis-skeleton-pulse 1.6s var(--vis-motion-ease-in-out) infinite;
+}
+
+.vis-skeleton--line {
+  height: 12px;
+}
+
+@keyframes vis-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* --------------------------------------------------------------------------
  * Reduced motion
  * ------------------------------------------------------------------------ */
 
@@ -1130,7 +1261,8 @@
     transition-duration: 0.01ms;
   }
 
-  .vis-spin {
+  .vis-spin,
+  .vis-skeleton {
     animation: none;
   }
 }

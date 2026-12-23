@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CircleCheck, CircleX } from "@visible-ui/icons";
+import { Kbd } from "@visible-ui/react";
 
 export function PageHeader({
   eyebrow,
@@ -161,7 +162,7 @@ export function A11y({
               <div className="docs-keys__row" key={index}>
                 <dt>
                   {row.keys.map((key) => (
-                    <kbd key={key}>{key}</kbd>
+                    <Kbd key={key}>{key}</Kbd>
                   ))}
                 </dt>
                 <dd>{row.action}</dd>

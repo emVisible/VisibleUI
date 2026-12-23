@@ -60,7 +60,7 @@ export function primitiveColorManifest(): { name: string; entries: TokenEntry[] 
 }
 
 export function fontTokens() {
-  const sizes = ["xs", "sm", "md", "base", "lg", "xl", "2xl", "3xl", "4xl"];
+  const sizes = ["xs", "sm", "md", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"];
   return sizes.map((key) => ({
     key,
     cssVar: `--vis-font-size-${key}`,

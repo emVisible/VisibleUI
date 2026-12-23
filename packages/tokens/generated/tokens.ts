@@ -198,7 +198,9 @@ export const scales = {
       "xl": "17px",
       "2xl": "20px",
       "3xl": "24px",
-      "4xl": "32px"
+      "4xl": "32px",
+      "5xl": "40px",
+      "6xl": "48px"
     },
     "leading": {
       "tight": "1.2",
@@ -256,6 +258,17 @@ export const scales = {
       "standard": "cubic-bezier(0.2, 0.7, 0.2, 1)",
       "inOut": "cubic-bezier(0.65, 0, 0.35, 1)"
     }
+  },
+  "focus": {
+    "width": "2px",
+    "offset": "2px"
+  },
+  "layer": {
+    "sticky": "50",
+    "overlay": "1000",
+    "modal": "1001",
+    "popover": "1100",
+    "tooltip": "1200"
   },
   "layout": {
     "breakpoint": {
@@ -1542,6 +1555,24 @@ export const tokenManifest: TokenManifestEntry[] = [
     "mode": null
   },
   {
+    "path": "font.size.5xl",
+    "cssVar": "--vis-font-size-5xl",
+    "type": "dimension",
+    "value": "40px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
+    "path": "font.size.6xl",
+    "cssVar": "--vis-font-size-6xl",
+    "type": "dimension",
+    "value": "48px",
+    "description": "",
+    "group": "font",
+    "mode": null
+  },
+  {
     "path": "font.leading.tight",
     "cssVar": "--vis-font-leading-tight",
     "type": "number",
@@ -1881,6 +1912,69 @@ export const tokenManifest: TokenManifestEntry[] = [
     "value": "cubic-bezier(0.65, 0, 0.35, 1)",
     "description": "",
     "group": "motion",
+    "mode": null
+  },
+  {
+    "path": "focus.width",
+    "cssVar": "--vis-focus-width",
+    "type": "dimension",
+    "value": "2px",
+    "description": "Focus outline width",
+    "group": "focus",
+    "mode": null
+  },
+  {
+    "path": "focus.offset",
+    "cssVar": "--vis-focus-offset",
+    "type": "dimension",
+    "value": "2px",
+    "description": "Focus outline offset",
+    "group": "focus",
+    "mode": null
+  },
+  {
+    "path": "layer.sticky",
+    "cssVar": "--vis-layer-sticky",
+    "type": "number",
+    "value": "50",
+    "description": "Sticky headers / sidebars",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.overlay",
+    "cssVar": "--vis-layer-overlay",
+    "type": "number",
+    "value": "1000",
+    "description": "Modal scrim",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.modal",
+    "cssVar": "--vis-layer-modal",
+    "type": "number",
+    "value": "1001",
+    "description": "Dialog viewport",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.popover",
+    "cssVar": "--vis-layer-popover",
+    "type": "number",
+    "value": "1100",
+    "description": "Select listbox and popovers",
+    "group": "layer",
+    "mode": null
+  },
+  {
+    "path": "layer.tooltip",
+    "cssVar": "--vis-layer-tooltip",
+    "type": "number",
+    "value": "1200",
+    "description": "Tooltips",
+    "group": "layer",
     "mode": null
   },
   {

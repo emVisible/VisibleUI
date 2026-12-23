@@ -384,4 +384,59 @@ test.describe("component interactions", () => {
       "danger"
     );
   });
+
+  test("Link demo toggles external mode with target, rel and icon", async ({ page }) => {
+    await openRoute(page, "components/link");
+    const demo = page.locator(".docs-demo").first();
+    const link = demo.getByRole("link", { name: /Button 组件文档/ });
+    await expect(link).not.toHaveAttribute("target");
+    await expect(link.locator(".vis-link__external")).toHaveCount(0);
+
+    await demo.getByRole("switch", { name: "外链模式" }).click();
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(link).toHaveAttribute("aria-label", "Button 组件文档 （在新标签页打开）");
+    await expect(link.locator(".vis-link__external")).toBeVisible();
+    await expect(demo.locator(".docs-live")).toContainText("外链（新标签页打开）");
+  });
+
+  test("Kbd captures pressed keys and switches size", async ({ page }) => {
+    await openRoute(page, "components/kbd");
+    const demo = page.locator(".docs-demo").first();
+    const capture = demo.locator(".docs-key-capture");
+    await capture.focus();
+    await page.keyboard.press("k");
+    await expect(capture).toContainText("上次按键");
+    await expect(capture.locator(".vis-kbd")).toHaveText("K");
+
+    await page.keyboard.press("ArrowUp");
+    await expect(capture.locator(".vis-kbd")).toHaveText("↑");
+    await page.keyboard.press("Escape");
+    await expect(capture.locator(".vis-kbd")).toHaveText("Esc");
+
+    await demo.getByRole("combobox", { name: "size" }).click();
+    await page.getByRole("option", { name: "sm · 20px", exact: true }).click();
+    await expect(capture.locator(".vis-kbd")).toHaveAttribute("data-size", "sm");
+  });
+
+  test("Skeleton demo toggles loading state with aria-busy", async ({ page }) => {
+    await openRoute(page, "components/skeleton");
+    const demo = page.locator(".docs-demo").first();
+    const region = demo.locator(".docs-skeleton-demo");
+    const toggle = demo.getByRole("switch", { name: "加载中" });
+    await expect(region).toHaveAttribute("aria-busy", "true");
+    await expect(demo.locator(".vis-skeleton").first()).toBeVisible();
+    await expect(demo.locator(".docs-live")).toHaveText("加载中（骨架占位）");
+    await expect(region).toContainText("正在加载令牌管线说明");
+
+    await toggle.click();
+    await expect(region).toHaveAttribute("aria-busy", "false");
+    await expect(demo.locator(".vis-skeleton")).toHaveCount(0);
+    await expect(region).toContainText("令牌管线");
+    await expect(demo.locator(".docs-live")).toHaveText("已载入真实内容");
+
+    await toggle.click();
+    await expect(region).toHaveAttribute("aria-busy", "true");
+    await expect(demo.locator(".vis-skeleton").first()).toBeVisible();
+  });
 });

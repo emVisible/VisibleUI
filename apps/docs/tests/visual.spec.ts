@@ -110,6 +110,23 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("dialog-open-dark.png");
   });
 
+  test("shape primitives: Link, Kbd and Skeleton", async ({ page }) => {
+    await openRoute(page, "components/link");
+    await settle(page);
+    await expect(page).toHaveScreenshot("link-light.png");
+
+    await openRoute(page, "components/kbd");
+    await settle(page);
+    await expect(page).toHaveScreenshot("kbd-light.png");
+
+    await openRoute(page, "components/skeleton");
+    await settle(page);
+    await expect(page).toHaveScreenshot("skeleton-loading.png");
+    await page.getByRole("switch", { name: "加载中" }).click();
+    await settle(page);
+    await expect(page).toHaveScreenshot("skeleton-loaded.png");
+  });
+
   test("Tooltip open", async ({ page }) => {
     await openRoute(page, "components/tooltip");
     await page.getByRole("button", { name: "复制（上方提示）" }).hover();

@@ -67,6 +67,12 @@ export const navGroups: NavGroup[] = [
         summary: "只有图标的方形操作按钮，必须提供可访问名称。",
       },
       {
+        slug: "components/link",
+        label: "Link",
+        keywords: "链接 文本 行内 external 外链 anchor 下划线",
+        summary: "行内文本链接，支持外链图标与读屏提示。",
+      },
+      {
         slug: "components/text-field",
         label: "TextField",
         keywords: "输入框 input 表单 文本 字段 错误 前后缀",
@@ -103,6 +109,12 @@ export const navGroups: NavGroup[] = [
         summary: "锐利等宽标签，六种语义色调与方点/图标位。",
       },
       {
+        slug: "components/kbd",
+        label: "Kbd",
+        keywords: "键盘 快捷键 按键 kbd keycap shortcut 键帽",
+        summary: "键帽样式，用于快捷键与按键序列。",
+      },
+      {
         slug: "components/alert",
         label: "Alert",
         keywords: "提示 警告 通知 alert banner 反馈 关闭",
@@ -113,6 +125,18 @@ export const navGroups: NavGroup[] = [
         label: "Card",
         keywords: "卡片 card 容器 面板 标题 页脚",
         summary: "内容容器，组合标题、正文与操作区。",
+      },
+      {
+        slug: "components/separator",
+        label: "Separator",
+        keywords: "分隔线 分割线 divider rule hairline 布局",
+        summary: "1px 发丝分隔线，水平或垂直。",
+      },
+      {
+        slug: "components/skeleton",
+        label: "Skeleton",
+        keywords: "骨架屏 加载 loading placeholder skeleton 占位",
+        summary: "安静的加载占位，支持方块与文本行。",
       },
       {
         slug: "components/tabs",

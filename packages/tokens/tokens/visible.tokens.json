@@ -196,7 +196,9 @@
       "xl": { "$type": "dimension", "$value": { "value": 17, "unit": "px" } },
       "2xl": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
       "3xl": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
-      "4xl": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } }
+      "4xl": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "5xl": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+      "6xl": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } }
     },
     "leading": {
       "tight": { "$type": "number", "$value": 1.2 },
@@ -259,6 +261,19 @@
       "standard": { "$type": "cubicBezier", "$value": [0.2, 0.7, 0.2, 1] },
       "inOut": { "$type": "cubicBezier", "$value": [0.65, 0, 0.35, 1] }
     }
+  },
+  "focus": {
+    "$description": "Keyboard focus ring geometry — always 2px, sharp, offset 2px.",
+    "width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" }, "$description": "Focus outline width" },
+    "offset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" }, "$description": "Focus outline offset" }
+  },
+  "layer": {
+    "$description": "Stacking order for fixed and portaled layers.",
+    "sticky": { "$type": "number", "$value": 50, "$description": "Sticky headers / sidebars" },
+    "overlay": { "$type": "number", "$value": 1000, "$description": "Modal scrim" },
+    "modal": { "$type": "number", "$value": 1001, "$description": "Dialog viewport" },
+    "popover": { "$type": "number", "$value": 1100, "$description": "Select listbox and popovers" },
+    "tooltip": { "$type": "number", "$value": 1200, "$description": "Tooltips" }
   },
   "layout": {
     "breakpoint": {

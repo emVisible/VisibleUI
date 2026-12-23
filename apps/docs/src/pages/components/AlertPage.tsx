@@ -59,7 +59,7 @@ export function AlertPage() {
                     </Button>
                   }
                 >
-                  188 个令牌叶子已生成 CSS、TS、RN 主题与清单。
+                  197 个令牌叶子已生成 CSS、TS、RN 主题与清单。
                 </Alert>
               )}
               {visible.includes("success") && (

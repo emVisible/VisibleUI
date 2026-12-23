@@ -60,7 +60,7 @@ export function TokensPage() {
 
       <Section
         title="生成管线"
-        description="零依赖构建脚本解析别名、展开语义色并输出四类产物；任何一处令牌修改都从这里流向全部平台。圆角全部为 0，阴影只有 shadow.none——层次由 bg.canvas / bg.surface / bg.raised 与 1px 边框表达。"
+        description="零依赖构建脚本解析别名、展开语义色并输出四类产物；任何一处令牌修改都从这里流向全部平台。圆角全部为 0，阴影只有 shadow.none——层次由 bg.canvas / bg.surface / bg.raised 与 1px 边框表达。另有 focus.width / focus.offset 焦点几何与 layer.* 层级令牌，颜色 / 字体 / 间距 / 动效之外的尺寸也不再散落魔法数字。"
       >
         <div className="docs-pipeline">
           <div className="docs-pipeline__source">

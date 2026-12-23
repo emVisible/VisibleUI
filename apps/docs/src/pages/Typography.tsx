@@ -88,7 +88,7 @@ export function TypographyPage() {
 
       <Section
         title="字号阶梯"
-        description="九个字号从 11px 到 32px：界面密集区以 13–15px 为主，标题使用 20/24/32px 并与衬线栈搭配。"
+        description="十一个字号从 11px 到 48px：界面密集区以 13–15px 为主，标题使用 20 / 24 / 32 / 40 / 48px 并与衬线 500 栈搭配。"
       >
         <div className="docs-table-wrap">
           <table className="docs-table docs-type-table">

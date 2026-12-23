@@ -403,7 +403,7 @@ a {
 .docs-page-header h1 {
   margin: 0;
   font-family: var(--vis-font-family-serif);
-  font-size: 40px;
+  font-size: var(--vis-font-size-5xl);
   font-weight: var(--vis-font-weight-medium);
   line-height: 1.1;
   letter-spacing: var(--vis-font-tracking-tight);
@@ -810,23 +810,6 @@ a {
   color: var(--vis-color-fg-secondary);
 }
 
-kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border: 1px solid var(--vis-color-border-strong);
-  border-bottom-width: 2px;
-  border-radius: 0;
-  background-color: var(--vis-color-bg-raised);
-  font-size: 11px;
-  line-height: 1;
-  color: var(--vis-color-fg-primary);
-  white-space: nowrap;
-}
-
 .docs-dodont {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -958,7 +941,7 @@ kbd {
 .docs-hero h1 {
   margin: 4px 0 0;
   font-family: var(--vis-font-family-serif);
-  font-size: 46px;
+  font-size: var(--vis-font-size-6xl);
   font-weight: var(--vis-font-weight-medium);
   line-height: 1;
   letter-spacing: var(--vis-font-tracking-tight);
@@ -1831,6 +1814,112 @@ kbd {
   flex: none;
   border: 1px solid var(--vis-color-border-strong);
   border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Shape primitives demos (Link / Kbd / Separator / Skeleton)
+ * ------------------------------------------------------------------------ */
+
+.docs-sep-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.docs-sep-block p {
+  margin: 0;
+  font-size: var(--vis-font-size-base);
+  line-height: var(--vis-font-leading-relaxed);
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-sep-spaced {
+  margin: 12px 0;
+}
+
+.docs-sep-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-raised);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-sm);
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-key-capture {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 260px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: 0;
+  background-color: var(--vis-color-bg-raised);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-sm);
+  color: var(--vis-color-fg-secondary);
+  cursor: pointer;
+  transition: border-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+}
+
+.docs-key-capture:hover {
+  border-color: var(--vis-color-border-strong);
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-key-capture:focus-visible {
+  border-color: var(--vis-color-accent-default);
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
+}
+
+.docs-key-capture strong {
+  color: var(--vis-color-fg-primary);
+  font-weight: 500;
+}
+
+.docs-skeleton-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 18px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-raised);
+}
+
+.docs-skeleton-demo__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docs-skeleton-demo__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.docs-skeleton-demo__title {
+  font-family: var(--vis-font-family-serif);
+  font-size: var(--vis-font-size-xl);
+  font-weight: var(--vis-font-weight-medium);
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-skeleton-demo__text {
+  font-size: var(--vis-font-size-md);
+  line-height: var(--vis-font-leading-normal);
+  color: var(--vis-color-fg-secondary);
 }
 
 /* --------------------------------------------------------------------------

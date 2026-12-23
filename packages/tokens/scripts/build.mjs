@@ -152,6 +152,8 @@ function build() {
     radius: nestedFromLeaves(otherLeaves.filter((l) => l.group === "radius")),
     shadow: nestedFromLeaves(otherLeaves.filter((l) => l.group === "shadow")),
     motion: nestedFromLeaves(otherLeaves.filter((l) => l.group === "motion")),
+    focus: nestedFromLeaves(otherLeaves.filter((l) => l.group === "focus")),
+    layer: nestedFromLeaves(otherLeaves.filter((l) => l.group === "layer")),
     layout: nestedFromLeaves(otherLeaves.filter((l) => l.group === "layout")),
   };
   // collapse single-key roots
@@ -160,6 +162,8 @@ function build() {
   scales.radius = scales.radius.radius;
   scales.shadow = scales.shadow.shadow;
   scales.motion = scales.motion.motion;
+  scales.focus = scales.focus.focus;
+  scales.layer = scales.layer.layer;
   scales.layout = scales.layout.layout;
 
   // ---- CSS ----

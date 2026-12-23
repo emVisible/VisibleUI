@@ -63,3 +63,15 @@ export type {
 
 export { Tooltip, TooltipProvider } from "./components/Tooltip";
 export type { TooltipProps, TooltipProviderProps } from "./components/Tooltip";
+
+export { Link } from "./components/Link";
+export type { LinkProps } from "./components/Link";
+
+export { Kbd } from "./components/Kbd";
+export type { KbdProps } from "./components/Kbd";
+
+export { Separator } from "./components/Separator";
+export type { SeparatorProps } from "./components/Separator";
+
+export { Skeleton } from "./components/Skeleton";
+export type { SkeletonProps } from "./components/Skeleton";

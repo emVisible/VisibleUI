@@ -38,6 +38,18 @@ const IconButtonPage = lazy(() =>
 const SelectPage = lazy(() =>
   import("./pages/components/SelectPage").then((m) => ({ default: m.SelectPage }))
 );
+const LinkPage = lazy(() =>
+  import("./pages/components/LinkPage").then((m) => ({ default: m.LinkPage }))
+);
+const KbdPage = lazy(() =>
+  import("./pages/components/KbdPage").then((m) => ({ default: m.KbdPage }))
+);
+const SeparatorPage = lazy(() =>
+  import("./pages/components/SeparatorPage").then((m) => ({ default: m.SeparatorPage }))
+);
+const SkeletonPage = lazy(() =>
+  import("./pages/components/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))
+);
 const SwitchPage = lazy(() =>
   import("./pages/components/SwitchPage").then((m) => ({ default: m.SwitchPage }))
 );
@@ -65,6 +77,10 @@ const PAGES: Record<string, ElementType> = {
   "components/text-field": TextFieldPage,
   "components/text-area": TextAreaPage,
   "components/select": SelectPage,
+  "components/link": LinkPage,
+  "components/kbd": KbdPage,
+  "components/separator": SeparatorPage,
+  "components/skeleton": SkeletonPage,
   "components/checkbox": CheckboxPage,
   "components/switch": SwitchPage,
   "components/badge": BadgePage,
