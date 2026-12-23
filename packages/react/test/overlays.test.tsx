@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -85,24 +86,34 @@ describe("Popover", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
 
-  it("carries the nearest data-mode into the portal", async () => {
+  it("carries the nearest data-mode into the portal and tracks changes while open", async () => {
     const user = userEvent.setup();
-    render(
-      <div data-mode="dark">
-        <Popover>
-          <PopoverTrigger render={<Button variant="secondary" />}>深色</PopoverTrigger>
-          <PopoverContent>
-            <PopoverTitle>深色面板</PopoverTitle>
-          </PopoverContent>
-        </Popover>
-      </div>
-    );
-    await user.click(screen.getByRole("button", { name: "深色" }));
+    function ModeDemo() {
+      const [mode, setMode] = useState("light");
+      return (
+        <>
+          <div data-mode={mode}>
+            <Popover open>
+              <PopoverTrigger render={<Button variant="secondary" />}>主题</PopoverTrigger>
+              <PopoverContent>
+                <PopoverTitle>主题面板</PopoverTitle>
+              </PopoverContent>
+            </Popover>
+          </div>
+          <button type="button" onClick={() => setMode("dark")}>
+            切换模式
+          </button>
+        </>
+      );
+    }
+    render(<ModeDemo />);
     const popup = await waitFor(() => {
       const node = document.querySelector(".vis-popover");
       if (!node) throw new Error("popover not mounted");
       return node as HTMLElement;
     });
+    expect(popup.closest("[data-mode]")).toHaveAttribute("data-mode", "light");
+    await user.click(screen.getByRole("button", { name: "切换模式" }));
     expect(popup.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
   });
 
@@ -231,20 +242,30 @@ describe("Menu", () => {
     expect(onDelete).toHaveBeenCalledTimes(1);
   });
 
-  it("carries the nearest data-mode into the portal", async () => {
+  it("carries the nearest data-mode into the portal and tracks changes while open", async () => {
     const user = userEvent.setup();
-    render(
-      <div data-mode="dark">
-        <Menu>
-          <MenuTrigger render={<Button variant="secondary" />}>深色菜单</MenuTrigger>
-          <MenuContent>
-            <MenuItem>项目</MenuItem>
-          </MenuContent>
-        </Menu>
-      </div>
-    );
-    await user.click(screen.getByRole("button", { name: "深色菜单" }));
+    function ModeDemo() {
+      const [mode, setMode] = useState("light");
+      return (
+        <>
+          <div data-mode={mode}>
+            <Menu open>
+              <MenuTrigger render={<Button variant="secondary" />}>主题菜单</MenuTrigger>
+              <MenuContent>
+                <MenuItem>项目</MenuItem>
+              </MenuContent>
+            </Menu>
+          </div>
+          <button type="button" onClick={() => setMode("dark")}>
+            切换模式
+          </button>
+        </>
+      );
+    }
+    render(<ModeDemo />);
     const menu = await screen.findByRole("menu");
+    expect(menu.closest("[data-mode]")).toHaveAttribute("data-mode", "light");
+    await user.click(screen.getByRole("button", { name: "切换模式" }));
     expect(menu.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
   });
 });
@@ -327,6 +348,56 @@ describe("Accordion", () => {
     expect(second).toHaveFocus();
     await user.keyboard("{ArrowDown}");
     expect(first).toHaveFocus();
+  });
+
+  it("honours loopFocus=false and orientation when moving between triggers", async () => {
+    const user = userEvent.setup();
+    function Demo({ orientation }: { orientation: "vertical" | "horizontal" }) {
+      return (
+        <Accordion loopFocus={false} orientation={orientation}>
+          <AccordionItem value="a">
+            <AccordionHeader>
+              <AccordionTrigger>A</AccordionTrigger>
+            </AccordionHeader>
+            <AccordionPanel>a</AccordionPanel>
+          </AccordionItem>
+          <AccordionItem value="b">
+            <AccordionHeader>
+              <AccordionTrigger>B</AccordionTrigger>
+            </AccordionHeader>
+            <AccordionPanel>b</AccordionPanel>
+          </AccordionItem>
+        </Accordion>
+      );
+    }
+    const { unmount } = render(<Demo orientation="vertical" />);
+    const vFirst = screen.getByRole("button", { name: "A" });
+    const vSecond = screen.getByRole("button", { name: "B" });
+    vFirst.focus();
+    await user.keyboard("{ArrowUp}");
+    expect(vFirst).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(vSecond).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(vSecond).toHaveFocus();
+    await user.keyboard("{Home}");
+    expect(vFirst).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(vFirst).toHaveFocus();
+    unmount();
+
+    render(<Demo orientation="horizontal" />);
+    const hFirst = screen.getByRole("button", { name: "A" });
+    const hSecond = screen.getByRole("button", { name: "B" });
+    hFirst.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(hSecond).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(hSecond).toHaveFocus();
+    await user.keyboard("{ArrowLeft}");
+    expect(hFirst).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(hFirst).toHaveFocus();
   });
 
   it("does not toggle disabled items", async () => {

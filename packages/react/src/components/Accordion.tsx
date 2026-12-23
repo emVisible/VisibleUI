@@ -10,7 +10,7 @@ type Styled<T> = Omit<T, "className"> & { className?: string };
 export type AccordionProps = Styled<AccordionRootProps>;
 
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
-  { className, onKeyDown, ...props },
+  { className, onKeyDown, loopFocus = true, orientation = "vertical", ...props },
   ref
 ) {
   const handleKeyDown: NonNullable<AccordionProps["onKeyDown"]> = (event) => {
@@ -23,36 +23,35 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
       event.currentTarget.querySelectorAll<HTMLButtonElement>(
         ".vis-accordion__trigger:not(:disabled):not([data-disabled])"
       )
-    );
+    ).filter((el) => el.closest(".vis-accordion") === event.currentTarget);
     const index = triggers.indexOf(trigger);
     if (index === -1 || triggers.length === 0) return;
+    const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
+    const prevKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
     let next: HTMLButtonElement | undefined;
-    switch (event.key) {
-      case "ArrowDown":
-      case "ArrowRight":
-        next = triggers[(index + 1) % triggers.length];
-        break;
-      case "ArrowUp":
-      case "ArrowLeft":
-        next = triggers[(index - 1 + triggers.length) % triggers.length];
-        break;
-      case "Home":
-        next = triggers[0];
-        break;
-      case "End":
-        next = triggers[triggers.length - 1];
-        break;
-      default:
-        return;
+    if (event.key === nextKey) {
+      next =
+        triggers[index + 1] ?? (loopFocus ? triggers[0] : undefined);
+    } else if (event.key === prevKey) {
+      next =
+        triggers[index - 1] ?? (loopFocus ? triggers[triggers.length - 1] : undefined);
+    } else if (event.key === "Home") {
+      next = triggers[0];
+    } else if (event.key === "End") {
+      next = triggers[triggers.length - 1];
+    } else {
+      return;
     }
+    if (!next) return;
     event.preventDefault();
-    next?.focus();
+    next.focus();
   };
 
   return (
     <AccordionPrimitive.Root
       ref={ref}
       className={cx("vis-accordion", className)}
+      orientation={orientation}
       onKeyDown={handleKeyDown}
       {...props}
     />

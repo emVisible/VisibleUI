@@ -96,7 +96,7 @@ export function MenuPage() {
               label: "禁用与危险项",
               children: (
                 <span className="docs-state__text">
-                  禁用项 native disabled、不触发并可跳过；危险项砖红文字，高亮转浅底。
+                  禁用项 aria-disabled（非原生 disabled）、不触发并可跳过；危险项砖红文字，高亮转浅底。
                 </span>
               ),
             },
@@ -177,7 +177,7 @@ export function MenuPage() {
             "触发器带 aria-haspopup=\"menu\" 与 aria-expanded；列表 role=\"menu\"，每一项 role=\"menuitem\"。",
             "打开后焦点进入菜单并被限制在菜单内；方向键移动高亮，Home / End 跳到首尾，字母键按文本类型查找。",
             "Enter / Space 或点击选择当前项并关闭；Esc 关闭并把焦点归还触发器。",
-            "危险项同时有明确文案（如「删除」）与砖红着色，颜色不是唯一信号；禁用项使用 native disabled 并设置 aria-disabled。",
+            "危险项同时有明确文案（如「删除」）与砖红着色，颜色不是唯一信号；禁用项由 Base UI 渲染为 div[role='menuitem'] 并设置 aria-disabled（不是原生 disabled）。",
             "hint 是可见文本的一部分（会并入可访问名称），读屏可获知快捷键；MenuSeparator 由读屏按分隔符播报。",
           ]}
           keys={[

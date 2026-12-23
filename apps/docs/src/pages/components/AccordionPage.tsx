@@ -128,14 +128,15 @@ export function AccordionPage() {
             },
             {
               name: "Accordion · defaultValue / value / onValueChange",
-              type: "string | string[]",
+              type: "string[]",
               description: "非受控或受控的展开项数组（Base UI 1.10 的 AccordionValue 始终为数组）。",
             },
             {
               name: "Accordion · orientation / disabled / loopFocus / keepMounted",
               type: "Base UI Root 属性",
               default: "vertical / false / true / false",
-              description: "方向、整体禁用、循环焦点与是否保留收起面板的 DOM。",
+              description:
+                "VisibleUI 自建 roving 的方向键映射（vertical ↑↓ / horizontal ←→）、整体禁用、首尾是否循环焦点、是否保留收起面板的 DOM。Base UI 1.10 按新版 APG 将 loopFocus / orientation 标为弃用；这里的 roving 是 VisibleUI 的刻意增强。",
             },
             {
               name: "AccordionItem · value / disabled",
@@ -167,7 +168,7 @@ export function AccordionPage() {
           items={[
             "AccordionHeader 默认渲染 h3；请按页面大纲选择层级（通过 render 改成 h2 等），不要跳级。",
             "触发器是原生 <button>，带 aria-expanded 与 aria-controls；面板通过 aria-labelledby 关联触发器。",
-            "在 Base UI 基础上，我们在根容器补充触发器间的 roving 焦点：↑ ↓ ← → 移到相邻启用项，Home / End 到首尾，并自动跳过禁用项。",
+            "在 Base UI 1.10 / 新版 APG 的默认 Tab 行为之上，VisibleUI 刻意补充触发器间 roving 焦点：按 orientation 用 ↑ ↓ 或 ← → 移到相邻启用项，Home / End 到首尾；loopFocus=false 时首尾不循环，并自动跳过禁用项。",
             "Enter / Space 切换当前项；禁用项使用 native disabled，不被激活也不进入方向键序列。",
             "面板高度过渡使用 --accordion-panel-height 与 220ms ease-out；prefers-reduced-motion 下停用过渡，直接展开。",
           ]}

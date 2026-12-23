@@ -2,7 +2,6 @@ import {
   createContext,
   forwardRef,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -10,7 +9,7 @@ import {
 import type { ComponentProps, ComponentRef, MutableRefObject } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cx } from "../utils/cx";
-import { assignRef, modeFromElement } from "../utils/portalMode";
+import { assignRef, usePortalMode } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -123,11 +122,7 @@ export const PopoverContent = forwardRef<
   ref
 ) {
   const context = useContext(PopoverContext);
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (context?.open) setPortalMode(modeFromElement(context.triggerRef.current));
-  }, [context?.open, context]);
+  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
     <PopoverPrimitive.Portal>

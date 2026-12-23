@@ -2,7 +2,6 @@ import {
   createContext,
   forwardRef,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -10,7 +9,7 @@ import {
 import type { ComponentProps, ComponentRef, MutableRefObject, ReactNode } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cx } from "../utils/cx";
-import { assignRef, modeFromElement } from "../utils/portalMode";
+import { assignRef, usePortalMode } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -127,11 +126,7 @@ export const MenuContent = forwardRef<
   ref
 ) {
   const context = useContext(MenuContext);
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (context?.open) setPortalMode(modeFromElement(context.triggerRef.current));
-  }, [context?.open, context]);
+  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
     <MenuPrimitive.Portal>

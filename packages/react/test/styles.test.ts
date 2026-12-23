@@ -47,6 +47,10 @@ describe("VisibleUI stylesheet", () => {
       ".vis-tabs",
       ".vis-dialog__popup",
       ".vis-tooltip__popup",
+      ".vis-popover",
+      ".vis-menu",
+      ".vis-accordion",
+      ".vis-table",
     ]) {
       expect(css).toContain(selector);
     }

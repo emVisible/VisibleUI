@@ -11,7 +11,7 @@ Requirements: Node >= 22 (developed on Node 24), pnpm 11.
 pnpm install
 pnpm dev          # docs showcase at http://localhost:4173
 pnpm build        # tokens → icons → react → native → docs
-pnpm test         # 97 unit tests: tokens + icons + react + native
+pnpm test         # 98 unit tests: tokens + icons + react + native
 pnpm test:e2e     # builds everything, then runs Playwright against the docs app
 ```
 
@@ -74,7 +74,7 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 
 ```bash
 pnpm check:contrast                      # 128 pairings across Light and Dark
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom) — 82 tests
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom) — 83 tests
 pnpm test:e2e                            # 96 Playwright tests incl. axe and 28 visual baselines
 ```
 

@@ -29,7 +29,7 @@ Sharp by default: square corners, 1px hairline borders, flat surfaces without sh
 - **Accessible React components.** Behavior (focus management, keyboard interaction, ARIA) comes from Base UI primitives; markup, tokens, states and CSS are VisibleUI's own. Portaled layers inherit the nearest ancestor `data-mode`.
 - **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
 - **Self-built docs.** A Vite + React 19 showcase built with VisibleUI itself: 26 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 97 unit tests, 96 Playwright tests (routing, interaction, keyboard, axe-core, 28 visual baselines).
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 98 unit tests, 96 Playwright tests (routing, interaction, keyboard, axe-core, 28 visual baselines).
 
 ## Packages
 
@@ -111,7 +111,7 @@ Hash routes: `#/overview`, `#/foundations/{colors,typography,motion,tokens}`, `#
 | --- | --- |
 | `pnpm build:tokens` | Generate CSS / TS / RN / manifest from the DTCG source |
 | `pnpm check:contrast` | WCAG 2.2 contrast gate (128 pairs) |
-| `pnpm test` | Unit tests: tokens 6, icons 5, react 82, native 4 (97 total) |
+| `pnpm test` | Unit tests: tokens 6, icons 5, react 83, native 4 (98 total) |
 | `pnpm build` | Build tokens → icons → react → native → docs |
 | `pnpm test:e2e` | Build, then run the 96 docs Playwright tests |
 | `pnpm dev` | Start the docs dev server on port 4173 |
@@ -126,7 +126,7 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), display/focus/layer tokens, RN parity |
 | Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
 | Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` layered-V geometry (2:1, four bands, 2× width from `size`) |
-| React tests | 82 / 82 across 13 files — behavior, keyboard, ARIA wiring, focus trap, portal mode inheritance, Link/Kbd/Separator/Skeleton, Popover/Menu/Accordion/Table, token-only CSS |
+| React tests | 83 / 83 across 13 files — behavior, keyboard, ARIA wiring, focus trap, portal mode inheritance, Link/Kbd/Separator/Skeleton, Popover/Menu/Accordion/Table, token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
 | Docs E2E | 96 / 96 — all 26 routes; 19 interaction / keyboard flows; 57 axe checks (26 routes × Light/Dark plus Dialog, Select, Tooltip, Popover and Menu open states) with 0 critical or serious findings; 28 screenshot baselines including mobile |
 | Build | `pnpm build` green: tokens, icons, react (`dist/visible-ui.css` + JS + d.ts), native, docs (route-level code splitting) |
@@ -203,7 +203,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **可访问的 React 组件。** 焦点、键盘与 ARIA 行为来自 Base UI 原语；标记、令牌、状态与 CSS 完全自有；Portal 弹层自动继承最近祖先的 `data-mode`。
 - **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
 - **自建文档站。** Vite + React 19 的陈列室，使用 VisibleUI 自身：26 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。
-- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、97 条单元测试、96 条 Playwright 测试（路由、交互、键盘、axe-core、28 张截图基线）。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、98 条单元测试、96 条 Playwright 测试（路由、交互、键盘、axe-core、28 张截图基线）。
 
 ### 包结构
 
@@ -285,7 +285,7 @@ Hash 路由：`#/overview`、`#/foundations/{colors,typography,motion,tokens}`�
 | --- | --- |
 | `pnpm build:tokens` | 由 DTCG JSON 生成 CSS / TS / RN / manifest |
 | `pnpm check:contrast` | WCAG 2.2 对比度门禁（128 组） |
-| `pnpm test` | 单元测试：tokens 6、icons 5、react 82、native 4（共 97） |
+| `pnpm test` | 单元测试：tokens 6、icons 5、react 83、native 4（共 98） |
 | `pnpm build` | 依次构建 tokens → icons → react → native → docs |
 | `pnpm test:e2e` | 构建后运行 96 条 docs Playwright 测试 |
 | `pnpm dev` | 启动文档开发服务器（4173） |
@@ -300,7 +300,7 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、显示字号 / 焦点 / 层级令牌、RN 同源 |
 | 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
 | 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 叠层 V 几何（2:1、四道翼带、`size` 推导双倍宽度） |
-| React 测试 | 82 / 82（13 个文件）—— 行为、键盘、ARIA 关联、焦点陷阱、Portal 模式继承、Link/Kbd/Separator/Skeleton、Popover/Menu/Accordion/Table、CSS 仅引用令牌 |
+| React 测试 | 83 / 83（13 个文件）—— 行为、键盘、ARIA 关联、焦点陷阱、Portal 模式继承、Link/Kbd/Separator/Skeleton、Popover/Menu/Accordion/Table、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
 | 文档 E2E | 96 / 96 —— 26 个路由全覆盖；19 项交互与键盘流程；57 次 axe（26 路由 × Light/Dark，加 Dialog、Select、Tooltip、Popover、Menu 打开态）0 critical/serious；28 张截图基线（含移动端） |
 | 构建 | `pnpm build` 全绿：tokens、icons、react（`dist/visible-ui.css` + JS + d.ts）、native、docs（按页面懒加载） |

@@ -45,9 +45,9 @@ tier: standard
 
 ### 4.1 单测
 
-- `pnpm test` → **97 / 97 通过**：
+- `pnpm test` → **98 / 98 通过**：
   - tokens **6 / 6**、icons **5 / 5**（新增 `Ellipsis` / `EllipsisVertical` 导出，仍为 5 条测试）、native **4 / 4**。
-  - react **82 / 82**（13 个测试文件）：在原有 64 条基础上新增 `overlays.test.tsx`（Popover 5、Menu 4、Accordion 4）与 `table.test.tsx`（5），并补充 `styles.test.ts` 运行时变量白名单 `--accordion-panel-height`。
+  - react **83 / 83**（13 个测试文件）：在原有 64 条基础上新增 `overlays.test.tsx`（Popover 5、Menu 4、Accordion 5，含 loopFocus/orientation）与 `table.test.tsx`（5），并补充 `styles.test.ts` 运行时变量白名单 `--accordion-panel-height`。
     - Popover：开合、Title/Description 的 aria-labelledby/describedby、PopoverClose、Esc 与焦点归还、portal `data-mode`、键盘打开与焦点进入面板。
     - Menu：`aria-haspopup="menu"` / role menu/menuitem、点击选择关闭、键盘 Enter 打开 / ↓ 移动 / Enter 选择 / Esc 归还焦点、danger + hint + disabled + separator、portal `data-mode`。
     - Accordion：默认展开、点击单开切换、`multiple` 多项展开、方向键 / Home / End 触发器间移动（跳过禁用项）、Enter/Space 切换、禁用项 native disabled 且不展开、Heading 层级 h3 与 aria-expanded/controls。
@@ -85,7 +85,7 @@ tier: standard
 
 ### 4.5 最终计数与已知未验证项
 
-- 最终：`pnpm test` 97（tokens 6、icons 5、react 82、native 4）；`check:contrast` 128；`test:e2e` 96（docs 8、interactions 19、axe 57、visual 12 用例 / 28 基线）；`pnpm build` 全绿。
+- 最终：`pnpm test` 98（tokens 6、icons 5、react 83、native 4）；`check:contrast` 128；`test:e2e` 96（docs 8、interactions 19、axe 57、visual 12 用例 / 28 基线）；`pnpm build` 全绿。
 - 未验证项沿用 v0.1：Native 主题未在 Expo/RN 真机渲染；E2E 仅 Chrome 159（macOS）；Safari/Firefox 未测；包未发布 npm；许可证待定；v0.2 明确不含菜单子层级/复选菜单项、表格排序/分页/虚拟滚动、Toast/DatePicker/图表、RN 组件。
 
 ## 5. 风险与假设
@@ -101,3 +101,4 @@ tier: standard
 - **v1.1** 2026-12-22 — L2 · M1 任务 3（Accordion）：Base UI 1.10 Accordion 无触发器间方向键漫游 → 在 VisibleUI `Accordion` 根补充 Arrow/Home/End roving 焦点并跳过禁用项；同步补入该任务验收与文档。
 - **v1.1** 2026-12-22 — L1 · M1 任务 4（Table）：`Table` 增加 `wrapperLabel`，让横向滚动包裹容器可成为可聚焦 `region`（修正宽表键盘滚动可达性）。
 - **v1.2** 2026-12-22 — L1 · M2 任务 1（文档页）：docs `PropsTable` 容器加 `role="region"` / `tabIndex=0` 并允许首列换行，消除 Accordion 页 axe `scrollable-region-focusable`；icons 增加 `Ellipsis` / `EllipsisVertical`。
+- **v1.3** 2026-12-22 — Review 修复：Accordion 自建 roving 兑现 `loopFocus`/`orientation`（Base UI 1.10 按新版 APG 标弃用，文档注明这是 VisibleUI 刻意增强）；Popover/Menu portal `data-mode` 改为响应式跟踪（共享 `usePortalMode`）；Menu 禁用项文档改为 `aria-disabled` 非原生 `disabled`；Accordion value 类型改 `string[]`；新增 1 条单测（react 83 / total 98）。
