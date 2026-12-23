@@ -30,6 +30,52 @@ describe("VisibleUI stylesheet", () => {
     }
   });
 
+
+  it("declares the public cascade layer order once", () => {
+    expect(css).toContain("@layer vis-tokens, vis-base, vis-components, vis-utils;");
+    expect(css).toContain("@layer vis-base {");
+    expect(css).toContain("@layer vis-components {");
+    expect(css).toContain("@layer vis-utils {");
+    expect(css.indexOf("@layer vis-components {")).toBeLessThan(css.indexOf("@layer vis-utils {"));
+  });
+
+  it("defines documented --vis-<component>-* override variables for every component family", () => {
+    const defined = new Set(
+      [...css.matchAll(/(--vis-[a-z0-9-]+)\s*:/g)].map((match) => match[1]),
+    );
+    const families = [
+      "accordion",
+      "alert",
+      "badge",
+      "button",
+      "card",
+      "checkbox",
+      "dialog",
+      "field",
+      "fieldset",
+      "icon-button",
+      "kbd",
+      "link",
+      "menu",
+      "popover",
+      "select",
+      "separator",
+      "skeleton",
+      "switch",
+      "table",
+      "tabs",
+      "text-area",
+      "text-field",
+      "tooltip",
+    ];
+    for (const family of families) {
+      expect(
+        [...defined].some((name) => name.startsWith(`--vis-${family}-`)),
+        `missing --vis-${family}-* override variable`,
+      ).toBe(true);
+    }
+  });
+
   it("ships styles for every component and honours reduced motion", () => {
     for (const selector of [
       ".vis-button",

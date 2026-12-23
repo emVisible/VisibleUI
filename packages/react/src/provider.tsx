@@ -1,0 +1,50 @@
+"use client";
+
+import { createContext, useContext, useMemo } from "react";
+import type { ReactNode } from "react";
+
+/** Default copy used by components when no VisibleUIProvider is present. */
+export interface VisibleUIMessages {
+  alertDismiss: string;
+  dialogClose: string;
+  linkExternalHint: string;
+}
+
+export type PartialVisibleUIMessages = Partial<VisibleUIMessages>;
+
+export const DEFAULT_MESSAGES: VisibleUIMessages = {
+  alertDismiss: "Dismiss",
+  dialogClose: "Close",
+  linkExternalHint: "(opens in a new tab)",
+};
+
+const MessagesContext = createContext<VisibleUIMessages | null>(null);
+
+export interface VisibleUIProviderProps {
+  messages?: PartialVisibleUIMessages;
+  children: ReactNode;
+}
+
+/**
+ * Optional copy provider. Components keep their default English copy and local
+ * props still win; wrap the app to translate built-in labels once.
+ */
+export function VisibleUIProvider({ messages, children }: VisibleUIProviderProps) {
+  const value = useMemo<VisibleUIMessages>(
+    () => ({
+      alertDismiss: messages?.alertDismiss ?? DEFAULT_MESSAGES.alertDismiss,
+      dialogClose: messages?.dialogClose ?? DEFAULT_MESSAGES.dialogClose,
+      linkExternalHint: messages?.linkExternalHint ?? DEFAULT_MESSAGES.linkExternalHint,
+    }),
+    [messages?.alertDismiss, messages?.dialogClose, messages?.linkExternalHint],
+  );
+  return <MessagesContext.Provider value={value}>{children}</MessagesContext.Provider>;
+}
+
+export function useMessages(): VisibleUIMessages {
+  return useContext(MessagesContext) ?? DEFAULT_MESSAGES;
+}
+
+export function useMessage(key: keyof VisibleUIMessages): string {
+  return useMessages()[key];
+}

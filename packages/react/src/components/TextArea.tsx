@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useId } from "react";
 import type { ReactNode, TextareaHTMLAttributes } from "react";
 import { cx } from "../utils/cx";

@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef } from "react";
 import type { ComponentRef } from "react";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";

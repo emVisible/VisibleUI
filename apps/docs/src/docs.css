@@ -5,56 +5,58 @@
  * sans UI, mono micro labels. Consumes only VisibleUI tokens & components.
  */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer vis-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  background-color: var(--vis-color-bg-canvas);
-  color: var(--vis-color-fg-primary);
-  font-family: var(--vis-font-family-sans);
-  font-size: var(--vis-font-size-base);
-  line-height: var(--vis-font-leading-relaxed);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-variant-numeric: tabular-nums;
-}
+  body {
+    margin: 0;
+    background-color: var(--vis-color-bg-canvas);
+    color: var(--vis-color-fg-primary);
+    font-family: var(--vis-font-family-sans);
+    font-size: var(--vis-font-size-base);
+    line-height: var(--vis-font-leading-relaxed);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+  }
 
-::selection {
-  background-color: var(--vis-color-accent-soft);
-  color: var(--vis-color-fg-primary);
-}
+  ::selection {
+    background-color: var(--vis-color-accent-soft);
+    color: var(--vis-color-fg-primary);
+  }
 
-code,
-kbd,
-pre {
-  font-family: var(--vis-font-family-mono);
-}
+  code,
+  kbd,
+  pre {
+    font-family: var(--vis-font-family-mono);
+  }
 
-:not(pre) > code {
-  padding: 1px 4px;
-  border: 1px solid var(--vis-color-border-subtle);
-  border-radius: 0;
-  background-color: var(--vis-color-bg-surface);
-  font-size: 0.88em;
-  color: var(--vis-color-fg-primary);
-}
+  :not(pre) > code {
+    padding: 1px 4px;
+    border: 1px solid var(--vis-color-border-subtle);
+    border-radius: 0;
+    background-color: var(--vis-color-bg-surface);
+    font-size: 0.88em;
+    color: var(--vis-color-fg-primary);
+  }
 
-a {
-  color: var(--vis-color-accent-fg);
-  text-underline-offset: 3px;
-}
+  a {
+    color: var(--vis-color-accent-fg);
+    text-underline-offset: 3px;
+  }
 
-[tabindex="-1"]:focus {
-  outline: none;
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
 }
 
 .docs-visually-hidden {
@@ -2128,4 +2130,54 @@ a {
   .docs-motion-demo {
     transition-duration: 0.01ms;
   }
+}
+
+
+/* v0.3 contracts + Field demo */
+.docs-form-demo {
+  width: 100%;
+  max-width: 420px;
+}
+
+.docs-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.docs-contract-demo {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.docs-note-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: var(--vis-font-size-md);
+  line-height: var(--vis-font-leading-relaxed);
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-note-list li + li {
+  margin-top: 6px;
+}
+
+.docs-note-list strong {
+  color: var(--vis-color-fg-primary);
+  font-weight: var(--vis-font-weight-medium);
+}
+
+.docs-code-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.docs-note {
+  margin: 12px 0 0;
+  font-size: var(--vis-font-size-md);
+  line-height: var(--vis-font-leading-relaxed);
+  color: var(--vis-color-fg-secondary);
 }

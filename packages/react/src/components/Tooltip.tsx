@@ -1,3 +1,5 @@
+"use client";
+
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   createContext,
   forwardRef,
@@ -12,6 +14,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, modeFromElement } from "../utils/portalMode";
+import { useMessages } from "../provider";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -106,7 +109,7 @@ export interface DialogContentProps
   size?: "sm" | "md" | "lg";
   /** Renders the built-in top-right close button. @default true */
   showClose?: boolean;
-  /** Accessible label for the built-in close button. @default "Close" */
+  /** Accessible label for the built-in close button. Overrides VisibleUIProvider messages. @default "Close" */
   closeLabel?: string;
 }
 
@@ -121,7 +124,7 @@ export const DialogContent = forwardRef<
   {
     size = "md",
     showClose = true,
-    closeLabel = "Close",
+    closeLabel,
     className,
     children,
     "aria-modal": ariaModal = "true",
@@ -130,7 +133,9 @@ export const DialogContent = forwardRef<
   ref
 ) {
   const context = useContext(DialogContext);
+  const messages = useMessages();
   const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
+  const resolvedCloseLabel = closeLabel ?? messages.dialogClose;
 
   useEffect(() => {
     if (context?.open) setPortalMode(modeFromElement(context.triggerRef.current));
@@ -149,7 +154,7 @@ export const DialogContent = forwardRef<
         >
           {children}
           {showClose && (
-            <DialogPrimitive.Close className="vis-dialog__close" aria-label={closeLabel}>
+            <DialogPrimitive.Close className="vis-dialog__close" aria-label={resolvedCloseLabel}>
               <X size={16} aria-hidden="true" />
             </DialogPrimitive.Close>
           )}

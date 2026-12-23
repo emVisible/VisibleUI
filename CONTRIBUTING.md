@@ -1,6 +1,6 @@
 # Contributing to VisibleUI
 
-VisibleUI v0.1 is a token-first design system with one unified theme (**Visible**, Light / Dark only).
+VisibleUI is a token-first design system (v0.3 contract baseline) with one unified theme (**Visible**, Light / Dark only).
 Thanks for helping keep it small, consistent and accessible.
 
 ## Setup
@@ -10,8 +10,8 @@ Requirements: Node >= 22 (developed on Node 24), pnpm 11.
 ```bash
 pnpm install
 pnpm dev          # docs showcase at http://localhost:4173
-pnpm build        # tokens → icons → react → native → docs
-pnpm test         # 98 unit tests: tokens + icons + react + native
+pnpm build        # tokens → icons → react → native → RSC/consumer fixtures → docs
+pnpm test         # unit tests: tokens + icons + react + native
 pnpm test:e2e     # builds everything, then runs Playwright against the docs app
 ```
 
@@ -28,7 +28,9 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 | `packages/react` | React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
 | `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
 | `apps/docs` | Self-built Vite + React docs showcase, Playwright / axe / visual tests |
-| `docs/` | Research record and the v0.1 Forge blueprint |
+| `apps/consumer-smoke` | Minimal Vite consumer proving per-component imports, tree-shaking and zero-config CSS |
+| `apps/rsc-smoke` | Minimal Next.js App Router fixture proving RSC/client boundaries |
+| `docs/` | Architecture contract, roadmap Blueprint, research record and release blueprints |
 
 ## Ground rules
 
@@ -45,7 +47,10 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
    The accent is muted slate-violet; headings use serif 500, sans carries UI/body, mono carries data
    and micro labels. Do not reintroduce rounded corners, soft shadows, gradients or bright accents.
 5. **Behavior comes from Base UI.** Focus management, keyboard interaction and ARIA come from
-   `@base-ui/react` primitives; VisibleUI owns markup classes, tokens, states and docs.
+   `@base-ui/react` primitives; VisibleUI owns markup classes, tokens, states and docs. Follow the
+   public white-box contract in [docs/architecture.md](docs/architecture.md): exported slots +
+   stable `.vis-*` classes, public `data-*` states, no leaking Base UI internals, and `render`
+   delegation only where inherited from Base UI. Do not redesign component APIs ad hoc.
 6. **Brand assets stay in sync.** The layered-V mark lives in `VisibleMark`
    (`packages/icons/src/index.tsx`, 48×24 viewBox, four-band path); `apps/docs/public/favicon.svg`
    and `docs/assets/icon.svg` are the square paper app seal (`#F7F6F4` tile, `#1A1917` glyph) with
@@ -60,9 +65,17 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 
 - Build the behavior on a Base UI primitive when one exists (dialog, tabs, select, checkbox, switch,
   tooltip); otherwise use a native element with explicit ARIA wiring.
-- Style it in `packages/react/src/styles/visible-ui.css` with component-scoped `vis-*` classes and
-  token variables; keep states on `data-*` attributes.
-- Export the component and its prop types from `packages/react/src/index.ts`.
+- Add `"use client"` at the top of every component module that uses hooks/context/forwardRef or
+  client APIs; the build keeps module boundaries for Next/RSC consumers.
+- Style it in `packages/react/src/styles/visible-ui.css` inside the `vis-components` layer with
+  component-scoped `vis-*` classes, `--vis-<component>-*` override variables and token variables;
+  keep states on `data-*` attributes. Write built-in copy through `VisibleUIProvider` messages
+  (local props win) instead of adding new hardcoded defaults. Consumer base resets belong in
+  `@layer vis-base` (as `apps/docs/src/docs.css` does); unlayered element rules outrank every
+  named layer and can override component colors.
+- Export the component and its prop types from `packages/react/src/index.ts`, add its subpath to
+  `packages/react/package.json` exports and document the `--vis-<component>-*` variables in
+  `docs/architecture.md`.
 - Add unit tests in `packages/react/test/` covering render, keyboard, states and accessibility wiring.
 - Add a docs page under `apps/docs/src/pages/components/` with the standard sections: live demo,
   states, Props, accessibility & keyboard, Do / Don't. Register it in `apps/docs/src/nav.ts` and
@@ -74,8 +87,10 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 
 ```bash
 pnpm check:contrast                      # 128 pairings across Light and Dark
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom) — 83 tests
-pnpm test:e2e                            # 96 Playwright tests incl. axe and 28 visual baselines
+pnpm check:size                          # package budgets + Button-only consumer tree-shaking + RSC boundary
+pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom)
+pnpm test:e2e                            # Playwright docs tests incl. axe and visual baselines
 ```
 
 Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` and were captured on macOS with

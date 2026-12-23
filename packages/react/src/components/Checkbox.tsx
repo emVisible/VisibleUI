@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useId, useRef } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";

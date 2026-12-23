@@ -1,5 +1,5 @@
 ---
-status: draft
+status: confirmed v1.0
 date: 2026-12-23
 tier: standard
 ---
@@ -8,7 +8,7 @@ tier: standard
 
 > 依据：[`research/roadmap-2026-12/REPORT.md`](research/roadmap-2026-12/REPORT.md)、[`research/roadmap-2026-12/EVIDENCE.md`](research/roadmap-2026-12/EVIDENCE.md)、初研 [`research/REPORT.md`](research/REPORT.md) / [`research/EVIDENCE.md`](research/EVIDENCE.md)、[`blueprint-v0.2.md`](blueprint-v0.2.md)。
 > 本文同时是「完整路线文档」与 v0.3 的 Shape Blueprint：v0.3 写成可执行任务；v0.4 / v0.5 写全目标、范围、技术选择、里程碑、任务与验收，但都带进入门，未过门不启动。
-> 状态：**draft**（等待主人确认；确认前不进入 Forge，不标 `confirmed`）。给接手 LLM / 合作者：先读本文摘要与附录 A，完整证据链在 `research/` 下两份 EVIDENCE。
+> 状态：**confirmed v1.0**（2026-12-23 主人指令 `forge`）。给接手 LLM / 合作者：先读本文摘要与附录 A，完整证据链在 `research/` 下两份 EVIDENCE。
 
 ## 摘要（给接手者的一页上下文）
 
@@ -224,24 +224,24 @@ tier: standard
 
 ### v0.3 · M1 — 基线与交付边界
 
-- [ ] S1-T1 基线测量与构建方案验证 | Acceptance: 记录当前整包与根入口单组件消费的 JS/CSS gzip 基线；用最小夹具验证多入口/保留模块与 `"use client"` 保留方案并选定主/备方案写入 §8；现有构建与测试不回归 | M1
-- [ ] S1-T2 RSC 客户端边界与 Next 夹具 | Acceptance: 使用客户端能力的组件模块带 `"use client"`；`apps/rsc-smoke` 在 Next App Router 下从 Server Component 导入并渲染组件构建通过；打包产物保留模块级指令；现有单测与 docs 构建通过 | M1
-- [ ] S1-T3 组件 subpath exports 与单组件导入证明 | Acceptance: 根入口保持兼容；21 个组件均有显式 subpath 可导入且类型声明可解析；只导入 Button 的最小消费生产构建不含未使用组件代码且无需 Tailwind/PostCSS 即可用样式（契约写入文档） | M1
-- [ ] S1-T4 体积预算与 CI 门禁 | Acceptance: 整包 JS ≤ 45 kB min / 8.5 kB gzip、CSS ≤ 48 kB min / 6.5 kB gzip；最小消费夹具与 docs 产物体积进入 `pnpm check`；超出预算需 §8 记录；基线通过 | M1
+- [x] S1-T1 基线测量与构建方案验证 | Acceptance: 记录当前整包与根入口单组件消费的 JS/CSS gzip 基线；用最小夹具验证多入口/保留模块与 `"use client"` 保留方案并选定主/备方案写入 §8；现有构建与测试不回归 | M1
+- [x] S1-T2 RSC 客户端边界与 Next 夹具 | Acceptance: 使用客户端能力的组件模块带 `"use client"`；`apps/rsc-smoke` 在 Next App Router 下从 Server Component 导入并渲染组件构建通过；打包产物保留模块级指令；现有单测与 docs 构建通过 | M1
+- [x] S1-T3 组件 subpath exports 与单组件导入证明 | Acceptance: 根入口保持兼容；21 个组件均有显式 subpath 可导入且类型声明可解析；只导入 Button 的最小消费生产构建不含未使用组件代码且无需 Tailwind/PostCSS 即可用样式（契约写入文档） | M1
+- [x] S1-T4 体积预算与 CI 门禁 | Acceptance: 整包 JS ≤ 45 kB min / 8.5 kB gzip、CSS ≤ 48 kB min / 6.5 kB gzip；最小消费夹具与 docs 产物体积进入 `pnpm check`；超出预算需 §8 记录；基线通过 | M1
 
 ### v0.3 · M2 — 契约、底座与文档
 
-- [ ] S2-T1 CSS 级联层与组件变量契约 | Acceptance: `visible-ui.css` 使用文档化的 `@layer` 顺序；定义并文档化 `--vis-<component>-*` 可覆写变量；消费者覆盖测试通过；视觉基线与 128 组对比度门禁通过（仅因有意变更更新） | M2
-- [ ] S2-T2 白盒组件契约与一致性测试 | Acceptance: 架构/CONTRIBUTING 写清 slots、`data-state`/状态属性、`className`/`style`/`ref`/`render` 合并规则；Button/Card/Dialog/Menu/Field 代表性测试通过；新增组件不泄漏 Base UI 内部细节 | M2
-- [ ] S2-T3 轻量 i18n 文案入口 | Acceptance: 提供全局 messages/可见 Provider 入口；Alert 的 Dismiss、Dialog 的 Close、Link 的 externalHint 可集中覆写，且单组件 props 优先；默认英文行为兼容；默认/全局/局部覆盖均有测试 | M2
-- [ ] S2-T4 Field/Fieldset 表单底座 | Acceptance: 新增 Field/Fieldset/FieldLabel/FieldDescription/FieldError（基于 Base UI）；示例覆盖必填、错误、描述、禁用、服务端错误、RHF/TanStack 集成说明；单元测试与 axe 通过 | M2
-- [ ] S2-T5 文档页与契约说明 | Acceptance: 新增/更新文档路由覆盖 Field/Fieldset、完整表单示例、i18n、CSS 层/变量、白盒组件契约；固定章节/侧栏/搜索/路由 E2E 更新且通过；Props/API 与实现一致 | M2
-- [ ] S2-T6 视觉、交互与无障碍基线 | Acceptance: 新页面 Light/Dark、错误、禁用态截图基线经人工核对；交互与 axe 用例全绿（0 critical/serious）；既有 26 路由与 28 张基线无意外回归 | M2
+- [x] S2-T1 CSS 级联层与组件变量契约 | Acceptance: `visible-ui.css` 使用文档化的 `@layer` 顺序；定义并文档化 `--vis-<component>-*` 可覆写变量；消费者覆盖测试通过；视觉基线与 128 组对比度门禁通过（仅因有意变更更新） | M2
+- [x] S2-T2 白盒组件契约与一致性测试 | Acceptance: 架构/CONTRIBUTING 写清 slots、`data-state`/状态属性、`className`/`style`/`ref`/`render` 合并规则；Button/Card/Dialog/Menu/Field 代表性测试通过；新增组件不泄漏 Base UI 内部细节 | M2
+- [x] S2-T3 轻量 i18n 文案入口 | Acceptance: 提供全局 messages/可见 Provider 入口；Alert 的 Dismiss、Dialog 的 Close、Link 的 externalHint 可集中覆写，且单组件 props 优先；默认英文行为兼容；默认/全局/局部覆盖均有测试 | M2
+- [x] S2-T4 Field/Fieldset 表单底座 | Acceptance: 新增 Field/Fieldset/FieldLabel/FieldDescription/FieldError（基于 Base UI）；示例覆盖必填、错误、描述、禁用、服务端错误、RHF/TanStack 集成说明；单元测试与 axe 通过 | M2
+- [x] S2-T5 文档页与契约说明 | Acceptance: 新增/更新文档路由覆盖 Field/Fieldset、完整表单示例、i18n、CSS 层/变量、白盒组件契约；固定章节/侧栏/搜索/路由 E2E 更新且通过；Props/API 与实现一致 | M2
+- [x] S2-T6 视觉、交互与无障碍基线 | Acceptance: 新页面 Light/Dark、错误、禁用态截图基线经人工核对；交互与 axe 用例全绿（0 critical/serious）；既有 26 路由与 28 张基线无意外回归 | M2
 
 ### v0.3 · M3 — 总体验收与发布证据
 
-- [ ] S3-T1 真实消费夹具验证（Vite + Next） | Acceptance: 最小 Vite 消费夹具与 `apps/rsc-smoke` 均使用打包产物完成一个含 Field 表单、错误态、文案覆写的页面；记录构建与导入/体积结果；不依赖源码路径或 tsconfig 别名 | M3
-- [ ] S3-T2 总门禁与发布文档 | Acceptance: `pnpm check`（含新增 RSC/消费夹具/体积门禁）全绿；README 中英、CONTRIBUTING、Blueprint §4 验证记录与版本说明同步；工作区干净；本地提交完成（push 需主人明确指令） | M3
+- [x] S3-T1 真实消费夹具验证（Vite + Next） | Acceptance: 最小 Vite 消费夹具与 `apps/rsc-smoke` 均使用打包产物完成一个含 Field 表单、错误态、文案覆写的页面；记录构建与导入/体积结果；不依赖源码路径或 tsconfig 别名 | M3
+- [x] S3-T2 总门禁与发布文档 | Acceptance: `pnpm check`（含新增 RSC/消费夹具/体积门禁）全绿；README 中英、CONTRIBUTING、Blueprint §4 验证记录与版本说明同步；工作区干净；本地提交完成（push 需主人明确指令） | M3
 
 ### v0.4 · M4 — 表单、反馈与高级控件（进入门 G-v0.4 通过后）
 
@@ -303,6 +303,22 @@ tier: standard
 
 - **v1.0** 2026-12-23 — 基于 `docs/research/roadmap-2026-12/REPORT.md` 方向 A 首次 Shape：v0.3 范围确定为 RSC/构建导出、性能门禁、白盒契约、CSS 层/变量、Field/Fieldset、i18n、文档/消费验收；v0.4/v0.5 只设进入门。状态 draft，等待主人确认。
 - **v1.1** 2026-12-23 — 按主人要求把 v0.4/v0.5 写全并避免“接手 LLM 只看到 v0.3”：补全 v0.4（Combobox/NumberField/Toast/Drawer/Sheet/DataTable/条件型控件/Pattern/人工验收）、v0.5（RN 判定与切片/Markdown+llms.txt/eject 或 registry/发布收口）的目标、成功标准、技术选择、里程碑、任务与验收；增加「给接手者的一页上下文」、竞品取舍、历史/现代依据、候选池与未验证项；文件由 `docs/blueprint-v0.3.md` 更名为 `docs/roadmap.md`。
+- **v1.2** 2026-12-23 — Forge v0.3 执行记录：`packages/react` 采用多入口 Vite 构建（根入口、`provider`、22 个组件入口，产物模块保留 `"use client"`）并开启 `minify: true` 以满足 JS 预算；导出 `/styles.css`、`/provider`、`/field` 与 21 个既有组件子路径；新增 `VisibleUIProvider` 轻量 messages（Alert/Dialog/Link 默认英文可覆写）与基于 Base UI 的 Field/Fieldset/FieldLabel/FieldControl/FieldDescription/FieldError；`visible-ui.css` 声明 `@layer vis-tokens, vis-base, vis-components, vis-utils` 并为每个组件族公开 `--vis-<component>-*` 变量；docs 基础 reset 移入 `@layer vis-base` 以避免未分层元素规则压过组件颜色；消费夹具分为完整 Field 表单页与 Button-only 裁剪证明；RSC 夹具含 Server Component Fieldset、Provider 文案与客户端错误态表单。预算数值未变；v0.4/v0.5 未启动；包版本仍为 0.1.0，未发布、未 push。
+
+---
+
+## 9. 验证记录（v0.3 Forge）
+
+- **日期 / 环境**：2026-12-23，macOS（darwin），Node 24 / pnpm 11，Playwright Chrome 159（`channel: "chrome"`，1280×860 + 390×844 移动端）。
+- **范围**：v0.3 的 M1–M3 共 12 条任务；v0.4 / v0.5 未启动（进入门未触发）。
+- **命令与真实结果**：
+  - `pnpm test`：tokens 6 + icons 5 + react 96（16 个文件）+ native 4 = **111 passed**。
+  - `pnpm check:contrast`：**128 / 128** 组通过。
+  - `pnpm build`：tokens → icons → react 多入口 → native → rsc-smoke（Next 16.5.3，静态预渲染）→ consumer-smoke（Vite 主页面 + Button-only 构建）→ docs 全部成功。
+  - `pnpm check:size`：PASS — 22 个组件模块全部以 `"use client"` 开头；整包 JS **39.26 kB raw / 8.44 kB gzip**（≤ 45 / 8.5），CSS **37.18 kB raw / 5.17 kB gzip**（≤ 48 / 6.5）；consumer-smoke 主页面 JS 266.61 kB / CSS 37.41 kB（包含 Field 表单、错误态与 Provider 文案 `关闭`）；Button-only JS 237.65 kB / CSS 37.41 kB、未使用组件标记 0；rsc-smoke 预渲染 HTML 含 `vis-field__control`、Server Component Fieldset 与 `关闭` 文案。
+  - `pnpm --filter @visible-ui/docs test:e2e`：**102 passed** — 28 个路由；20 条交互/键盘流程；62 次 axe（28 路由 × Light/Dark + 6 个浮层打开态）0 critical/serious；33 张视觉基线（含新增 `field-*`、`contracts-*` 与移动端；基线经人工抽查字段页/契约页/概览明暗模式）。
+- **消费与导入证据**：`packages/react` 多入口输出 `dist/index.js`、`dist/provider.js`、`dist/components/*.js`（保留模块级 `"use client"`）；根入口保持兼容；样式仅需显式 `import "@visible-ui/react/styles.css"`，无需 Tailwind/PostCSS 配置；零运行时 CSS-in-JS；未新增第三方依赖（Field/Fieldset 使用既有 `@base-ui/react`）。`apps/consumer-smoke` 与 `apps/rsc-smoke` 均通过 workspace 包解析到 `dist` 打包产物，未使用源码路径或 tsconfig 别名。
+- **未验证 / 限制**：Safari、Firefox 与真实读屏（VoiceOver/NVDA/JAWS/TalkBack）未测；RN 主题仅验证数据/类型/构建，未在真机或模拟器渲染；v0.4/v0.5 未进入；包版本仍为 0.1.0、未发布 npm、未 push（等待主人明确指令）。
 
 ---
 

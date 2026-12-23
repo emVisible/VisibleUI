@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";

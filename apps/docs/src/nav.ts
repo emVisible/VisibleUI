@@ -49,11 +49,23 @@ export const navGroups: NavGroup[] = [
         keywords: "tokens dtcg variables css 变量 manifest 生成 管线",
         summary: "DTCG 单一令牌源、生成管线与完整令牌目录。",
       },
+      {
+        slug: "foundations/contracts",
+        label: "契约",
+        keywords: "contracts architecture layer slots 契约 白盒 组合 变量 文案 i18n rsc 导出",
+        summary: "白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。",
+      },
     ],
   },
   {
     title: "Components 组件",
     items: [
+      {
+        slug: "components/field",
+        label: "Field",
+        keywords: "field fieldset 表单 字段 底座 校验 错误 描述 fieldset legend",
+        summary: "可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。",
+      },
       {
         slug: "components/button",
         label: "Button",

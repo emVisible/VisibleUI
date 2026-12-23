@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef } from "react";
 import type { ComponentProps, ComponentRef, ReactNode } from "react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";

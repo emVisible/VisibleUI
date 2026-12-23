@@ -544,6 +544,32 @@ test.describe("component interactions", () => {
     await expect(preview.getByText("对齐 Axis × Stoa", { exact: false })).toBeVisible();
   });
 
+  test("Field demo validates required fields, server errors and saves", async ({ page }) => {
+    await openRoute(page, "components/field");
+    const demo = page.locator(".docs-demo").first();
+    const name = demo.getByRole("textbox", { name: "工作区名称" });
+    const email = demo.getByRole("textbox", { name: "邮箱" });
+    const save = demo.getByRole("button", { name: "保存设置" });
+
+    await expect(name).toHaveAccessibleDescription("显示在侧边栏与邀请邮件中。");
+    await name.fill("");
+    await save.click();
+    await expect(demo.getByRole("alert")).toHaveText("名称为必填项。");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+
+    await name.fill("Ametrine");
+    await demo.getByRole("switch", { name: "服务端错误" }).click();
+    await save.click();
+    await expect(email).toHaveAttribute("aria-invalid", "true");
+    await expect(demo.getByRole("alert")).toContainText("已被占用");
+    await expect(demo.locator(".docs-live")).toHaveText("等待保存");
+
+    await email.fill("ops@ametrine.dev");
+    await expect(demo.getByRole("alert")).toHaveCount(0);
+    await save.click();
+    await expect(demo.locator(".docs-live")).toHaveText("已保存设置");
+  });
+
   test("Table demo filters rows and updates live count", async ({ page }) => {
     await openRoute(page, "components/table");
     const demo = page.locator(".docs-demo").first();

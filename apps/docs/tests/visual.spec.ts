@@ -52,6 +52,24 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("button-dark.png");
   });
 
+  test("Field and contracts pages", async ({ page }) => {
+    await openRoute(page, "components/field");
+    await settle(page);
+    await expect(page).toHaveScreenshot("field-light.png");
+    await expect(page.locator(".docs-states")).toHaveScreenshot("field-states.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("field-dark.png");
+
+    await setMode(page, "light");
+    await openRoute(page, "foundations/contracts");
+    await settle(page);
+    await expect(page).toHaveScreenshot("contracts-light.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("contracts-dark.png");
+  });
+
   test("form components: TextField, Select and Checkbox", async ({ page }) => {
     await openRoute(page, "components/text-field");
     await page.getByLabel("工作区名称").fill("Ametrine");

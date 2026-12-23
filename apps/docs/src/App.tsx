@@ -14,6 +14,12 @@ const TypographyPage = lazy(() =>
 );
 const MotionPage = lazy(() => import("./pages/Motion").then((m) => ({ default: m.MotionPage })));
 const TokensPage = lazy(() => import("./pages/Tokens").then((m) => ({ default: m.TokensPage })));
+const ContractsPage = lazy(() =>
+  import("./pages/Contracts").then((m) => ({ default: m.ContractsPage }))
+);
+const FieldPage = lazy(() =>
+  import("./pages/components/FieldPage").then((m) => ({ default: m.FieldPage }))
+);
 const AlertPage = lazy(() =>
   import("./pages/components/AlertPage").then((m) => ({ default: m.AlertPage }))
 );
@@ -84,6 +90,8 @@ const PAGES: Record<string, ElementType> = {
   "foundations/typography": TypographyPage,
   "foundations/motion": MotionPage,
   "foundations/tokens": TokensPage,
+  "foundations/contracts": ContractsPage,
+  "components/field": FieldPage,
   "components/button": ButtonPage,
   "components/icon-button": IconButtonPage,
   "components/text-field": TextFieldPage,

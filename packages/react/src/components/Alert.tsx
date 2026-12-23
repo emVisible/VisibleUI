@@ -1,6 +1,9 @@
+"use client";
+
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
+import { useMessages } from "../provider";
 
 export type AlertTone = "info" | "success" | "warning" | "danger";
 
@@ -13,6 +16,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   /** Trailing action area (links, buttons). */
   action?: ReactNode;
   onDismiss?: () => void;
+  /** Accessible label for the close button. Overrides VisibleUIProvider messages. */
   dismissLabel?: string;
 }
 
@@ -29,14 +33,16 @@ export function Alert({
   icon,
   action,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel,
   className,
   children,
   role,
   ...rest
 }: AlertProps) {
+  const messages = useMessages();
   const resolvedRole = role ?? (tone === "warning" || tone === "danger" ? "alert" : "status");
   const resolvedIcon = icon === undefined ? defaultIcons[tone] : icon;
+  const resolvedDismissLabel = dismissLabel ?? messages.alertDismiss;
 
   const handleDismiss = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -60,7 +66,7 @@ export function Alert({
           type="button"
           className="vis-alert__dismiss"
           onClick={handleDismiss}
-          aria-label={dismissLabel}
+          aria-label={resolvedDismissLabel}
         >
           <X size={14} aria-hidden="true" />
         </button>

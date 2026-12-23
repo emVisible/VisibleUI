@@ -14,6 +14,13 @@ export const ROUTES: RouteInfo[] = [
   { slug: "foundations/typography", heading: "字体排印", navLabel: "字体排印" },
   { slug: "foundations/motion", heading: "动效", navLabel: "动效" },
   { slug: "foundations/tokens", heading: "令牌", navLabel: "令牌" },
+  { slug: "foundations/contracts", heading: "契约", navLabel: "契约" },
+  {
+    slug: "components/field",
+    heading: "Field",
+    navLabel: "Field",
+    isComponent: true,
+  },
   { slug: "components/button", heading: "Button", navLabel: "Button", isComponent: true },
   {
     slug: "components/icon-button",

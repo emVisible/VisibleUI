@@ -3,7 +3,14 @@
   "version": "0.1.0",
   "type": "module",
   "description": "VisibleUI React components — one sharp editorial Visible theme (Light / Dark), Base UI behavior primitives and own token-only CSS.",
-  "keywords": ["react", "design-system", "ui-components", "base-ui", "accessible", "design-tokens"],
+  "keywords": [
+    "react",
+    "design-system",
+    "ui-components",
+    "base-ui",
+    "accessible",
+    "design-tokens"
+  ],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {
     "url": "https://github.com/emVisible/VisibleUI/issues"
@@ -13,7 +20,9 @@
     "url": "git+https://github.com/emVisible/VisibleUI.git",
     "directory": "packages/react"
   },
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,9 +31,103 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/visible-ui.css"
+    "./styles.css": "./dist/visible-ui.css",
+    "./field": {
+      "types": "./dist/components/Field.d.ts",
+      "import": "./dist/components/Field.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "import": "./dist/provider.js"
+    },
+    "./accordion": {
+      "types": "./dist/components/Accordion.d.ts",
+      "import": "./dist/components/Accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/components/Alert.d.ts",
+      "import": "./dist/components/Alert.js"
+    },
+    "./badge": {
+      "types": "./dist/components/Badge.d.ts",
+      "import": "./dist/components/Badge.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./card": {
+      "types": "./dist/components/Card.d.ts",
+      "import": "./dist/components/Card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/Checkbox.d.ts",
+      "import": "./dist/components/Checkbox.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/Dialog.d.ts",
+      "import": "./dist/components/Dialog.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/IconButton.d.ts",
+      "import": "./dist/components/IconButton.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/Kbd.d.ts",
+      "import": "./dist/components/Kbd.js"
+    },
+    "./link": {
+      "types": "./dist/components/Link.d.ts",
+      "import": "./dist/components/Link.js"
+    },
+    "./menu": {
+      "types": "./dist/components/Menu.d.ts",
+      "import": "./dist/components/Menu.js"
+    },
+    "./popover": {
+      "types": "./dist/components/Popover.d.ts",
+      "import": "./dist/components/Popover.js"
+    },
+    "./select": {
+      "types": "./dist/components/Select.d.ts",
+      "import": "./dist/components/Select.js"
+    },
+    "./separator": {
+      "types": "./dist/components/Separator.d.ts",
+      "import": "./dist/components/Separator.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/Skeleton.d.ts",
+      "import": "./dist/components/Skeleton.js"
+    },
+    "./switch": {
+      "types": "./dist/components/Switch.d.ts",
+      "import": "./dist/components/Switch.js"
+    },
+    "./table": {
+      "types": "./dist/components/Table.d.ts",
+      "import": "./dist/components/Table.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/Tabs.d.ts",
+      "import": "./dist/components/Tabs.js"
+    },
+    "./text-area": {
+      "types": "./dist/components/TextArea.d.ts",
+      "import": "./dist/components/TextArea.js"
+    },
+    "./text-field": {
+      "types": "./dist/components/TextField.d.ts",
+      "import": "./dist/components/TextField.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/Tooltip.d.ts",
+      "import": "./dist/components/Tooltip.js"
+    }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "test": "vitest run"
