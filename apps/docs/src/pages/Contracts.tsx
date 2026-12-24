@@ -216,6 +216,26 @@ export function ContractsPage() {
           </li>
         </ul>
       </Section>
+
+      <Section
+        title="AI 可读文档（v0.5）"
+        description="从 docs 单一源生成静态 Markdown 与 llms.txt，供 agent 检索；生成物禁手改，stale 与站内链接由门禁校验。"
+      >
+        <ul className="docs-note-list">
+          <li>
+            <a href="/llms.txt">/llms.txt</a>：全部 37 页的标题、摘要、站内链接与分组索引。
+          </li>
+          <li>
+            <code>/llms/&lt;slug&gt;.md</code>：每页 Markdown（标题、说明、示例、Props、无障碍/键盘、Do / Don't 与 Pattern 边界）。
+          </li>
+          <li>
+            生成：先 <code>pnpm build</code>，再 <code>pnpm docs:generate</code>；校验：<code>pnpm docs:check</code>，已接入 <code>pnpm check</code>。
+          </li>
+          <li>
+            MCP / Agent Skills 未触发真实调用需求，按 <code>docs/adr-v0.5-gate.md</code> 记录延后与重评条件；不手改生成物。
+          </li>
+        </ul>
+      </Section>
     </>
   );
 }

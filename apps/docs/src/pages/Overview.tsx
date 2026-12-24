@@ -97,7 +97,7 @@ export function OverviewPage() {
             <VisibleMark size={38} aria-hidden="true" />
           </span>
           <div>
-            <p className="docs-eyebrow">DESIGN SYSTEM · V0.1</p>
+            <p className="docs-eyebrow">DESIGN SYSTEM · V0.5</p>
             <h1>VisibleUI</h1>
           </div>
         </div>

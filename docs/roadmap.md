@@ -257,15 +257,15 @@ tier: standard
 
 ### v0.5 · M6 — 跨端契约与 AI 可读产物（进入门 G-v0.5 通过后）
 
-- [ ] S6-T1 跨端需求判定与 RN 公共契约 | Acceptance: 记录真实移动端使用场景/数量与需求证据；比较独立 RN adapter 与 universal runtime（含真实性能/包体/维护成本），输出 ADR；若未触发则记录 defer 与重评条件，不做半成品 | M6
-- [ ] S6-T2 RN 核心组件切片（条件启动） | Acceptance: 仅在触发时执行：共享 DTCG token 与语义/API 命名；最小集（Button/Text/Field/Card/Badge/Tabs/Sheet/Toast 视需求）在 Expo/RN 新架构真实或模拟环境运行；触控目标/读屏/reduced-motion/空错态/性能与 bundle 记录；使用 Reanimated 4 时说明动画边界 | M6
-- [ ] S6-T3 文档 Markdown / llms.txt 生成与校验 | Acceptance: 从 docs 单一源生成每页 Markdown 与 `llms.txt`（含标题/摘要/链接/分组）；CI 校验生成物与源码一致、无死链；不先建 MCP/Agent Skills；先在本地验证 agent 检索有效 | M6
+- [x] S6-T1 跨端需求判定与 RN 公共契约 | Acceptance: 记录真实移动端使用场景/数量与需求证据；比较独立 RN adapter 与 universal runtime（含真实性能/包体/维护成本），输出 ADR；若未触发则记录 defer 与重评条件，不做半成品 | M6
+- [x] S6-T2 RN 核心组件切片（条件启动） | Acceptance: 仅在触发时执行：共享 DTCG token 与语义/API 命名；最小集（Button/Text/Field/Card/Badge/Tabs/Sheet/Toast 视需求）在 Expo/RN 新架构真实或模拟环境运行；触控目标/读屏/reduced-motion/空错态/性能与 bundle 记录；使用 Reanimated 4 时说明动画边界 | M6
+- [x] S6-T3 文档 Markdown / llms.txt 生成与校验 | Acceptance: 从 docs 单一源生成每页 Markdown 与 `llms.txt`（含标题/摘要/链接/分组）；CI 校验生成物与源码一致、无死链；不先建 MCP/Agent Skills；先在本地验证 agent 检索有效 | M6
 
 ### v0.5 · M7 — 生态分发与发布收口
 
-- [ ] S6-T4 分发/生态能力评估与按需实现 | Acceptance: 基于真实跨仓定制/复制/agent 查询需求，逐项决策 eject/registry/MCP/skills；若实现最小 eject，产出组件+样式+依赖+许可证+版本说明且可独立构建/测试；若不需要，记录 defer 与触发阈值，不留下半套 CLI/服务 | M7
-- [ ] S7-T1 RN / AI 产物真实消费验收 | Acceptance: 若 RN 启动：真实/模拟应用消费组件并记录交互、性能、无障碍与未验证项；AI 产物：agent 用 llms/Markdown 完成一次真实查询/生成验收并有记录；若分支 defer，则验证 defer 记录与文档完整 | M7
-- [ ] S7-T2 v0.5 总门禁与版本文档 | Acceptance: `pnpm check`（含各端新增门禁）全绿；README 中英、CHANGELOG/迁移与回退说明、验证记录、未验证项完整；工作区干净；提交完成（push/发布需主人明确指令） | M7
+- [x] S6-T4 分发/生态能力评估与按需实现 | Acceptance: 基于真实跨仓定制/复制/agent 查询需求，逐项决策 eject/registry/MCP/skills；若实现最小 eject，产出组件+样式+依赖+许可证+版本说明且可独立构建/测试；若不需要，记录 defer 与触发阈值，不留下半套 CLI/服务 | M7
+- [x] S7-T1 RN / AI 产物真实消费验收 | Acceptance: 若 RN 启动：真实/模拟应用消费组件并记录交互、性能、无障碍与未验证项；AI 产物：agent 用 llms/Markdown 完成一次真实查询/生成验收并有记录；若分支 defer，则验证 defer 记录与文档完整 | M7
+- [x] S7-T2 v0.5 总门禁与版本文档 | Acceptance: `pnpm check`（含各端新增门禁）全绿；README 中英、CHANGELOG/迁移与回退说明、验证记录、未验证项完整；工作区干净；提交完成（push/发布需主人明确指令） | M7
 
 ---
 
@@ -305,6 +305,8 @@ tier: standard
 - **v1.1** 2026-12-23 — 按主人要求把 v0.4/v0.5 写全并避免“接手 LLM 只看到 v0.3”：补全 v0.4（Combobox/NumberField/Toast/Drawer/Sheet/DataTable/条件型控件/Pattern/人工验收）、v0.5（RN 判定与切片/Markdown+llms.txt/eject 或 registry/发布收口）的目标、成功标准、技术选择、里程碑、任务与验收；增加「给接手者的一页上下文」、竞品取舍、历史/现代依据、候选池与未验证项；文件由 `docs/blueprint-v0.3.md` 更名为 `docs/roadmap.md`。
 - **v1.2** 2026-12-23 — Forge v0.3 执行记录：`packages/react` 采用多入口 Vite 构建（根入口、`provider`、22 个组件入口，产物模块保留 `"use client"`）并开启 `minify: true` 以满足 JS 预算；导出 `/styles.css`、`/provider`、`/field` 与 21 个既有组件子路径；新增 `VisibleUIProvider` 轻量 messages（Alert/Dialog/Link 默认英文可覆写）与基于 Base UI 的 Field/Fieldset/FieldLabel/FieldControl/FieldDescription/FieldError；`visible-ui.css` 声明 `@layer vis-tokens, vis-base, vis-components, vis-utils` 并为每个组件族公开 `--vis-<component>-*` 变量；docs 基础 reset 移入 `@layer vis-base` 以避免未分层元素规则压过组件颜色；消费夹具分为完整 Field 表单页与 Button-only 裁剪证明；RSC 夹具含 Server Component Fieldset、Provider 文案与客户端错误态表单。预算数值未变；v0.4/v0.5 未启动；包版本仍为 0.1.0，未发布、未 push。
 - **v1.3** 2026-12-23 — 进入门 G-v0.4 通过并执行 v0.4 Forge（记录见 `docs/blueprint-v0.4.md`）：当前无外部应用依赖 `@visible-ui/react`，选定 docs `patterns/settings` 工作区设置任务页作为真实任务闭环验收对象；行为层确认继续 Base UI 1.10（Combobox/NumberField/Toast/Drawer/Field 原语齐全，不引入 React Aria 或 JS 动画库）；新增 Combobox、NumberField、Toast（Provider/useToast + 默认视口）、Drawer/Sheet（四向 placement）与 DataTable 组合层，全部保留 `"use client"` 与 subpath；新增 4 个 Pattern 页面（settings/form-errors/confirm-undo/table-toolbar）与 5 个组件文档页，docs 路由 28→37；Combobox 对 Base UI 标记为 aria-hidden 的外部区域补充 inert 以满足 axe aria-hidden-focus；`packages/react/test/forms.test.tsx` 接入 React Hook Form 与 TanStack Form 验证集成；体积预算按新增组件实测由 JS ≤45/8.5、CSS ≤48/6.5 调整为 **JS ≤80 kB min / 17 kB gzip、CSS ≤70 kB min / 9 kB gzip**（实测 67.22/14.68 与 58.60/7.29，check-size 门禁保留）；DatePicker/Calendar、OTP/Password、Command Palette 与虚拟滚动记录延后及触发条件，不产生半成品 API；包版本仍为 0.1.0，未发布、未 push。
+- **v1.4** 2026-12-23 — 进入门 G-v0.5 判定并执行 v0.5 Forge（记录见 `docs/adr-v0.5-gate.md` 与 `docs/blueprint-v0.5.md`）：移动端仅有一个真实 Expo/RN 应用（`Ametrine/apps/amy-mobile`）且未引用 VisibleUI，跨仓分发/eject 需求也未出现，因此 RN 组件切片（`@visible-ui/native` 仍只有主题）、universal runtime 与 eject/registry/MCP/Skills 全部按 ADR defer 并记录重评触发条件；AI 可读文档最小触发成立，实现静态 `llms.txt` + 37 页 `/llms/<slug>.md` 生成（`apps/docs/scripts/generate-llms.mjs`，docs 单一源提取），`pnpm docs:check` 做 stale/多余/缺失与站内链接校验（105 条站内链接有效）并接入 `pnpm check`；docs 版本标注 v0.5、Contracts 页补充 AI 文档说明、新增 `CHANGELOG.md` 与迁移/回退说明；不新增运行时依赖、不改组件 API/token/主题；README/CONTRIBUTING/architecture/blueprint 同步；包版本仍为 0.1.0，未发布、未 push（等主人指令）。
+
 
 ---
 

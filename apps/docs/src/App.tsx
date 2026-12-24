@@ -306,7 +306,7 @@ export function App() {
               <VisibleMark size={18} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
-            <span className="docs-brand__version">v0.4</span>
+            <span className="docs-brand__version">v0.5</span>
           </a>
           <span className="docs-header__spacer" />
           <span className="docs-header__hint">统一主题 · Visible</span>
@@ -389,7 +389,7 @@ export function App() {
             </nav>
             <div className="docs-sidebar__foot">
               <span>Visible 统一主题</span>
-              <span>Light / Dark · v0.4</span>
+              <span>Light / Dark · v0.5</span>
             </div>
           </aside>
 
@@ -406,7 +406,7 @@ export function App() {
               </Suspense>
               {isOverview || Page ? (
                 <footer className="docs-footer">
-                  <span>VisibleUI v0.4 · 统一主题 Visible</span>
+                  <span>VisibleUI v0.5 · 统一主题 Visible</span>
                   <span>DTCG 令牌 · Base UI 行为层 · React 19</span>
                 </footer>
               ) : null}

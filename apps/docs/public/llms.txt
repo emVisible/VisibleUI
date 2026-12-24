@@ -1,0 +1,54 @@
+# VisibleUI
+
+> VisibleUI — a token-first design system with one unified theme Visible (Light / Dark), 27 accessible React 19 components, DTCG tokens, Base UI behavior primitives and zero-runtime CSS.
+>
+> 本目录由 `apps/docs` 单一源生成：`llms.txt` 是页面索引，每页 Markdown 位于 `/llms/<slug>.md`。请勿手改。
+
+## 开始
+
+- [概览](/llms/overview.md): 设计原则、包结构与快速开始。
+
+## Foundations 基础
+
+- [颜色](/llms/foundations/colors.md): 语义色随模式切换，primitive 色板与对比度门禁。
+- [字体排印](/llms/foundations/typography.md): 衬线、无衬线、等宽三栈与字号/行高/字重阶梯。
+- [动效](/llms/foundations/motion.md): 时长、缓动曲线与减少动效原则。
+- [令牌](/llms/foundations/tokens.md): DTCG 单一令牌源、生成管线与完整令牌目录。
+- [契约](/llms/foundations/contracts.md): 白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。
+
+## Components 组件
+
+- [Field](/llms/components/field.md): 可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。
+- [Button](/llms/components/button.md): 触发操作。四种变体、三档高度、加载态与图标位。
+- [IconButton](/llms/components/icon-button.md): 只有图标的方形操作按钮，必须提供可访问名称。
+- [Link](/llms/components/link.md): 行内文本链接，支持外链图标与读屏提示。
+- [TextField](/llms/components/text-field.md): 单行输入，带标签、说明、错误与前后缀。
+- [TextArea](/llms/components/text-area.md): 多行文本输入，沿用输入框的字段外壳与校验语义。
+- [Select](/llms/components/select.md): 下拉单选，支持键盘、类型查找与空状态。
+- [Combobox](/llms/components/combobox.md): 可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。
+- [NumberField](/llms/components/number-field.md): 数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。
+- [Checkbox](/llms/components/checkbox.md): 复选与不确定态，点击标签即可切换。
+- [Switch](/llms/components/switch.md): 即时生效的二元设置开关。
+- [Badge](/llms/components/badge.md): 锐利等宽标签，六种语义色调与方点/图标位。
+- [Kbd](/llms/components/kbd.md): 键帽样式，用于快捷键与按键序列。
+- [Table](/llms/components/table.md): 语义化数据表格，发丝网格与等宽数字列。
+- [DataTable](/llms/components/data-table.md): 数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。
+- [Alert](/llms/components/alert.md): 页内反馈条，四种色调、动作区与关闭按钮。
+- [Toast](/llms/components/toast.md): 全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。
+- [Card](/llms/components/card.md): 内容容器，组合标题、正文与操作区。
+- [Separator](/llms/components/separator.md): 1px 发丝分隔线，水平或垂直。
+- [Skeleton](/llms/components/skeleton.md): 安静的加载占位，支持方块与文本行。
+- [Popover](/llms/components/popover.md): 带交互内容的非模态浮层，直角面板无阴影。
+- [Menu](/llms/components/menu.md): 键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。
+- [Accordion](/llms/components/accordion.md): 发丝线折叠面板，方向键移动、单项或多项展开。
+- [Tabs](/llms/components/tabs.md): 下划线标签页，方向键移动焦点并自动激活。
+- [Dialog](/llms/components/dialog.md): 模态对话框，带焦点陷阱、Esc 关闭与焦点归还。
+- [Drawer](/llms/components/drawer.md): 边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。
+- [Tooltip](/llms/components/tooltip.md): 悬浮或聚焦时的简短说明，Esc 可关闭。
+
+## Patterns 模式
+
+- [设置页](/llms/patterns/settings.md): v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。
+- [表单错误与提交](/llms/patterns/form-errors.md): 字段校验、服务端错误映射、pending/成功状态与表单库集成示例。
+- [确认与撤销](/llms/patterns/confirm-undo.md): 危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。
+- [表格工具栏与筛选](/llms/patterns/table-toolbar.md): 数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。

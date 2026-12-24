@@ -22,8 +22,10 @@
     "test": "pnpm build:tokens && pnpm test:tokens && pnpm test:icons && pnpm test:react && pnpm test:native",
     "test:e2e": "pnpm build && pnpm --filter @visible-ui/docs test:e2e",
     "check:contrast": "pnpm --filter @visible-ui/tokens check:contrast",
-    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm check:size && pnpm --filter @visible-ui/docs test:e2e",
-    "check:size": "node scripts/check-size.mjs"
+    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm check:size && pnpm docs:check && pnpm --filter @visible-ui/docs test:e2e",
+    "check:size": "node scripts/check-size.mjs",
+    "docs:generate": "pnpm --filter @visible-ui/docs docs:generate",
+    "docs:check": "pnpm --filter @visible-ui/docs docs:check"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

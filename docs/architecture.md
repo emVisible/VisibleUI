@@ -1,16 +1,16 @@
 # VisibleUI 架构与白盒契约
 
-> v0.4 · 2026-12-23
-> 适用：`@visible-ui/react`、`@visible-ui/tokens`、`@visible-ui/icons`、`apps/docs` 与后续组件。  
-> 本文是公共契约的单一说明；路线与验收见 [`roadmap.md`](roadmap.md)，v0.4 任务与证据见 [`blueprint-v0.4.md`](blueprint-v0.4.md)。
+> v0.5 · 2026-12-23
+> 适用：`@visible-ui/react`、`@visible-ui/tokens`、`@visible-ui/icons`、`apps/docs` 与后续组件。
+> 本文是公共契约的单一说明；路线与验收见 [`roadmap.md`](roadmap.md)，v0.4 证据见 [`blueprint-v0.4.md`](blueprint-v0.4.md)，v0.5 判定/证据见 [`adr-v0.5-gate.md`](adr-v0.5-gate.md) 与 [`blueprint-v0.5.md`](blueprint-v0.5.md)。
 
 ## 1. 包与交付边界
 
 - `@visible-ui/tokens`：DTCG 单一源 → CSS 变量、TS、RN 主题、manifest。组件 CSS 不写裸色。
 - `@visible-ui/icons`：Lucide 封装 + VisibleUI 标记；`sideEffects: false`。
 - `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**。
-- `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件。
-- `apps/docs`：自建陈列室与验收场；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费。
+- `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件（RN 切片按 ADR v0.5 延后，见 `docs/adr-v0.5-gate.md`）。
+- `apps/docs`：自建陈列室与验收场；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt` + `/llms/<slug>.md`）由 docs 单一源生成。
 
 ### 导入方式
 
@@ -145,10 +145,17 @@ VisibleUI 组件是**可拆的白盒部件**，不是不可拆黑盒：
 - **DataTable**：组合层，不是新表格原语。`Table` 仍为纯语义表格（API 不变）；DataTable 组合 `Table*` + `TextField` + `Select` + `Checkbox` + `Button` + `Skeleton`，提供列排序（`aria-sort`）、搜索（columns[].value）、谓词筛选、分页、行选择（当前页全选 + 不确定态）、密度、空/载/错/重试与清除筛选。选择支持受控 `selectedKeys`；搜索/筛选/排序/分页由组件内部管理，异步数据由 `loading`/`error`/`onRetry` 外部驱动。
 - **虚拟滚动**：未引入（无真实大数据用例）。触发条件：>1000 行且实测滚动/渲染成本不达标；届时单独评估成熟 headless 方案并记录体积/许可/回退，不污染 Table 核心。
 
-## 7. 验收与门禁
+## 7. AI 可读文档（v0.5）
+
+- `llms.txt` 索引与每页 Markdown（`/llms/<slug>.md`）由 `apps/docs/scripts/generate-llms.mjs` 从 `apps/docs/src/nav.ts` + docs 实际渲染内容生成；输出到 `apps/docs/public/` 并随 docs 构建复制进 `dist`。
+- 生成物是 docs 源的派生投影，**禁止手改**：修改 docs 页面/导航后执行 `pnpm build && pnpm docs:generate`。
+- `pnpm docs:check`（接入 `pnpm check`）校验：37 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
+- 当前不做 MCP server / Agent Skills / registry / eject；触发条件与重评记录在 `docs/adr-v0.5-gate.md`。
+
+## 8. 验收与门禁
 
 - 单测：`pnpm test`（tokens、icons、react、native）；react 覆盖契约、i18n、Field、NumberField、Combobox、Toast、Drawer、DataTable、表单库集成与既有行为。
 - 消费验证：`pnpm --filter @visible-ui/consumer-smoke build`、`pnpm --filter @visible-ui/rsc-smoke build`。
 - 体积/裁剪/RSC 指令：`pnpm check:size`。
-- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；总门禁：`pnpm check`。
+- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；总门禁：`pnpm check`（含 docs:check）。
 - 基线环境：Chrome 159/macOS；Safari/Firefox 与真实读屏人工清单按 `blueprint-v0.4.md` §4 记录，不把未验证项写成已通过。
