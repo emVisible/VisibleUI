@@ -20,10 +20,9 @@ export function IntroductionPage() {
   return (
     <>
       <div className="docs-hero">
-        <HeroField pauseLabel={copy.motionPause} playLabel={copy.motionPlay} />
+        <HeroField />
         <div className="docs-hero__brandline">
           <div>
-            <p className="docs-eyebrow">{copy.heroEyebrow}</p>
             <h1>
               <span className="docs-hero__word">
                 {HERO_BANDS.map((band) => (
@@ -77,6 +76,7 @@ export function IntroductionPage() {
             <span className="vis-button__label">{copy.browseComponentsAction}</span>
           </a>
         </div>
+        <p className="docs-hero__eyebrow">{copy.heroEyebrow}</p>
       </div>
 
       <div className="docs-stats">

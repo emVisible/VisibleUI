@@ -12,9 +12,10 @@
 | R6 | WCAG 2.2 SC 2.2.2：自动开始且持续 >5 秒、与其他内容并行的运动内容，必须提供暂停/停止/隐藏机制（除非 motion essential）；仅 hover/focus 暂停不算机制 | https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html | 2026-11-16 更新 / 2026-12-24 读取 | F | 高 | 驱动「暂停按钮」而非只做 reduced-motion |
 | R7 | `prefers-reduced-motion` 可在 JS 用 `matchMedia` 监听动态变化；偏好 reduce 时移除不必要动画 | https://web.dev/articles/prefers-reduced-motion | 2026-12-24 读取 | F | 高 | 组件监听媒体查询变化，不只在首次加载读一次 |
 | R8 | 高级 SaaS/品牌站常用 shader 驱动的 hero 背景（Stripe、Vercel、Linear 等被多篇行业文章举例） | 搜索结果摘要（Vercel/Stripe/Linear comparisons） | 2026-12-24 | S | 中 | 只作「WebGL 背景是成熟方向」的旁证；未逐一深拆 |
-| O1 | 本仓库本地 Chrome 159/macOS：Visible Field 在 `/zh` Light/Dark 均正常运行，无 console error；`.docs-hero__field[data-hero-field]` 依次为 running / paused / static | Playwright 截图脚本 + `pnpm --filter @visible-ui/docs exec playwright test -g "Visible Field"` | 2026-12-24 | O | 高 | 见 REPORT §4 与代码 `HeroField.tsx` |
-| O2 | 暂停后画布两帧字节一致；运行中 900ms 前后画布字节不同 | `apps/docs/tests/docs.spec.ts` 新增用例 | 2026-12-24 | O | 高 | 验证 loop 运行与暂停语义；不验证具体帧率 |
-| O3 | reduced-motion 下不渲染暂停按钮，状态为 static（WebGL 可用时），视觉基线使用固定 phase 静态帧 | 同上 + `apps/docs/tests/visual.spec.ts` | 2026-12-24 | O | 高 | CI Linux 若无 WebGL 会为 unavailable，基线像素对比在 CI 跳过 |
+| O1 | 本仓库本地 Chrome 159/macOS：Visible Field 在 `/zh` Light/Dark 均正常运行，无 console error；`.docs-hero__field[data-hero-field]` 为 running / static（无暂停状态） | Playwright 截图脚本 + `pnpm --filter @visible-ui/docs exec playwright test -g "Visible Field"` | 2026-12-24 | O | 高 | 见 REPORT §4 与代码 `HeroField.tsx` |
+| O2 | 运行中 900ms 前后画布字节不同；hero 内无任何 `button`（右上角暂停按钮已移除） | `apps/docs/tests/docs.spec.ts` 新增用例 | 2026-12-24 | O | 高 | 验证 loop 运行与无控件；不验证具体帧率 |
+| O3 | reduced-motion 下状态为 static（WebGL 可用时），视觉基线使用固定 phase 静态帧；眉题移至右下角并淡化 | 同上 + `apps/docs/tests/visual.spec.ts` | 2026-12-24 | O | 高 | CI Linux 若无 WebGL 会为 unavailable，基线像素对比在 CI 跳过 |
+| I3 | 按产品决定移除可见暂停/播放按钮；后果是 WCAG 2.2.2 的显式暂停机制缺失，仅保留 reduced-motion 静态帧 | 主人本轮要求；REPORT §4.2 | 2026-12-24 | I | 高 | 已知无障碍取舍，记录为限制，不宣称合规 |
 | O4 | 变更未增加 runtime 依赖；样式仅用 `--vis-*` 令牌；Canvas `aria-hidden`，按钮有本地化 aria-label；axe overview 双语双主题 0 critical/serious | `apps/docs/tests/a11y.spec.ts`；依赖清单 | 2026-12-24 | O | 高 | 真实读屏（VoiceOver/NVDA）仍未人工验证 |
 | O5 | 本机 headless Chrome 下 WebGL1 可用；React StrictMode 双挂载曾导致 canvas 上下文被丢失（初始化失败），移除 cleanup 中的 `loseContext` 并正确处理重建后通过 | 本仓库实证调试记录 | 2026-12-24 | O | 高 | 代码路径 `HeroField.tsx` 的 contextlost/restored 处理 |
 | I1 | 视觉母题选择「四带墨带 + 发丝轮廓」而非 Raycast 霓虹渐变，是品牌约束下的正确取舍 | 本报告 §2/§3 综合 R1–R5 + VisibleUI 品牌不可交换项（暖纸/暖黑、0 圆角、发丝线、灰紫强调） | 2026-12-24 | I | 中高 | 主观设计判断；待真实用户/设计评审反馈 |

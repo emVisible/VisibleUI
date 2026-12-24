@@ -19,8 +19,8 @@
 - **答案不是渐变，而是「四条正在显影的墨带」**：VisibleMark 是四条由宽到窄、中心下凹的四带翼形；hero 背景用同一几何生成四条缓慢流动的丝带，配 1px 发丝轮廓线（印刷/测量感）与柔和墨色体积光。指针像柔焦光圈：靠近时丝带被轻轻拉向指针、轮廓变清、灰紫强调色泛起；另有一道 24 秒一次的光扫慢慢越过丝带。
 - **Raycast 值得学的是「克制 + 层次 + 响应」而不是它的霓虹**：Raycast hero 背景被描述为 blinds/百叶窗式渐变、简单形状、克制运动、光标响应；其站点的 `.heroBackground` 是客户端渲染。VisibleUI 的品牌是不可交换的：暖纸/暖黑、0 圆角、发丝线、灰紫强调、编辑排印。因此保留「ambient loop + pointer response + 层次光」的机制，把材质换成 VisibleUI 自己的墨/纸/丝带/发丝线，避免宽色域霓虹、玻璃、圆角发光卡片。
 - **无缝循环是数学约束，不是目测**：所有时间函数只使用相位 `uPhase = 2π · (t mod 24s) / 24s` 的正整数倍（sin/cos 的 1/2/3 次谐波）；颗粒/抖动以 24 阶离散相位重排，`phase` 回卷时逐像素闭环。
-- **「毕业设计」级工程合同**：单文件零依赖 WebGL1 fragment shader；颜色只从 CSS 语义令牌（`--vis-color-bg-canvas` / `--vis-color-fg-primary` / `--vis-color-accent-default`）读取并随 Light/Dark 切换；DPR 上限 2；离屏/隐藏标签页/Rect 离屏时停帧；`prefers-reduced-motion` 渲染一张确定性静态帧；**额外提供键盘可达的暂停/播放按钮以满足 WCAG 2.2.2（自动运动超 5 秒须可暂停）**；WebGL 不可用/上下文丢失有静默降级与恢复；保持 `canvas` `aria-hidden`，不进入无障碍树；`Save-Data` 默认暂停。
-- **验证**：Chrome 159/macOS 实测 WebGL 运行、双主题颜色切换、暂停帧稳定、reduced-motion 静态帧、axe 0 critical/serious；`prefers-reduced-motion` 下视觉基线用固定 phase 保持确定性。**未验证**：真实低端移动设备/无 GPU 环境的帧率与电量，Safari/Firefox 人工观感，WebGL 上下文恢复的真实触发（代码路径已实现但只测了正常路径），以及跨模型/跨屏的「电影级」主观评价。
+- **「毕业设计」级工程合同**：单文件零依赖 WebGL1 fragment shader；颜色只从 CSS 语义令牌（`--vis-color-bg-canvas` / `--vis-color-fg-primary` / `--vis-color-accent-default`）读取并随 Light/Dark 切换；DPR 上限 2；离屏/隐藏标签页/Rect 离屏时停帧；`prefers-reduced-motion` 渲染一张确定性静态帧；WebGL 不可用/上下文丢失有静默降级与恢复；保持 `canvas` `aria-hidden`，不进入无障碍树。**产品决定**：不设可见的暂停/播放控件（右上角按钮已按主人要求移除）；因此 WCAG 2.2.2 的显式暂停机制不再提供，仅保留 reduced-motion 静态帧——这是本版已知的无障碍取舍，若未来需要严格合规可重新引入一个不明显干扰的暂停机制。
+- **验证**：Chrome 159/macOS 实测 WebGL 运行、双主题颜色切换、循环帧变化、reduced-motion 静态帧、axe 0 critical/serious；`prefers-reduced-motion` 下视觉基线用固定 phase 保持确定性。**未验证**：真实低端移动设备/无 GPU 环境的帧率与电量，Safari/Firefox 人工观感，WebGL 上下文恢复的真实触发（代码路径已实现但只测了正常路径），以及跨模型/跨屏的「电影级」主观评价。
 
 ## 2. 外部参照拆解（2026-12-24）
 
@@ -67,32 +67,32 @@
 
 ### 4.2 交互与无障碍
 
-- **WCAG 2.2.2**：运行/暂停由右上角 28×28 发丝方按钮控制（仅图标，`aria-label` 本地化：「暂停背景动效 / 播放背景动效」）；暂停保留当前帧，播放从当前相位继续。通过键盘焦点可达；进入 reduced-motion 或 WebGL 不可用时按钮隐藏。
+- **无可见控件**：按产品要求，hero 右上角不放暂停按钮；`HeroField` 只渲染 `aria-hidden` 的 canvas。
+- **WCAG 2.2.2 取舍（已知）**：原实现曾提供键盘可达的暂停/播放按钮以满足「自动运动超 5 秒须可暂停」；按主人要求移除后，显式暂停机制不再存在，仅以 `prefers-reduced-motion` 静态帧作为无障碍降级。此项记录为已知缺口，不宣称 WCAG 2.2.2 合规。
 - **减少动效**：`prefers-reduced-motion: reduce` 时只画 `STATIC_PHASE=1.15` 的一张静态帧，不启动 rAF；监听偏好动态变化。
 - **离屏/隐藏**：`IntersectionObserver`（rootMargin 80px）与 `visibilitychange` 停止 rAF；回到视口/标签可见时恢复。
 - **指针**：只监听被动 `pointermove`/`pointerleave`，忽略触摸指针；不阻止滚动。
 - **Canvas 语义**：canvas `aria-hidden="true"`；文案/标题仍是真实 DOM；轴测/对比度仍由 DOM 文本保证。WebGL 失败时 `data-hero-field="unavailable"`，页面回到纯纸面。
-- **Save-Data**：`navigator.connection.saveData` 为真时默认暂停。
 - **主题**：通过 `getComputedStyle(canvas)` 读 token，不写裸色；主题切换在下一帧重读并 redraw。
+- **眉题位置**：`REACT COMPONENT LIBRARY · V0.5` 从标题上方移至 hero 右下角并淡化（tertiary 色 + 0.7 透明度）。
 
 ### 4.3 性能与降级
 
 - 单全屏三角形（两个三角形 6 顶点）绘制一次 fragment shader；无额外依赖、无纹理、无后处理 FBO；每帧只写少量 uniform。
 - `devicePixelRatio` 上限 2；本页桌面 hero 实测 CSS 尺寸约 990×271，DPR 2 时约 1.07M 像素。
 - 避免布局抖动：ResizeObserver 只改 canvas 尺寸，不读写 DOM 其他属性；GPU 不可用/编译失败/上下文丢失静默降级；恢复时重建 program/buffer/vertex attrib。
-- 测试确定性：visual 测试将 overview 相关用例切到 reduced motion（静态帧），保证截图可重复；普通 E2E 在 WebGL 可用时验证帧变化与暂停/播放，WebGL 不可用时允许回退为 unavailable 而不误报。
+- 测试确定性：visual 测试将 overview 相关用例切到 reduced motion（静态帧），保证截图可重复；普通 E2E 在 WebGL 可用时验证帧变化与无可见控件，WebGL 不可用时允许回退为 unavailable 而不误报。
 
 ## 5. 落地清单
 
-- `apps/docs/src/components/HeroField.tsx`：WebGL 生命周期、shader、pause/reduced/offscreen/visibility/context-loss、token 读取、Canvas + 暂停按钮 DOM。
-- `apps/docs/src/pages/start/IntroductionPage.tsx`：hero 内挂载 `<HeroField>`；标题保留四带显影入场。
-- `apps/docs/src/content/overview.ts`：`motionPause` / `motionPlay` 双语标签。
-- `apps/docs/src/docs.css`：hero 画框出血布局、canvas 渐显、发丝方暂停按钮、移动端出血与按钮位置；`prefers-reduced-motion` 已有标题规则。
-- tests：`docs.spec.ts` 新增 Visible Field 循环/暂停/减少动效用例；`visual.spec.ts` 的 overview/English/mobile 截图使用 reduced-motion 静态帧并更新基线。
+- `apps/docs/src/components/HeroField.tsx`：WebGL 生命周期、shader、reduced/offscreen/visibility/context-loss、token 读取、Canvas DOM（无可见控件）。
+- `apps/docs/src/pages/start/IntroductionPage.tsx`：hero 内挂载 `<HeroField>`；标题保留四带显影入场；眉题移至右下角。
+- `apps/docs/src/docs.css`：hero 画框出血布局、canvas 渐显、右下角淡化的眉题、移动端出血；`prefers-reduced-motion` 已有标题规则。
+- tests：`docs.spec.ts` 新增 Visible Field 循环帧变化 / 无可见控件 / reduced-motion 静态帧用例；`visual.spec.ts` 的 overview/English/mobile 截图使用 reduced-motion 静态帧并更新基线。
 
 ## 6. 未解问题与后续验证
 
 1. 真实低端设备（集显/省电模式/移动 Safari）帧率与电池：补一次 `requestAnimationFrame` 帧时间采样与动态降频（如连续帧超 20ms 自动降 DPR/帧率）；本轮未测。
 2. WebGL 上下文恢复只走代码路径；可用 `WEBGL_lose_context` 扩展做一次自动化注入测试。
-3. 偏好的「电影感」仍是主观评审项：可对其他品牌（Stripe/Linear/Vercel）的 shader 做更细的纵向拆解，或做 2–3 个 shader 参数变体 A/B；本轮先交付可循环、可暂停、可降级的完整版本。
+3. 偏好的「电影感」仍是主观评审项：可对其他品牌（Stripe/Linear/Vercel）的 shader 做更细的纵向拆解，或做 2–3 个 shader 参数变体 A/B；本轮先交付可循环、可降级、可 reduced-motion 的完整版本。WCAG 2.2.2 显式暂停缺口见 §4.2。
 4. 产品需求若扩展到「所有 hero 通用背景」，再把 Visible Field 抽成组件/资产；当前仅在 docs 内部，避免影响 package 体积门禁。

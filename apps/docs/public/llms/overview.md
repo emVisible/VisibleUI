@@ -6,6 +6,8 @@ Visible unified themeLight / DarkReact 19Base UI behavior layerDTCG 2025.10
 
 [Quick start](/start/quick-start)[Browse components](/start/components)
 
+REACT COMPONENT LIBRARY · V0.5
+
 197Token leaves
 
 30Core components

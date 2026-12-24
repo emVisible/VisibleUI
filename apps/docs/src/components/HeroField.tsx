@@ -8,8 +8,8 @@ import { useMode } from "../mode";
  * narrowing toward the bottom, dipping at the centre). Crisp hairline contours
  * sit on their edges; the pointer acts as a soft aperture that bends and
  * lights the ribbons. Motion closes on a 24 s loop built only from integer
- * multiples of the phase; it can be paused, freezes off-screen, renders one
- * still frame for reduced motion and falls back silently when WebGL fails.
+ * multiples of the phase; it freezes off-screen, renders one still frame for
+ * reduced motion and falls back silently when WebGL fails.
  */
 
 const LOOP_SECONDS = 24;
@@ -156,7 +156,7 @@ interface GlState {
   uDark: WebGLUniformLocation | null;
 }
 
-type FieldStatus = "running" | "paused" | "static" | "unavailable";
+type FieldStatus = "running" | "static" | "unavailable";
 
 const TOKENS = {
   canvas: "--vis-color-bg-canvas",
@@ -277,21 +277,14 @@ function createGl(canvas: HTMLCanvasElement): GlState | null {
   };
 }
 
-export interface HeroFieldProps {
-  pauseLabel: string;
-  playLabel: string;
-}
-
-export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
+export function HeroField() {
   const mode = useMode();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [ready, setReady] = useState(false);
 
   const controlsRef = useRef<{ sync: () => void; redraw: () => void } | null>(null);
-  const pausedRef = useRef(false);
   const reducedRef = useRef(false);
   const modeRef = useRef(mode);
 
@@ -302,18 +295,6 @@ export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
     query.addEventListener?.("change", update);
     return () => query.removeEventListener?.("change", update);
   }, []);
-
-  useEffect(() => {
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    if (connection?.saveData) setPaused(true);
-  }, []);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-    controlsRef.current?.sync();
-  }, [paused]);
 
   useEffect(() => {
     reducedRef.current = reduced;
@@ -345,7 +326,6 @@ export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
     const shouldAnimate = () =>
       visible &&
       !document.hidden &&
-      !pausedRef.current &&
       !reducedRef.current &&
       !destroyed &&
       Boolean(glState);
@@ -416,8 +396,6 @@ export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
         phase = STATIC_PHASE;
         pointer.x = 0.5;
         pointer.y = 0.46;
-        draw();
-      } else if (pausedRef.current) {
         draw();
       }
     };
@@ -542,9 +520,7 @@ export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
     ? "unavailable"
     : reduced
       ? "static"
-      : paused
-        ? "paused"
-        : "running";
+      : "running";
 
   return (
     <div
@@ -553,20 +529,6 @@ export function HeroField({ pauseLabel, playLabel }: HeroFieldProps) {
       data-ready={ready ? "true" : undefined}
     >
       <canvas ref={canvasRef} aria-hidden="true" />
-      {status === "running" || status === "paused" ? (
-        <button
-          type="button"
-          className="docs-hero__motion-toggle"
-          aria-label={paused ? playLabel : pauseLabel}
-          onClick={() => setPaused((value) => !value)}
-        >
-          <span
-            className="docs-hero__motion-icon"
-            data-paused={paused ? "true" : undefined}
-            aria-hidden="true"
-          />
-        </button>
-      ) : null}
     </div>
   );
 }

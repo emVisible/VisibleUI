@@ -6,6 +6,8 @@ Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 
 [快速开始](/zh/start/quick-start)[浏览组件](/zh/start/components)
 
+REACT COMPONENT LIBRARY · V0.5
+
 197令牌叶子
 
 30核心组件
