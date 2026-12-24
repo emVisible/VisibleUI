@@ -542,7 +542,7 @@ test.describe("component interactions", () => {
     await expect(shape).toBeFocused();
     await page.keyboard.press("Space");
     await expect(shape).toHaveAttribute("aria-expanded", "true");
-    await expect(preview.getByText("对齐 Axis × Stoa", { exact: false })).toBeVisible();
+    await expect(preview.getByText("圆角令牌全部为 0", { exact: false })).toBeVisible();
   });
 
   test("Field demo validates required fields, server errors and saves", async ({ page }) => {

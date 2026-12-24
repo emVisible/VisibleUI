@@ -9,8 +9,8 @@ const DURATIONS = [
 ];
 
 const EASINGS = [
-  { key: "out", usage: "进入、退出与位移；Axis 的 ease-edge，默认优先" },
-  { key: "standard", usage: "颜色、边框与背景微交互；Stoa 的 motion-ease" },
+  { key: "out", usage: "进入、退出与位移；默认优先" },
+  { key: "standard", usage: "颜色、边框与背景等微交互" },
   { key: "inOut", usage: "屏内往返、展开与收起" },
 ];
 
@@ -28,7 +28,7 @@ export function MotionPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · MOTION"
         title="动效"
-        lead="短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms，使用 Axis 的 ease-edge 与 Stoa 的 motion-ease，并尊重 prefers-reduced-motion。"
+        lead="短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms。所有动效均尊重 prefers-reduced-motion。"
       />
 
       <Section

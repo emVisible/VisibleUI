@@ -9,7 +9,7 @@ Requirements: Node >= 22 (developed on Node 24), pnpm 11.
 
 ```bash
 pnpm install
-pnpm dev          # docs showcase at http://localhost:4173
+pnpm dev          # docs site at http://localhost:4173
 pnpm build        # tokens → icons → react → native → RSC/consumer fixtures → docs
 pnpm test         # unit tests: tokens + icons + react + native
 pnpm test:e2e     # builds everything, then runs Playwright against the docs app
@@ -27,7 +27,7 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 | `packages/icons` | Curated Lucide icons + `VisibleMark`, decorative by default |
 | `packages/react` | 27 React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
 | `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
-| `apps/docs` | Self-built Vite + React docs showcase, Playwright / axe / visual tests |
+| `apps/docs` | Vite + React docs site, Playwright / axe / visual tests |
 | `apps/consumer-smoke` | Minimal Vite consumer proving per-component imports, tree-shaking and zero-config CSS |
 | `apps/rsc-smoke` | Minimal Next.js App Router fixture proving RSC/client boundaries |
 | `docs/` | Architecture contract, roadmap Blueprint, v0.1–v0.5 blueprints/ADR, research record |
@@ -42,7 +42,7 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
    `data-mode="light" | "dark"`. Do not add theme presets or skins. Portaled layers
    (`Select`, `Dialog`, `Tooltip`) read the nearest ancestor `data-mode` from their trigger and stamp
    it on the portal layer so subtree theming works; preserve that behavior in changes.
-4. **Sharp and flat (Axis × Stoa).** Radius tokens are `0` and there are no shadows — hierarchy comes
+4. **Sharp and flat surfaces.** Radius tokens are `0` and there are no shadows — hierarchy comes
    from `bg.canvas` → `bg.surface` → `bg.raised` plus 1px hairlines, inset accent bars or underlines.
    The accent is muted slate-violet; headings use serif 500, sans carries UI/body, mono carries data
    and micro labels. Do not reintroduce rounded corners, soft shadows, gradients or bright accents.
@@ -51,7 +51,7 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
    public white-box contract in [docs/architecture.md](docs/architecture.md): exported slots +
    stable `.vis-*` classes, public `data-*` states, no leaking Base UI internals, and `render`
    delegation only where inherited from Base UI. Do not redesign component APIs ad hoc.
-6. **Brand assets stay in sync.** The layered-V mark lives in `VisibleMark`
+6. **Mark assets stay in sync.** The mark lives in `VisibleMark`
    (`packages/icons/src/index.tsx`, 48×24 viewBox, four-band path); `apps/docs/public/favicon.svg`
    and `docs/assets/icon.svg` are the square paper app seal (`#F7F6F4` tile, `#1A1917` glyph) with
    the same geometry. If the mark changes, re-trace or update the path in all three places and

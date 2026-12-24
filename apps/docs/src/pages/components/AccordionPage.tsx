@@ -63,8 +63,8 @@ export function AccordionPage() {
                 <AccordionTrigger>为什么所有组件都是直角？</AccordionTrigger>
               </AccordionHeader>
               <AccordionPanel>
-                对齐 Axis × Stoa 的锐利编辑风：圆角令牌全部为 0，阴影只有 shadow.none，层次由
-                bg.canvas / bg.surface / bg.raised 与 1px 边框表达。
+                圆角令牌全部为 0，阴影只有 shadow.none，层次由 bg.canvas / bg.surface /
+                bg.raised 与 1px 边框表达。
               </AccordionPanel>
             </AccordionItem>
             <AccordionItem value="nested" disabled>

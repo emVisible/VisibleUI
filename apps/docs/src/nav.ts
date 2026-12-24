@@ -18,7 +18,7 @@ export const navGroups: NavGroup[] = [
         slug: "overview",
         label: "概览",
         keywords: "overview 介绍 安装 快速开始 开始 index",
-        summary: "设计原则、包结构与快速开始。",
+        summary: "设计约定、包结构与快速开始。",
       },
     ],
   },
@@ -130,7 +130,7 @@ export const navGroups: NavGroup[] = [
         slug: "components/badge",
         label: "Badge",
         keywords: "徽标 标签 badge 状态 色调 方点 等宽",
-        summary: "锐利等宽标签，六种语义色调与方点/图标位。",
+        summary: "等宽标签，六种语义色调与方点/图标位。",
       },
       {
         slug: "components/kbd",
@@ -178,7 +178,7 @@ export const navGroups: NavGroup[] = [
         slug: "components/skeleton",
         label: "Skeleton",
         keywords: "骨架屏 加载 loading placeholder skeleton 占位",
-        summary: "安静的加载占位，支持方块与文本行。",
+        summary: "加载占位，支持方块与文本行。",
       },
       {
         slug: "components/popover",

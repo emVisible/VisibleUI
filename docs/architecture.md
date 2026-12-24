@@ -10,7 +10,7 @@
 - `@visible-ui/icons`：Lucide 封装 + VisibleUI 标记；`sideEffects: false`。
 - `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**。
 - `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件（RN 切片按 ADR v0.5 延后，见 `docs/adr-v0.5-gate.md`）。
-- `apps/docs`：自建陈列室与验收场；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt` + `/llms/<slug>.md`）由 docs 单一源生成。
+- `apps/docs`：文档站与验收夹具；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt` + `/llms/<slug>.md`）由 docs 单一源生成。
 
 ### 导入方式
 

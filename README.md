@@ -8,18 +8,18 @@ English · [简体中文](#简体中文)
 | --- | --- |
 | ![VisibleUI docs in Light mode](docs/assets/overview-light.png) | ![VisibleUI docs in Dark mode](docs/assets/overview-dark.png) |
 
-One source of truth for design tokens, 27 accessible React 19 components, a generated React Native theme, and a self-built documentation showcase.
-Sharp by default: square corners, 1px hairline borders, flat surfaces without shadows, warm paper and warm black, a muted slate-violet accent, serif 500 display, sans UI, mono micro labels.
+One source of truth for design tokens, 27 accessible React 19 components, a generated React Native theme, and a documentation site built with VisibleUI itself.
+Visual style: square corners, 1px hairline borders, flat surfaces without shadows, warm paper and warm black, a muted slate-violet accent, serif 500 display, sans UI, mono micro labels.
 
 > **Status:** v0.5 · AI-readable docs (`llms.txt` + per-page Markdown) generated from the docs single source and gated for stale/link checks; v0.4 task-loop components/patterns, RSC boundaries and performance gates remain; RN slice, eject/registry and MCP/Skills are deferred with ADR triggers in [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md); package versions remain 0.1.0 and are not yet published to npm · license is pending (see [LICENSE](LICENSE)).
 
-## Visual system — Axis × Stoa
+## Visual system
 
 - **Shape:** radius tokens are `0` — every panel, button, input, badge and overlay is square. No shadows at all; elevation is expressed with three flat surface steps (`bg.canvas` → `bg.surface` → `bg.raised`) plus a 1px border.
 - **Color:** warm paper in Light (`#F7F6F4` canvas, `#F0EFEC` surface, `#FFFFFF` raised, ink `#1A1917`) and warm black in Dark (`#0E0E0D` canvas, `#151514` surface, `#1E1E1C` raised, ink `#EBE8E2`). One muted slate-violet accent (`#696179` / `#A99FC0`) carries action and selection; olive, ochre and brick carry status.
-- **Type:** serif 500 for display and headings, sans for UI and body, mono for code, data, badges and micro labels. Section labels are uppercase mono with wide tracking, as in Axis and Stoa.
+- **Type:** serif 500 for display and headings, sans for UI and body, mono for code, data, badges and micro labels. Section labels are uppercase mono with wide tracking.
 - **States:** active navigation and selected options use a 2px inset accent bar; tabs use a 2px accent underline; alerts use a 3px left tone rule; badges are outlined mono tags.
-- **Motion:** 140ms for color and borders, 220ms for overlays, 320ms for large layout moves, with Axis's `ease-edge` and Stoa's `motion-ease`. Reduced motion collapses transitions to 0.01ms.
+- **Motion:** 140ms for color and borders, 220ms for overlays, 320ms for large layout moves, using three easing tokens (`ease.out`, `ease.standard`, `ease.inOut`). Reduced motion collapses transitions to 0.01ms.
 - **Complete tokens:** 197 leaves cover type (11–48px), the 0-radius scale, `shadow.none`, focus geometry (`focus.width` / `focus.offset`) and layer order (`layer.sticky` / `overlay` / `modal` / `popover` / `tooltip`). Component CSS consumes them instead of magic numbers.
 
 ## Highlights
@@ -32,7 +32,7 @@ Sharp by default: square corners, 1px hairline borders, flat surfaces without sh
 - **Task-loop forms & feedback.** `Field`/`Fieldset`, `NumberField` (steps, min/max, formatting, disabled/read-only), `Combobox` (single/multiple, async search, loading/error, chips), `ToastProvider`/`useToast` (queue, live region, undo action, promise), `Drawer` (four placements, bottom Sheet, focus trap/scroll lock) and `DataTable` (search, filters, sorting, pagination, selection, density, empty/loading/error) — all without a form-state or JS animation library.
 - **Patterns as first-class docs.** Four task-level patterns run real interactions: Settings task page, Form errors & submission (RHF/TanStack/RSC action), Confirm & undo (alertdialog + toast action), and Table toolbar/filter (`DataTable`). `VisibleUIProvider` overrides built-in copy for Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast while local props still win.
 - **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
-- **Self-built docs.** A Vite + React 19 showcase built with VisibleUI itself: 37 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer. Docs also publish static `llms.txt` + per-page Markdown under `/llms/<slug>.md` for agent retrieval.
+- **Self-built docs.** A Vite + React 19 documentation site built with VisibleUI itself: 37 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer. Docs also publish static `llms.txt` + per-page Markdown under `/llms/<slug>.md` for agent retrieval.
 - **AI-readable by default (v0.5).** `pnpm docs:generate` builds 37 Markdown pages + `llms.txt` from the docs single source; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (105 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
 - **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 133 unit tests, 136 Playwright tests (routing, interaction, keyboard, axe-core, 47 visual baselines), docs llms stale/link gate.
 
@@ -41,10 +41,10 @@ Sharp by default: square corners, 1px hairline borders, flat surfaces without sh
 | Package | Path | Contents |
 | --- | --- | --- |
 | `@visible-ui/tokens` | `packages/tokens` | DTCG source, zero-dependency build script, contrast gate; outputs `tokens.css`, `tokens.ts`, `native.ts`, `native.json`, `manifest.json` |
-| `@visible-ui/icons` | `packages/icons` | Curated icons on a 24px grid + the `VisibleMark` layered-V brand mark; bundled, `currentColor`, decorative by default |
+| `@visible-ui/icons` | `packages/icons` | Curated icons on a 24px grid + the `VisibleMark` glyph; bundled, `currentColor`, decorative by default |
 | `@visible-ui/react` | `packages/react` | 27 React components, root + per-component subpath exports (`dist/components/*` with `"use client"`), `dist/visible-ui.css`, type declarations |
 | `@visible-ui/native` | `packages/native` | React Native theme generated from the same token source (theme only in v0.1) |
-| `@visible-ui/docs` (private) | `apps/docs` | Documentation showcase, generated `/llms.txt` + `/llms/**/*.md` agent docs, Playwright / axe / visual tests |
+| `@visible-ui/docs` (private) | `apps/docs` | Documentation site, generated `/llms.txt` + `/llms/**/*.md` agent docs, Playwright / axe / visual tests |
 
 ## Quick start
 
@@ -155,7 +155,7 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | --- | --- |
 | Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), display/focus/layer tokens, RN parity |
 | Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
-| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` layered-V geometry (2:1, four bands, 2× width from `size`) |
+| Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry (2:1, 2× width from `size`) |
 | React tests | 118 / 118 across 22 files — behavior, white-box contract, i18n copy provider, Field/Fieldset, NumberField, Combobox (async/multiple/keyboard), Toast (live region/undo/promise), Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
 | Docs E2E | 136 / 136 — all 37 routes; 29 interaction / keyboard flows; 83 axe checks (37 routes × Light/Dark plus 9 open-overlay checks incl. Combobox, Drawer and Toast) with 0 critical or serious findings; 47 screenshot baselines including mobile |
@@ -174,19 +174,11 @@ VisibleUI/
 │  ├─ icons/           curated icons + VisibleMark
 │  ├─ react/           Base UI primitives + own sharp CSS
 │  └─ native/          generated React Native theme
-├─ apps/docs/          Vite + React docs showcase and Playwright tests
+├─ apps/docs/          Vite + React docs site and Playwright tests
 ├─ docs/               research record, blueprint, README assets
 ├─ .changeset/         Changesets fixed group for the four packages
 └─ CONTRIBUTING.md     workflow, ground rules, baseline updates
 ```
-
-## Brand mark
-
-<img src="docs/assets/icon.svg" alt="VisibleUI icon" width="56" align="right" />
-
-`VisibleMark` is a **layered V**: four sharp chevron bands stacked from the longest top wing down to a short slanted base stroke. Each valley drifts slightly right as the bands descend, giving the static glyph a quiet forward motion. Pure glyph, no container, single color first (`currentColor`), legible from 16px to large sizes.
-
-Geometry: `viewBox="0 0 48 24"` (2:1). `size` sets the height and the width defaults to twice a numeric `size` (so `<VisibleMark size={24} />` renders 48×24); `width` / `height` can be passed explicitly. The app icon is a square paper seal (`#F7F6F4`, zero radius) with the glyph in ink (`#1A1917`). Exported as `VisibleMark` from `@visible-ui/icons` and used for the docs favicon.
 
 ## Boundaries and not yet verified
 
@@ -228,13 +220,13 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 
 > **状态：** v0.5 · 从 docs 单一源生成 AI 可读文档（`llms.txt` + 每页 Markdown）并接入 stale/站内链接门禁；v0.4 任务闭环组件与模式、RSC 边界与性能门禁保持；RN 切片、eject/registry 与 MCP/Skills 按 [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md) 延后并记录重评触发条件；包版本仍为 0.1.0、尚未发布到 npm · 许可证待定（见 [LICENSE](LICENSE)）。
 
-### 视觉系统 —— Axis × Stoa
+### 视觉系统
 
 - **形状：** 圆角令牌全部为 `0`，面板、按钮、输入框、徽标与浮层一律直角；完全不用阴影，层次只由三层平面底色（`bg.canvas` → `bg.surface` → `bg.raised`）加 1px 边框表达。
 - **颜色：** Light 是暖纸（画布 `#F7F6F4`、表面 `#F0EFEC`、浮起 `#FFFFFF`、墨色 `#1A1917`），Dark 是暖黑（画布 `#0E0E0D`、表面 `#151514`、浮起 `#1E1E1C`、墨色 `#EBE8E2`）。唯一强调色是克制的灰紫（`#696179` / `#A99FC0`）；状态色用橄榄、赭石与砖红。
-- **字体：** 衬线 500 用于展示与标题，无衬线用于界面与正文，等宽用于代码、数据、徽标与微标签；分区标题采用大写等宽 + 宽字距，对齐 Axis 与 Stoa 的排印纪律。
+- **字体：** 衬线 500 用于展示与标题，无衬线用于界面与正文，等宽用于代码、数据、徽标与微标签；分区标题采用大写等宽 + 宽字距。
 - **状态：** 激活导航与选中项用 2px 内嵌强调色竖线；标签页用 2px 强调色下划线；提示条用 3px 左侧状态色条；徽标是等宽描边标签。
-- **动效：** 换色与边框 140ms、浮层 220ms、大布局 320ms，使用 Axis 的 `ease-edge` 与 Stoa 的 `motion-ease`；减少动效偏好下过渡缩短为 0.01ms。
+- **动效：** 换色与边框 140ms、浮层 220ms、大布局 320ms，由三条缓动令牌（`ease.out`、`ease.standard`、`ease.inOut`）控制；减少动效偏好下过渡缩短为 0.01ms。
 - **完整令牌：** 197 个令牌叶子覆盖字号（11–48px）、0 圆角尺度、`shadow.none`、焦点几何（`focus.width` / `focus.offset`）与层级顺序（`layer.sticky` / `overlay` / `modal` / `popover` / `tooltip`）；组件 CSS 直接消费令牌，不再散落魔法数字。
 
 ### 特性
@@ -247,7 +239,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **任务闭环表单与反馈。** `Field`/`Fieldset`、`NumberField`（步进/范围/格式化/禁用/只读）、`Combobox`（单选/多选、异步搜索、loading/错误、标签）、`ToastProvider`/`useToast`（队列、live region、撤销 action、promise）、`Drawer`（四方向、底部 Sheet、焦点陷阱/滚动锁）与 `DataTable`（搜索、筛选、排序、分页、选择、密度、空/载/错状态）——不依赖表单状态库或 JS 动画库。
 - **模式（Pattern）文档。** 4 个任务级模式带真实交互：设置页任务页、表单错误与提交（RHF/TanStack/RSC action）、确认与撤销（alertdialog + Toast action）、表格工具栏与筛选（`DataTable`）。`VisibleUIProvider` 可集中覆写 Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast 内置文案，组件局部 props 始终优先。
 - **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
-- **自建文档站。** Vite + React 19 的陈列室，使用 VisibleUI 自身：37 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。文档同时发布静态 `llms.txt` 与每页 Markdown（`/llms/<slug>.md`）供 agent 检索。
+- **自建文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：37 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。文档同时发布静态 `llms.txt` 与每页 Markdown（`/llms/<slug>.md`）供 agent 检索。
 - **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 37 页 Markdown + `llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 105 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
 - **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、133 条单元测试、136 条 Playwright 测试（路由、交互、键盘、axe-core、47 张截图基线）、docs llms stale/链接门禁。
 
@@ -256,10 +248,10 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 | 包 | 路径 | 内容 |
 | --- | --- | --- |
 | `@visible-ui/tokens` | `packages/tokens` | DTCG 源、零依赖构建脚本、对比度门禁；产物 `tokens.css` / `tokens.ts` / `native.ts` / `native.json` / `manifest.json` |
-| `@visible-ui/icons` | `packages/icons` | 精选图标（24px 网格）+ `VisibleMark` 叠层 V 品牌标记；已内联、`currentColor`、默认装饰性 |
+| `@visible-ui/icons` | `packages/icons` | 精选图标（24px 网格）+ `VisibleMark` 标志；已内联、`currentColor`、默认装饰性 |
 | `@visible-ui/react` | `packages/react` | 27 个 React 组件、根入口 + 按组件子路径导出（`dist/components/*`，保留 `"use client"`）、`dist/visible-ui.css`、类型声明 |
 | `@visible-ui/native` | `packages/native` | 同一令牌源生成的 React Native 主题（v0.1 仅主题） |
-| `@visible-ui/docs`（私有） | `apps/docs` | 文档陈列室、生成的 `/llms.txt` + `/llms/**/*.md` agent 文档、Playwright / axe / 截图测试 |
+| `@visible-ui/docs`（私有） | `apps/docs` | 文档站、生成的 `/llms.txt` + `/llms/**/*.md` agent 文档、Playwright / axe / 截图测试 |
 
 ### 快速开始
 
@@ -370,7 +362,7 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | --- | --- |
 | 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、显示字号 / 焦点 / 层级令牌、RN 同源 |
 | 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
-| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 叠层 V 几何（2:1、四道翼带、`size` 推导双倍宽度） |
+| 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何（2:1、`size` 推导双倍宽度） |
 | React 测试 | 118 / 118（22 个文件）—— 行为、白盒契约、i18n 文案 Provider、Field/Fieldset、NumberField、Combobox（异步/多选/键盘）、Toast（live region/撤销/promise）、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
 | 文档 E2E | 136 / 136 —— 37 个路由全覆盖；29 项交互与键盘流程；83 次 axe（37 路由 × Light/Dark，加 9 个打开态检查，含 Combobox、Drawer、Toast）0 critical/serious；47 张截图基线（含移动端） |
@@ -379,12 +371,6 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 构建 | `pnpm build` 全绿：tokens、icons、react（多入口 `dist` + CSS + d.ts）、native、RSC/消费夹具、docs（按页面懒加载；`/llms.txt` + `/llms/**` 复制进 dist） |
 
 更细的证据与已知未验证项见 [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4（v0.4 证据见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4；v0.3 见 [docs/roadmap.md](docs/roadmap.md) §9）。
-
-### 品牌标记
-
-`VisibleMark` 是一枚**叠层 V**：四道锐利的 V 形翼带自上而下逐层收窄，最长的顶翼托住轮廓，底端以一笔短斜切收束；谷底随层级轻微右移，让静态图形带一点向前的动势。纯字形、无容器、单色先成立（`currentColor`），从 16px 到放大尺寸都清晰。
-
-几何：`viewBox="0 0 48 24"`（2:1）。`size` 为高度，宽度按数字 `size` 的两倍推导（`<VisibleMark size={24} />` 渲染为 48×24），也可显式传 `width` / `height`。应用图标是一枚无圆角的纸面方印（`#F7F6F4` 底、`#1A1917` 墨色字形）。由 `@visible-ui/icons` 导出 `VisibleMark`，同时用于文档站 favicon。
 
 ### 边界与未验证项
 

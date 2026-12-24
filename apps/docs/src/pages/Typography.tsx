@@ -15,7 +15,7 @@ const STACKS = [
     label: "无衬线 · 界面与正文",
     token: "font.family.sans",
     cssVar: "--vis-font-family-sans",
-    sample: "清晰可见，克制而可靠。",
+    sample: "清晰可见的界面正文示例。",
     note: "组件、表单、正文、导航与按钮",
   },
   {
@@ -53,7 +53,7 @@ export function TypographyPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · TYPOGRAPHY"
         title="字体排印"
-        lead="衬线负责展示与文档标题（500 字重，锐利而克制），无衬线承担界面与正文，等宽用于代码、数据与微标签。三套字体栈对齐 Axis 的排印纪律，回退栈均已内置。"
+        lead="衬线用于展示与文档标题（500 字重），无衬线用于界面与正文，等宽用于代码、数据与微标签。三套字体栈均内置回退方案，无需额外安装字体即可工作。"
       />
 
       <Section
@@ -119,7 +119,7 @@ export function TypographyPage() {
 
       <Section
         title="字重、行高与字距"
-        description="字重保留 400 / 500 / 600 三档；标题默认 500 而不是 600，保持 Axis 式的克制。行高覆盖紧凑标题到舒展正文；字距只在标题收紧与等宽微标签展宽时使用。"
+        description="字重保留 400 / 500 / 600 三档，标题默认 500。行高覆盖紧凑标题到舒展正文；字距仅在标题收紧与等宽小标签展宽时使用。"
       >
         <div className="docs-spec-grid">
           <div className="docs-spec-card">

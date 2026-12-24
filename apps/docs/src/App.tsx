@@ -309,7 +309,7 @@ export function App() {
             <span className="docs-brand__version">v0.5</span>
           </a>
           <span className="docs-header__spacer" />
-          <span className="docs-header__hint">统一主题 · Visible</span>
+          <span className="docs-header__hint">React 19</span>
           <div className="docs-mode-toggle" role="group" aria-label="颜色模式">
             <button
               type="button"
@@ -388,8 +388,8 @@ export function App() {
               )}
             </nav>
             <div className="docs-sidebar__foot">
-              <span>Visible 统一主题</span>
-              <span>Light / Dark · v0.5</span>
+              <span>VisibleUI v0.5</span>
+              <span>Light / Dark</span>
             </div>
           </aside>
 
@@ -406,8 +406,8 @@ export function App() {
               </Suspense>
               {isOverview || Page ? (
                 <footer className="docs-footer">
-                  <span>VisibleUI v0.5 · 统一主题 Visible</span>
-                  <span>DTCG 令牌 · Base UI 行为层 · React 19</span>
+                  <span>VisibleUI v0.5 · React 19</span>
+                  <span>DTCG 令牌 · Base UI 行为层</span>
                 </footer>
               ) : null}
             </div>

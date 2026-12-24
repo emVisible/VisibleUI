@@ -1,6 +1,6 @@
 # 动效
 
-短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms，使用 Axis 的 ease-edge 与 Stoa 的 motion-ease，并尊重 prefers-reduced-motion。
+短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms。所有动效均尊重 prefers-reduced-motion。
 
 ## 时长
 
@@ -28,11 +28,11 @@
 
 `motion.ease.out`cubic-bezier(0.16, 1, 0.3, 1)
 
-进入、退出与位移；Axis 的 ease-edge，默认优先
+进入、退出与位移；默认优先
 
 `motion.ease.standard`cubic-bezier(0.2, 0.7, 0.2, 1)
 
-颜色、边框与背景微交互；Stoa 的 motion-ease
+颜色、边框与背景等微交互
 
 `motion.ease.inOut`cubic-bezier(0.65, 0, 0.35, 1)
 

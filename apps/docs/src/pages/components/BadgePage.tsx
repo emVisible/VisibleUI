@@ -28,7 +28,7 @@ export function BadgePage() {
       <PageHeader
         eyebrow="COMPONENTS · DATA DISPLAY"
         title="Badge"
-        lead="锐利的等宽标签，用于元数据、计数与状态标记。六种语义色调、两档尺寸；1px 描边、大写字母与 0.06em 字距，对齐 Stoa 的徽标语言，可选方点或图标。"
+        lead="等宽标签，用于元数据、计数与状态标记。六种语义色调、两档尺寸；1px 描边、大写字母与 0.06em 字距，可选方点或图标。"
       />
 
       <Section title="实时示例" description="切换右上角模式，观察浅色底与文字在两种模式下的映射。">

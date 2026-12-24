@@ -1,4 +1,4 @@
-import { ArrowRight, VisibleMark } from "@visible-ui/icons";
+import { ArrowRight } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
 import { CodeBlock, Section } from "../components/PageBlocks";
 import { componentNavItems } from "../nav";
@@ -26,7 +26,7 @@ const packages = [
   },
   {
     name: "@visible-ui/icons",
-    desc: "精选 Lucide 图标与 VisibleMark 叠层 V：纯字形、单色先成立、2:1 宽幅。",
+    desc: "基于 Lucide 的 24px 图标集与 VisibleMark 标志；已内联、使用 currentColor、默认装饰性。",
   },
   {
     name: "@visible-ui/react",
@@ -41,19 +41,19 @@ const packages = [
 const principles = [
   {
     title: "直角与发丝线",
-    body: "没有圆角、没有阴影。层次只由纸面 / 表面 / 浮起三层底色与 1px 边框表达，像 Axis 与 Stoa 一样锋利、安静。",
+    body: "圆角统一为 0，不使用阴影；层次由纸面 / 表面 / 浮起三层底色与 1px 边框表达。",
   },
   {
     title: "单一令牌源",
     body: "一份 DTCG JSON 投影出 CSS 变量、TypeScript、RN 主题与清单；组件 CSS 不出现任何裸色值。",
   },
   {
-    title: "统一主题 Visible",
-    body: "只有 Light / Dark 两种模式，暖纸与暖黑对齐，灰紫只做强调；不设主题预设，每种状态只有一种正确表达。",
+    title: "Light / Dark 两种模式",
+    body: "同一套语义令牌提供 Light 与 Dark 两种取值，通过 data-mode 切换；不设主题预设。",
   },
   {
-    title: "行为与质量有据",
-    body: "焦点、键盘与 ARIA 交给 Base UI；对比度门禁、组件单测、axe 与截图基线共同守住发布底线。",
+    title: "无障碍与质量门禁",
+    body: "焦点、键盘与 ARIA 由 Base UI 原语提供；发布前通过对比度检查、组件单测、axe 与截图基线验证。",
   },
 ];
 
@@ -77,8 +77,8 @@ function ModeCard({ mode }: { mode: "light" | "dark" }) {
         </span>
       </div>
       <div className="docs-mode-card__surface">
-        <span className="docs-mode-card__serif">清晰可见</span>
-        <span className="docs-mode-card__sans">衬线标题、无衬线界面、等宽数据。</span>
+        <span className="docs-mode-card__serif">界面标题示例</span>
+        <span className="docs-mode-card__sans">无衬线正文与控件标签。</span>
         <div className="docs-mode-card__row">
           <span className="docs-mode-card__pill">主要操作</span>
           <span className="docs-mode-card__chip">accent.soft 选中态</span>
@@ -93,17 +93,15 @@ export function OverviewPage() {
     <>
       <div className="docs-hero">
         <div className="docs-hero__brandline">
-          <span className="docs-hero__mark">
-            <VisibleMark size={38} aria-hidden="true" />
-          </span>
           <div>
-            <p className="docs-eyebrow">DESIGN SYSTEM · V0.5</p>
+            <p className="docs-eyebrow">REACT COMPONENT LIBRARY · V0.5</p>
             <h1>VisibleUI</h1>
           </div>
         </div>
         <p className="docs-hero__lead">
-          一个主题，两种模式。直角、发丝线、纸面与暖黑、克制的灰紫强调；衬线标题、无衬线界面与等宽数据。
-          VisibleUI 以单一 DTCG 令牌源驱动 Web 与 React Native。
+          一个主题，两种模式。VisibleUI 是一套令牌优先的 React 19 组件库与设计系统：27 个可访问组件、单一
+          DTCG 令牌源（生成 CSS 变量、TypeScript 与 React Native 主题），支持按组件导入与 Next.js
+          App Router。
         </p>
         <div className="docs-hero__meta">
           <Badge tone="accent" dot>
@@ -143,48 +141,11 @@ export function OverviewPage() {
 
       <Section
         title="一个主题，两种模式"
-        description="Light 与 Dark 是同一套语义令牌的两种取值：暖纸与暖黑对齐，灰紫只做强调，状态色用橄榄、赭石与砖红。没有圆角与阴影，层次只来自表面色阶和 1px 发丝线。切换右上角模式开关，整站与所有浮层即时跟随。"
+        description="Light 与 Dark 共用同一套语义令牌，通过 data-mode 切换，Portal 弹层会自动继承最近的模式。组件使用直角、无阴影的平面表面与 1px 边框；切换右上角的模式开关即可查看两种模式。"
       >
         <div className="docs-mode-grid">
           <ModeCard mode="light" />
           <ModeCard mode="dark" />
-        </div>
-      </Section>
-
-      <Section
-        title="品牌标记 · 叠层 V"
-        description="四道锐利的 V 形翼带自上而下逐层收窄：最长的顶翼托住轮廓，谷底随层级轻微右移，底端以一笔短斜切收束，让静态图形带一点向前的动势。纯字形、无容器、单色先成立，2:1 宽幅在页眉、图标与放大展示中都保持清晰。"
-      >
-        <div className="docs-mark-grid">
-          <div className="docs-mark-card">
-            <span className="docs-mark-card__label">纯字形 · 纸面</span>
-            <span className="docs-mark-card__glyph">
-              <VisibleMark size={60} aria-hidden="true" />
-            </span>
-            <span className="docs-mark-card__meta">四道翼带 · 2:1 宽幅 · currentColor</span>
-          </div>
-          <div className="docs-mark-card" data-mode="dark">
-            <span className="docs-mark-card__label">纯字形 · 墨面</span>
-            <span className="docs-mark-card__glyph">
-              <VisibleMark size={60} aria-hidden="true" />
-            </span>
-            <span className="docs-mark-card__meta">单色成立，不依赖渐变或阴影</span>
-          </div>
-          <div className="docs-mark-card">
-            <span className="docs-mark-card__label">应用图标</span>
-            <span className="docs-mark-card__tile">
-              <VisibleMark size={22} aria-hidden="true" />
-            </span>
-            <span className="docs-mark-card__sizes">
-              <span className="docs-mark-card__tile docs-mark-card__tile--sm">
-                <VisibleMark size={10} aria-hidden="true" />
-              </span>
-              <span className="docs-mark-card__tile docs-mark-card__tile--md">
-                <VisibleMark size={12} aria-hidden="true" />
-              </span>
-            </span>
-            <span className="docs-mark-card__meta">无圆角纸面方印 · 墨色叠层 V</span>
-          </div>
         </div>
       </Section>
 
@@ -212,7 +173,7 @@ export function OverviewPage() {
         </div>
       </Section>
 
-      <Section title="设计原则">
+      <Section title="设计约定">
         <div className="docs-card-grid docs-card-grid--two">
           {principles.map((item) => (
             <div className="docs-info-card" key={item.title}>

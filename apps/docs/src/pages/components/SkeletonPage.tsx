@@ -31,7 +31,7 @@ export function SkeletonPage() {
       <PageHeader
         eyebrow="COMPONENTS · FEEDBACK"
         title="Skeleton"
-        lead="安静的加载占位：直角平面块 + 1.6s 透明度脉冲，没有渐变扫光。支持单块与多行文本；本身装饰性（aria-hidden），加载状态由容器上的 aria-busy 与视觉隐藏文案承担。"
+        lead="加载占位：直角平面块 + 1.6s 透明度脉冲，没有渐变扫光。支持单块与多行文本；本身装饰性（aria-hidden），加载状态由容器上的 aria-busy 与视觉隐藏文案承担。"
       />
 
       <Section title="实时示例" description="切换「加载中」，观察骨架与真实内容之间的切换、aria-busy 与读屏状态。">
@@ -170,7 +170,7 @@ export function SkeletonPage() {
             "加载超过数秒时补充进度说明或取消入口，避免无限等待。",
           ]}
           donts={[
-            "不要用渐变扫光、弹跳或高对比闪烁；脉冲要安静克制。",
+            "不要用渐变扫光、弹跳或高对比闪烁；保持低对比的平缓脉冲。",
             "不要在骨架里放真实或编造的数据——载入后直接替换为真实内容。",
             "不要在按钮或输入框内部使用大块骨架；按钮已有 loading 态。",
           ]}

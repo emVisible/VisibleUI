@@ -6,7 +6,7 @@
 
 ## 开始
 
-- [概览](/llms/overview.md): 设计原则、包结构与快速开始。
+- [概览](/llms/overview.md): 设计约定、包结构与快速开始。
 
 ## Foundations 基础
 
@@ -29,7 +29,7 @@
 - [NumberField](/llms/components/number-field.md): 数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。
 - [Checkbox](/llms/components/checkbox.md): 复选与不确定态，点击标签即可切换。
 - [Switch](/llms/components/switch.md): 即时生效的二元设置开关。
-- [Badge](/llms/components/badge.md): 锐利等宽标签，六种语义色调与方点/图标位。
+- [Badge](/llms/components/badge.md): 等宽标签，六种语义色调与方点/图标位。
 - [Kbd](/llms/components/kbd.md): 键帽样式，用于快捷键与按键序列。
 - [Table](/llms/components/table.md): 语义化数据表格，发丝网格与等宽数字列。
 - [DataTable](/llms/components/data-table.md): 数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。
@@ -37,7 +37,7 @@
 - [Toast](/llms/components/toast.md): 全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。
 - [Card](/llms/components/card.md): 内容容器，组合标题、正文与操作区。
 - [Separator](/llms/components/separator.md): 1px 发丝分隔线，水平或垂直。
-- [Skeleton](/llms/components/skeleton.md): 安静的加载占位，支持方块与文本行。
+- [Skeleton](/llms/components/skeleton.md): 加载占位，支持方块与文本行。
 - [Popover](/llms/components/popover.md): 带交互内容的非模态浮层，直角面板无阴影。
 - [Menu](/llms/components/menu.md): 键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。
 - [Accordion](/llms/components/accordion.md): 发丝线折叠面板，方向键移动、单项或多项展开。
