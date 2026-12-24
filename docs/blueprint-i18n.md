@@ -1,5 +1,5 @@
 ---
-status: draft v1.0
+status: confirmed v1.0
 date: 2026-12-23
 tier: standard
 ---
@@ -135,34 +135,58 @@ VisibleUI 目前是「英文默认 README + 中文单语 hash SPA 文档 + 仅 1
 | **M4 SEO / GEO 产物** | 每页 meta/canonical/OG/hreflang/x-default/JSON-LD；sitemap/robots；llms v2.1 链接关系；静态部署兼容验证 | 78 页 HTML 静态扫描全过；hreflang 双向/x-default/绝对 URL 0 错；sitemap/robots/JSON-LD/Markdown 关系校验通过；Lighthouse 抽检记录；Search Console 提交清单产出（若域名可用则记录线上） |
 | **M5 收口与交接** | 文档/Bulieprint/CHANGELOG/迁移与回滚/README/CONTRIBUTING；完整回归与本地提交 | `pnpm check` 全绿且计数记录于 §4 验证记录；文档齐全；工作区干净；本地提交（push 等主人指令） |
 
+### 4.1 验证记录（2026-12-23 Forge）
+
+环境：macOS arm64，Node v24.22.0，pnpm 11.7.0，Chrome 159；默认 `SITE_URL` 未设（本地 `http://localhost:4173`）。
+
+- **组件 locale 契约**
+  - `pnpm --filter @visible-ui/react test` → **133 / 133**（25 个测试文件；含新增 `locale.test.tsx` 5 条：默认 en-US、locale 包/消息合并、组件文案本地化与局部 props 优先、任意 BCP 47 传给 NumberField 格式化（de-DE `1.234,5`）、局部覆写）。
+  - `pnpm test` 全链路：tokens 6、icons 5、react 133、native 4 → **148**；`pnpm check:contrast` 128/128。
+  - `pnpm build` → 30 个组件模块保留 `"use client"`；locale 子路径产物 `dist/locales/en-US.js`、`dist/locales/zh-CN.js` 存在；RSC/consumer 夹具构建通过。
+  - `pnpm check:size` → JS 84.02 kB raw / 19.82 kB gzip（≤ 90 / 21）、CSS 65.86 kB raw / 8.62 kB gzip（≤ 75 / 10）；Button-only 237.65 kB JS / 66.09 kB CSS、0 泄漏标记；consumer 主夹具 525.42 kB JS / 66.09 kB CSS。预算理由：新增 locale 包与消息键；无新增运行时依赖。
+- **文档双语、路由与预渲染**
+  - `apps/docs/src/routes.ts`：39 slugs × 2 locales；`/` 英文简介、`/zh` 中文简介，其余 `/slug` 与 `/zh/slug`；旧 `#/slug`、`#/patterns/<tab>`、`/overview`、`/start/installation` 均走兼容跳转。
+  - `pnpm --filter @visible-ui/docs build` → 客户端构建 + Vite SSR 构建 + `prerender`：输出 **78 个静态 HTML**（`dist/**/index.html`）、`dist/404.html`、`dist/zh/404.html`、`dist/sitemap.xml`（78 URL + hreflang alternates）、`dist/robots.txt`；构建过程无浏览器/网络依赖。
+  - `pnpm --filter @visible-ui/docs typecheck` → PASS（`const zh: typeof en` 强制全部 39 个文案模块双语 key 一致）。
+  - `pnpm docs:generate` → **78 篇 Markdown + 2 个 llms 索引**（`/llms.txt` + 39 篇英文；`/zh/llms.txt` + 39 篇中文；含 `Base URL:` 与 v2.1 结构）；`pnpm docs:check` → **PASS，234 条站内链接有效**（每语言 39 文件与源一致、缺/多/过期 0、死链 0）。
+  - `pnpm check:seo` → **PASS**：逐页校验 78 页 `<html lang>`、title/description、canonical、OG/Twitter、`hreflang` en/zh-CN/x-default 互指、`rel="alternate" type="text/markdown"`、`rel="describedby"`、JSON-LD（可解析且含 `@type`）、SSR 正文非骨架、`<h1>`；sitemap 78 URL 与 alternates、robots Sitemap、404 noindex。
+  - `pnpm check:i18n` → **PASS**：英文 39 条路由主内容无 CJK（`<pre>` 内演示中文 Provider 文案的片段豁免）、中文 39 条路由存在中文；英文路由无 `#/` 站内链接、无横向溢出（Playwright）。
+- **E2E / axe / 视觉**
+  - `pnpm --filter @visible-ui/docs test:e2e` → **226 / 226**（`docs.spec` 13、`interactions.spec` 31、`a11y.spec` 164、`visual.spec` 18）：39 路由 × 2 语言 × Light/Dark 的 axe 检查 **156** + 8 个打开态检查 = **164** 次 axe 0 critical/serious；语言切换/英文路由/旧 hash/404 均通过。
+  - 视觉基线 **53 张**：原 17 个中文用例（47 张）+ 新增英文代表页 **6 张**（en overview light/dark、Button light、CodeBlock light、DataTable light、Typography light）。
+  - 说明（L2 偏差）：英文视觉基线为 6 张代表页而非 17 个用例全量双语截图；英文全部 39 路由由 `check:i18n`/`check:seo` 静态扫描、全路由 Playwright 渲染/溢出检查、全路由双语 axe 覆盖；交互流程测试保留在 zh-CN 路径（zh 文案逐字保留），两语言共用同一交互实现并由 TS 类型 + 渲染扫描保证 key 完整。
+- **未执行 / 待主人**
+  - SEO 验收任务：未运行 Lighthouse（本机无 lighthouse CLI，未联网安装）；未提交 Search Console / Bing（需要主人账号与生产域名）；Search Console/Bing 验证与 sitemap 提交步骤已写入 [`docs/seo.md`](../seo.md)。生产 `SITE_URL` 尚未提供，当前 canonical/hreflang/sitemap 基于本地默认；上线前需以 `SITE_URL=https://<domain> pnpm build` 重建。
+  - 未验证项（按范围）：RTL / `direction` 未实现；仅 en-US/zh-CN 两个 locale；第三方翻译工具/TMS 未接入；真实外部 AI/搜索流量未观察；Vercel 线上静态路由/404 重写未在真实项目验证（本地 `vite preview` 已验证 clean path 与 404 页面）。
+
 ## 5. 任务清单
 
 > 任务 IDs 采用 `S<里程碑序号>-T<任务序号>`；每条含 Acceptance 与所属里程碑。
 
-- [ ] S1-T1 VisibleUIProvider 增加 locale 契约与 en-US/zh-CN 内置语言包 | Acceptance: `VisibleUIProvider` 接受显式 `locale`（默认 `en-US`，SSR 不读浏览器语言）；导出 `enUS`/`zhCN`（含子路径）与类型；合并顺序为局部 props > Provider messages > locale 包 > 英文默认；现有测试/消费夹具保持通过；新增 `locale.test.tsx` 覆盖解析与合并 | M1
-- [ ] S1-T2 补齐全部组件自有文案键并验证英文/中文双语渲染 | Acceptance: 审计并迁移 DataTable/Select/Combobox 等全部硬编码用户可见文案与 aria-label/placeholder/状态文案到消息键（含参数键 `dataTablePageStatus` 等）；`grep` 清单无遗漏；新增单测覆盖每个受影响组件的中文/英文与局部 props 优先；默认英文输出保持向后兼容 | M1
-- [ ] S1-T3 NumberField 与 useLocale 接线及组件文档同步 | Acceptance: `useLocale()` 导出解析后的 BCP 47 locale；`NumberField` 未传 `locale` 时继承 Provider locale（显式 prop 仍优先，`format` 生效并有单测）；Contracts/architecture/README/`Field` 相关文档列出全部消息键与语言包用法；`pnpm test`、`check:contrast` 通过 | M1
-- [ ] S1-T4 更新组件库文档与体积门禁并验证 RSC/SSR | Acceptance: `pnpm build`（含 RSC/consumer smoke）、`pnpm check:size` 通过；若语言包体积影响预算则按实测更新 README 预算与理由（不隐藏增长）；`CodeBlock`/`DataTable` 等文档页 messages 示例与契约同步；无新增运行时依赖 | M1
-- [ ] S2-T1 建立路由与 locale 单一清单 | Acceptance: 新增 `apps/docs/src/routes.ts` 定义 `en`（根，无前缀）与 `zh-CN`（`/zh`）及 39 条路由的规范 path/组件/meta 入口；overview 规范路径为 `/`（`/overview` 兼容）；旧 `#/slug`/`patterns/*`/`start/installation` 映射表完整；单测覆盖路由集合与双向路径映射一致 | M2
-- [ ] S2-T2 文档从 hash 路由迁移到真实路径 + History API | Acceptance: `App` 使用 `routes.ts` 解析 pathname；同源内部链接拦截后 `pushState` 导航，保留修饰键/新标签/外链默认行为；后退/前进/刷新/404 正常；站内不再生成 `#/` 链接；临时保留旧 hash 到新路径的客户端 `replaceState` 兼容跳转；现有 Playwright helper/E2E 迁到路径 URL 并通过 | M2
-- [ ] S2-T3 Vite SSR 入口与 Node 静态预渲染脚本 | Acceptance: 新增 `entry-server.tsx` + `scripts/prerender.mjs`，构建产出全部 39 条路由的 `dist/<path>/index.html`（含真实正文 HTML、CSS/JS 资产引用、title/description/`<html lang>`）；不依赖 Chrome/网络；`pnpm build` 从仓库根直接成功；列表校验脚本确认 39 页存在且非空壳 | M2
-- [ ] S2-T4 客户端水合、模式与过渡回归修复 | Acceptance: `hydrateRoot` 无水合警告/报错（含 Light/Dark localStorage、滚动/焦点重置、懒加载预取、页面过渡）；桌面与移动导航、404、旧 hash 跳转 E2E 通过；更新受影响视觉基线并记录 | M2
-- [ ] S3-T1 文档双语运行时、Chrome 与语言切换 | Acceptance: 新增 docs locale context（en / zh-CN）、chrome 字典（导航/分组/搜索/404/footer/skip link/语言切换）；Header 提供原生链接 `EN | 中文` 切换等价路径并显示当前项；`<html lang>` 随 locale 更新；`VisibleUIProvider locale` 接线生效；无自动重定向；不改变 Light/Dark 行为；a11y/E2E 覆盖语言切换与键盘 | M3
-- [ ] S3-T2 翻译「开始 + Foundations」8 页并抽出文案模块与站点元数据 | Acceptance: 简介/快速开始/组件索引 + 颜色/字体排印/动效/令牌/契约 8 页的标题/正文/演示文案/代码示例中文注释迁入 locale 内容模块并完成英文翻译；两语言 key 集合一致；英文页无遗留 CJK；标题与一句 description 双语齐备；`docs:check` 对应页通过 | M3
-- [ ] S3-T3 翻译组件页批次 A（表单与操作 10 页） | Acceptance: Button/IconButton/Field/TextField/TextArea/Select/Combobox/NumberField/Checkbox/Switch 的文案、状态说明、Demo 标签、无障碍/Do-Don't、代码示例迁移并翻译；交互测试两语言通过；英文页 CJK 扫描通过 | M3
-- [ ] S3-T4 翻译组件页批次 B（数据/反馈/布局 11 页） | Acceptance: Badge/CodeBlock/DataTable/Kbd/Table/Alert/Toast/Card/Separator/Skeleton/ScrollArea 完成双语迁移；复制反馈/Toast/DataTable 文案随 locale 正确；英文页 CJK 扫描通过；测试通过 | M3
-- [ ] S3-T5 翻译组件页批次 C（导航/披露/浮层 9 页） | Acceptance: Link/NavList/Accordion/Tabs/Popover/Menu/Dialog/Drawer/Tooltip 完成双语迁移；焦点/键盘/Escape 行为两语言测试通过；英文页 CJK 扫描通过 | M3
-- [ ] S3-T6 翻译 Patterns 单页（四个 Tab 面板）与演示数据 | Acceptance: `patterns` 页（设置页、表单错误与提交、确认与撤销、表格工具栏与筛选）及其交互演示/aria/Toast/错误消息/演示数据说明全部双语；两语言下四个 Tab 的既有交互与视觉基线通过；`patterns/*` 旧 hash 定位 Tab 保留 | M3
-- [ ] S3-T7 术语表与双语一致性门禁落地 | Acceptance: `docs/i18n/glossary.md` 记录核心术语；`docs:check` 校验两语言路由集合/内容键集合/站内链接/英文页 CJK 白名单；缺译或多余 key 直接失败；CI 注释说明如何新增页面与翻译 | M3
-- [ ] S3-T8 llms.txt 与 Markdown 生成器升级为双语 | Acceptance: `pnpm docs:generate` 生成 `/llms.txt` + 39 篇英文 `/llms/<slug>.md` 与 `/zh/llms.txt` + 39 篇中文 `/zh/llms/<slug>.md`；符合 v2.1 结构（H1/摘要/Base URL/H2 列表）；`docs:check` 校验两语言与源一致、无死链/多余/缺失 | M3
-- [ ] S4-T1 每页静态 head 元数据（title/description/canonical/OG/Twitter/lang） | Acceptance: 由 `routes.ts`/meta 清单生成并写入全部 78 页静态 HTML：唯一 title、一句 description、canonical（`${SITE_URL}` 绝对 URL，默认英文根 `/` 与 `/zh/...`）、OG/Twitter/theme-color、正确 `<html lang>`；`SITE_URL` 缺失时有明确规则/提示；构建后扫描脚本逐页断言 | M4
-- [ ] S4-T2 双向 hreflang + x-default + 语言交替 | Acceptance: 每页静态 HTML 含 `en`、`zh-CN`、`x-default` 三条绝对 URL `<link rel="alternate">`（包含自身）；两语言互指；`x-default` 指向英文页；新增校验脚本对 78 页检查双向/自引用/绝对 URL/与 canonical 一致，0 错 | M4
-- [ ] S4-T3 sitemap.xml、robots.txt、404 与静态托管路径验证 | Acceptance: 生成 `sitemap.xml`（78 个 URL + 每 URL 的语言 alternates）、`robots.txt`（Sitemap 指令，允许抓取文档与 llms 路径）；404 页面存在且 `noindex`；本地 static preview 与 Vercel 兼容的 clean URL/尾斜杠策略在脚本/E2E 中验证并记录 | M4
-- [ ] S4-T4 JSON-LD 结构化数据 | Acceptance: 首页输出 `WebSite` + `SoftwareApplication`（真实字段，无虚构评分/价格）；文档页输出 `TechArticle` + `BreadcrumbList`；每页 JSON-LD 合法 JSON 且与页面语言/URL/名称一致；校验脚本覆盖 78 页 | M4
-- [ ] S4-T5 llms.txt v2.1 链接关系与 head/headers 补全 | Acceptance: 每页 head 含 `<link rel="alternate" type="text/markdown" href="...">` 与 `<link rel="describedby" href="...llms.txt">`（按语言指向正确）；`llms.txt` 含 `Base URL:`；生成/校验脚本验证路径存在且与 locale 对应；文档说明 Google Search 不使用 llms.txt、该层服务 agents | M4
-- [ ] S4-T6 SEO/GEO 验收记录与 Search Console 交接清单 | Acceptance: 对首页/核心组件页/中文页做 Lighthouse SEO 与 Accessibility 抽检（记录具体分数/环境或未执行原因）；产出 Search Console/Bing 站点验证与 sitemap 提交的人工步骤清单（不要求凭据）；记录未验证项与不承诺排名；验证结果写入 Blueprint §4 | M4
-- [ ] S5-T1 双语质量门禁与测试矩阵扩展 | Acceptance: `pnpm check` 全绿；E2E 路由/axe 覆盖 39 路由 × 2 语言（Light/Dark），语言切换、复制反馈、旧 hash、404、SEO head/llms 用例通过；现有 17 个视觉用例覆盖两语言并更新基线；单测含 locale 契约定量断言；更新测试计数记录 | M5
-- [ ] S5-T2 文档与交接同步（README/architecture/CONTRIBUTING/CHANGELOG/Blueprint） | Acceptance: README 中英更新组件 locale 用法、URL 结构、双语文档入口、SITE_URL 配置与部署说明；architecture 更新消息键/覆盖链/locale 路由/预渲染管线；CONTRIBUTING 增加术语表与双语提交/新增页面指南；CHANGELOG 记录迁移与回滚；Blueprint §4 写验证记录与未验证项；工作区干净、本地提交（不 push） | M5
+- [x] S1-T1 VisibleUIProvider 增加 locale 契约与 en-US/zh-CN 内置语言包 | Acceptance: `VisibleUIProvider` 接受显式 `locale`（默认 `en-US`，SSR 不读浏览器语言）；导出 `enUS`/`zhCN`（含子路径）与类型；合并顺序为局部 props > Provider messages > locale 包 > 英文默认；现有测试/消费夹具保持通过；新增 `locale.test.tsx` 覆盖解析与合并 | M1
+- [x] S1-T2 补齐全部组件自有文案键并验证英文/中文双语渲染 | Acceptance: 审计并迁移 DataTable/Select/Combobox 等全部硬编码用户可见文案与 aria-label/placeholder/状态文案到消息键（含参数键 `dataTablePageStatus` 等）；`grep` 清单无遗漏；新增单测覆盖每个受影响组件的中文/英文与局部 props 优先；默认英文输出保持向后兼容 | M1
+- [x] S1-T3 NumberField 与 useLocale 接线及组件文档同步 | Acceptance: `useLocale()` 导出解析后的 BCP 47 locale；`NumberField` 未传 `locale` 时继承 Provider locale（显式 prop 仍优先，`format` 生效并有单测）；Contracts/architecture/README/`Field` 相关文档列出全部消息键与语言包用法；`pnpm test`、`check:contrast` 通过 | M1
+- [x] S1-T4 更新组件库文档与体积门禁并验证 RSC/SSR | Acceptance: `pnpm build`（含 RSC/consumer smoke）、`pnpm check:size` 通过；若语言包体积影响预算则按实测更新 README 预算与理由（不隐藏增长）；`CodeBlock`/`DataTable` 等文档页 messages 示例与契约同步；无新增运行时依赖 | M1
+- [x] S2-T1 建立路由与 locale 单一清单 | Acceptance: 新增 `apps/docs/src/routes.ts` 定义 `en`（根，无前缀）与 `zh-CN`（`/zh`）及 39 条路由的规范 path/组件/meta 入口；overview 规范路径为 `/`（`/overview` 兼容）；旧 `#/slug`/`patterns/*`/`start/installation` 映射表完整；单测覆盖路由集合与双向路径映射一致 | M2
+- [x] S2-T2 文档从 hash 路由迁移到真实路径 + History API | Acceptance: `App` 使用 `routes.ts` 解析 pathname；同源内部链接拦截后 `pushState` 导航，保留修饰键/新标签/外链默认行为；后退/前进/刷新/404 正常；站内不再生成 `#/` 链接；临时保留旧 hash 到新路径的客户端 `replaceState` 兼容跳转；现有 Playwright helper/E2E 迁到路径 URL 并通过 | M2
+- [x] S2-T3 Vite SSR 入口与 Node 静态预渲染脚本 | Acceptance: 新增 `entry-server.tsx` + `scripts/prerender.mjs`，构建产出全部 39 条路由的 `dist/<path>/index.html`（含真实正文 HTML、CSS/JS 资产引用、title/description/`<html lang>`）；不依赖 Chrome/网络；`pnpm build` 从仓库根直接成功；列表校验脚本确认 39 页存在且非空壳 | M2
+- [x] S2-T4 客户端水合、模式与过渡回归修复 | Acceptance: `hydrateRoot` 无水合警告/报错（含 Light/Dark localStorage、滚动/焦点重置、懒加载预取、页面过渡）；桌面与移动导航、404、旧 hash 跳转 E2E 通过；更新受影响视觉基线并记录 | M2
+- [x] S3-T1 文档双语运行时、Chrome 与语言切换 | Acceptance: 新增 docs locale context（en / zh-CN）、chrome 字典（导航/分组/搜索/404/footer/skip link/语言切换）；Header 提供原生链接 `EN | 中文` 切换等价路径并显示当前项；`<html lang>` 随 locale 更新；`VisibleUIProvider locale` 接线生效；无自动重定向；不改变 Light/Dark 行为；a11y/E2E 覆盖语言切换与键盘 | M3
+- [x] S3-T2 翻译「开始 + Foundations」8 页并抽出文案模块与站点元数据 | Acceptance: 简介/快速开始/组件索引 + 颜色/字体排印/动效/令牌/契约 8 页的标题/正文/演示文案/代码示例中文注释迁入 locale 内容模块并完成英文翻译；两语言 key 集合一致；英文页无遗留 CJK；标题与一句 description 双语齐备；`docs:check` 对应页通过 | M3
+- [x] S3-T3 翻译组件页批次 A（表单与操作 10 页） | Acceptance: Button/IconButton/Field/TextField/TextArea/Select/Combobox/NumberField/Checkbox/Switch 的文案、状态说明、Demo 标签、无障碍/Do-Don't、代码示例迁移并翻译；交互测试两语言通过；英文页 CJK 扫描通过 | M3
+- [x] S3-T4 翻译组件页批次 B（数据/反馈/布局 11 页） | Acceptance: Badge/CodeBlock/DataTable/Kbd/Table/Alert/Toast/Card/Separator/Skeleton/ScrollArea 完成双语迁移；复制反馈/Toast/DataTable 文案随 locale 正确；英文页 CJK 扫描通过；测试通过 | M3
+- [x] S3-T5 翻译组件页批次 C（导航/披露/浮层 9 页） | Acceptance: Link/NavList/Accordion/Tabs/Popover/Menu/Dialog/Drawer/Tooltip 完成双语迁移；焦点/键盘/Escape 行为两语言测试通过；英文页 CJK 扫描通过 | M3
+- [x] S3-T6 翻译 Patterns 单页（四个 Tab 面板）与演示数据 | Acceptance: `patterns` 页（设置页、表单错误与提交、确认与撤销、表格工具栏与筛选）及其交互演示/aria/Toast/错误消息/演示数据说明全部双语；两语言下四个 Tab 的既有交互与视觉基线通过；`patterns/*` 旧 hash 定位 Tab 保留 | M3
+- [x] S3-T7 术语表与双语一致性门禁落地 | Acceptance: `docs/i18n/glossary.md` 记录核心术语；`docs:check` 校验两语言路由集合/内容键集合/站内链接/英文页 CJK 白名单；缺译或多余 key 直接失败；CI 注释说明如何新增页面与翻译 | M3
+- [x] S3-T8 llms.txt 与 Markdown 生成器升级为双语 | Acceptance: `pnpm docs:generate` 生成 `/llms.txt` + 39 篇英文 `/llms/<slug>.md` 与 `/zh/llms.txt` + 39 篇中文 `/zh/llms/<slug>.md`；符合 v2.1 结构（H1/摘要/Base URL/H2 列表）；`docs:check` 校验两语言与源一致、无死链/多余/缺失 | M3
+- [x] S4-T1 每页静态 head 元数据（title/description/canonical/OG/Twitter/lang） | Acceptance: 由 `routes.ts`/meta 清单生成并写入全部 78 页静态 HTML：唯一 title、一句 description、canonical（`${SITE_URL}` 绝对 URL，默认英文根 `/` 与 `/zh/...`）、OG/Twitter/theme-color、正确 `<html lang>`；`SITE_URL` 缺失时有明确规则/提示；构建后扫描脚本逐页断言 | M4
+- [x] S4-T2 双向 hreflang + x-default + 语言交替 | Acceptance: 每页静态 HTML 含 `en`、`zh-CN`、`x-default` 三条绝对 URL `<link rel="alternate">`（包含自身）；两语言互指；`x-default` 指向英文页；新增校验脚本对 78 页检查双向/自引用/绝对 URL/与 canonical 一致，0 错 | M4
+- [x] S4-T3 sitemap.xml、robots.txt、404 与静态托管路径验证 | Acceptance: 生成 `sitemap.xml`（78 个 URL + 每 URL 的语言 alternates）、`robots.txt`（Sitemap 指令，允许抓取文档与 llms 路径）；404 页面存在且 `noindex`；本地 static preview 与 Vercel 兼容的 clean URL/尾斜杠策略在脚本/E2E 中验证并记录 | M4
+- [x] S4-T4 JSON-LD 结构化数据 | Acceptance: 首页输出 `WebSite` + `SoftwareApplication`（真实字段，无虚构评分/价格）；文档页输出 `TechArticle` + `BreadcrumbList`；每页 JSON-LD 合法 JSON 且与页面语言/URL/名称一致；校验脚本覆盖 78 页 | M4
+- [x] S4-T5 llms.txt v2.1 链接关系与 head/headers 补全 | Acceptance: 每页 head 含 `<link rel="alternate" type="text/markdown" href="...">` 与 `<link rel="describedby" href="...llms.txt">`（按语言指向正确）；`llms.txt` 含 `Base URL:`；生成/校验脚本验证路径存在且与 locale 对应；文档说明 Google Search 不使用 llms.txt、该层服务 agents | M4
+- [x] S4-T6 SEO/GEO 验收记录与 Search Console 交接清单 | Acceptance: 对首页/核心组件页/中文页做 Lighthouse SEO 与 Accessibility 抽检（记录具体分数/环境或未执行原因）；产出 Search Console/Bing 站点验证与 sitemap 提交的人工步骤清单（不要求凭据）；记录未验证项与不承诺排名；验证结果写入 Blueprint §4 | M4
+- [x] S5-T1 双语质量门禁与测试矩阵扩展 | Acceptance: `pnpm check` 全绿；E2E 路由/axe 覆盖 39 路由 × 2 语言（Light/Dark），语言切换、复制反馈、旧 hash、404、SEO head/llms 用例通过；现有 17 个视觉用例覆盖两语言并更新基线；单测含 locale 契约定量断言；更新测试计数记录 | M5
+- [x] S5-T2 文档与交接同步（README/architecture/CONTRIBUTING/CHANGELOG/Blueprint） | Acceptance: README 中英更新组件 locale 用法、URL 结构、双语文档入口、SITE_URL 配置与部署说明；architecture 更新消息键/覆盖链/locale 路由/预渲染管线；CONTRIBUTING 增加术语表与双语提交/新增页面指南；CHANGELOG 记录迁移与回滚；Blueprint §4 写验证记录与未验证项；工作区干净、本地提交（不 push） | M5
 
 ## 6. 验收策略与命令
 
@@ -191,3 +215,4 @@ VisibleUI 目前是「英文默认 README + 中文单语 hash SPA 文档 + 仅 1
 ## 8. Change Log
 
 - **v1.0** 2026-12-23 — Shape 初稿：依据 `docs/research/i18n-seo-geo/REPORT.md` 与主人「好，shape」；确定「轻量 Provider locale 契约（不做独立语言套件）+ 英文根/中文 `/zh` 路径 + Vite SSR 静态预渲染 + 双语内容门禁 + SEO/GEO 地基」路线；拆分为 M1–M5、24 条任务；待主人确认 `blueprint confirmed` 后进入 Forge。
+- **v1.1** 2026-12-23 — 主人指令「forge」：完成 M1–M5 全部 24 条任务（Provider locale + en-US/zh-CN 语言包、全组件文案覆盖、NumberField 继承、39 路由 × 2 语言 typed 文案、History API 路径路由 + SSR 静态预渲染 78 页、语言切换、双语 llms 78 篇 + 2 索引、meta/canonical/hreflang/JSON-LD/sitemap/robots/404、SEO/i18n 门禁与 226 E2E）；L2 偏差：英文视觉基线 6 张代表页（非全部 17 用例双语截图），SEO 验收任务中的 Lighthouse/Search Console 未执行（原因与交接清单见 §4.1 与 docs/seo.md）；无 push。

@@ -1,71 +1,71 @@
 # TextArea
 
-多行文本输入，沿用 TextField 的字段外壳与校验语义。
+Multiline text input that reuses the TextField field shell and validation semantics.
 
-## 实时示例
+## Live demo
 
-默认 4 行，可垂直拖拽调整；切换错误与禁用状态。
+Four rows by default with vertical drag resize; toggle error and disabled states.
 
 ```
 <TextArea
-  label="使用说明"
-  description="支持 Markdown，最多 280 个字符。"
+  label="Usage notes"
+  description="Supports Markdown, up to 280 characters."
   rows={4}
-  placeholder="写下这个工作区的用途…"
+  placeholder="Describe what this workspace is for…"
 />
 ```
 
-## 状态
+## States
 
-- **默认**
-- **带说明**
-- **错误**
-- **禁用**
-- **已填充**
+- **Default**
+- **With description**
+- **Error**
+- **Disabled**
+- **Filled**
 - **rows = 2**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| label | ReactNode | — | 字段标签，通过 htmlFor 与文本域关联。 |
-| description | ReactNode | — | 辅助说明，通过 aria-describedby 关联；有 error 时隐藏。 |
-| error | ReactNode | — | 错误消息；存在时替换说明并设置 aria-invalid。 |
-| rows | number | 4 | 初始可见行数。 |
-| containerClassName | string | — | 外层字段容器的 className；className 作用于 textarea 本体。 |
-| id | string | — | 自定义文本域 id；默认由 useId 生成。 |
-| …rest | TextareaHTMLAttributes | — | 其余原生 textarea 属性原样透传。 |
+| label | ReactNode | — | Field label linked to the textarea via htmlFor. |
+| description | ReactNode | — | Supporting description linked via aria-describedby; hidden when error is present. |
+| error | ReactNode | — | Error message; replaces the description and sets aria-invalid when present. |
+| rows | number | 4 | Initial number of visible rows. |
+| containerClassName | string | — | className for the outer field container; className applies to the textarea itself. |
+| id | string | — | Custom textarea id; generated with useId by default. |
+| …rest | TextareaHTMLAttributes | — | Remaining native textarea attributes are forwarded as-is. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- 与 TextField 共用字段结构：label 关联 id，说明与错误通过 aria-describedby 关联。
-- 错误存在时设置 aria-invalid="true"，并替换 description 防止读屏重复。
-- 禁用态使用原生 disabled 属性，不参与 Tab 顺序与表单提交。
-- 垂直 resize 是浏览器原生行为，不阻止用户调整高度。
-- 焦点环作用于整个字段外壳，错误时切换为 danger 令牌。
+- Shares the field structure with TextField: label links to the id, and description and error are linked via aria-describedby.
+- When an error is present it sets aria-invalid="true" and replaces description to avoid duplicate announcements.
+- Disabled state uses the native disabled attribute, removing the control from tab order and form submission.
+- Vertical resize is native browser behavior; user height adjustments are not blocked.
+- The focus ring applies to the whole field shell and switches to the danger token on error.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 进入 / 离开文本域
-- **`Enter`**: 插入换行（不提交表单）
-- **`⌘` + `Enter`**: 由宿主表单决定是否提交（组件不拦截）
+- **`Tab`**: Enter / leave the textarea
+- **`Enter`**: Insert a line break (does not submit the form)
+- **`⌘` + `Enter`**: Submits only if the host form handles it (the component does not intercept)
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 需要多行输入或较长文本（说明、备注、发布记录）时使用 TextArea。
-- 用 description 说明格式与限制，例如是否支持 Markdown。
-- 在表单布局中让 TextArea 与其他字段同宽，保持左边缘对齐。
+- Use TextArea for multiline or longer text such as descriptions, notes and release records.
+- Use description to explain format and limits, such as whether Markdown is supported.
+- Match TextArea width to other fields in the form layout so left edges align.
 
-### 避免
+### Avoid
 
-- 不要用 TextArea 收集单行短文本（邮箱、名称）——使用 TextField。
-- 不要把 rows 设得过小导致内容被截断且没有滚动提示。
-- 不要在文本域里自动改写用户输入（如自动首字母大写）。
+- Don't use TextArea for single-line short text (email, name); use TextField.
+- Don't set rows too small, which clips content without a scroll hint.
+- Don't rewrite user input inside the textarea (such as auto-capitalizing the first letter).
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

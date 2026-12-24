@@ -1,12 +1,12 @@
-# 颜色
+# Colors
 
-语义色随 Light / Dark 切换，关键配对都经过 WCAG 2.2 对比度门禁。
+Semantic colors switch with Light / Dark, and key pairs pass WCAG 2.2 contrast gates.
 
-## 当前模式语义色 · Light
+## Semantic colors · Light
 
-以下色块直接读取当前模式下的 --vis-* 变量：暖纸与暖黑对齐，灰紫强调，橄榄 / 赭石 / 砖红表达状态。切换右上角的模式开关，可以看到语义映射如何随模式变化。
+The swatches below read the current mode's --vis-* variables directly: warm paper and warm black align, gray-violet accents, and olive / ochre / brick red express status. Toggle the mode switch in the top-right to see how the semantic mapping changes with the mode.
 
-### 背景
+### Background
 
 bg.canvas#F7F6F4 --vis-color-bg-canvas
 
@@ -22,7 +22,7 @@ bg.selected#E9E6F1 --vis-color-bg-selected
 
 bg.overlay#1A191799 --vis-color-bg-overlay
 
-### 前景
+### Foreground
 
 fg.primary#1A1917 --vis-color-fg-primary
 
@@ -34,7 +34,7 @@ fg.disabled#878178 --vis-color-fg-disabled
 
 fg.inverse#FCFBF9 --vis-color-fg-inverse
 
-### 边框
+### Border
 
 border.subtle#DCD9D2 --vis-color-border-subtle
 
@@ -44,7 +44,7 @@ border.strong#A8A39A --vis-color-border-strong
 
 border.control#878178 --vis-color-border-control
 
-### 强调
+### Accent
 
 accent.default#696179 --vis-color-accent-default
 
@@ -62,11 +62,11 @@ accent.fg#58516A --vis-color-accent-fg
 
 accent.on#FFFFFF --vis-color-accent-on
 
-### 焦点
+### Focus
 
 focus.ring#6E6680 --vis-color-focus-ring
 
-### 状态
+### Status
 
 status.successFg#476341 --vis-color-status-success-fg
 
@@ -92,9 +92,9 @@ status.infoSoft#F2F0F6 --vis-color-status-info-soft
 
 status.infoBorder#BDB4D0 --vis-color-status-info-border
 
-## Primitive 色板
+## Primitive palette
 
-Primitive 是语义层的原料，不随模式变化（neutral / violet / green / amber / red）。业务代码与组件 CSS 应始终使用语义色，而不是直接消费 primitive。
+Primitives are the raw material for the semantic layer and do not change with mode (neutral / violet / green / amber / red). Product code and component CSS should always use semantic colors rather than consuming primitives directly.
 
 neutral
 
@@ -216,27 +216,27 @@ B4564D
 
 4F201D
 
-## 对比度门禁
+## Contrast gates
 
-门禁使用 WCAG 2.2 对比度公式（先按 alpha 合成），文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1。APCA 暂不作为门禁标准。下表为当前模式下由清单值实时计算的结果。
+Gates use the WCAG 2.2 contrast formula (compositing alpha first): text ≥ 4.5:1, non-text and focus rings ≥ 3:1. APCA is not a gate standard for now. The table below is computed live from manifest values in the current mode.
 
-| 组合 | 前景 | 背景 | 对比度 | 门禁 |
+| Pair | Foreground | Background | Contrast | Gate |
 | --- | --- | --- | --- | --- |
-| 正文 / 画布 | fg.primary · #1A1917 | bg.canvas · #F7F6F4 | 16.27:1 | 通过 ≥ 4.5 |
-| 正文 / 表面 | fg.primary · #1A1917 | bg.surface · #F0EFEC | 15.28:1 | 通过 ≥ 4.5 |
-| 正文 / 浮起层 | fg.primary · #1A1917 | bg.raised · #FFFFFF | 17.57:1 | 通过 ≥ 4.5 |
-| 次要文字 / 浮起层 | fg.secondary · #5C5852 | bg.raised · #FFFFFF | 7.06:1 | 通过 ≥ 4.5 |
-| 元信息 / 表面 | fg.tertiary · #6B665D | bg.surface · #F0EFEC | 4.96:1 | 通过 ≥ 4.5 |
-| 强调文字 / 画布 | accent.fg · #58516A | bg.canvas · #F7F6F4 | 6.94:1 | 通过 ≥ 4.5 |
-| 强调实底文字 / 强调实底 | accent.on · #FFFFFF | accent.default · #696179 | 5.86:1 | 通过 ≥ 4.5 |
-| 危险文字 / 危险浅底 | status.dangerFg · #833630 | status.dangerSoft · #F7E9E7 | 7.01:1 | 通过 ≥ 4.5 |
-| 成功文字 / 成功浅底 | status.successFg · #476341 | status.successSoft · #EEF3EC | 5.97:1 | 通过 ≥ 4.5 |
-| 提示气泡文字 / 墨底 | fg.inverse · #FCFBF9 | fg.primary · #1A1917 | 16.99:1 | 通过 ≥ 4.5 |
-| 焦点环 / 浮起层 | focus.ring · #6E6680 | bg.raised · #FFFFFF | 5.42:1 | 通过 ≥ 3 |
-| 控件边框 / 画布 | border.control · #878178 | bg.canvas · #F7F6F4 | 3.57:1 | 通过 ≥ 3 |
+| Body / canvas | fg.primary · #1A1917 | bg.canvas · #F7F6F4 | 16.27:1 | Pass ≥ 4.5 |
+| Body / surface | fg.primary · #1A1917 | bg.surface · #F0EFEC | 15.28:1 | Pass ≥ 4.5 |
+| Body / raised | fg.primary · #1A1917 | bg.raised · #FFFFFF | 17.57:1 | Pass ≥ 4.5 |
+| Secondary text / raised | fg.secondary · #5C5852 | bg.raised · #FFFFFF | 7.06:1 | Pass ≥ 4.5 |
+| Metadata / surface | fg.tertiary · #6B665D | bg.surface · #F0EFEC | 4.96:1 | Pass ≥ 4.5 |
+| Accent text / canvas | accent.fg · #58516A | bg.canvas · #F7F6F4 | 6.94:1 | Pass ≥ 4.5 |
+| On-accent text / accent solid | accent.on · #FFFFFF | accent.default · #696179 | 5.86:1 | Pass ≥ 4.5 |
+| Danger text / danger soft | status.dangerFg · #833630 | status.dangerSoft · #F7E9E7 | 7.01:1 | Pass ≥ 4.5 |
+| Success text / success soft | status.successFg · #476341 | status.successSoft · #EEF3EC | 5.97:1 | Pass ≥ 4.5 |
+| Tooltip text / ink | fg.inverse · #FCFBF9 | fg.primary · #1A1917 | 16.99:1 | Pass ≥ 4.5 |
+| Focus ring / raised | focus.ring · #6E6680 | bg.raised · #FFFFFF | 5.42:1 | Pass ≥ 3 |
+| Control border / canvas | border.control · #878178 | bg.canvas · #F7F6F4 | 3.57:1 | Pass ≥ 3 |
 
-完整门禁覆盖 128 组配对（含文本、反色、非文本配对），通过 `pnpm check:contrast` 执行。
+The full gate covers 128 pairs (text, inverse and non-text pairs) and runs via `pnpm check:contrast`.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

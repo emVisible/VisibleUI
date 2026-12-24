@@ -1,36 +1,36 @@
-# 令牌
+# Tokens
 
-DTCG 单一令牌源，构建脚本把它投影为 CSS 变量、TypeScript、React Native 主题与清单。
+A single DTCG token source that build scripts project into CSS variables, TypeScript, the React Native theme and a manifest.
 
-## 生成管线
+## Generation pipeline
 
-零依赖构建脚本解析别名、展开语义色并输出四类产物；任何一处令牌修改都从这里流向全部平台。圆角全部为 0，阴影只有 shadow.none——层次由 bg.canvas / bg.surface / bg.raised 与 1px 边框表达。另有 focus.width / focus.offset 焦点几何与 layer.* 层级令牌，颜色 / 字体 / 间距 / 动效之外的尺寸也不再散落魔法数字。
+A zero-dependency build script resolves aliases, expands semantic colors and emits four outputs; any token change flows from here to every platform. All radii are 0 and the only shadow is shadow.none—hierarchy comes from bg.canvas / bg.surface / bg.raised and 1px borders. Focus geometry (focus.width / focus.offset) and layer.* tokens mean dimensions beyond color, typography, spacing and motion are no longer scattered magic numbers.
 
 SOURCE**visible.tokens.json**DTCG 2025.10 · primitive + semantic (Light / Dark)
 
-`tokens.css`CSS 变量与 data-mode 模式选择器
+`tokens.css`CSS variables and data-mode selectors
 
 `tokens.ts`primitives / semanticColors / scales / manifest
 
-`native.ts · native.json`React Native 主题（颜色、间距、圆角、字体、动效）
+`native.ts · native.json`React Native theme (colors, spacing, radii, typography, motion)
 
-`manifest.json`全量令牌清单，供文档与工具消费
+`manifest.json`Full token manifest consumed by docs and tools
 
-## 常用命令
+## Common commands
 
-**终端**
+**Terminal**
 
 ```
-pnpm build:tokens     # 生成 CSS 变量 / TS / RN 主题 / 清单
-pnpm check:contrast   # WCAG 2.2 对比度门禁
-pnpm test             # tokens + react + native 单测
-pnpm build            # 构建全部包与文档站
-pnpm test:e2e         # Playwright / axe / 截图基线
+pnpm build:tokens     # generate CSS variables / TS / RN theme / manifest
+pnpm check:contrast   # WCAG 2.2 contrast gate
+pnpm test             # tokens + react + native unit tests
+pnpm build            # build all packages and the docs site
+pnpm test:e2e         # Playwright / axe / screenshot baselines
 ```
 
-## React Native 主题
+## React Native theme
 
-v0.1 交付由同一 JSON 生成的 RN 主题（@visible-ui/native）；RN 组件试点放在下一阶段。尺寸、字重、行高与时长已转换为数值，字体族保留为可回退数组。
+v0.1 ships an RN theme generated from the same JSON (@visible-ui/native); RN component pilots are planned for the next stage. Sizes, weights, leading and durations are converted to numbers, while font families stay as fallback arrays.
 
 **theme.ts**
 
@@ -38,20 +38,20 @@ v0.1 交付由同一 JSON 生成的 RN 主题（@visible-ui/native）；RN 组�
 import { getNativeTheme } from "@visible-ui/native";
 
 const theme = getNativeTheme("dark");
-theme.colors.bgCanvas;          // 与 Web 同一语义令牌
-theme.spacing[4];               // 16（number）
-theme.radius.md;                // 0（直角，number）
-theme.typography.family.sans;   // string[]，供 RN 按平台回退
-theme.motion.duration.base;     // 220（ms）
+theme.colors.bgCanvas;          // same semantic tokens as Web
+theme.spacing[4];               // 16 (number)
+theme.radius.md;                // 0 (square, number)
+theme.typography.family.sans;   // string[], for RN per-platform fallback
+theme.motion.duration.base;     // 220 (ms)
 ```
 
-## 令牌目录
+## Token catalog
 
-默认展示当前模式的语义色与全部 primitive / 尺度令牌。输入关键词可筛选路径、CSS 变量、值或说明。
+Shows the current mode's semantic colors plus all primitive / scale tokens by default. Type a keyword to filter by path, CSS variable, value or description.
 
-160 / 160 条 · 当前模式 light
+160 / 160 tokens · current mode light
 
-| Token 路径 | CSS 变量 | 当前值 | 类型 |
+| Token path | CSS variable | Current value | Type |
 | --- | --- | --- | --- |
 | color.neutral.0 | --vis-color-neutral-0 | #FFFFFF | color |
 | color.neutral.25 | --vis-color-neutral-25 | #FCFBF9 | color |
@@ -216,4 +216,4 @@ theme.motion.duration.base;     // 220（ms）
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

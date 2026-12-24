@@ -1,17 +1,17 @@
 # Tabs
 
-在同一区域切换同级内容的下划线标签页。
+Underlined tabs for switching between peer content in the same region.
 
-## 实时示例
+## Live demo
 
-点击标签，或聚焦标签后用 ← → 切换。激活态是 2px 灰紫下划线；试试第四个被禁用的标签。
+Click a tab, or focus it and use ← → to switch. The active state is a 2px muted purple underline; try the fourth, disabled tab.
 
 ```
 <Tabs defaultValue="overview">
-  <TabsList aria-label="令牌范围">
-    <TabsTrigger value="overview">概览</TabsTrigger>
-    <TabsTrigger value="tokens">令牌</TabsTrigger>
-    <TabsTrigger value="a11y">无障碍</TabsTrigger>
+  <TabsList aria-label="Token scope">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="tokens">Tokens</TabsTrigger>
+    <TabsTrigger value="a11y">Accessibility</TabsTrigger>
   </TabsList>
   <TabsContent value="overview">…</TabsContent>
   <TabsContent value="tokens">…</TabsContent>
@@ -19,56 +19,56 @@
 </Tabs>
 ```
 
-## 状态
+## States
 
-- **默认 · 激活 / 未激活 / 禁用**
-- **自定义激活（activateOnFocus=false）**
+- **Default · active / inactive / disabled**
+- **Manual activation (activateOnFocus=false)**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| Tabs · defaultValue / value | string \| number \| null | — | 默认或受控的激活标签值。 |
-| Tabs · onValueChange | (value, details) => void | — | 激活标签变化时回调（Base UI 签名）。 |
-| Tabs · orientation | "horizontal" \| "vertical" | "horizontal" | 方向；影响方向键与 aria-orientation。 |
-| TabsList · activateOnFocus | boolean | true | 方向键移动焦点时是否立即激活标签（本库默认开启）。 |
-| TabsList · loopFocus | boolean | true | 到达首尾时是否循环。 |
-| TabsTrigger · value | string \| number | — | 必填。标签对应的值，与面板 value 匹配。 |
-| TabsTrigger · disabled | boolean | false | 禁用标签：aria-disabled，可获得焦点但不激活。 |
-| TabsContent · value | string \| number | — | 必填。与标签值匹配的面板。 |
-| TabsContent · keepMounted | boolean | false | 非激活时是否保留面板 DOM（用于保留内部状态）。 |
+| Tabs · defaultValue / value | string \| number \| null | — | Default or controlled active tab value. |
+| Tabs · onValueChange | (value, details) => void | — | Called when the active tab changes (Base UI signature). |
+| Tabs · orientation | "horizontal" \| "vertical" | "horizontal" | Orientation; affects arrow keys and aria-orientation. |
+| TabsList · activateOnFocus | boolean | true | Whether arrow-key focus movement activates the tab immediately (enabled by default in this library). |
+| TabsList · loopFocus | boolean | true | Whether focus wraps at the first and last tabs. |
+| TabsTrigger · value | string \| number | — | Required. Value for the tab, matched with the panel value. |
+| TabsTrigger · disabled | boolean | false | Disabled tab: aria-disabled, focusable but not activatable. |
+| TabsContent · value | string \| number | — | Required. Panel matched to the tab value. |
+| TabsContent · keepMounted | boolean | false | Whether inactive panels stay in the DOM (to preserve internal state). |
 
-## 无障碍与键盘
+## Accessibility & keyboard
 
-### 无障碍
+### Accessibility
 
-- 根元素为 role="tablist" 的标签列表与 role="tabpanel" 的面板，均带 aria-orientation。
-- 标签使用 aria-selected、aria-controls；面板使用 aria-labelledby、tabIndex=0 便于 Tab 进入内容。
-- roving tabindex：只有当前标签 tabIndex=0，其余为 -1。
-- 方向键在标签间移动焦点并自动激活；Home / End 跳到首尾；loopFocus 默认循环。
-- 禁用标签保留在 DOM 中可被发现，但不能被选中；非激活面板卸载或 hidden 并从可访问树隐藏。
+- The tab list root has role="tablist" and panels have role="tabpanel", both with aria-orientation.
+- Tabs use aria-selected and aria-controls; panels use aria-labelledby and tabIndex=0 so Tab enters the content.
+- Roving tabindex: only the current tab has tabIndex=0, and the rest are -1.
+- Arrow keys move focus between tabs and activate automatically; Home / End jump to the ends; loopFocus wraps by default.
+- Disabled tabs stay in the DOM to be discoverable but cannot be selected; inactive panels are unmounted or hidden and removed from the accessibility tree.
 
-### 键盘
+### Keyboard
 
-- **`←` + `→`**: 切换到相邻标签（自动激活）
-- **`Home` + `End`**: 跳到第一个 / 最后一个标签
-- **`Tab`**: 从标签列表进入当前面板内容
-- **`Enter` + `Space`**: 在 activateOnFocus=false 时激活聚焦的标签
+- **`←` + `→`**: Switch to the adjacent tab (auto-activates)
+- **`Home` + `End`**: Jump to the first / last tab
+- **`Tab`**: Move from the tab list into the current panel content
+- **`Enter` + `Space`**: Activate the focused tab when activateOnFocus=false
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 用于同级、互斥内容的切换：概览 / 令牌 / 无障碍。
-- 标签名称保持 2–6 个字的短词，按内容分组顺序排列。
-- 面板内容较多时，确保面板内首个可聚焦元素紧跟在标签之后。
+- Use for switching between peer, mutually exclusive content: Overview / Tokens / Accessibility.
+- Keep tab labels to short 2–6 character words, ordered by content grouping.
+- When a panel has a lot of content, ensure the first focusable element follows the tabs.
 
-### 避免
+### Avoid
 
-- 不要把 Tabs 当作页面级导航使用——导航用链接（hash 路由或路由库）。
-- 不要同时放超过 7 个标签；更多分组请拆成侧栏或 Select。
-- 不要隐藏当前激活状态；背景与文字的对比变化必须清晰可见。
+- Don't use Tabs for page-level navigation — use links (hash routing or a router).
+- Don't place more than 7 tabs at once; split larger groups into a sidebar or Select.
+- Don't hide the current active state; background and text contrast changes must be clearly visible.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

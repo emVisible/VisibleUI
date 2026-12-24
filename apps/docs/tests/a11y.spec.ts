@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { ROUTES, openRoute, setMode } from "./helpers";
+import { ROUTES, TEST_LOCALES, openRoute, setMode } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -23,15 +23,17 @@ async function seriousViolations(page: Page): Promise<string[]> {
     );
 }
 
-for (const route of ROUTES) {
-  for (const mode of ["light", "dark"] as const) {
-    test(`axe ${mode}: ${route.slug} has no critical or serious violations`, async ({
-      page,
-    }) => {
-      await openRoute(page, route.slug);
-      if (mode === "dark") await setMode(page, "dark");
-      expect(await seriousViolations(page)).toEqual([]);
-    });
+for (const locale of TEST_LOCALES) {
+  for (const route of ROUTES) {
+    for (const mode of ["light", "dark"] as const) {
+      test(`axe ${locale} ${mode}: ${route.slug} has no critical or serious violations`, async ({
+        page,
+      }) => {
+        await openRoute(page, route.slug, locale);
+        if (mode === "dark") await setMode(page, "dark");
+        expect(await seriousViolations(page)).toEqual([]);
+      });
+    }
   }
 }
 

@@ -10,24 +10,11 @@ import {
   Section,
   StateGrid,
 } from "../../components/PageBlocks";
-
-const options = [
-  { value: "sans", label: "无衬线 · Sans" },
-  { value: "serif", label: "衬线 · Serif" },
-  { value: "mono", label: "等宽 · Mono" },
-  { value: "script", label: "手写体（尚未提供）", disabled: true },
-];
-
-const code = `<Select
-  label="字体栈"
-  description="用于正文与界面文字。"
-  placeholder="选择字体栈"
-  options={options}
-  value={value}
-  onValueChange={setValue}
-/>`;
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { selectCopy } from "../../content/components/select";
 
 export function SelectPage() {
+  const copy = pickCopy(useDocsLocale(), selectCopy);
   const [value, setValue] = useState<string | null>(null);
   const [size, setSize] = useState<"sm" | "md">("md");
   const [showError, setShowError] = useState(false);
@@ -35,46 +22,47 @@ export function SelectPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="COMPONENTS · FORMS"
-        title="Select"
-        lead="下拉单选控件，支持键盘、类型查找与空状态。"
-      />
+      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
-      <Section
-        title="实时示例"
-        description="点击或用键盘打开列表；试试方向键高亮、Enter 选择、Esc 关闭与字母键查找。"
-      >
+      <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo
           layout="column"
-          code={code}
+          code={copy.code}
           controls={
             <>
-              <Control label="size">
+              <Control label={copy.demoSizeLabel}>
                 <Select
                   aria-label="size"
                   size="sm"
                   options={[
-                    { value: "sm", label: "sm · 32px" },
-                    { value: "md", label: "md · 36px" },
+                    { value: "sm", label: copy.sizeSm },
+                    { value: "md", label: copy.sizeMd },
                   ]}
                   value={size}
                   onValueChange={(next) => setSize((next ?? "md") as "sm" | "md")}
                 />
               </Control>
-              <Switch label="错误态" checked={showError} onCheckedChange={setShowError} />
-              <Switch label="禁用" checked={disabled} onCheckedChange={setDisabled} />
+              <Switch
+                label={copy.errorSwitchLabel}
+                checked={showError}
+                onCheckedChange={setShowError}
+              />
+              <Switch
+                label={copy.disabledSwitchLabel}
+                checked={disabled}
+                onCheckedChange={setDisabled}
+              />
             </>
           }
         >
           <div className="docs-row docs-row--stretch">
             <Select
               className="docs-field-demo"
-              label="字体栈"
-              description="用于正文与界面文字。"
-              error={showError ? "请选择一个可用的字体栈。" : undefined}
-              placeholder="选择字体栈"
-              options={options}
+              label={copy.fieldLabel}
+              description={copy.fieldDescription}
+              error={showError ? copy.fieldError : undefined}
+              placeholder={copy.fieldPlaceholder}
+              options={copy.options}
               value={value}
               onValueChange={setValue}
               size={size}
@@ -88,160 +76,157 @@ export function SelectPage() {
         </Demo>
       </Section>
 
-      <Section title="状态">
+      <Section title={copy.statesTitle}>
         <StateGrid
           items={[
             {
-              label: "默认 · 占位",
-              children: <Select aria-label="默认" options={options} placeholder="选择字体栈" />,
-            },
-            {
-              label: "已选值",
-              children: (
-                <Select aria-label="已选值" options={options} defaultValue="serif" />
-              ),
-            },
-            {
-              label: "sm · 32px",
-              children: (
-                <Select aria-label="sm" size="sm" options={options} defaultValue="mono" />
-              ),
-            },
-            {
-              label: "带说明",
+              label: copy.stateDefaultLabel,
               children: (
                 <Select
-                  aria-label="带说明"
-                  options={options}
-                  description="可随时在设置中修改。"
-                  placeholder="请选择"
+                  aria-label={copy.stateDefaultAriaLabel}
+                  options={copy.options}
+                  placeholder={copy.stateDefaultPlaceholder}
                 />
               ),
             },
             {
-              label: "错误",
+              label: copy.stateSelectedLabel,
               children: (
                 <Select
-                  aria-label="错误"
-                  options={options}
-                  error="请选择一个选项。"
-                  placeholder="请选择"
+                  aria-label={copy.stateSelectedLabel}
+                  options={copy.options}
+                  defaultValue="serif"
                 />
               ),
             },
             {
-              label: "禁用",
+              label: copy.stateSmLabel,
               children: (
-                <Select aria-label="禁用" options={options} defaultValue="sans" disabled />
+                <Select
+                  aria-label="sm"
+                  size="sm"
+                  options={copy.options}
+                  defaultValue="mono"
+                />
+              ),
+            },
+            {
+              label: copy.stateWithDescLabel,
+              children: (
+                <Select
+                  aria-label={copy.stateWithDescLabel}
+                  options={copy.options}
+                  description={copy.stateWithDescText}
+                  placeholder={copy.statePlaceholder}
+                />
+              ),
+            },
+            {
+              label: copy.stateErrorLabel,
+              children: (
+                <Select
+                  aria-label={copy.stateErrorLabel}
+                  options={copy.options}
+                  error={copy.stateErrorMessage}
+                  placeholder={copy.statePlaceholder}
+                />
+              ),
+            },
+            {
+              label: copy.stateDisabledLabel,
+              children: (
+                <Select
+                  aria-label={copy.stateDisabledLabel}
+                  options={copy.options}
+                  defaultValue="sans"
+                  disabled
+                />
               ),
             },
           ]}
         />
       </Section>
 
-      <Section title="Props">
+      <Section title={copy.propsTitle}>
         <PropsTable
-          caption="Select props"
+          caption={copy.propsCaption}
           rows={[
             {
               name: "options",
               type: "{ value: string; label: ReactNode; disabled?: boolean }[]",
-              description: "选项列表；空数组时显示 emptyMessage。",
+              description: copy.propOptionsDesc,
             },
             {
               name: "value / defaultValue",
               type: "string | null",
-              description: "受控 / 非受控值；null 显示 placeholder。",
+              description: copy.propValueDesc,
             },
             {
               name: "onValueChange",
               type: "(value: string | null) => void",
-              description: "选中项变化时回调，参数为选项 value。",
+              description: copy.propOnValueChangeDesc,
             },
-            { name: "placeholder", type: "ReactNode", description: "未选择时触发器内的提示文字。" },
-            { name: "label", type: "ReactNode", description: "字段标签，通过 htmlFor 关联触发器。" },
+            { name: "placeholder", type: "ReactNode", description: copy.propPlaceholderDesc },
+            { name: "label", type: "ReactNode", description: copy.propLabelDesc },
             {
               name: "description / error",
               type: "ReactNode",
-              description: "说明或错误，经 aria-describedby 关联；错误时设置 aria-invalid。",
+              description: copy.propDescriptionErrorDesc,
             },
             {
               name: "size",
               type: '"sm" | "md"',
               default: '"md"',
-              description: "触发器高度 32 / 36px。",
+              description: copy.propSizeDesc,
             },
-            { name: "disabled / required", type: "boolean", description: "禁用或必填状态。" },
+            {
+              name: "disabled / required",
+              type: "boolean",
+              description: copy.propDisabledRequiredDesc,
+            },
             {
               name: "name",
               type: "string",
-              description: "表单字段名（Base UI 会渲染隐藏 input 参与提交）。",
+              description: copy.propNameDesc,
             },
             {
               name: "aria-label / aria-labelledby",
               type: "string",
-              description: "没有可见 label 时提供可访问名称。",
+              description: copy.propAriaDesc,
             },
             {
               name: "className / triggerClassName",
               type: "string",
-              description: "分别作用于外层字段容器与触发器按钮。",
+              description: copy.propClassNameDesc,
             },
             {
               name: "side",
               type: '"top" | "bottom"',
               default: '"bottom"',
-              description: "弹出列表优先出现的方向。",
+              description: copy.propSideDesc,
             },
             {
               name: "alignItemWithTrigger",
               type: "boolean",
               default: "false",
-              description: "让选中项与触发器文字对齐（Base UI 原生能力）。",
+              description: copy.propAlignDesc,
             },
             {
               name: "emptyMessage",
               type: "ReactNode",
               default: '"No options"',
-              description: "options 为空时的空状态文案。",
+              description: copy.propEmptyMessageDesc,
             },
           ]}
         />
       </Section>
 
-      <Section title="无障碍与键盘">
-        <A11y
-          items={[
-            "触发器是 role=\"combobox\" 的按钮，带 aria-haspopup=\"listbox\" 与 aria-expanded。",
-            "label 通过 htmlFor 关联触发器 id；说明与错误通过 aria-describedby 关联。",
-            "弹出列表使用 role=\"listbox\" 与 role=\"option\"，选中项带 aria-selected，禁用项跳过选择。",
-            "弹出层通过 Portal 挂载到 body，但仍在根 data-mode 的 CSS 变量作用域内。",
-            "禁用态使用原生 disabled / aria-disabled，触发器不可打开列表。",
-          ]}
-          keys={[
-            { keys: ["Enter", "Space", "↓"], action: "打开列表并高亮当前项" },
-            { keys: ["↑", "↓"], action: "在选项之间移动高亮" },
-            { keys: ["Home", "End"], action: "跳到首项 / 末项" },
-            { keys: ["a–z"], action: "按文本类型查找选项（Base UI 内置）" },
-            { keys: ["Enter"], action: "选择高亮项并关闭列表" },
-            { keys: ["Esc"], action: "关闭列表，焦点回到触发器" },
-          ]}
-        />
+      <Section title={copy.a11yTitle}>
+        <A11y items={copy.a11yItems} keys={copy.keys} />
       </Section>
 
       <Section title="Do / Don't">
-        <DoDont
-          dos={[
-            "选项不超过 10–15 个时使用 Select；更长的列表考虑可搜索的选择器或筛选。",
-            "给出明确的空白占位文案，例如「选择字体栈」，而不是「请选择」。",
-            "禁用选项保留在列表里，帮助用户理解为什么不可用。",
-          ]}
-          donts={[
-            "不要用 Select 承担二元开关——使用 Switch。",
-            "不要省略 label；没有可见空间时至少提供 aria-label。",
-            "不要依赖 placeholder 传达字段用途，它会在选择后消失。",
-          ]}
-        />
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
     </>
   );

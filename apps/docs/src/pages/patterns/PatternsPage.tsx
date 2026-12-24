@@ -1,36 +1,37 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@visible-ui/react";
 import { PageHeader } from "../../components/PageBlocks";
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { patternsCopy } from "../../content/patterns";
 import { ConfirmUndoPatternContent } from "./ConfirmUndoPatternPage";
 import { FormErrorsPatternContent } from "./FormErrorsPatternPage";
 import { SettingsPatternContent } from "./SettingsPatternPage";
 import { TableToolbarPatternContent } from "./TableToolbarPatternPage";
 
 const PATTERNS = [
-  { value: "settings", label: "设置页", content: <SettingsPatternContent /> },
-  { value: "form-errors", label: "表单错误与提交", content: <FormErrorsPatternContent /> },
-  { value: "confirm-undo", label: "确认与撤销", content: <ConfirmUndoPatternContent /> },
-  { value: "table-toolbar", label: "表格工具栏与筛选", content: <TableToolbarPatternContent /> },
+  { value: "settings", tab: "settings", content: <SettingsPatternContent /> },
+  { value: "form-errors", tab: "formErrors", content: <FormErrorsPatternContent /> },
+  { value: "confirm-undo", tab: "confirmUndo", content: <ConfirmUndoPatternContent /> },
+  { value: "table-toolbar", tab: "tableToolbar", content: <TableToolbarPatternContent /> },
 ] as const;
 
 function initialPattern(): string {
-  const match = window.location.hash.match(/^#\/patterns\/([^/?]+)/);
-  const candidate = match?.[1];
+  if (typeof window === "undefined") return "settings";
+  const state = window.history.state as { patternTab?: string } | null;
+  const match = window.location.pathname.match(/\/patterns\/([^/]+)/);
+  const candidate = state?.patternTab ?? match?.[1];
   return PATTERNS.some((pattern) => pattern.value === candidate) ? candidate! : "settings";
 }
 
 export function PatternsPage() {
+  const copy = pickCopy(useDocsLocale(), patternsCopy);
   return (
     <>
-      <PageHeader
-        eyebrow="PATTERNS"
-        title="模式"
-        lead="四个真实任务页，展示如何用 VisibleUI 组合出完整的交互与状态闭环。"
-      />
+      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
       <Tabs className="docs-patterns" defaultValue={initialPattern()}>
-        <TabsList aria-label="模式示例">
+        <TabsList aria-label={copy.tabsLabel}>
           {PATTERNS.map((pattern) => (
             <TabsTrigger key={pattern.value} value={pattern.value}>
-              {pattern.label}
+              {copy.tabs[pattern.tab]}
             </TabsTrigger>
           ))}
         </TabsList>

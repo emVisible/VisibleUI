@@ -103,13 +103,15 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 pnpm check:contrast                      # 128 pairings across Light and Dark
 pnpm check:size                          # package budgets + Button-only tree-shaking + consumer/RSC markers
 pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 118 tests / 22 files
-pnpm docs:generate                       # regenerate public/llms.txt + 37 Markdown pages from built docs
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 133 tests / 25 files
+pnpm docs:generate                       # regenerate public/llms.txt + zh/llms.txt and 78 Markdown pages
 pnpm docs:check                          # fail on stale/missing/extra generated docs or dead internal links
-pnpm test:e2e                            # Playwright docs tests incl. axe and 47 visual baselines
+pnpm check:seo                           # validate static heads, canonical/hreflang, JSON-LD, sitemap, robots, 404
+pnpm check:i18n                          # English routes CJK-free + Chinese copy present
+pnpm test:e2e                            # Playwright docs tests incl. axe and 53 visual baselines
 ```
 
-Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (47 files) and were captured on macOS
+Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (53 files) and were captured on macOS
 with Chrome 159 (1280x860, plus 390x844 mobile). Rendering differs slightly across operating systems;
 regenerate baselines on your platform with:
 
@@ -118,6 +120,36 @@ cd apps/docs && pnpm exec playwright test tests/visual.spec.ts --update-snapshot
 ```
 
 Review every changed screenshot before committing it.
+
+## Bilingual docs & translations
+
+The docs site ships English at `/` and Simplified Chinese at `/zh`. Source copy is authored in typed
+content modules under `apps/docs/src/content/**/*.ts`:
+
+```ts
+const en = { metaTitle: "Separator", metaDescription: "…", lead: "…", /* every visible string */ };
+const zh: typeof en = { metaTitle: "Separator", metaDescription: "…", lead: "…" };
+export const separatorCopy = { en, "zh-CN": zh };
+```
+
+- Page components read copy with `const copy = pickCopy(useDocsLocale(), xxxCopy)`; keep one
+  interactive implementation for both locales — never duplicate page logic for the other language.
+- **Every key** must exist in both locales (`typeof en` makes missing keys a type error). English
+  copy must not contain CJK characters; Chinese copy preserves the existing concise editorial voice.
+  Keep API names, code identifiers, tokens and CSS class names unchanged; translate only prose,
+  sample labels/comments, aria labels, placeholders and demo messages.
+- When adding a route: add the nav item in `apps/docs/src/nav.ts`, add the slug to
+  `apps/docs/src/routes.ts`, add bilingual entries to `apps/docs/src/i18n/nav.ts`, create
+  `apps/docs/src/content/<slug>.ts` with `metaTitle`/`metaDescription`, add the page component to
+  `apps/docs/src/App.tsx` loaders, then run `pnpm build && pnpm docs:generate && pnpm check`.
+- Internal links use `routePath(locale, slug)` from `apps/docs/src/routes.ts`; never hard-code `#/`.
+- Terminology (full table: `docs/i18n/glossary.md`): component 组件 · token 令牌 · pattern 模式 · primitive 原语 · slot 槽位 · state 状态 ·
+  variant 变体 · focus ring 焦点环 · code block 代码块 · copy 文案 · props Prop（保留）.
+- Gates: `pnpm --filter @visible-ui/docs typecheck`, `pnpm check:i18n`, `pnpm check:seo`,
+  `pnpm docs:check`, and `pnpm check` must stay green. Do not hand-edit generated
+  `apps/docs/public/llms*` or `dist/**`; regenerate them.
+- `SITE_URL` (for example `https://docs.example.com`) feeds canonical/hreflang/sitemap absolute URLs;
+  local builds default to `http://localhost:4173`. See `docs/seo.md` for production setup.
 
 ## Changelog & releases
 

@@ -1,30 +1,30 @@
-# 契约
+# Contracts
 
-白盒组合、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界的契约。
+Contracts for white-box composition, CSS layers and component variables, copy overrides, on-demand imports and RSC boundaries.
 
-## CSS 级联层
+## CSS cascade layers
 
-组件样式统一落入可预测的层顺序，消费者覆盖优先使用组件变量或稳定类名，不依赖 !important。单份 CSS 体积保持小量；组件 JS 按入口 tree-shake。
+Component styles land in a predictable layer order; consumer overrides should prefer component variables or stable class names, never !important. The single CSS file stays small and component JS tree-shakes per entry.
 
 **packages/react/src/styles/visible-ui.css**
 
 ```
 @layer vis-tokens, vis-base, vis-components, vis-utils;
 
-/* 组件覆盖用 --vis-<component>-* 变量，不改主题： */
+/* Override components with --vis-<component>-* variables instead of changing the theme: */
 .my-toolbar .vis-button { --vis-button-height: 44px; }
 .my-form .vis-combobox__control { --vis-combobox-height: 40px; }
 ```
 
-- **vis-tokens**（令牌层名）→ **vis-base**（盒模型）→ **vis-components**（组件与 reduced-motion）→ **vis-utils**（工具类）。
-- 组件变量默认值保持现有视觉；不新增主题预设，Light / Dark 仍只由 data-mode 切换。
-- 样式仍只消费 --vis-* 令牌与 Base UI 运行时变量；128 组对比度门禁不放宽。
+- **vis-tokens** (tokens layer) → **vis-base** (box model) → **vis-components** (components and reduced-motion) → **vis-utils** (utilities).
+- Component variable defaults preserve the current look; no new theme presets — Light / Dark still switches only via data-mode.
+- Styles still consume only --vis-* tokens and Base UI runtime variables; the 128-pair contrast gate is not relaxed.
 
-## 组件变量与实机示例
+## Component variables and live demo
 
-在组件类或祖先上设置 --vis-<component>-* 即可局部覆盖；下方按钮通过变量改为 44px 高，Alert 与 Link 使用中文文案 Provider。
+Set --vis-<component>-* on a component class or ancestor for local overrides; the button below becomes 44px tall via a variable, and the Alert and Link use the copy Provider.
 
-| 组件 | 公开变量 |
+| Component | Public variables |
 | --- | --- |
 | Button | --vis-button-height · padding-x · gap |
 | IconButton | --vis-icon-button-size |
@@ -54,13 +54,13 @@
 | ScrollArea | --vis-scroll-area-size · thumb · thumb-hover · thumb-inset · track |
 | CodeBlock | --vis-code-block-padding-x · padding-y · font-size · header-height · bg · header-bg · border |
 
-完整变量清单与合并规则见 `docs/architecture.md`；每个变量均有默认值，并由样式单测覆盖。
+See `docs/architecture.md` for the full variable list and merge rules; every variable has a default and is covered by style unit tests.
 
-## 白盒组合与 props 合并
+## White-box composition and prop merging
 
-组件由语义子部件组成，槽位使用稳定.vis-* 类与导出子部件；状态通过 data-* 暴露，不泄漏 Base UI 内部命名空间。
+Components are composed of semantic subparts; slots use stable.vis-* classes and exported subparts, and state is exposed via data-* without leaking Base UI's internal namespace.
 
-**组合契约**
+**Composition contract**
 
 ```
 <Card className="plan-card">
@@ -70,74 +70,64 @@
   <CardContent>Monthly</CardContent>
 </Card>
 
-// slot 类：.vis-card__header / .vis-card__title / .vis-card__content
-// 状态：data-padding="md"；Dialog/Card 等均为可拆子部件，不依赖私有 DOM 顺序
+// slot classes: .vis-card__header / .vis-card__title / .vis-card__content
+// state: data-padding="md"; Dialog/Card and others are composable subparts, not tied to a private DOM order
 ```
 
-- className 与稳定.vis-* 类合并；style 与原生属性透传；实现 forwardRef 的部件转发 ref。
-- Base UI 支持的部件（DialogTrigger/Content、Popover、Menu、Tabs 等）接受 render 委托；合并规则沿用 Base UI（className/style/事件/ref 合并，消费者值在冲突时优先）。纯 HTML 部件不伪造 render。
-- 状态属性：data-variant / data-size / data-tone / data-disabled / data-invalid / data-mode，以及各原语公开的状态 data 属性；样式只响应属性与 CSS 变量。
+- className merges with stable.vis-* classes; style and native attributes pass through; parts implementing forwardRef forward refs.
+- Parts backed by Base UI (DialogTrigger/Content, Popover, Menu, Tabs, etc.) accept a render prop and follow Base UI merge rules (className/style/events/ref merge with consumer values winning on conflict). Pure HTML parts do not fake render support.
+- State attributes: data-variant / data-size / data-tone / data-disabled / data-invalid / data-mode, plus state data attributes exposed by each primitive; styles respond only to attributes and CSS variables.
 
-## 文案与 i18n
+## Copy, locale and i18n
 
-轻量 messages Provider 只覆盖内置文案，不引入 locale 库或语言包；局部 props 始终优先。
+VisibleUIProvider takes an explicit BCP 47 locale with built-in en-US / zh-CN packs and partial messages overrides, without an i18n runtime; local props always win.
 
 **@visible-ui/react/provider**
 
 ```
 <VisibleUIProvider
+  locale="zh-CN"
   messages={{
-    alertDismiss: "关闭",
-    codeCopy: "复制",
-    codeCopied: "已复制",
-    codeCopyFailed: "复制失败",
     dialogClose: "关闭对话框",
-    linkExternalHint: "（在新标签页打开）",
-    numberFieldDecrement: "减少",
-    numberFieldIncrement: "增加",
-    comboboxClear: "清除",
-    comboboxToggle: "展开选项",
-    comboboxRemove: "移除",
-    toastDismiss: "关闭通知",
-    toastRegion: "通知",
+    toastRegion: "通知中心",
   }}
 >
   <App />
 </VisibleUIProvider>
 
-// 优先级：组件局部 props > VisibleUIProvider messages > 默认英文
+// Priority: component props > VisibleUIProvider messages > locale pack > en-US defaults
 ```
 
-- 键：alertDismiss（Dismiss）、dialogClose（Close）、linkExternalHint（(opens in a new tab)）、 numberFieldDecrement / numberFieldIncrement（Decrease / Increase）、comboboxClear / comboboxToggle / comboboxRemove（Clear / Toggle options / Remove）、toastDismiss / toastRegion （Dismiss notification / Notifications）。
-- 无 Provider 时保持默认英文；可在应用根部包一层，也可按子树/页面局部覆写。
-- 应用负责 lang/dir 与文案翻译；表单错误文案属于应用校验逻辑，由 FieldError 传入。
+- Keys: alertDismiss, dialogClose, linkExternalHint, codeCopy / codeCopied / codeCopyFailed, numberFieldDecrement / numberFieldIncrement, comboboxClear / comboboxToggle / comboboxRemove / comboboxEmptyMessage / comboboxLoadingMessage, selectEmptyMessage, toastDismiss / toastRegion, plus dataTableLabel, dataTableSearch*, dataTableEmptyMessage, dataTableAllLabel, dataTableSelectAllLabel, dataTableSelectRowLabel(row), dataTable*Page* and dataTablePageStatus(page, totalPages).
+- Without a Provider, copy stays en-US; wrap the app root with a locale, merge partial messages, or override locally per subtree or page.
+- The app owns document lang and page translation; form error copy belongs to validation logic and is passed through FieldError. RTL direction is not part of this locale contract yet.
 
-## 表单与导入边界
+## Forms and import boundaries
 
-Field/Fieldset 位于 /field；新组件提供 /combobox、/number-field、/toast、/drawer、/data-table 子路径与根入口导出。每个组件都可按需导入；需要 RSC 时由 Next App Router 直接消费。
+Field/Fieldset live at /field; new components provide /combobox, /number-field, /toast, /drawer and /data-table subpaths plus root exports. Every component can be imported on demand, and Next App Router consumes the RSC-ready entries directly.
 
-- 根入口 `@visible-ui/react` 保持兼容；按需入口如 `@visible-ui/react/button` /`@visible-ui/react/field`。样式显式导入一次 `@visible-ui/react/styles.css`，无需 Tailwind/PostCSS 配置。
-- 每个客户端组件模块带 `"use client"`；`apps/rsc-smoke` 验证 Server Component 可直接消费，`apps/consumer-smoke` 验证仅导入 Button 的 JS 裁剪。
-- 体积门禁：整包 JS ≤ 45 kB min / 8.5 kB gzip、CSS ≤ 48 kB min / 6.5 kB gzip；超出需在设计记录中说明。
+- Root entry `@visible-ui/react` stays compatible; on-demand entries such as `@visible-ui/react/button` / `@visible-ui/react/field`. Import styles once explicitly via `@visible-ui/react/styles.css` — no Tailwind/PostCSS configuration needed.
+- Every client component module carries `"use client"`; `apps/rsc-smoke` verifies direct Server Component consumption, and `apps/consumer-smoke` verifies JS trimming when importing only Button.
+- Size budgets: whole-package JS ≤ 45 kB min / 8.5 kB gzip, CSS ≤ 48 kB min / 6.5 kB gzip; exceeding them requires an explanation in the design record.
 
-## v0.4 组合与行为边界
+## v0.4 composition and behavior boundaries
 
-新组件继续遵守同一白盒契约：Base UI 原语在内部，公开 API 与样式槽位稳定；Pattern、表单库与复杂数据组合只做组合，不另造行为层。
+New components keep following the same white-box contract: Base UI primitives stay internal, public APIs and style slots remain stable; Patterns, form libraries and complex data composition only compose — they do not build a second behavior layer.
 
-- **表单闭环：** NumberField（step/min/max/格式化/禁用/只读）与 Combobox（单选/多选、异步 loading/loadError、标签移除）可独立带字段壳或配合 Field/Fieldset；字段错误统一通过 error / FieldError 关联。
-- **反馈与浮层：** ToastProvider + useToast 提供队列、live region、自动关闭、撤销 action 与 promise；Drawer 提供四个 placement（bottom 即 Sheet）与焦点陷阱/滚动锁；破坏性确认复用 Dialog 的 `role="alertdialog"`。
-- **数据组合：** DataTable 仅组合 Table + TextField/Select/Checkbox/Button/Skeleton，不改变 Table 语义，不引入虚拟滚动或重型数据依赖；大数据与服务端筛选按 loading/error/onRetry/受控选择接入。
-- **决策与延后：** DatePicker/Calendar、OTP/Password、Command Palette 未触发真实任务需求，保持延后并记录 触发条件；不产生半成品 API；表单状态由 React Hook Form / TanStack Form 或应用管理。
+- **Form flow:** NumberField (step/min/max/formatting/disabled/readOnly) and Combobox (single/multi-select, async loading/loadError, tag removal) work standalone with a field shell or with Field/Fieldset; field errors always associate via error / FieldError.
+- **Feedback and overlays:** ToastProvider + useToast provides queues, a live region, auto-dismiss, undo actions and promises; Drawer provides four placements (bottom is the Sheet) with focus trap and scroll lock; destructive confirmations reuse Dialog's `role="alertdialog"`.
+- **Data composition:** DataTable only composes Table + TextField/Select/Checkbox/Button/Skeleton, without changing Table semantics or adding virtual scrolling or heavy data dependencies; large data and server-side filtering plug in via loading/error/onRetry/controlled selection.
+- **Decisions and deferrals:** DatePicker/Calendar, OTP/Password and Command Palette have not been triggered by real task needs, so they stay deferred with documented trigger conditions; no half-finished APIs are produced; form state is managed by React Hook Form / TanStack Form or the app.
 
-## AI 可读文档（v0.5）
+## AI-readable docs (v0.5)
 
-从 docs 单一源生成静态 Markdown 与 llms.txt，供 agent 检索；生成物禁手改，stale 与站内链接由门禁校验。
+Static Markdown and llms.txt are generated from the single docs source for agent retrieval; generated files must not be edited by hand, and staleness and internal links are checked by gates.
 
-- [/llms.txt](/llms.txt)：全部 39 页的标题、摘要、站内链接与分组索引。
-- `/llms/<slug>.md`：每页 Markdown（标题、说明、示例、Props、无障碍/键盘、Do / Don't 与 Pattern 边界）。
-- 生成：先 `pnpm build`，再 `pnpm docs:generate`；校验：`pnpm docs:check`，已接入 `pnpm check`。
-- MCP / Agent Skills 未触发真实调用需求，按 `docs/adr-v0.5-gate.md` 记录延后与重评条件；不手改生成物。
+- [/llms.txt](/llms.txt): titles, summaries, internal links and grouped indexes for all 39 pages.
+- `/llms/<slug>.md`: per-page Markdown (title, description, examples, Props, accessibility/keyboard, Do / Don't and Pattern boundaries).
+- Generate: run `pnpm build` first, then `pnpm docs:generate`; verify: `pnpm docs:check`, already wired into `pnpm check`.
+- MCP / Agent Skills have not been triggered by real usage needs; deferral and re-evaluation conditions are recorded in `docs/adr-v0.5-gate.md`; do not edit generated files by hand.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

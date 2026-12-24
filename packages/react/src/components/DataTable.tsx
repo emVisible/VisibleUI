@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "./Table";
 import { TextField } from "./TextField";
+import { useMessages } from "../provider";
 
 export interface DataTableColumn<Row> {
   id: string;
@@ -104,36 +105,50 @@ export function DataTable<Row>({
   rows,
   rowKey,
   caption,
-  label = "Data table",
+  label,
   searchable = true,
-  searchPlaceholder = "Search…",
-  searchLabel = "Search table",
-  clearSearchLabel = "Clear search",
+  searchPlaceholder,
+  searchLabel,
+  clearSearchLabel,
   filters,
   pageSizeOptions = [5, 10, 20],
   defaultPageSize,
   density = "comfortable",
   loading = false,
-  loadingLabel = "Loading…",
+  loadingLabel,
   error,
-  retryLabel = "Retry",
+  retryLabel,
   onRetry,
-  emptyMessage = "No results.",
-  clearFiltersLabel = "Clear filters",
+  emptyMessage,
+  clearFiltersLabel,
   actions,
   selectable = false,
   selectedKeys,
   defaultSelectedKeys,
   onSelectionChange,
-  selectAllLabel = "Select all rows",
-  selectRowLabel = () => "Select row",
+  selectAllLabel,
+  selectRowLabel,
   initialSort = null,
-  previousPageLabel = "Previous page",
-  nextPageLabel = "Next page",
-  pageSizeLabel = "Rows per page",
+  previousPageLabel,
+  nextPageLabel,
+  pageSizeLabel,
   className,
   toolbarClassName,
 }: DataTableProps<Row>) {
+  const messages = useMessages();
+  const resolvedLabel = label ?? messages.dataTableLabel;
+  const resolvedSearchPlaceholder = searchPlaceholder ?? messages.dataTableSearchPlaceholder;
+  const resolvedSearchLabel = searchLabel ?? messages.dataTableSearchLabel;
+  const resolvedClearSearchLabel = clearSearchLabel ?? messages.dataTableClearSearchLabel;
+  const resolvedLoadingLabel = loadingLabel ?? messages.dataTableLoadingLabel;
+  const resolvedRetryLabel = retryLabel ?? messages.dataTableRetryLabel;
+  const resolvedEmptyMessage = emptyMessage ?? messages.dataTableEmptyMessage;
+  const resolvedClearFiltersLabel = clearFiltersLabel ?? messages.dataTableClearFiltersLabel;
+  const resolvedSelectAllLabel = selectAllLabel ?? messages.dataTableSelectAllLabel;
+  const resolvedSelectRowLabel = selectRowLabel ?? messages.dataTableSelectRowLabel;
+  const resolvedPreviousPageLabel = previousPageLabel ?? messages.dataTablePreviousPageLabel;
+  const resolvedNextPageLabel = nextPageLabel ?? messages.dataTableNextPageLabel;
+  const resolvedPageSizeLabel = pageSizeLabel ?? messages.dataTablePageSizeLabel;
   const [state, setState] = useState<DataTableState<Row>>(() => ({
     search: "",
     filterValues: Object.fromEntries((filters ?? []).map((filter) => [filter.id, ""])),
@@ -262,8 +277,8 @@ export function DataTable<Row>({
         {searchable ? (
           <TextField
             size="sm"
-            aria-label={searchLabel}
-            placeholder={searchPlaceholder}
+            aria-label={resolvedSearchLabel}
+            placeholder={resolvedSearchPlaceholder}
             value={state.search}
             onChange={(event) => updateSearch(event.target.value)}
             leading={<Search size={14} aria-hidden="true" />}
@@ -272,7 +287,7 @@ export function DataTable<Row>({
                 <button
                   type="button"
                   className="vis-data-table__clear-search"
-                  aria-label={clearSearchLabel}
+                  aria-label={resolvedClearSearchLabel}
                   onClick={() => updateSearch("")}
                 >
                   <X size={13} aria-hidden="true" />
@@ -288,7 +303,7 @@ export function DataTable<Row>({
             size="sm"
             label={filter.label}
             options={[
-              { value: "", label: filter.allLabel ?? "All" },
+              { value: "", label: filter.allLabel ?? messages.dataTableAllLabel },
               ...filter.options,
             ]}
             value={state.filterValues[filter.id] ?? ""}
@@ -302,7 +317,7 @@ export function DataTable<Row>({
       {loading ? (
         <div className="vis-data-table__state" role="status" aria-live="polite">
           <Skeleton lines={3} />
-          <span className="vis-visually-hidden">{loadingLabel}</span>
+          <span className="vis-visually-hidden">{resolvedLoadingLabel}</span>
         </div>
       ) : error ? (
         <div className="vis-data-table__state vis-data-table__state--error" role="alert">
@@ -314,22 +329,22 @@ export function DataTable<Row>({
               iconStart={<RotateCcw size={14} aria-hidden="true" />}
               onClick={onRetry}
             >
-              {retryLabel}
+              {resolvedRetryLabel}
             </Button>
           ) : null}
         </div>
       ) : filteredRows.length === 0 ? (
         <div className="vis-data-table__state">
-          <p className="vis-data-table__state-text">{emptyMessage}</p>
+          <p className="vis-data-table__state-text">{resolvedEmptyMessage}</p>
           {hasActiveFilters ? (
             <Button variant="secondary" size="sm" onClick={clearFilters}>
-              {clearFiltersLabel}
+              {resolvedClearFiltersLabel}
             </Button>
           ) : null}
         </div>
       ) : (
         <>
-          <Table wrapperLabel={label} aria-label={label}>
+          <Table wrapperLabel={resolvedLabel} aria-label={resolvedLabel}>
             {caption ? <TableCaption>{caption}</TableCaption> : null}
             <TableHeader>
               <TableRow>
@@ -337,13 +352,13 @@ export function DataTable<Row>({
                   <TableHead
                     className="vis-data-table__select"
                     scope="col"
-                    aria-label={selectAllLabel}
+                    aria-label={resolvedSelectAllLabel}
                   >
                     <Checkbox
                       checked={allPageSelected}
                       indeterminate={somePageSelected}
                       onCheckedChange={(checked) => toggleAllOnPage(Boolean(checked))}
-                      aria-label={selectAllLabel}
+                      aria-label={resolvedSelectAllLabel}
                     />
                   </TableHead>
                 ) : null}
@@ -402,7 +417,7 @@ export function DataTable<Row>({
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={(checked) => toggleRow(key, Boolean(checked))}
-                          aria-label={selectRowLabel(row)}
+                          aria-label={resolvedSelectRowLabel(row)}
                         />
                       </TableCell>
                     ) : null}
@@ -428,9 +443,9 @@ export function DataTable<Row>({
                 onClick={() => setState((prev) => ({ ...prev, page: Math.max(1, page - 1) }))}
                 disabled={page <= 1}
               >
-                {previousPageLabel}
+                {resolvedPreviousPageLabel}
               </Button>
-              <span className="vis-data-table__page-count" aria-label="Page">
+              <span className="vis-data-table__page-count" aria-label={messages.dataTablePageStatus(page, totalPages)}>
                 {`${page} / ${totalPages}`}
               </span>
               <Button
@@ -441,13 +456,13 @@ export function DataTable<Row>({
                 }
                 disabled={page >= totalPages}
               >
-                {nextPageLabel}
+                {resolvedNextPageLabel}
               </Button>
               <div className="vis-data-table__page-size">
-                <span className="vis-data-table__page-size-label">{pageSizeLabel}</span>
+                <span className="vis-data-table__page-size-label">{resolvedPageSizeLabel}</span>
                 <Select
                   size="sm"
-                  aria-label={pageSizeLabel}
+                  aria-label={resolvedPageSizeLabel}
                   options={pageSizeOptions.map((option) => ({
                     value: String(option),
                     label: String(option),

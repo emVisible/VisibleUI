@@ -1,18 +1,7 @@
 import { DoDont, PageHeader, Section } from "../components/PageBlocks";
+import { motionCopy } from "../content/foundations/motion";
+import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
 import { tokenValue } from "../tokens";
-
-const DURATIONS = [
-  { key: "instant", label: "即时", usage: "状态切换不需要过渡时使用" },
-  { key: "fast", label: "快速", usage: "悬停、按下、焦点环与颜色过渡" },
-  { key: "base", label: "基础", usage: "下拉、气泡与对话框进出场" },
-  { key: "slow", label: "较慢", usage: "较大布局展开或页面级过渡" },
-];
-
-const EASINGS = [
-  { key: "out", usage: "进入、退出与位移；默认优先" },
-  { key: "standard", usage: "颜色、边框与背景等微交互" },
-  { key: "inOut", usage: "屏内往返、展开与收起" },
-];
 
 function curvePath(value: string): string {
   const nums = (value.match(/-?\d*\.?\d+/g) ?? [0, 0, 1, 1]).map(Number);
@@ -23,20 +12,22 @@ function curvePath(value: string): string {
 }
 
 export function MotionPage() {
+  const copy = pickCopy(useDocsLocale(), motionCopy);
+
   return (
     <>
       <PageHeader
-        eyebrow="FOUNDATIONS · MOTION"
-        title="动效"
-        lead="140–320ms 的时长与三条缓动曲线，并尊重减少动效偏好。"
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lead={copy.lead}
       />
 
       <Section
-        title="时长"
-        description="令牌 motion.duration.* 统一控制过渡与动画时长。"
+        title={copy.durationsTitle}
+        description={copy.durationsDescription}
       >
         <div className="docs-duration-list">
-          {DURATIONS.map((item) => {
+          {copy.durations.map((item) => {
             const ms = Number.parseFloat(tokenValue(`motion.duration.${item.key}`));
             return (
               <div className="docs-duration" key={item.key}>
@@ -58,11 +49,11 @@ export function MotionPage() {
       </Section>
 
       <Section
-        title="缓动"
-        description="三条 cubic-bezier 曲线覆盖进入、微交互与往返。曲线卡片按令牌值实时绘制。"
+        title={copy.easingsTitle}
+        description={copy.easingsDescription}
       >
         <div className="docs-ease-grid">
-          {EASINGS.map((item) => {
+          {copy.easings.map((item) => {
             const value = tokenValue(`motion.ease.${item.key}`);
             return (
               <div className="docs-ease" key={item.key}>
@@ -74,7 +65,7 @@ export function MotionPage() {
                   className="docs-ease__curve"
                   viewBox="0 0 100 100"
                   role="img"
-                  aria-label={`motion.ease.${item.key} 曲线`}
+                  aria-label={copy.easeCurveAriaLabel(item.key)}
                 >
                   <line x1="4" y1="96" x2="96" y2="96" className="docs-ease__axis" />
                   <line x1="4" y1="4" x2="4" y2="96" className="docs-ease__axis" />
@@ -89,8 +80,8 @@ export function MotionPage() {
       </Section>
 
       <Section
-        title="过渡示例"
-        description="把指针悬停或键盘聚焦在卡片上，感受三档时长。VisibleUI 组件在全部样式中使用同样的节奏：140ms 换色、220ms 浮层、320ms 大布局。"
+        title={copy.demoTitle}
+        description={copy.demoDescription}
       >
         <div className="docs-motion-demos">
           {(["fast", "base", "slow"] as const).map((duration) => (
@@ -105,24 +96,11 @@ export function MotionPage() {
             </button>
           ))}
         </div>
-        <p className="docs-caption">
-          在 <code>prefers-reduced-motion: reduce</code> 下，组件库把过渡缩短至 0.01ms 并停用加载旋转动画。
-        </p>
+        <p className="docs-caption">{copy.reducedMotionBefore}<code>prefers-reduced-motion: reduce</code>{copy.reducedMotionAfter}</p>
       </Section>
 
-      <Section title="使用规则">
-        <DoDont
-          dos={[
-            "只过渡 opacity、transform 与颜色，避免触发布局抖动。",
-            "浮层用淡入 + 4px 以内位移，时长不超过 220ms；不做缩放或回弹。",
-            "为减少动效偏好提供降级，加载态保留可读的 aria-busy。",
-          ]}
-          donts={[
-            "不做弹跳、缩放或超过 320ms 的入场动画。",
-            "不用动效阻塞操作，或让用户等待动画结束才能继续。",
-            "不让动效成为唯一的关键信息载体。",
-          ]}
-        />
+      <Section title={copy.rulesTitle}>
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
     </>
   );

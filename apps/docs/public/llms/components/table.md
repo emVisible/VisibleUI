@@ -1,19 +1,19 @@
 # Table
 
-语义化数据表格，提供发丝网格与等宽数字列。
+Semantic data table with hairline grid lines and tabular numeric columns.
 
-## 实时示例
+## Live demo
 
-切换状态筛选，表格行与底部状态同步更新；表格可横向滚动时通过 wrapperLabel 成为可聚焦区域。
+Switch the status filter and the table rows and footer status update together; when the table scrolls horizontally, wrapperLabel makes it a focusable region.
 
 ```
-<Table wrapperLabel="构建产物">
-  <TableCaption>示例数据，非真实构建结果。</TableCaption>
+<Table wrapperLabel="Build artifacts">
+  <TableCaption>Sample data, not a real build output.</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead scope="col">产物</TableHead>
-      <TableHead scope="col">类型</TableHead>
-      <TableHead scope="col" numeric>大小</TableHead>
+      <TableHead scope="col">Artifact</TableHead>
+      <TableHead scope="col">Type</TableHead>
+      <TableHead scope="col" numeric>Size</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
@@ -26,70 +26,70 @@
 </Table>
 ```
 
-## 状态
+## States
 
-基础 · 表头与三行数据
+Basic · Header and three rows
 
-| 令牌 | 类型 | 数量 |
+| Token | Type | Count |
 | --- | --- | --- |
 | font.size | dimension | 11 |
 | layer | number | 5 |
 | shadow | shadow | 1 |
 
-空状态 · colSpan 提示
+Empty state · colSpan hint
 
-| 产物 | 状态 |
+| Artifact | Status |
 | --- | --- |
-| 没有匹配「已归档」的记录 |  |
+| No records matching "Archived" |  |
 
-带 caption 与行表头
+With caption and row headers
 
-| 直角令牌 | 6 |
+| Zero-radius tokens | 6 |
 | --- | --- |
-| 状态色 | 4 |
+| Status colors | 4 |
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| Table · wrapperClassName | string | — | 横向滚动包装容器的样式类。 |
-| Table · wrapperLabel | string | — | 提供后包装容器成为可聚焦的 region（role="region"、aria-label、tabIndex=0），便于键盘横向滚动宽表。 |
-| Table · …rest | TableHTMLAttributes<HTMLTableElement> | — | 原生 table 属性透传到 <table>。 |
-| TableHeader / TableBody / TableFooter | HTMLAttributes<HTMLTableSectionElement> | — | 对应 thead / tbody / tfoot。 |
-| TableRow | HTMLAttributes<HTMLTableRowElement> | — | 对应 tr。 |
-| TableHead · numeric | boolean | false | 右对齐并使用等宽数字；其余 th 属性（scope 等）原样透传。 |
-| TableCell · numeric | boolean | false | 右对齐等宽数字；支持 colSpan 等原生 td 属性。 |
-| TableCaption | HTMLAttributes<HTMLTableCaptionElement> | — | 底部说明文字（caption-side: bottom），同时作为表格的可访问名称。 |
+| Table · wrapperClassName | string | — | Style class for the horizontal-scroll wrapper. |
+| Table · wrapperLabel | string | — | When provided, the wrapper becomes a focusable region (role="region", aria-label, tabIndex=0) so wide tables can be scrolled horizontally by keyboard. |
+| Table · …rest | TableHTMLAttributes<HTMLTableElement> | — | Native table attributes are forwarded to <table>. |
+| TableHeader / TableBody / TableFooter | HTMLAttributes<HTMLTableSectionElement> | — | Map to thead / tbody / tfoot. |
+| TableRow | HTMLAttributes<HTMLTableRowElement> | — | Maps to tr. |
+| TableHead · numeric | boolean | false | Right-aligns and uses tabular numerals; other th attributes (scope, etc.) are forwarded unchanged. |
+| TableCell · numeric | boolean | false | Right-aligns tabular numerals; supports native td attributes such as colSpan. |
+| TableCaption | HTMLAttributes<HTMLTableCaptionElement> | — | Bottom caption (caption-side: bottom) that also serves as the table's accessible name. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- 渲染原生 table / thead / tbody / tfoot / tr / th / td，读屏自动获得 table、row、columnheader、cell 等角色与行列关系。
-- TableCaption 放在底部说明数据口径，同时作为表格的可访问名称（优先于 aria-label）。
-- 表头单元格传 scope="col"，行表头传 scope="row"，复杂表格也保持行列语义清晰。
-- numeric 只改变对齐与等宽字体，不改变文本内容；数字仍按原样朗读。
-- 传 wrapperLabel 时，横向滚动容器成为可聚焦 region，键盘用户可聚焦后用方向键滚动宽表；表格无排序/分页交互，因此不添加多余按钮或 tabIndex。
+- Renders native table / thead / tbody / tfoot / tr / th / td, giving screen readers table, row, columnheader and cell roles with row/column relationships.
+- TableCaption sits at the bottom to explain the data and also acts as the table's accessible name (taking precedence over aria-label).
+- Pass scope="col" on column headers and scope="row" on row headers to keep row/column semantics clear even in complex tables.
+- numeric only changes alignment and tabular numerals without altering text; numbers are still read as-is.
+- With wrapperLabel, the horizontal scroll container becomes a focusable region so keyboard users can focus it and scroll wide tables with arrow keys; the table has no sorting or pagination, so no extra buttons or tabIndex are added.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 聚焦可滚动表格区域（传入 wrapperLabel 时）
-- **`←` + `→`**: 在可聚焦区域内横向滚动宽表
+- **`Tab`**: Focus the scrollable table region (when wrapperLabel is provided)
+- **`←` + `→`**: Scroll a wide table horizontally within the focusable region
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 用 caption 说明数据来源或口径，用 scope 标明列表头与行表头。
-- 数值、大小、计数等列使用 numeric，让小数点与位数纵向对齐。
-- 宽表传入 wrapperLabel，让键盘用户也能横向滚动。
+- Use caption to state the data source or scope, and scope to mark column and row headers.
+- Use numeric for values, sizes and counts so decimals and digits align vertically.
+- Pass wrapperLabel on wide tables so keyboard users can scroll horizontally too.
 
-### 避免
+### Avoid
 
-- 不要用 Table 做页面布局或卡片栅格——那是布局容器的职责。
-- 不要在单元格里堆叠整段说明或操作菜单；把主要信息放前两列，次要操作另设入口。
-- 不要在大数据量场景硬用静态表格；排序、分页、虚拟滚动留给后续版本或专门组件。
+- Don't use Table for page layout or card grids — that's the job of layout containers.
+- Don't stack full paragraphs or action menus inside cells; put key info in the first two columns and give secondary actions their own entry point.
+- Don't force a static table onto large datasets; leave sorting, pagination and virtual scrolling to future versions or dedicated components.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

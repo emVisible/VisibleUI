@@ -8,31 +8,28 @@ import {
   PropsTable,
   Section,
 } from "../../components/PageBlocks";
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { badgeCopy } from "../../content/components/badge";
 
-const code = `<Badge tone="success" dot>已发布</Badge>
-<Badge tone="accent" icon={<Sparkles size={12} />}>新功能</Badge>
-<Badge tone="warning" size="md">待审核</Badge>`;
-
-const tones = [
-  { tone: "neutral", label: "中性" },
-  { tone: "accent", label: "强调" },
-  { tone: "success", label: "成功" },
-  { tone: "warning", label: "警告" },
-  { tone: "danger", label: "危险" },
-  { tone: "info", label: "信息" },
-] as const;
+const TONES = ["neutral", "accent", "success", "warning", "danger", "info"] as const;
 
 export function BadgePage() {
+  const copy = pickCopy(useDocsLocale(), badgeCopy);
+  const tones = TONES.map((tone) => ({
+    tone,
+    label: copy.toneLabels[tone],
+  }));
+
   return (
     <>
       <PageHeader
-        eyebrow="COMPONENTS · DATA DISPLAY"
-        title="Badge"
-        lead="等宽标签，用于元数据、计数与状态标记。"
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lead={copy.lead}
       />
 
-      <Section title="实时示例" description="切换右上角模式，观察浅色底与文字在两种模式下的映射。">
-        <Demo layout="column" code={code} label="Badge 示例">
+      <Section title={copy.demoTitle} description={copy.demoDescription}>
+        <Demo layout="column" code={copy.code} label={copy.demoLabel}>
           <div className="docs-row">
             {tones.map((item) => (
               <Badge key={item.tone} tone={item.tone}>
@@ -49,41 +46,34 @@ export function BadgePage() {
           </div>
           <div className="docs-row">
             <Badge tone="accent" icon={<Sparkles size={12} />}>
-              新功能
+              {copy.demoNewFeature}
             </Badge>
             <Badge tone="success" icon={<CircleCheck size={12} />}>
-              已发布
+              {copy.demoPublished}
             </Badge>
             <Badge tone="neutral" icon={<CircleDot size={12} />}>
-              草稿
+              {copy.demoDraft}
             </Badge>
             <Badge tone="danger" dot>
-              已阻塞
+              {copy.demoBlocked}
             </Badge>
           </div>
         </Demo>
       </Section>
 
-      <Section title="状态与规格">
+      <Section title={copy.specsTitle}>
         <div className="docs-table-wrap">
           <table className="docs-table">
             <thead>
               <tr>
-                <th scope="col">色调</th>
-                <th scope="col">前景</th>
-                <th scope="col">边框</th>
-                <th scope="col">典型用途</th>
+                <th scope="col">{copy.specHeaders.tone}</th>
+                <th scope="col">{copy.specHeaders.foreground}</th>
+                <th scope="col">{copy.specHeaders.border}</th>
+                <th scope="col">{copy.specHeaders.usage}</th>
               </tr>
             </thead>
             <tbody>
-              {[
-                ["neutral", "fg.secondary", "border.default", "草稿、标签、分类"],
-                ["accent", "accent.fg", "accent.border（+ accent.soft 底）", "新功能、选中、强调"],
-                ["success", "status.successFg", "status.successBorder", "已发布、通过、完成"],
-                ["warning", "status.warningFg", "status.warningBorder", "待审核、将过期"],
-                ["danger", "status.dangerFg", "status.dangerBorder", "失败、阻塞、破坏性"],
-                ["info", "status.infoFg", "status.infoBorder", "提示、说明、链接态"],
-              ].map(([tone, fg, border, usage]) => (
+              {copy.specRows.map(({ tone, fg, border, usage }) => (
                 <tr key={tone}>
                   <td>{tone}</td>
                   <td className="docs-table__type">{fg}</td>
@@ -94,73 +84,52 @@ export function BadgePage() {
             </tbody>
           </table>
         </div>
-        <p className="docs-caption">
-          尺寸：sm 高 20px / 字号 10.5px；md 高 24px / 字号 11px。等宽字体、大写、字距 0.06em，圆角为 0。
-        </p>
+        <p className="docs-caption">{copy.specCaption}</p>
       </Section>
 
-      <Section title="Props">
+      <Section title={copy.propsTitle}>
         <PropsTable
-          caption="Badge props"
+          caption={copy.propsCaption}
           rows={[
             {
               name: "tone",
               type: '"neutral" | "accent" | "success" | "warning" | "danger" | "info"',
               default: '"neutral"',
-              description: "语义色调，映射到对应的前景 / 浅底 / 边框令牌。",
+              description: copy.propsToneDesc,
             },
             {
               name: "size",
               type: '"sm" | "md"',
               default: '"sm"',
-              description: "高度 20 / 24px。",
+              description: copy.propsSizeDesc,
             },
             {
               name: "dot",
               type: "boolean",
               default: "false",
-              description: "前置状态圆点，使用 currentColor 并标记 aria-hidden。",
+              description: copy.propsDotDesc,
             },
             {
               name: "icon",
               type: "ReactNode",
               default: "—",
-              description: "前置装饰图标（建议 12px），包裹在 aria-hidden 容器中。",
+              description: copy.propsIconDesc,
             },
             {
               name: "…rest",
               type: "HTMLAttributes<HTMLSpanElement>",
-              description: "其余 span 属性透传。",
+              description: copy.propsRestDesc,
             },
           ]}
         />
       </Section>
 
-      <Section title="无障碍">
-        <A11y
-          items={[
-            "Badge 是纯展示的 <span>，不可聚焦也不响应点击；需要操作时请使用 Button 或链接。",
-            "六种色调的文字在画布、表面与浮起层上的对比度全部 ≥ 4.5:1，并同时被对比度门禁覆盖。",
-            "状态方点（5px，0 圆角）与图标为装饰元素，标记 aria-hidden=\"true\"，不重复朗读。",
-            "颜色不是唯一的信息载体：保留明确的文字标签（如「已发布」而非只有绿点）。",
-            "尺寸小、字重中等，适合与标题或表格单元格并排；不要单独承担操作入口。",
-          ]}
-        />
+      <Section title={copy.a11yTitle}>
+        <A11y items={copy.a11yItems} />
       </Section>
 
       <Section title="Do / Don't">
-        <DoDont
-          dos={[
-            "用文字直接表达状态（已发布 / 待审核 / 已阻塞），再配色调强化。",
-            "同一列表里同一含义只使用一种色调，保持语义一致。",
-            "在标题旁或元数据行使用 sm 尺寸，md 留给需要更醒目的摘要区域。",
-          ]}
-          donts={[
-            "不要用 Badge 充当按钮或链接——它没有焦点态与键盘交互。",
-            "不要用颜色暗示不存在的严重性，例如把普通分类标成 danger。",
-            "不要在一行里堆叠三种以上色调的 Badge，视觉噪音会盖过内容。",
-          ]}
-        />
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
     </>
   );

@@ -9,18 +9,27 @@ const componentEntries = Object.fromEntries(
     .map((file) => [file.replace(/\.tsx$/, ""), `src/components/${file}`]),
 );
 
+const localeEntries = Object.fromEntries(
+  readdirSync(new URL("./src/locales", import.meta.url))
+    .filter((file) => file.endsWith(".ts"))
+    .sort()
+    .map((file) => [`locale/${file.replace(/\.ts$/, "")}`, `src/locales/${file}`]),
+);
+
 export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: { index: "src/entry.ts", provider: "src/provider.tsx", ...componentEntries },
+      entry: { index: "src/entry.ts", provider: "src/provider.tsx", ...componentEntries, ...localeEntries },
       formats: ["es"],
       fileName: (_format, entryName) =>
         entryName === "index"
           ? "index.js"
           : entryName === "provider"
             ? "provider.js"
-            : `components/${entryName}.js`,
+            : entryName.startsWith("locale/")
+              ? `${entryName}.js`
+              : `components/${entryName}.js`,
       cssFileName: "visible-ui",
     },
     rollupOptions: {

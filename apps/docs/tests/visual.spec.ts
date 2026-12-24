@@ -258,6 +258,28 @@ test.describe("visual baselines", () => {
     await settle(page);
     await expect(page).toHaveScreenshot("tooltip-open.png");
   });
+  test("English representative pages light and dark", async ({ page }) => {
+    await openRoute(page, "overview", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-overview-light.png");
+    await openRoute(page, "components/button", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-button-light.png");
+    await openRoute(page, "components/code-block", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-code-block-light.png");
+    await openRoute(page, "components/data-table", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-data-table-light.png");
+    await openRoute(page, "foundations/typography", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-typography-light.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await openRoute(page, "overview", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-overview-dark.png");
+  });
 });
 
 test.describe("mobile visual baselines", () => {
@@ -273,4 +295,5 @@ test.describe("mobile visual baselines", () => {
     await settle(page);
     await expect(page).toHaveScreenshot("mobile-nav-open.png");
   });
+
 });

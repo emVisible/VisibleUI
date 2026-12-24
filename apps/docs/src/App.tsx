@@ -1,5 +1,5 @@
 import { Suspense, lazy, startTransition, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import type { ElementType } from "react";
+import type { ComponentType, ElementType } from "react";
 import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
 import {
   Card,
@@ -13,15 +13,28 @@ import {
   ToastProvider,
   VisibleUIProvider,
 } from "@visible-ui/react";
-import { findNavItem, navGroups } from "./nav";
+import { DocsLocaleContext, useDocsLocale } from "./i18n/DocsI18n";
+import { localizedAllNavItems, localizedNavGroups } from "./i18n/nav";
+import { chromeCopy } from "./content/chrome";
+import {
+  DEFAULT_LOCALE,
+  DOCS_LOCALES,
+  localeConfig,
+  patternTabFromHash,
+  resolveLegacyHash,
+  resolveLocation,
+  routePath,
+  type DocsLocale,
+  type ResolvedLocation,
+} from "./routes";
 import { ModeContext } from "./mode";
 import type { TokenMode } from "./tokens";
 import { PageHeader } from "./components/PageBlocks";
 import { IntroductionPage } from "./pages/start/IntroductionPage";
 
-type PageModule = { default: ElementType };
+type PageModule = { default: ComponentType };
 
-const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
+export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
   "start/quick-start": () =>
     import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage })),
   "start/components": () =>
@@ -118,36 +131,24 @@ function preloadPage(slug: string): void {
   void loader().catch(() => preloadedPages.delete(slug));
 }
 
-function normalizeRoute(raw: string): string {
-  if (!raw) return "overview";
-  if (raw === "start/installation") return "start/quick-start";
-  if (raw.startsWith("patterns/")) return "patterns";
-  return raw;
-}
-
-function parseHash(): string {
-  const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
-  return normalizeRoute(raw);
-}
-
-function readInitialMode(): TokenMode {
-  if (typeof document !== "undefined" && document.documentElement.dataset.mode === "dark") {
-    return "dark";
-  }
-  return "light";
-}
-
 function NotFoundPage() {
+  const locale = useDocsLocale();
+  const chrome = chromeCopy[locale];
   return (
     <>
       <PageHeader
-        eyebrow="404"
-        title="页面不存在"
-        lead="这个地址没有对应的文档页面。可以从左侧目录重新选择一个页面，或回到简介。"
+        eyebrow={chrome.notFoundEyebrow}
+        title={chrome.notFoundTitle.split(" · ")[0]}
+        lead={chrome.notFoundLead}
       />
       <p>
-        <a className="vis-button" data-variant="primary" data-size="md" href="#/overview">
-          <span className="vis-button__label">回到简介</span>
+        <a
+          className="vis-button"
+          data-variant="primary"
+          data-size="md"
+          href={routePath(locale, "overview")}
+        >
+          <span className="vis-button__label">{chrome.backToIntro}</span>
         </a>
       </p>
     </>
@@ -155,9 +156,10 @@ function NotFoundPage() {
 }
 
 function PageLoading() {
+  const locale = useDocsLocale();
   return (
     <div className="docs-loading" role="status" aria-busy="true">
-      <span className="docs-visually-hidden">正在载入页面…</span>
+      <span className="docs-visually-hidden">{chromeCopy[locale].loading}</span>
       <div className="docs-page-header docs-loading__header" aria-hidden="true">
         <Skeleton width={112} height={10} />
         <Skeleton width={248} height={40} />
@@ -182,18 +184,54 @@ function PageLoading() {
   );
 }
 
-export function App() {
-  const [mode, setMode] = useState<TokenMode>(readInitialMode);
-  const [route, setRoute] = useState<string>(parseHash);
+type AppLocation = ResolvedLocation & { notFound?: boolean };
+
+function notFoundLocaleForPath(path: string): DocsLocale {
+  return path === "/zh" || path.startsWith("/zh/") ? "zh-CN" : DEFAULT_LOCALE;
+}
+
+function resolveInitialLocation(initialPath?: string): AppLocation {
+  const path = initialPath ?? (typeof window !== "undefined" ? window.location.pathname : "/");
+  const resolved = resolveLocation(path);
+  return resolved
+    ? { ...resolved, notFound: false }
+    : { locale: notFoundLocaleForPath(path), slug: "__not-found", notFound: true };
+}
+
+export interface PageOverride {
+  slug: string;
+  Component: ElementType;
+}
+
+export function App({
+  initialPath,
+  pageOverride,
+}: { initialPath?: string; pageOverride?: PageOverride } = {}) {
+  const [mode, setMode] = useState<TokenMode>("light");
+  const [location, setLocation] = useState<AppLocation>(() => resolveInitialLocation(initialPath));
   const [query, setQuery] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const [isPending] = useTransition();
   const mainRef = useRef<HTMLElement>(null);
   const mainScrollRef = useRef<HTMLDivElement>(null);
   const firstRoute = useRef(true);
+  const modeHydrated = useRef(false);
+  const locale = location.locale;
+  const chrome = chromeCopy[locale];
+  const route = location.slug;
+  const routeKey = `${locale}:${route}`;
 
   useEffect(() => {
+    if (!modeHydrated.current) {
+      modeHydrated.current = true;
+      const current = document.documentElement.dataset.mode === "dark" ? "dark" : "light";
+      if (current !== mode) {
+        setMode(current);
+        return;
+      }
+    }
     document.documentElement.dataset.mode = mode;
+    document.documentElement.lang = localeConfig(locale).htmlLang;
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", mode === "dark" ? "#0E0E0D" : "#F7F6F4");
@@ -202,17 +240,87 @@ export function App() {
     } catch {
       /* private mode or blocked storage: mode still applies for this session */
     }
-  }, [mode]);
+  }, [mode, locale]);
 
   useEffect(() => {
-    const onHash = () => {
-      const next = parseHash();
-      setNavOpen(false);
-      startTransition(() => setRoute(next));
+    const applyLocation = (next: ResolvedLocation | null) => {
+      if (!next) {
+        const path = window.location.pathname;
+        startTransition(() =>
+          setLocation({ locale: notFoundLocaleForPath(path), slug: "__not-found", notFound: true })
+        );
+        return;
+      }
+      startTransition(() => setLocation({ ...next, notFound: false }));
     };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+
+    const onPop = () => applyLocation(resolveLocation(window.location.pathname));
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const target = event.target as Element | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.hasAttribute("download")) return;
+      if (anchor.target && anchor.target !== "_self") return;
+
+      const rawHref = anchor.getAttribute("href") ?? "";
+      if (rawHref.startsWith("#/")) {
+        const legacy = resolveLegacyHash(rawHref);
+        if (!legacy) return;
+        event.preventDefault();
+        window.history.pushState(
+          patternTabFromHash(rawHref) ? { patternTab: patternTabFromHash(rawHref) } : null,
+          "",
+          routePath(legacy.locale, legacy.slug)
+        );
+        applyLocation(legacy);
+        setNavOpen(false);
+        return;
+      }
+
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      const next = resolveLocation(url.pathname);
+      if (!next) return;
+      if (url.pathname === window.location.pathname && !url.search) return;
+      event.preventDefault();
+      window.history.pushState(null, "", routePath(next.locale, next.slug));
+      applyLocation(next);
+      setNavOpen(false);
+    };
+
+    window.addEventListener("popstate", onPop);
+    document.addEventListener("click", onClick);
+
+    const hash = window.location.hash;
+    if (hash.startsWith("#/")) {
+      const legacy = resolveLegacyHash(hash);
+      if (legacy) {
+        const tab = patternTabFromHash(hash);
+        window.history.replaceState(
+          tab ? { patternTab: tab } : null,
+          "",
+          routePath(legacy.locale, legacy.slug)
+        );
+        applyLocation(legacy);
+      }
+    }
+
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
+
+
 
   useEffect(() => {
     let cancelled = false;
@@ -239,20 +347,29 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const item = findNavItem(route);
-    document.title =
-      route === "overview"
-        ? "VisibleUI — 统一主题的设计系统"
+    if (location.notFound) return;
+    const canonical = routePath(locale, route);
+    if (window.location.pathname !== canonical) {
+      window.history.replaceState(window.history.state, "", canonical);
+    }
+  }, [locale, route, location.notFound]);
+
+  useEffect(() => {
+    const item = localizedAllNavItems(locale).find((entry) => entry.slug === route);
+    document.title = location.notFound
+      ? chrome.notFoundTitle
+      : route === "overview"
+        ? chrome.overviewTitle
         : item
           ? `${item.label} · VisibleUI`
-          : "页面不存在 · VisibleUI";
+          : "VisibleUI";
     if (firstRoute.current) {
       firstRoute.current = false;
       return;
     }
     mainScrollRef.current?.scrollTo({ top: 0 });
     mainRef.current?.focus({ preventScroll: true });
-  }, [route]);
+  }, [routeKey, route, locale, location.notFound, chrome]);
 
   useEffect(() => {
     if (!navOpen) return;
@@ -264,7 +381,7 @@ export function App() {
   }, [navOpen]);
 
   const filteredGroups = useMemo(() => {
-    const indexed = navGroups.map((group, index) => ({
+    const indexed = localizedNavGroups(locale).map((group, index) => ({
       ...group,
       index: String(index + 1).padStart(2, "0"),
     }));
@@ -278,27 +395,19 @@ export function App() {
         ),
       }))
       .filter((group) => group.items.length > 0);
-  }, [query]);
+  }, [query, locale]);
 
-  const Page = PAGES[route];
-  const isOverview = route === "overview";
+  const Page = location.notFound
+    ? undefined
+    : pageOverride?.slug === route
+      ? pageOverride.Component
+      : PAGES[route];
+  const isOverview = !location.notFound && route === "overview";
 
   return (
-    <ModeContext.Provider value={mode}>
-      <VisibleUIProvider
-        messages={{
-          codeCopy: "复制",
-          codeCopied: "已复制",
-          codeCopyFailed: "复制失败",
-          toastDismiss: "关闭通知",
-          toastRegion: "通知",
-          numberFieldDecrement: "减少",
-          numberFieldIncrement: "增加",
-          comboboxClear: "清除",
-          comboboxToggle: "展开选项",
-          comboboxRemove: "移除",
-        }}
-      >
+    <DocsLocaleContext.Provider value={locale}>
+      <ModeContext.Provider value={mode}>
+        <VisibleUIProvider locale={localeConfig(locale).providerLocale}>
         <ToastProvider position="bottom-right">
           <div className="docs-shell">
         <a
@@ -309,14 +418,14 @@ export function App() {
             mainRef.current?.focus();
           }}
         >
-          跳到正文
+          {chrome.skipToContent}
         </a>
 
         <header className="docs-header">
           <div className="docs-mobile-only">
             <IconButton
               icon={navOpen ? <X size={18} /> : <Menu size={18} />}
-              label={navOpen ? "关闭导航" : "打开导航"}
+              label={navOpen ? chrome.closeNav : chrome.openNav}
               aria-expanded={navOpen}
               aria-controls="docs-sidebar"
               variant="ghost"
@@ -324,7 +433,7 @@ export function App() {
               onClick={() => setNavOpen((open) => !open)}
             />
           </div>
-          <a className="docs-brand" href="#/overview">
+          <a className="docs-brand" href={routePath(locale, "overview")}>
             <span className="docs-brand__mark">
               <VisibleMark size={18} aria-hidden="true" />
             </span>
@@ -333,8 +442,21 @@ export function App() {
           </a>
           <span className="docs-header__spacer" />
           <span className="docs-header__hint">React 19</span>
+          <div className="docs-lang-switch" role="group" aria-label={chrome.languageLabel}>
+            {DOCS_LOCALES.map((item) => (
+              <a
+                key={item.code}
+                className="docs-lang-switch__link"
+                href={routePath(item.code, route === "__not-found" ? "overview" : route)}
+                lang={item.htmlLang}
+                aria-current={item.code === locale ? "true" : undefined}
+              >
+                {item.shortLabel}
+              </a>
+            ))}
+          </div>
           <div className="docs-progress" data-active={isPending ? "true" : undefined} aria-hidden="true" />
-          <div className="docs-mode-toggle" role="group" aria-label="颜色模式">
+          <div className="docs-mode-toggle" role="group" aria-label={chrome.themeLabel}>
             <button
               type="button"
               className="docs-mode-toggle__btn"
@@ -365,12 +487,12 @@ export function App() {
             id="docs-sidebar"
             className="docs-sidebar"
             data-open={navOpen ? "true" : undefined}
-            aria-label="文档导航"
+            aria-label={chrome.navLabel}
           >
             <TextField
               size="sm"
-              aria-label="搜索文档"
-              placeholder="搜索页面或组件…"
+              aria-label={chrome.searchLabel}
+              placeholder={chrome.searchPlaceholder}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               leading={<Search size={14} aria-hidden="true" />}
@@ -379,7 +501,7 @@ export function App() {
                   <button
                     type="button"
                     className="docs-search-clear"
-                    aria-label="清空搜索"
+                    aria-label={chrome.clearSearch}
                     onClick={() => setQuery("")}
                   >
                     <X size={13} aria-hidden="true" />
@@ -388,11 +510,9 @@ export function App() {
               }
             />
             <ScrollArea className="docs-sidebar__scroll" scrollbar="hidden">
-              <NavList aria-label="站点目录" className="docs-nav">
+              <NavList aria-label={chrome.navLabel} className="docs-nav">
                 {filteredGroups.length === 0 ? (
-                  <p className="docs-nav__empty">
-                    没有匹配「{query.trim()}」的页面，试试「按钮」「颜色」或「令牌」。
-                  </p>
+                  <p className="docs-nav__empty">{chrome.noResults(query.trim())}</p>
                 ) : (
                   filteredGroups.map((group) => (
                     <NavListGroup
@@ -404,8 +524,8 @@ export function App() {
                       {group.items.map((item) => (
                         <NavListLink
                           key={item.slug}
-                          href={`#/${item.slug}`}
-                          current={route === item.slug}
+                          href={routePath(locale, item.slug)}
+                          current={!location.notFound && route === item.slug}
                           onMouseEnter={() => preloadPage(item.slug)}
                           onFocus={() => preloadPage(item.slug)}
                           onClick={() => setNavOpen(false)}
@@ -420,7 +540,7 @@ export function App() {
             </ScrollArea>
             <div className="docs-sidebar__foot">
               <span>VisibleUI v0.5</span>
-              <span>Light / Dark</span>
+              <span>{chrome.sidebarMeta}</span>
             </div>
           </aside>
 
@@ -432,7 +552,7 @@ export function App() {
               aria-label="文档内容"
             >
               <div className="docs-main__content">
-                <div className="docs-page" key={route}>
+                <div className="docs-page" key={routeKey}>
                   <div className="docs-route">
                     <Suspense fallback={<PageLoading />}>
                       {Page ? <Page /> : <NotFoundPage />}
@@ -440,8 +560,8 @@ export function App() {
                   </div>
                   {isOverview || Page ? (
                     <footer className="docs-footer">
-                      <span>VisibleUI v0.5 · React 19</span>
-                      <span>DTCG 令牌 · Base UI 行为层</span>
+                      <span>{chrome.footerLeft}</span>
+                      <span>{chrome.footerRight}</span>
                     </footer>
                   ) : null}
                 </div>
@@ -451,7 +571,8 @@ export function App() {
         </div>
           </div>
         </ToastProvider>
-      </VisibleUIProvider>
-    </ModeContext.Provider>
+        </VisibleUIProvider>
+      </ModeContext.Provider>
+    </DocsLocaleContext.Provider>
   );
 }

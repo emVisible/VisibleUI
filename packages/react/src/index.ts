@@ -192,7 +192,9 @@ export type {
   DataTableSort,
 } from "./components/DataTable";
 
-export { DEFAULT_MESSAGES, VisibleUIProvider, useMessage, useMessages } from "./provider";
+export { DEFAULT_MESSAGES, VisibleUIProvider, useLocale, useMessage, useMessages } from "./provider";
+export { enUS } from "./locales/en-US";
+export { zhCN } from "./locales/zh-CN";
 export type {
   PartialVisibleUIMessages,
   VisibleUIMessages,

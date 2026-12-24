@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { CircleCheck, CircleX } from "@visible-ui/icons";
 import { CodeBlock as UiCodeBlock, Kbd } from "@visible-ui/react";
+import { useDocsLocale } from "../i18n/DocsI18n";
+import { chromeCopy } from "../content/chrome";
 
 export function PageHeader({
   eyebrow,
@@ -90,21 +92,22 @@ export interface PropRow {
 }
 
 export function PropsTable({ rows, caption }: { rows: PropRow[]; caption?: string }) {
+  const chrome = chromeCopy[useDocsLocale()];
   return (
     <div
       className="docs-table-wrap"
       tabIndex={0}
       role="region"
-      aria-label={caption ? `${caption} 表格` : "参数表"}
+      aria-label={chrome.propsAria(caption)}
     >
       <table className="docs-table">
         {caption ? <caption className="docs-visually-hidden">{caption}</caption> : null}
         <thead>
           <tr>
-            <th scope="col">Prop</th>
-            <th scope="col">类型</th>
-            <th scope="col">默认</th>
-            <th scope="col">说明</th>
+            <th scope="col">{chrome.prop}</th>
+            <th scope="col">{chrome.type}</th>
+            <th scope="col">{chrome.default}</th>
+            <th scope="col">{chrome.description}</th>
           </tr>
         </thead>
         <tbody>
@@ -130,16 +133,17 @@ export interface KeyRow {
 export function A11y({
   items,
   keys,
-  title = "无障碍",
+  title,
 }: {
   items: ReactNode[];
   keys?: KeyRow[];
   title?: string;
 }) {
+  const chrome = chromeCopy[useDocsLocale()];
   return (
     <div className="docs-a11y" data-has-keys={keys && keys.length ? "" : undefined}>
       <div className="docs-a11y__card">
-        <h3>{title}</h3>
+        <h3>{title ?? chrome.a11y}</h3>
         <ul>
           {items.map((item, index) => (
             <li key={index}>{item}</li>
@@ -148,7 +152,7 @@ export function A11y({
       </div>
       {keys && keys.length > 0 ? (
         <div className="docs-a11y__card">
-          <h3>键盘</h3>
+          <h3>{chrome.keyboard}</h3>
           <dl className="docs-keys">
             {keys.map((row, index) => (
               <div className="docs-keys__row" key={index}>
@@ -168,11 +172,12 @@ export function A11y({
 }
 
 export function DoDont({ dos, donts }: { dos: ReactNode[]; donts: ReactNode[] }) {
+  const chrome = chromeCopy[useDocsLocale()];
   return (
     <div className="docs-dodont">
       <div className="docs-dodont__col" data-kind="do">
         <h3>
-          <CircleCheck size={15} aria-hidden="true" /> 推荐
+          <CircleCheck size={15} aria-hidden="true" /> {chrome.recommended}
         </h3>
         <ul>
           {dos.map((item, index) => (
@@ -182,7 +187,7 @@ export function DoDont({ dos, donts }: { dos: ReactNode[]; donts: ReactNode[] })
       </div>
       <div className="docs-dodont__col" data-kind="dont">
         <h3>
-          <CircleX size={15} aria-hidden="true" /> 避免
+          <CircleX size={15} aria-hidden="true" /> {chrome.avoid}
         </h3>
         <ul>
           {donts.map((item, index) => (

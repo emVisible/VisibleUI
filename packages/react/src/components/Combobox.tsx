@@ -88,8 +88,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     label,
     description,
     placeholder,
-    emptyMessage = "No results",
-    loadingMessage = "Searching…",
+    emptyMessage,
+    loadingMessage,
     disabled = false,
     required = false,
     name,
@@ -113,6 +113,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const messages = useMessages();
   const resolvedClear = clearLabel ?? messages.comboboxClear;
   const resolvedToggle = toggleLabel ?? messages.comboboxToggle;
+  const resolvedEmptyMessage = emptyMessage ?? messages.comboboxEmptyMessage;
+  const resolvedLoadingMessage = loadingMessage ?? messages.comboboxLoadingMessage;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [innerOpen, setInnerOpen] = useState(false);
   const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
@@ -212,7 +214,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const statusContent = loading ? (
     <span className="vis-combobox__loading">
       <LoaderCircle className="vis-spin" size={14} aria-hidden="true" />
-      {loadingMessage}
+      {resolvedLoadingMessage}
     </span>
   ) : loadError ? (
     <span className="vis-combobox__load-error">{loadError}</span>
@@ -320,7 +322,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
                 {statusContent}
               </ComboboxPrimitive.Status>
               <ComboboxPrimitive.Empty className="vis-combobox__empty">
-                {!loading && !loadError ? emptyMessage : null}
+                {!loading && !loadError ? resolvedEmptyMessage : null}
               </ComboboxPrimitive.Empty>
               <ComboboxPrimitive.List className="vis-combobox__list">
                 {(option: ComboboxOption) => (

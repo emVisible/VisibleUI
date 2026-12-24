@@ -1,43 +1,43 @@
-# 组件索引
+# Component index
 
-按领域分组浏览全部 30 个组件。
+Browse all 30 components grouped by domain.
 
-## 操作
+## Actions
 
-2 个组件
+2 components
 
-[Button触发操作。四种变体、三档高度、加载态与图标位。](#/components/button)[IconButton只有图标的方形操作按钮，必须提供可访问名称。](#/components/icon-button)
+[ButtonActions with four variants, three sizes and loading/disabled states.](/components/button)[IconButtonSquare icon-only action button that requires an accessible name.](/components/icon-button)
 
-## 表单
+## Forms
 
-8 个组件
+8 components
 
-[Checkbox复选与不确定态，点击标签即可切换。](#/components/checkbox)[Combobox可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。](#/components/combobox)[Field可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。](#/components/field)[NumberField数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。](#/components/number-field)[Select下拉单选，支持键盘、类型查找与空状态。](#/components/select)[Switch即时生效的二元设置开关。](#/components/switch)[TextArea多行文本输入，沿用输入框的字段外壳与校验语义。](#/components/text-area)[TextField单行输入，带标签、说明、错误与前后缀。](#/components/text-field)
+[CheckboxCheckbox with indeterminate state; clicking the label toggles it.](/components/checkbox)[ComboboxSearchable single/multiple combobox with async search, loading and error states.](/components/combobox)[FieldComposable form field foundation wiring labels, descriptions, errors and ARIA.](/components/field)[NumberFieldNumeric input with steppers, range limits and Field integration.](/components/number-field)[SelectSingle-select dropdown with keyboard navigation, typeahead and empty state.](/components/select)[SwitchInstant on/off switch; the label toggles it too.](/components/switch)[TextAreaMultiline text input sharing TextField's shell and validation semantics.](/components/text-area)[TextFieldSingle-line input keeping label, description, error and affixes in one shell.](/components/text-field)
 
-## 数据展示
+## Data
 
-5 个组件
+5 components
 
-[Badge等宽标签，六种语义色调与方点/图标位。](#/components/badge)[CodeBlock带语法高亮、复制按钮与复制反馈的代码块。](#/components/code-block)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](#/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](#/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](#/components/table)
+[BadgeMonospace label for metadata, counts and status.](/components/badge)[CodeBlockCode block with syntax highlighting, copy button and copy feedback.](/components/code-block)[DataTableTable composition layer: search, filters, sorting, pagination, selection and density.](/components/data-table)[KbdKeycap style for shortcuts and key sequences.](/components/kbd)[TableSemantic data table with hairline grid and monospaced numeric columns.](/components/table)
 
-## 反馈与布局
+## Feedback & layout
 
-6 个组件
+6 components
 
-[Alert页内反馈条，四种色调、动作区与关闭按钮。](#/components/alert)[Card内容容器，组合标题、正文与操作区。](#/components/card)[ScrollArea令牌化滚动容器：直角细滑块、纵向/横向/双向与可变轨道变量。](#/components/scroll-area)[Separator1px 发丝分隔线，水平或垂直。](#/components/separator)[Skeleton加载占位，支持方块与文本行。](#/components/skeleton)[Toast全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。](#/components/toast)
+[AlertInline feedback bar using four semantic tones for results, risks and attention.](/components/alert)[CardContent card composing title, description, body and actions.](/components/card)[ScrollAreaToken-styled scroll container with native scrolling and a drawn hairline scrollbar.](/components/scroll-area)[Separator1px hairline divider for content or toolbar groups.](/components/separator)[SkeletonLoading placeholder supporting blocks and multiple text lines.](/components/skeleton)[ToastGlobal notification queue with auto-dismiss, undo actions and promise progress.](/components/toast)
 
-## 导航与披露
+## Navigation & disclosure
 
-4 个组件
+4 components
 
-[Accordion发丝线折叠面板，方向键移动、单项或多项展开。](#/components/accordion)[Link行内文本链接，支持外链图标与读屏提示。](#/components/link)[NavList分组导航列表：编号组标题与引导线、双列索引、当前项强调条与可选 meta。](#/components/nav-list)[Tabs下划线标签页，方向键移动焦点并自动激活。](#/components/tabs)
+[AccordionDisclosure list for FAQs and grouped notes.](/components/accordion)[LinkInline text link with automatic external icon and screen-reader hint.](/components/link)[NavListGrouped navigation list for sidebars and indexes with numbered labels and 1/2-column grids.](/components/nav-list)[TabsUnderline tabs for switching peer content in one region.](/components/tabs)
 
-## 浮层
+## Overlays
 
-5 个组件
+5 components
 
-[Dialog模态对话框，带焦点陷阱、Esc 关闭与焦点归还。](#/components/dialog)[Drawer边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。](#/components/drawer)[Menu键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。](#/components/menu)[Popover带交互内容的非模态浮层，直角面板无阴影。](#/components/popover)[Tooltip悬浮或聚焦时的简短说明，Esc 可关闭。](#/components/tooltip)
+[DialogModal dialog with focus trap, Escape to close and focus restoration.](/components/dialog)[DrawerEdge drawer and bottom sheet with four placements, focus trap and scroll lock.](/components/drawer)[MenuKeyboard-first action menu with danger items, disabled items and shortcut hints.](/components/menu)[PopoverNon-modal popover for interactive content.](/components/popover)[TooltipShort hint on hover or keyboard focus.](/components/tooltip)
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

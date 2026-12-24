@@ -120,6 +120,14 @@
       "types": "./dist/components/CodeBlock.d.ts",
       "import": "./dist/components/CodeBlock.js"
     },
+    "./locale/en": {
+      "types": "./dist/locales/en-US.d.ts",
+      "import": "./dist/locales/en-US.js"
+    },
+    "./locale/zh-cn": {
+      "types": "./dist/locales/zh-CN.d.ts",
+      "import": "./dist/locales/zh-CN.js"
+    },
     "./skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "import": "./dist/components/Skeleton.js"

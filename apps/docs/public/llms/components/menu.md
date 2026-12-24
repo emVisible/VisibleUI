@@ -1,79 +1,79 @@
 # Menu
 
-键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。
+Keyboard-first action menu with destructive items, disabled items, and shortcut hints.
 
-## 实时示例
+## Live demo
 
-点击「操作」或用键盘打开菜单；选择一项后读取下方状态。
+Click "Actions" or open the menu with the keyboard; select an item and read the status below.
 
 ```
 <Menu>
-  <MenuTrigger render={<Button variant="secondary" />}>操作</MenuTrigger>
+  <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
   <MenuContent>
-    <MenuItem hint="⌘R" onClick={rename}>重命名</MenuItem>
-    <MenuItem hint="⌘C" onClick={copy}>复制链接</MenuItem>
+    <MenuItem hint="⌘R" onClick={rename}>Rename</MenuItem>
+    <MenuItem hint="⌘C" onClick={copy}>Copy link</MenuItem>
     <MenuSeparator />
-    <MenuItem disabled>移动到归档</MenuItem>
-    <MenuItem tone="danger" hint="⌘⌫" onClick={remove}>删除</MenuItem>
+    <MenuItem disabled>Move to archive</MenuItem>
+    <MenuItem tone="danger" hint="⌘⌫" onClick={remove}>Delete</MenuItem>
   </MenuContent>
 </Menu>
 ```
 
-## 状态
+## States
 
-- **关闭（默认）**: 仅渲染触发器：aria-haspopup="menu"、aria-expanded="false"。
-- **打开**: 列表 role="menu"、项 role="menuitem"；首项高亮，焦点进入菜单。
-- **高亮与选择**: 方向键移动高亮（bg.hover），Enter / Space 或点击触发 onClick 并关闭。
-- **禁用与危险项**: 禁用项 aria-disabled（非原生 disabled）、不触发并可跳过；危险项砖红文字，高亮转浅底。
-- **分隔线与提示**: MenuSeparator 渲染 role="separator"；hint 右对齐等宽小字展示快捷键。
-- **Portal 主题**: 列表携带触发器最近祖先的 data-mode，子树主题在菜单中同样生效。
+- **Closed (default)**: Only the trigger renders: aria-haspopup="menu", aria-expanded="false".
+- **Open**: The list has role="menu" and items role="menuitem"; the first item is highlighted and focus enters the menu.
+- **Highlight and selection**: Arrow keys move the highlight (bg.hover); Enter / Space or click fires onClick and closes.
+- **Disabled and destructive items**: Disabled items use aria-disabled (not native disabled), cannot be triggered, and are skipped; destructive items use brick-red text that turns on a light background when highlighted.
+- **Separators and hints**: MenuSeparator renders role="separator"; hint shows a keyboard shortcut right-aligned in small monospace type.
+- **Portal theme**: The list carries the data-mode of the trigger's nearest ancestor, so subtree theming applies inside the menu as well.
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| Menu · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | 受控或非受控的打开状态（Base UI Root 原语）。 |
-| MenuTrigger · render | ReactElement | — | 把触发行为合并到 Button 等元素上。 |
-| MenuContent · side / align | "top" \| "bottom" \| "left" \| "right" / "start" \| "center" \| "end" | "bottom" / "start" | 优先出现方向与对齐方式，空间不足自动翻转。 |
-| MenuContent · sideOffset / alignOffset | number | 4 / 0 | 列表与触发器的像素间距。 |
-| MenuItem · tone | "default" \| "danger" | "default" | danger 用砖红文字与浅底高亮标示破坏性动作。 |
-| MenuItem · hint | ReactNode | — | 右侧等宽提示，展示快捷键（如 ⌘R）。 |
-| MenuItem · disabled / onClick / closeOnClick / label | Base UI Item 属性 | — | 禁用、选择回调、选择后是否关闭（默认关闭）与类型查找用的文本。 |
-| MenuSeparator | Base UI Separator | — | 1px 分隔线，渲染 role="separator"。 |
+| Menu · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | Controlled or uncontrolled open state (Base UI Root primitive). |
+| MenuTrigger · render | ReactElement | — | Merges trigger behavior onto an element such as a Button. |
+| MenuContent · side / align | "top" \| "bottom" \| "left" \| "right" / "start" \| "center" \| "end" | "bottom" / "start" | Preferred side and alignment; flips automatically when space is tight. |
+| MenuContent · sideOffset / alignOffset | number | 4 / 0 | Pixel spacing between the list and the trigger. |
+| MenuItem · tone | "default" \| "danger" | "default" | danger marks destructive actions with brick-red text and a light highlight background. |
+| MenuItem · hint | ReactNode | — | Right-side monospace hint for showing keyboard shortcuts (such as ⌘R). |
+| MenuItem · disabled / onClick / closeOnClick / label | Base UI Item props | — | Disabled state, selection callback, whether to close after selection (closes by default), and text used for typeahead. |
+| MenuSeparator | Base UI Separator | — | 1px divider rendered with role="separator". |
 
-## 无障碍与键盘
+## Accessibility & keyboard
 
-### 无障碍
+### Accessibility
 
-- 触发器带 aria-haspopup="menu" 与 aria-expanded；列表 role="menu"，每一项 role="menuitem"。
-- 打开后焦点进入菜单并被限制在菜单内；方向键移动高亮，Home / End 跳到首尾，字母键按文本类型查找。
-- Enter / Space 或点击选择当前项并关闭；Esc 关闭并把焦点归还触发器。
-- 危险项同时有明确文案（如「删除」）与砖红着色，颜色不是唯一信号；禁用项由 Base UI 渲染为 div[role='menuitem'] 并设置 aria-disabled（不是原生 disabled）。
-- hint 是可见文本的一部分（会并入可访问名称），读屏可获知快捷键；MenuSeparator 由读屏按分隔符播报。
+- The trigger has aria-haspopup="menu" and aria-expanded; the list has role="menu" and each item has role="menuitem".
+- After opening, focus enters the menu and is contained within it; arrow keys move the highlight, Home / End jump to the ends, and letter keys type ahead by text.
+- Enter / Space or click selects the current item and closes; Esc closes and returns focus to the trigger.
+- Destructive items have explicit text (such as "Delete") plus brick-red color, so color is never the only signal; disabled items are rendered by Base UI as div[role='menuitem'] with aria-disabled (not native disabled).
+- hint is part of the visible text (included in the accessible name), so screen readers announce the shortcut; MenuSeparator is announced as a separator.
 
-### 键盘
+### Keyboard
 
-- **`Enter` + `Space` + `↓`**: 在触发器上打开菜单
-- **`↑` + `↓`**: 在菜单项之间移动高亮
-- **`Home` + `End`**: 跳到第一项 / 最后一项
-- **`a–z`**: 按文本类型查找菜单项
-- **`Enter` + `Space`**: 选择高亮项并关闭菜单
-- **`Esc`**: 关闭菜单，焦点回到触发器
+- **`Enter` + `Space` + `↓`**: Open the menu on the trigger
+- **`↑` + `↓`**: Move the highlight between menu items
+- **`Home` + `End`**: Jump to the first / last item
+- **`a–z`**: Type ahead to find a menu item
+- **`Enter` + `Space`**: Select the highlighted item and close the menu
+- **`Esc`**: Close the menu and return focus to the trigger
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 用于紧凑的动作集合：重命名、复制、归档、删除。
-- 把破坏性动作放在分隔线之后、列表末尾，并使用 tone="danger"。
-- 为常用动作提供 hint 快捷键提示，并让文案以动词开头。
+- Use for compact action sets: rename, copy, archive, delete.
+- Place destructive actions after a separator at the end of the list, and use tone="danger".
+- Provide hint shortcut hints for common actions, and start labels with a verb.
 
-### 避免
+### Avoid
 
-- 不要用 Menu 做页面导航（用 Link 或侧栏），也不要在菜单里放长表单。
-- 不要把唯一入口藏进菜单而不在界面上留下可见入口或替代方式。
-- 不要在菜单里放超过约 10 项；更多内容分组或改用其他选择器。
+- Don't use Menu for page navigation (use Link or a sidebar), and don't put long forms in a menu.
+- Don't hide the only entry point in a menu without leaving a visible entry or alternative on the page.
+- Don't put more than about 10 items in a menu; group more content or use another selector.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

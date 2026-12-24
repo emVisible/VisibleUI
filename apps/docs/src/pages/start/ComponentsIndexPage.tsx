@@ -1,32 +1,42 @@
 import { ArrowRight } from "@visible-ui/icons";
 import { PageHeader, Section } from "../../components/PageBlocks";
-import { componentNavItems, navGroups } from "../../nav";
-
-const groups = navGroups
-  .filter((group) => group.items.some((item) => item.slug.startsWith("components/")))
-  .map((group) => ({
-    title: group.title.replace(/^组件 · /, ""),
-    items: group.items.filter((item) => item.slug.startsWith("components/")),
-  }));
+import { componentsIndexCopy } from "../../content/start/components";
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { localizedNavGroups } from "../../i18n/nav";
+import { routePath } from "../../routes";
 
 export function ComponentsIndexPage() {
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, componentsIndexCopy);
+  const groups = localizedNavGroups(locale)
+    .filter((group) => group.items.some((item) => item.slug.startsWith("components/")))
+    .map((group) => ({
+      title: group.title.replace(/^[^·]+·\s*/, ""),
+      items: group.items.filter((item) => item.slug.startsWith("components/")),
+    }));
+  const componentCount = groups.reduce((total, group) => total + group.items.length, 0);
+
   return (
     <>
       <PageHeader
-        eyebrow="GETTING STARTED · COMPONENT INDEX"
-        title="组件索引"
-        lead={`按领域分组浏览全部 ${componentNavItems.length} 个组件。`}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lead={copy.lead(componentCount)}
       />
 
       {groups.map((group) => (
         <Section
           key={group.title}
           title={group.title}
-          description={`${group.items.length} 个组件`}
+          description={copy.groupCount(group.items.length)}
         >
           <div className="docs-card-grid docs-card-grid--two">
             {group.items.map((item) => (
-              <a className="docs-link-card" href={`#/${item.slug}`} key={item.slug}>
+              <a
+                className="docs-link-card"
+                href={routePath(locale, item.slug)}
+                key={item.slug}
+              >
                 <span className="docs-link-card__title">
                   {item.label}
                   <ArrowRight size={14} aria-hidden="true" />

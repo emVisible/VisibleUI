@@ -11,8 +11,8 @@ const rscHtml = join(root, "apps/rsc-smoke/.next/server/app/index.html");
 const KB = 1000;
 let failed = false;
 const budgets = {
-  jsRaw: 88 * KB,
-  jsGzip: 20 * KB,
+  jsRaw: 90 * KB,
+  jsGzip: 21 * KB,
   cssRaw: 75 * KB,
   cssGzip: 10 * KB,
 };

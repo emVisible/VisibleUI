@@ -1,78 +1,78 @@
 # IconButton
 
-只有图标、需要可访问名称的方形操作按钮。
+Square icon-only action button that requires an accessible label.
 
-## 实时示例
+## Live demo
 
-方形 32 / 36 / 40px，沿用 Button 的四种变体与全部状态。
+Square 32 / 36 / 40px, with the same four variants and all states as Button.
 
 ```
 <IconButton
   icon={<Copy size={16} />}
-  label="复制链接"
+  label="Copy link"
   variant="ghost"
 />
 
-<Tooltip content="复制链接">
-  <IconButton icon={<Copy size={16} />} label="复制链接" />
+<Tooltip content="Copy link">
+  <IconButton icon={<Copy size={16} />} label="Copy link" />
 </Tooltip>
 ```
 
-## 状态
+## States
 
-- **ghost · 默认**
-- **secondary · 默认**
-- **primary · 默认**
-- **danger · 默认**
-- **ghost · 加载中**
-- **secondary · 禁用**
+- **ghost · default**
+- **secondary · default**
+- **primary · default**
+- **danger · default**
+- **ghost · loading**
+- **secondary · disabled**
 - **sm · 32px**
 - **md · 36px**
 - **lg · 40px**
-- **primary · 禁用**
+- **primary · disabled**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| icon | ReactNode | — | 按钮内的图标元素，建议 16px（sm 14px / lg 18px）。 |
-| label | string | — | 必填。成为 aria-label，也是唯一可访问名称来源。 |
-| variant | "primary" \| "secondary" \| "ghost" \| "danger" | "ghost" | 视觉层级，默认 ghost 适合工具条。 |
-| size | "sm" \| "md" \| "lg" | "md" | 正方形边长 32 / 36 / 40px。 |
-| loading | boolean | false | 显示旋转指示，自动禁用并设置 aria-busy。 |
-| disabled | boolean | false | 禁用态：不可点击、不可聚焦。 |
-| type | "button" \| "submit" \| "reset" | "button" | 默认不提交表单。 |
+| icon | ReactNode | — | Icon element inside the button; 16px recommended (sm 14px / lg 18px). |
+| label | string | — | Required. Becomes aria-label and is the only source of the accessible name. |
+| variant | "primary" \| "secondary" \| "ghost" \| "danger" | "ghost" | Visual hierarchy; the default ghost suits toolbars. |
+| size | "sm" \| "md" \| "lg" | "md" | Square side length 32 / 36 / 40px. |
+| loading | boolean | false | Shows a spinner, disables the button automatically and sets aria-busy. |
+| disabled | boolean | false | Disabled state: not clickable or focusable. |
+| type | "button" \| "submit" \| "reset" | "button" | Does not submit forms by default. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- label 为必填字符串，渲染为 aria-label，满足非文本控件的名称要求。
-- 图标位于按钮内部，按钮本身已是可访问名称来源，图标不再重复朗读。
-- 与 Tooltip 组合时，Tooltip 仅作补充说明，不能替代 label。
-- loading 时设置 aria-busy，保留原 aria-label，方便读屏告知正在处理。
-- 焦点环、禁用态与对比度规则与 Button 共用同一套样式。
+- label is a required string rendered as aria-label, meeting the naming requirement for non-text controls.
+- The icon sits inside the button, and the button itself already provides the accessible name, so the icon is not announced twice.
+- When paired with Tooltip, the Tooltip only adds supplementary detail and cannot replace label.
+- While loading it sets aria-busy and keeps the existing aria-label so screen readers know work is in progress.
+- Focus ring, disabled state and contrast rules share the same styles as Button.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 移动到下一个可聚焦控件
-- **`Enter`**: 激活按钮
-- **`Space`**: 激活按钮
+- **`Tab`**: Move to the next focusable control
+- **`Enter`**: Activate the button
+- **`Space`**: Activate the button
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 始终提供描述动作的 label，例如「复制链接」「关闭对话框」。
-- 在工具条里使用 ghost 变体，减少视觉噪音。
-- 必要时配合 Tooltip 展示与 label 一致的说明文字。
+- Always provide a label that describes the action, such as "Copy link" or "Close dialog".
+- Use the ghost variant in toolbars to reduce visual noise.
+- Pair with a Tooltip when helpful, showing text that matches label.
 
-### 避免
+### Avoid
 
-- 不要用没有 label 的 IconButton，也不要把 label 写成「按钮」这类空泛词。
-- 不要把多个 IconButton 挤在没有间距的容器里——保持至少 4px 间隔以保证触达。
-- 不要让仅图标按钮承担页面唯一的主要提交动作；搭配文字更清晰。
+- Don't use an IconButton without a label, and don't use vague labels like "Button".
+- Don't pack multiple IconButtons into a container without spacing; keep at least 4px between them for touch targets.
+- Don't make an icon-only button the page's only primary submit action; pairing with text is clearer.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

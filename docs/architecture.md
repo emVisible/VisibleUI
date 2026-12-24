@@ -10,7 +10,7 @@
 - `@visible-ui/icons`：Lucide 封装 + VisibleUI 标记；`sideEffects: false`。
 - `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**。
 - `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件（RN 切片按 ADR v0.5 延后，见 `docs/adr-v0.5-gate.md`）。
-- `apps/docs`：文档站与验收夹具；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt` + `/llms/<slug>.md`）由 docs 单一源生成。
+- `apps/docs`：双语文档站与验收夹具（`src/routes.ts` 单一路由/locale 清单，英文 `/`、中文 `/zh`；`src/content/**` 为 typed locale 文案；构建时 Vite SSR 预渲染 78 页静态 HTML + sitemap/robots）；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt`、`/zh/llms.txt` + 每语言每页 `/llms/<slug>.md`、`/zh/llms/<slug>.md`）由 docs 单一源生成。
 
 ### 导入方式
 
@@ -102,30 +102,22 @@ VisibleUI 组件是**可拆的白盒部件**，不是不可拆黑盒：
 
 规则：组件变量只覆盖尺寸/布局/局部语义别名；颜色只引用语义令牌，不引入裸色；全局主题切换仍只用 `data-mode="light" | "dark"`。完整对比度门禁（128 组）与视觉基线不变。
 
-## 4. 文案与国际化（轻量）
+## 4. 文案与国际化（locale 契约）
 
 ```tsx
-<VisibleUIProvider
-  messages={{
-    alertDismiss: "关闭",
-    dialogClose: "关闭对话框",
-    linkExternalHint: "（在新标签页打开）",
-    numberFieldDecrement: "减少",
-    numberFieldIncrement: "增加",
-    comboboxClear: "清除",
-    comboboxToggle: "展开选项",
-    comboboxRemove: "移除",
-    toastDismiss: "关闭通知",
-    toastRegion: "通知",
-  }}
->
+import { VisibleUIProvider } from "@visible-ui/react";
+import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="zh-CN"
+
+<VisibleUIProvider locale="zh-CN" messages={{ dialogClose: "关闭对话框" }}>
   <App />
 </VisibleUIProvider>
 ```
 
-- 键：`alertDismiss`（Alert 关闭，默认 `Dismiss`）、`dialogClose`（Dialog/Drawer 关闭，`Close`）、`linkExternalHint`（Link 外链提示，`(opens in a new tab)`）、`numberFieldDecrement` / `numberFieldIncrement`（`Decrease` / `Increase`）、`comboboxClear` / `comboboxToggle` / `comboboxRemove`（`Clear` / `Toggle options` / `Remove`）、`toastDismiss` / `toastRegion`（`Dismiss notification` / `Notifications`）。
-- 优先级：**组件局部 props**（`dismissLabel` / `closeLabel` / `externalHint` / `clearLabel` / `toggleLabel` / `decrementLabel` / `incrementLabel`）> `VisibleUIProvider messages` > 默认英文常量。
-- 无 Provider 时保持既有英文行为；不内置语言包、不引入 locale 库。使用 `lang` / `dir` 与逻辑布局由应用负责；RTL/日期/数字格式化扩展在出现高级控件需求时再评估。
+- `VisibleUIProvider` 接受显式 `locale`（BCP 47，默认 `en-US`）与可选 `messages`；内置语言包 `en-US` / `zh-CN`（`@visible-ui/react/locale/en`、`@visible-ui/react/locale/zh-cn`，也可从根入口导入 `enUS` / `zhCN` 类型安全地扩展）。
+- 合并顺序：**组件局部 props > Provider `messages` > 当前 locale 语言包 > 英文默认**；`useMessages()` / `useLocale()` / `useMessage(key)` 暴露解析结果；`NumberField` 的 `locale` 缺省取 `useLocale()`（显式 `locale` / `format` 仍优先）。
+- 键覆盖全部组件自有文案：`alertDismiss`、`dialogClose`、`linkExternalHint`、`codeCopy` / `codeCopied` / `codeCopyFailed`、`numberFieldDecrement` / `numberFieldIncrement`、`comboboxClear` / `comboboxToggle` / `comboboxRemove` / `comboboxEmptyMessage` / `comboboxLoadingMessage`、`selectEmptyMessage`、`toastDismiss` / `toastRegion`，以及 `dataTable*` 系列（`dataTableLabel`、`dataTableSearchPlaceholder`、`dataTableSearchLabel`、`dataTableClearSearchLabel`、`dataTableLoadingLabel`、`dataTableRetryLabel`、`dataTableEmptyMessage`、`dataTableClearFiltersLabel`、`dataTableAllLabel`、`dataTableSelectAllLabel`、`dataTableSelectRowLabel(row)`、`dataTablePreviousPageLabel`、`dataTableNextPageLabel`、`dataTablePageSizeLabel`、`dataTablePageStatus(page, totalPages)`）。
+- SSR 必须显式传 `locale`（或保持默认 `en-US`），不要在渲染中读 `navigator.language`；未在 Provider 内的组件回退到 `en-US` 默认英文。未知 locale 的文案回退 `en-US`，但 `useLocale()` 原样传给 `Intl`（如 `de-DE` 的 `NumberField` 格式化）。
+- 本轮只支持 LTR 的 `en-US` / `zh-CN`；RTL 需要单独的方向支持（CSS 逻辑属性 + Base UI `DirectionProvider` + RTL 门禁），**不要**把 `direction` 当作已支持的公开能力。文档站 bilingual 与路由/SSR 细节见 `docs/blueprint-i18n.md` 与 `apps/docs/src/routes.ts`。
 
 ## 5. 表单底座与高级表单（v0.3–v0.4）
 
@@ -145,17 +137,20 @@ VisibleUI 组件是**可拆的白盒部件**，不是不可拆黑盒：
 - **DataTable**：组合层，不是新表格原语。`Table` 仍为纯语义表格（API 不变）；DataTable 组合 `Table*` + `TextField` + `Select` + `Checkbox` + `Button` + `Skeleton`，提供列排序（`aria-sort`）、搜索（columns[].value）、谓词筛选、分页、行选择（当前页全选 + 不确定态）、密度、空/载/错/重试与清除筛选。选择支持受控 `selectedKeys`；搜索/筛选/排序/分页由组件内部管理，异步数据由 `loading`/`error`/`onRetry` 外部驱动。
 - **虚拟滚动**：未引入（无真实大数据用例）。触发条件：>1000 行且实测滚动/渲染成本不达标；届时单独评估成熟 headless 方案并记录体积/许可/回退，不污染 Table 核心。
 
-## 7. AI 可读文档（v0.5）
+## 7. 双语文档、静态预渲染与 AI 可读文档
 
-- `llms.txt` 索引与每页 Markdown（`/llms/<slug>.md`）由 `apps/docs/scripts/generate-llms.mjs` 从 `apps/docs/src/nav.ts` + docs 实际渲染内容生成；输出到 `apps/docs/public/` 并随 docs 构建复制进 `dist`。
-- 生成物是 docs 源的派生投影，**禁止手改**：修改 docs 页面/导航后执行 `pnpm build && pnpm docs:generate`。
-- `pnpm docs:check`（接入 `pnpm check`）校验：39 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
-- 当前不做 MCP server / Agent Skills / registry / eject；触发条件与重评记录在 `docs/adr-v0.5-gate.md`。
+- **Locale/路由**：`apps/docs/src/routes.ts` 是唯一清单：`en`（无前缀，`/`）/`zh-CN`（`/zh`）、39 条 slug、canonical path、旧 `#/slug` 与 `patterns/*`/`start/installation` 别名；默认英文，中文镜像 `/zh/...`；不按浏览器语言自动跳转。
+- **内容**：`apps/docs/src/content/{pages}` 每页导出 `{ en, "zh-CN" }` typed copy（`const zh: typeof en` 保证键一致，含 `metaTitle`/`metaDescription` 与演示/代码/aria 文案）；`src/content/chrome.ts` 与 `src/i18n/nav.ts` 提供 chrome/导航双语；页面组件只消费 `pickCopy(useDocsLocale(), …)`，交互逻辑只写一份；`zh-CN` 保留中文原文，`en` 不得残留 CJK。
+- **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 78 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。
+- **SEO/GEO**：`src/seo.ts` 由同一路由/文案清单生成每页 title/description/canonical/OG/Twitter、`rel="alternate" hreflang="en|zh-CN|x-default"`、`rel="alternate" type="text/markdown"`、`rel="describedby"`、`WebSite`/`SoftwareApplication`/`TechArticle`/`BreadcrumbList` JSON-LD；`SITE_URL` 提供生产绝对 URL（默认 `http://localhost:4173`）；Google Search 忽略 llms.txt，该层服务于 AI agents。
+- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 39 页与 `/zh/llms.txt` + 中文 39 页；`pnpm docs:check` 校验 78 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（234 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。
+- **门禁**：`pnpm check` 含 docs typecheck、`check:size`、`docs:check`、`check:seo`（78 页静态 head/JSON-LD/hreflang/canonical/404/sitemap/robots）、`check:i18n`（英文主内容无 CJK、中文存在）与 E2E（双语路由/axe/交互/视觉）。
+- 当前不做 MCP server / Agent Skills / registry / eject；RTL 与 `direction` 公开 API 未实现；`docs/blueprint-i18n.md` §4 记录验证与限制。
 
 ## 8. 验收与门禁
 
 - 单测：`pnpm test`（tokens、icons、react、native）；react 覆盖契约、i18n、Field、NumberField、Combobox、Toast、Drawer、DataTable、表单库集成与既有行为。
 - 消费验证：`pnpm --filter @visible-ui/consumer-smoke build`、`pnpm --filter @visible-ui/rsc-smoke build`。
 - 体积/裁剪/RSC 指令：`pnpm check:size`。
-- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；总门禁：`pnpm check`（含 docs:check）。
+- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 docs typecheck、docs:check、check:seo、check:i18n）。
 - 基线环境：Chrome 159/macOS；Safari/Firefox 与真实读屏人工清单按 `blueprint-v0.4.md` §4 记录，不把未验证项写成已通过。

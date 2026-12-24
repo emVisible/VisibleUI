@@ -9,18 +9,13 @@ import {
   Section,
   StateGrid,
 } from "../../components/PageBlocks";
-
-const code = `<Alert
-  tone="warning"
-  title="令牌版本即将过期"
-  onDismiss={() => dismiss("tokens")}
->
-  当前令牌与已构建产物不一致，请重新运行 pnpm build:tokens。
-</Alert>`;
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { alertCopy } from "../../content/components/alert";
 
 const ALL = ["info", "success", "warning", "danger"] as const;
 
 export function AlertPage() {
+  const copy = pickCopy(useDocsLocale(), alertCopy);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const dismiss = (tone: string) => setDismissed((prev) => [...prev, tone]);
   const visible = ALL.filter((tone) => !dismissed.includes(tone));
@@ -28,21 +23,18 @@ export function AlertPage() {
   return (
     <>
       <PageHeader
-        eyebrow="COMPONENTS · FEEDBACK"
-        title="Alert"
-        lead="页内反馈条，用四种语义色调传达结果、风险与需要用户注意的状态。"
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lead={copy.lead}
       />
 
-      <Section
-        title="实时示例"
-        description="四种色调各带一个关闭按钮；关闭后可通过「恢复全部」重置。"
-      >
-        <Demo layout="column" code={code} label="Alert 示例">
+      <Section title={copy.demoTitle} description={copy.demoDescription}>
+        <Demo layout="column" code={copy.code} label={copy.demoLabel}>
           {visible.length === 0 ? (
             <div className="docs-row">
-              <span className="docs-live">全部提示已关闭</span>
+              <span className="docs-live">{copy.allDismissed}</span>
               <Button variant="secondary" size="sm" onClick={() => setDismissed([])}>
-                恢复全部
+                {copy.restoreAll}
               </Button>
             </div>
           ) : (
@@ -50,46 +42,46 @@ export function AlertPage() {
               {visible.includes("info") && (
                 <Alert
                   tone="info"
-                  title="令牌构建完成"
-                  dismissLabel="关闭令牌构建提示"
+                  title={copy.info.title}
+                  dismissLabel={copy.info.dismissLabel}
                   onDismiss={() => dismiss("info")}
                   action={
                     <Button variant="ghost" size="sm">
-                      查看日志
+                      {copy.info.action}
                     </Button>
                   }
                 >
-                  197 个令牌叶子已生成 CSS、TS、RN 主题与清单。
+                  {copy.info.body}
                 </Alert>
               )}
               {visible.includes("success") && (
                 <Alert
                   tone="success"
-                  title="对比度门禁通过"
-                  dismissLabel="关闭对比度提示"
+                  title={copy.success.title}
+                  dismissLabel={copy.success.dismissLabel}
                   onDismiss={() => dismiss("success")}
                 >
-                  128 组配对全部满足 WCAG 2.2 AA 阈值。
+                  {copy.success.body}
                 </Alert>
               )}
               {visible.includes("warning") && (
                 <Alert
                   tone="warning"
-                  title="产物已过期"
-                  dismissLabel="关闭过期提示"
+                  title={copy.warning.title}
+                  dismissLabel={copy.warning.dismissLabel}
                   onDismiss={() => dismiss("warning")}
                 >
-                  令牌源已修改 3 分钟，请重新运行 pnpm build:tokens。
+                  {copy.warning.body}
                 </Alert>
               )}
               {visible.includes("danger") && (
                 <Alert
                   tone="danger"
-                  title="构建失败"
-                  dismissLabel="关闭失败提示"
+                  title={copy.danger.title}
+                  dismissLabel={copy.danger.dismissLabel}
                   onDismiss={() => dismiss("danger")}
                 >
-                  发现未解析的令牌别名 color.brand.primary。
+                  {copy.danger.body}
                 </Alert>
               )}
             </div>
@@ -97,42 +89,42 @@ export function AlertPage() {
         </Demo>
       </Section>
 
-      <Section title="状态">
+      <Section title={copy.statesTitle}>
         <StateGrid
           items={[
             {
-              label: "无标题 · 仅正文",
+              label: copy.stateBodyOnlyLabel,
               children: (
-                <Alert tone="info">这是只有正文的提示条，适合一句话反馈。</Alert>
+                <Alert tone="info">{copy.stateBodyOnlyText}</Alert>
               ),
             },
             {
-              label: "仅图标 · 无标题",
+              label: copy.stateIconOnlyLabel,
               children: (
-                <Alert tone="warning">警告也能省略标题，保留图标与正文。</Alert>
+                <Alert tone="warning">{copy.stateIconOnlyText}</Alert>
               ),
             },
             {
-              label: "隐藏图标",
+              label: copy.stateHideIconLabel,
               children: (
-                <Alert tone="success" icon={null} title="已保存">
-                  不显示图标时仅保留文本与浅底。
+                <Alert tone="success" icon={null} title={copy.stateHideIconTitle}>
+                  {copy.stateHideIconText}
                 </Alert>
               ),
             },
             {
-              label: "带动作",
+              label: copy.stateActionLabel,
               children: (
                 <Alert
                   tone="danger"
-                  title="同步失败"
+                  title={copy.stateActionTitle}
                   action={
                     <Button variant="secondary" size="sm">
-                      重试
+                      {copy.retry}
                     </Button>
                   }
                 >
-                  网络不可用，稍后再试。
+                  {copy.stateActionText}
                 </Alert>
               ),
             },
@@ -140,83 +132,60 @@ export function AlertPage() {
         />
       </Section>
 
-      <Section title="Props">
+      <Section title={copy.propsTitle}>
         <PropsTable
-          caption="Alert props"
+          caption={copy.propsCaption}
           rows={[
             {
               name: "tone",
               type: '"info" | "success" | "warning" | "danger"',
               default: '"info"',
-              description: "语义色调，决定浅底、边框、图标与文字颜色。",
+              description: copy.propsToneDesc,
             },
-            { name: "title", type: "ReactNode", description: "加粗标题，帮助你一眼看清结论。" },
+            { name: "title", type: "ReactNode", description: copy.propsTitleDesc },
             {
               name: "icon",
               type: "ReactNode | null",
-              default: "按 tone 选择",
-              description: "覆盖默认图标；传 null 可隐藏图标。",
+              default: copy.propsIconDefault,
+              description: copy.propsIconDesc,
             },
             {
               name: "action",
               type: "ReactNode",
-              description: "右侧动作区，例如「重试」或「查看日志」按钮。",
+              description: copy.propsActionDesc,
             },
             {
               name: "onDismiss",
               type: "() => void",
-              description: "提供后显示关闭按钮；点击时调用。",
+              description: copy.propsOnDismissDesc,
             },
             {
               name: "dismissLabel",
               type: "string",
               default: '"Dismiss"',
-              description: "关闭按钮的 aria-label，建议描述具体提示。",
+              description: copy.propsDismissLabelDesc,
             },
             {
               name: "role",
               type: "string",
-              default: 'warning/danger → "alert"，其余 → "status"',
-              description: "可按需覆盖 live region 角色。",
+              default: copy.propsRoleDefault,
+              description: copy.propsRoleDesc,
             },
             {
               name: "…rest",
               type: "HTMLAttributes<HTMLDivElement>",
-              description: "其余 div 属性透传。",
+              description: copy.propsRestDesc,
             },
           ]}
         />
       </Section>
 
-      <Section title="无障碍与键盘">
-        <A11y
-          items={[
-            "警告与危险默认 role=\"alert\"（ assertive ），信息与成功默认 role=\"status\"（ polite ），可按需覆盖。",
-            "图标容器带 aria-hidden，正文保留完整语义；关闭按钮的可访问名称来自 dismissLabel。",
-            "正文使用 fg.primary，标题使用对应状态色，在 soft 浅底上对比度均 ≥ 4.5:1（已纳入门禁）。",
-            "action 区可放链接或按钮，保持至少 8px 间距；关闭按钮 24px 命中区域。",
-            "若提示是异步出现的，live region 会在插入 DOM 时自动播报；静态提示不会打断读屏。",
-          ]}
-          keys={[
-            { keys: ["Tab"], action: "在动作区按钮与关闭按钮之间移动" },
-            { keys: ["Enter", "Space"], action: "触发动作或关闭提示" },
-          ]}
-        />
+      <Section title={copy.a11yTitle}>
+        <A11y items={copy.a11yItems} keys={copy.a11yKeys} />
       </Section>
 
       <Section title="Do / Don't">
-        <DoDont
-          dos={[
-            "标题写结论（「构建失败」），正文写原因与下一步。",
-            "可恢复的问题提供动作（重试 / 查看日志），关闭按钮只隐藏不解决。",
-            "同一时刻同一类提示只出现一条，避免多条横幅叠在一起。",
-          ]}
-          donts={[
-            "不要用 Alert 承载需要用户输入的表单；用 Dialog 或页内表单。",
-            "不要用 danger 色调表达普通提示，这会稀释真正危险的信号。",
-            "不要自动消失关键错误；让用户自己关闭或解决问题后再消失。",
-          ]}
-        />
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
     </>
   );

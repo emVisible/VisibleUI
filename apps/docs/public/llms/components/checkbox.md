@@ -1,75 +1,75 @@
 # Checkbox
 
-复选与不确定态控件，点击标签即可切换。
+Checkbox and indeterminate state control; click the label to toggle.
 
-## 实时示例
+## Live demo
 
-父级「全部通知」演示不确定态（indeterminate）：部分选中时 aria-checked="mixed"，点击后全选或清空。
+The parent "All notifications" checkbox demonstrates indeterminate: aria-checked="mixed" when partially selected, and clicking selects or clears all.
 
 ```
 <Checkbox
-  label="全部通知"
-  description="同时控制以下三项。"
+  label="All notifications"
+  description="Controls all three items below."
   checked={all}
   indeterminate={some}
   onCheckedChange={...}
 />
 
-<Checkbox label="每周摘要" checked={...} onCheckedChange={...} />
+<Checkbox label="Weekly digest" checked={...} onCheckedChange={...} />
 ```
 
-## 状态
+## States
 
-- **未选中**
-- **已选中**
-- **不确定**
-- **带说明**
-- **禁用 · 未选**
-- **禁用 · 已选**
+- **Unchecked**
+- **Checked**
+- **Indeterminate**
+- **With description**
+- **Disabled · unchecked**
+- **Disabled · checked**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| label | ReactNode | — | 可见标签，同时作为 aria-labelledby 的可访问名称。 |
-| description | ReactNode | — | 辅助说明，通过 aria-describedby 关联。 |
-| checked / defaultChecked | boolean | — | 受控或非受控的选中状态。 |
-| onCheckedChange | (checked: boolean, details) => void | — | 选中状态变化时回调（Base UI 签名）。 |
-| indeterminate | boolean | false | 不确定态：aria-checked="mixed"，显示短横线图标。 |
-| disabled | boolean | false | 禁用交互与切换，设置 aria-disabled。 |
-| readOnly / required | boolean | false | 只读或必填状态（表单语义）。 |
-| name / value | string | — | 表单提交字段名与值（Base UI 渲染隐藏 input）。 |
-| id / className | string | — | id 传给根元素；className 作用于最外层包装。 |
+| label | ReactNode | — | Visible label that also provides the accessible name via aria-labelledby. |
+| description | ReactNode | — | Supporting description linked via aria-describedby. |
+| checked / defaultChecked | boolean | — | Controlled or uncontrolled checked state. |
+| onCheckedChange | (checked: boolean, details) => void | — | Called when the checked state changes (Base UI signature). |
+| indeterminate | boolean | false | Indeterminate state: aria-checked="mixed" with a dash icon. |
+| disabled | boolean | false | Disables interaction and toggling; sets aria-disabled. |
+| readOnly / required | boolean | false | Read-only or required state (form semantics). |
+| name / value | string | — | Form submission field name and value (Base UI renders a hidden input). |
+| id / className | string | — | id is passed to the root element; className applies to the outermost wrapper. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- 渲染 role="checkbox" 的元素与隐藏 input，aria-checked 取 true / false / mixed。
-- label 文本通过 aria-labelledby 关联；点击标签文字会切换选中状态。
-- description 通过 aria-describedby 关联，读屏会跟随状态一起朗读。
-- indeterminate 为 true 时 aria-checked="mixed"，与视觉短横线一致。
-- 禁用态设置 aria-disabled="true"，点击根元素或标签都不会切换。
+- Renders an element with role="checkbox" plus a hidden input; aria-checked is true / false / mixed.
+- The label text is linked via aria-labelledby; clicking the label text toggles the checked state.
+- Description is linked via aria-describedby and read by screen readers alongside the state.
+- When indeterminate is true, aria-checked="mixed" matches the visual dash icon.
+- Disabled state sets aria-disabled="true"; clicking either the root or the label will not toggle it.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 移动到下一个控件
-- **`Space`**: 切换选中 / 未选中
+- **`Tab`**: Move to the next control
+- **`Space`**: Toggle checked / unchecked
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 用一句话写清选中后会发生什么，例如「每周发送摘要」。
-- 多个选项属于同一组时，可加一个「全选」父级并正确使用 indeterminate。
-- 默认值应符合多数用户的预期，减少不必要的操作。
+- Use one sentence to state what checking does, such as "Send a digest every week".
+- When several options belong to one group, add an "Select all" parent and use indeterminate correctly.
+- Defaults should match most users' expectations to reduce unnecessary actions.
 
-### 避免
+### Avoid
 
-- 不要把需要即时生效的设置做成 Checkbox——用 Switch 并配合保存或即时反馈。
-- 不要用 indeterminate 表示「禁用」或「加载中」。
-- 不要让标签依赖描述文字才能理解；label 本身必须能独立表意。
+- Don't use Checkbox for settings that take effect immediately; use Switch with save or instant feedback.
+- Don't use indeterminate to mean "disabled" or "loading".
+- Don't make the label depend on the description to be understood; the label must make sense on its own.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

@@ -42,88 +42,103 @@ import {
   DoDont,
   Section,
 } from "../../components/PageBlocks";
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { patternsCopy, type PatternsCopy } from "../../content/patterns";
 import {
-  CHANNEL_OPTIONS,
+  getChannelOptions,
+  getPeopleOptions,
+  getRoleLabels,
+  getStatusLabels,
   MEMBERS,
-  PEOPLE_OPTIONS,
-  ROLE_LABELS,
-  STATUS_LABELS,
   type MemberRole,
   type WorkspaceMember,
 } from "../../demos/workspaceData";
 
-const memberColumns: DataTableColumn<WorkspaceMember>[] = [
-  {
-    id: "name",
-    header: "成员",
-    sortable: true,
-    value: (row) => row.name,
-    cell: (row) => (
-      <span className="docs-cell-primary">
-        <span>{row.name}</span>
-        <span className="docs-cell-secondary">{row.email}</span>
-      </span>
-    ),
-  },
-  {
-    id: "role",
-    header: "角色",
-    value: (row) => ROLE_LABELS[row.role],
-    cell: (row) => ROLE_LABELS[row.role],
-  },
-  {
-    id: "status",
-    header: "状态",
-    value: (row) => STATUS_LABELS[row.status],
-    cell: (row) => (
-      <Badge
-        tone={
-          row.status === "suspended"
-            ? "danger"
-            : row.status === "invited"
-              ? "warning"
-              : "success"
-        }
-      >
-        {STATUS_LABELS[row.status]}
-      </Badge>
-    ),
-  },
-  {
-    id: "lastActive",
-    header: "最近活跃",
-    sortable: true,
-    numeric: true,
-    value: (row) => row.lastActive,
-    cell: (row) => row.lastActive,
-  },
-];
+function createMemberColumns(
+  copy: PatternsCopy["settings"],
+  roleLabels: Record<MemberRole, string>,
+  statusLabels: Record<WorkspaceMember["status"], string>,
+): DataTableColumn<WorkspaceMember>[] {
+  return [
+    {
+      id: "name",
+      header: copy.memberColumns.name,
+      sortable: true,
+      value: (row) => row.name,
+      cell: (row) => (
+        <span className="docs-cell-primary">
+          <span>{row.name}</span>
+          <span className="docs-cell-secondary">{row.email}</span>
+        </span>
+      ),
+    },
+    {
+      id: "role",
+      header: copy.memberColumns.role,
+      value: (row) => roleLabels[row.role],
+      cell: (row) => roleLabels[row.role],
+    },
+    {
+      id: "status",
+      header: copy.memberColumns.status,
+      value: (row) => statusLabels[row.status],
+      cell: (row) => (
+        <Badge
+          tone={
+            row.status === "suspended"
+              ? "danger"
+              : row.status === "invited"
+                ? "warning"
+                : "success"
+          }
+        >
+          {statusLabels[row.status]}
+        </Badge>
+      ),
+    },
+    {
+      id: "lastActive",
+      header: copy.memberColumns.lastActive,
+      sortable: true,
+      numeric: true,
+      value: (row) => row.lastActive,
+      cell: (row) => row.lastActive,
+    },
+  ];
+}
 
-const memberFilters: DataTableFilter<WorkspaceMember>[] = [
-  {
-    id: "role",
-    label: "角色",
-    allLabel: "全部角色",
-    options: Object.entries(ROLE_LABELS).map(([value, label]) => ({ value, label })),
-    predicate: (row, value) => row.role === value,
-  },
-  {
-    id: "status",
-    label: "状态",
-    allLabel: "全部状态",
-    options: Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label })),
-    predicate: (row, value) => row.status === value,
-  },
-];
+function createMemberFilters(
+  copy: PatternsCopy["settings"],
+  roleLabels: Record<MemberRole, string>,
+  statusLabels: Record<WorkspaceMember["status"], string>,
+): DataTableFilter<WorkspaceMember>[] {
+  return [
+    {
+      id: "role",
+      label: copy.filters.roleLabel,
+      allLabel: copy.filters.roleAll,
+      options: Object.entries(roleLabels).map(([value, label]) => ({ value, label })),
+      predicate: (row, value) => row.role === value,
+    },
+    {
+      id: "status",
+      label: copy.filters.statusLabel,
+      allLabel: copy.filters.statusAll,
+      options: Object.entries(statusLabels).map(([value, label]) => ({ value, label })),
+      predicate: (row, value) => row.status === value,
+    },
+  ];
+}
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function keepSelected(
   options: ComboboxOption[],
+  allOptions: ComboboxOption[],
   selected: string | null,
 ): ComboboxOption[] {
   if (!selected) return options;
-  const selectedOption = PEOPLE_OPTIONS.find((option) => option.value === selected);
+  const selectedOption = allOptions.find((option) => option.value === selected);
   if (!selectedOption || options.some((option) => option.value === selected)) {
     return options;
   }
@@ -131,6 +146,14 @@ function keepSelected(
 }
 
 export function SettingsPatternContent() {
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, patternsCopy).settings;
+  const roleLabels = getRoleLabels(locale);
+  const statusLabels = getStatusLabels(locale);
+  const allPeopleOptions = getPeopleOptions(locale);
+  const channelOptions = getChannelOptions(locale);
+  const memberColumns = createMemberColumns(copy, roleLabels, statusLabels);
+  const memberFilters = createMemberFilters(copy, roleLabels, statusLabels);
   const toast = useToast();
 
   // Profile + notification form
@@ -148,7 +171,7 @@ export function SettingsPatternContent() {
   const [simulateServerFailure, setSimulateServerFailure] = useState(false);
 
   // Async approver directory
-  const [peopleOptions, setPeopleOptions] = useState<ComboboxOption[]>(PEOPLE_OPTIONS);
+  const [peopleOptions, setPeopleOptions] = useState<ComboboxOption[]>(allPeopleOptions);
   const [peopleLoading, setPeopleLoading] = useState(false);
   const [directoryError, setDirectoryError] = useState(false);
   const searchTimer = useRef<number | undefined>(undefined);
@@ -185,14 +208,15 @@ export function SettingsPatternContent() {
   const channelsInvalid = submitted && channels.length === 0;
   const hasFieldErrors =
     nameMissing || seatsInvalid || retentionInvalid || approverMissing || channelsInvalid;
-  const nameError = serverFieldError ?? (nameMissing ? "工作区名称为必填项。" : undefined);
+  const nameError =
+    serverFieldError ?? (nameMissing ? copy.form.workspaceNameRequired : undefined);
   const saveStateText = pending
-    ? "正在保存…"
+    ? copy.saveState.saving
     : saved
-      ? "已保存"
+      ? copy.saveState.saved
       : serverFieldError || (submitted && hasFieldErrors)
-        ? "保存失败"
-        : "等待保存";
+        ? copy.saveState.failed
+        : copy.saveState.idle;
 
   const markDirty = () => {
     setSaved(false);
@@ -205,18 +229,18 @@ export function SettingsPatternContent() {
     searchTimer.current = window.setTimeout(() => {
       setPeopleLoading(false);
       if (directoryError) {
-        setPeopleOptions(keepSelected([], approver));
+        setPeopleOptions(keepSelected([], allPeopleOptions, approver));
         return;
       }
       const query = next.trim().toLowerCase();
       const base = query
-        ? PEOPLE_OPTIONS.filter((option) =>
+        ? allPeopleOptions.filter((option) =>
             `${option.label} ${String(option.description ?? "")}`
               .toLowerCase()
               .includes(query),
           )
-        : PEOPLE_OPTIONS;
-      setPeopleOptions(keepSelected(base, approver));
+        : allPeopleOptions;
+      setPeopleOptions(keepSelected(base, allPeopleOptions, approver));
     }, 200);
   };
 
@@ -233,18 +257,18 @@ export function SettingsPatternContent() {
     saveTimer.current = window.setTimeout(() => {
       setPending(false);
       if (simulateServerFailure) {
-        setServerFieldError(`名称「${name.trim()}」已被其他工作区使用。`);
+        setServerFieldError(copy.form.workspaceNameTaken(name.trim()));
         toast.add({
-          title: "保存失败",
-          description: "服务端校验未通过，请检查工作区名称。",
+          title: copy.toasts.saveFailedTitle,
+          description: copy.toasts.saveFailedDescription,
           type: "danger",
         });
         return;
       }
       setSaved(true);
       toast.add({
-        title: "工作区设置已保存",
-        description: "名称、席位与通知偏好已更新。",
+        title: copy.toasts.savedTitle,
+        description: copy.toasts.savedDescription,
         type: "success",
       });
     }, 420);
@@ -268,7 +292,7 @@ export function SettingsPatternContent() {
     setSaved(false);
     setServerFieldError(null);
     setSimulateServerFailure(false);
-    setPeopleOptions(PEOPLE_OPTIONS);
+    setPeopleOptions(allPeopleOptions);
     setDirectoryError(false);
   };
 
@@ -307,8 +331,8 @@ export function SettingsPatternContent() {
       setMembers((prev) => [...prev, next]);
       setMemberDrawerOpen(false);
       toast.add({
-        title: "已添加成员",
-        description: `已向 ${next.email} 发送邀请。`,
+        title: copy.toasts.memberAddedTitle,
+        description: copy.toasts.memberInvited(next.email),
         type: "success",
       });
     }, 260);
@@ -325,12 +349,12 @@ export function SettingsPatternContent() {
     setSelectedIds([]);
     setConfirmOpen(false);
     toast.add({
-      title: `已移除 ${removed.length} 名成员`,
-      description: "对方将立即失去工作区访问权限。",
+      title: copy.toasts.removedTitle(removed.length),
+      description: copy.toasts.removedDescription,
       type: "danger",
       timeout: 8000,
       actionProps: {
-        children: "撤销",
+        children: copy.toasts.undo,
         onClick: () => {
           setMembers((prev) => {
             const existing = new Set(prev.map((member) => member.id));
@@ -338,8 +362,8 @@ export function SettingsPatternContent() {
             return [...prev, ...restored].sort((a, b) => a.seats - b.seats);
           });
           toast.add({
-            title: "已恢复成员",
-            description: "访问权限已恢复。",
+            title: copy.toasts.restoredTitle,
+            description: copy.toasts.restoredDescription,
             type: "info",
           });
         },
@@ -349,15 +373,16 @@ export function SettingsPatternContent() {
 
   return (
     <>
-      <Section
-        title="实时示例"
-        description="完整工作区设置：表单校验 → pending → 保存成功/服务端错误；成员表支持搜索、筛选、排序、分页、选择、添加抽屉与确认移除撤销。"
-      >
+      <Section title={copy.demoTitle} description={copy.demoDescription}>
         <div className="docs-task-page">
-          <div className="docs-sim-controls" role="group" aria-label="演示状态控制">
-            <span className="docs-sim-controls__title">演示状态</span>
+          <div
+            className="docs-sim-controls"
+            role="group"
+            aria-label={copy.simGroupLabel}
+          >
+            <span className="docs-sim-controls__title">{copy.simTitle}</span>
             <Switch
-              label="服务端错误"
+              label={copy.serverErrorLabel}
               checked={simulateServerFailure}
               onCheckedChange={(checked) => {
                 setSimulateServerFailure(checked);
@@ -366,19 +391,19 @@ export function SettingsPatternContent() {
               }}
             />
             <Switch
-              label="目录错误"
+              label={copy.directoryErrorLabel}
               checked={directoryError}
               onCheckedChange={(checked) => {
                 setDirectoryError(checked);
                 if (checked) {
-                  setPeopleOptions(keepSelected([], approver));
+                  setPeopleOptions(keepSelected([], allPeopleOptions, approver));
                 } else {
-                  setPeopleOptions(PEOPLE_OPTIONS);
+                  setPeopleOptions(allPeopleOptions);
                 }
               }}
             />
             <Switch
-              label="成员表加载中"
+              label={copy.tableLoadingLabel}
               checked={tableLoading}
               onCheckedChange={(checked) => {
                 setTableLoading(checked);
@@ -386,7 +411,7 @@ export function SettingsPatternContent() {
               }}
             />
             <Switch
-              label="成员表错误"
+              label={copy.tableErrorLabel}
               checked={tableError}
               onCheckedChange={(checked) => {
                 setTableError(checked);
@@ -396,10 +421,10 @@ export function SettingsPatternContent() {
             <div className="docs-sim-controls__density">
               <Select
                 size="sm"
-                aria-label="成员表密度"
+                aria-label={copy.densityAriaLabel}
                 options={[
-                  { value: "comfortable", label: "舒适密度" },
-                  { value: "compact", label: "紧凑密度" },
+                  { value: "comfortable", label: copy.densityComfortable },
+                  { value: "compact", label: copy.densityCompact },
                 ]}
                 value={density}
                 onValueChange={(value) => {
@@ -411,20 +436,20 @@ export function SettingsPatternContent() {
 
           <form className="docs-settings-form" noValidate onSubmit={handleSave}>
             {serverFieldError ? (
-              <Alert tone="danger" title="保存失败" role="alert">
+              <Alert tone="danger" title={copy.alerts.saveFailedTitle} role="alert">
                 {serverFieldError}
               </Alert>
             ) : submitted && hasFieldErrors ? (
-              <Alert tone="warning" title="请修正表单中的错误">
-                检查标红的字段后再保存；错误消息会同时被读屏播报。
+              <Alert tone="warning" title={copy.alerts.fixErrorsTitle}>
+                {copy.alerts.fixErrorsBody}
               </Alert>
             ) : null}
 
             <Fieldset>
-              <FieldsetLegend>工作区资料</FieldsetLegend>
+              <FieldsetLegend>{copy.form.profileLegend}</FieldsetLegend>
               <div className="docs-form-grid">
                 <Field name="workspace" invalid={Boolean(nameError)}>
-                  <FieldLabel required>工作区名称</FieldLabel>
+                  <FieldLabel required>{copy.form.workspaceNameLabel}</FieldLabel>
                   <FieldControl
                     value={name}
                     onChange={(event) => {
@@ -433,16 +458,16 @@ export function SettingsPatternContent() {
                     }}
                     required
                   />
-                  <FieldDescription>显示在侧边栏与邀请邮件中。</FieldDescription>
+                  <FieldDescription>{copy.form.workspaceNameDescription}</FieldDescription>
                   <FieldError match={Boolean(nameError)}>{nameError}</FieldError>
                 </Field>
                 <Field name="slug" disabled>
-                  <FieldLabel>工作区标识</FieldLabel>
+                  <FieldLabel>{copy.form.workspaceSlugLabel}</FieldLabel>
                   <FieldControl defaultValue="ametrine" disabled />
-                  <FieldDescription>创建后不可修改。</FieldDescription>
+                  <FieldDescription>{copy.form.workspaceSlugDescription}</FieldDescription>
                 </Field>
                 <NumberField
-                  label="席位数"
+                  label={copy.form.seatsLabel}
                   required
                   min={1}
                   max={20}
@@ -452,11 +477,11 @@ export function SettingsPatternContent() {
                     setSeats(value);
                     markDirty();
                   }}
-                  description="包含所有者与待接受邀请。"
-                  error={seatsInvalid ? "席位数必须在 1–20 之间。" : undefined}
+                  description={copy.form.seatsDescription}
+                  error={seatsInvalid ? copy.form.seatsError : undefined}
                 />
                 <NumberField
-                  label="数据保留（天）"
+                  label={copy.form.retentionLabel}
                   required
                   min={7}
                   max={90}
@@ -466,17 +491,17 @@ export function SettingsPatternContent() {
                     setRetention(value);
                     markDirty();
                   }}
-                  description="超过 90 天需单独申请。"
-                  error={retentionInvalid ? "保留天数必须在 7–90 之间。" : undefined}
+                  description={copy.form.retentionDescription}
+                  error={retentionInvalid ? copy.form.retentionError : undefined}
                 />
               </div>
             </Fieldset>
 
             <Fieldset>
-              <FieldsetLegend>通知与审批</FieldsetLegend>
+              <FieldsetLegend>{copy.form.notificationsLegend}</FieldsetLegend>
               <div className="docs-form-grid">
                 <Combobox
-                  label="审批人"
+                  label={copy.form.approverLabel}
                   required
                   options={peopleOptions}
                   value={approver}
@@ -486,29 +511,29 @@ export function SettingsPatternContent() {
                   }}
                   onInputValueChange={searchPeople}
                   loading={peopleLoading}
-                  loadError={directoryError ? "目录服务暂不可用，请稍后重试。" : undefined}
-                  error={approverMissing ? "请选择一名审批人。" : undefined}
-                  description="异步搜索目录成员，用于审批部署申请。"
-                  placeholder="搜索成员…"
+                  loadError={directoryError ? copy.form.approverLoadError : undefined}
+                  error={approverMissing ? copy.form.approverError : undefined}
+                  description={copy.form.approverDescription}
+                  placeholder={copy.form.approverPlaceholder}
                 />
                 <Combobox
-                  label="通知渠道"
+                  label={copy.form.channelsLabel}
                   required
                   multiple
-                  options={CHANNEL_OPTIONS}
+                  options={channelOptions}
                   value={channels}
                   onValueChange={(value) => {
                     setChannels(Array.isArray(value) ? value : []);
                     markDirty();
                   }}
-                  error={channelsInvalid ? "至少选择一个通知渠道。" : undefined}
-                  description="保存成功或失败时通知这里选择的渠道。"
-                  placeholder="添加渠道…"
+                  error={channelsInvalid ? copy.form.channelsError : undefined}
+                  description={copy.form.channelsDescription}
+                  placeholder={copy.form.channelsPlaceholder}
                 />
               </div>
               <div className="docs-choice-stack">
                 <Switch
-                  label="每周摘要"
+                  label={copy.form.weeklyDigest}
                   checked={weeklyDigest}
                   onCheckedChange={(checked) => {
                     setWeeklyDigest(checked);
@@ -516,7 +541,7 @@ export function SettingsPatternContent() {
                   }}
                 />
                 <Switch
-                  label="安全告警"
+                  label={copy.form.securityAlerts}
                   checked={securityAlerts}
                   onCheckedChange={(checked) => {
                     setSecurityAlerts(checked);
@@ -528,10 +553,10 @@ export function SettingsPatternContent() {
 
             <div className="docs-form-actions">
               <Button type="submit" loading={pending}>
-                保存设置
+                {copy.form.save}
               </Button>
               <Button type="button" variant="secondary" onClick={resetForm} disabled={pending}>
-                重置
+                {copy.form.reset}
               </Button>
               <span className="docs-live" role="status" aria-live="polite">
                 {saveStateText}
@@ -542,53 +567,55 @@ export function SettingsPatternContent() {
           <section className="docs-task-section" aria-labelledby="settings-members-heading">
             <div className="docs-task-section__head">
               <div>
-                <h2 id="settings-members-heading">成员</h2>
-                <p>搜索、筛选、排序与分页管理席位；添加成员使用右侧 Drawer，移除前进入确认对话框并可撤销。</p>
+                <h2 id="settings-members-heading">{copy.membersHeading}</h2>
+                <p>{copy.membersDescription}</p>
               </div>
             </div>
             <DataTable
-              label="工作区成员"
+              label={copy.table.label}
               columns={memberColumns}
               rows={members}
               rowKey={(row) => row.id}
               filters={memberFilters}
-              searchPlaceholder="搜索成员姓名或邮箱…"
-              searchLabel="搜索成员"
-              clearSearchLabel="清空搜索"
+              searchPlaceholder={copy.table.searchPlaceholder}
+              searchLabel={copy.table.searchLabel}
+              clearSearchLabel={copy.table.clearSearchLabel}
               selectable
               selectedKeys={selectedIds}
               onSelectionChange={setSelectedIds}
-              selectAllLabel="选择当前页全部成员"
-              selectRowLabel={(row) => `选择 ${row.name}`}
+              selectAllLabel={copy.table.selectAllLabel}
+              selectRowLabel={(row) => copy.table.selectRowLabel(row.name)}
               pageSizeOptions={[3, 5]}
               defaultPageSize={3}
               density={density}
               loading={tableLoading}
-              loadingLabel="正在加载成员…"
-              error={tableError ? "无法加载成员列表，请重试。" : undefined}
-              retryLabel="重试"
+              loadingLabel={copy.table.loadingLabel}
+              error={tableError ? copy.table.error : undefined}
+              retryLabel={copy.table.retryLabel}
               onRetry={() => setTableError(false)}
-              emptyMessage="没有匹配的成员"
-              clearFiltersLabel="清除筛选"
-              previousPageLabel="上一页"
-              nextPageLabel="下一页"
-              pageSizeLabel="每页"
+              emptyMessage={copy.table.emptyMessage}
+              clearFiltersLabel={copy.table.clearFiltersLabel}
+              previousPageLabel={copy.table.previousPageLabel}
+              nextPageLabel={copy.table.nextPageLabel}
+              pageSizeLabel={copy.table.pageSizeLabel}
               actions={
                 <span className="docs-inline-flex">
                   {selectedIds.length > 0 ? (
                     <>
-                      <Badge tone="accent">已选 {selectedIds.length}</Badge>
+                      <Badge tone="accent">
+                        {copy.table.selectedCount(selectedIds.length)}
+                      </Badge>
                       <Button
                         variant="danger"
                         size="sm"
                         onClick={() => setConfirmOpen(true)}
                       >
-                        移除所选
+                        {copy.table.removeSelected}
                       </Button>
                     </>
                   ) : null}
                   <Button variant="secondary" size="sm" onClick={openMemberDrawer}>
-                    添加成员
+                    {copy.table.addMember}
                   </Button>
                 </span>
               }
@@ -597,12 +624,10 @@ export function SettingsPatternContent() {
         </div>
 
         <Drawer open={memberDrawerOpen} onOpenChange={setMemberDrawerOpen}>
-          <DrawerContent placement="right" size="md" closeLabel="关闭添加成员">
+          <DrawerContent placement="right" size="md" closeLabel={copy.drawer.closeLabel}>
             <DrawerHeader>
-              <DrawerTitle>添加成员</DrawerTitle>
-              <DrawerDescription>
-                发送邀请链接；对方接受后占用一个席位。
-              </DrawerDescription>
+              <DrawerTitle>{copy.drawer.title}</DrawerTitle>
+              <DrawerDescription>{copy.drawer.description}</DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
               <form
@@ -612,34 +637,34 @@ export function SettingsPatternContent() {
                 onSubmit={submitMember}
               >
                 <Field name="member-name" invalid={memberNameMissing}>
-                  <FieldLabel required>姓名</FieldLabel>
+                  <FieldLabel required>{copy.drawer.nameLabel}</FieldLabel>
                   <FieldControl
                     value={memberName}
                     onChange={(event) => setMemberName(event.target.value)}
                     required
                   />
-                  <FieldError match={memberNameMissing}>请输入成员姓名。</FieldError>
+                  <FieldError match={memberNameMissing}>{copy.drawer.nameError}</FieldError>
                 </Field>
                 <Field name="member-email" invalid={memberEmailMissing || memberEmailInvalid}>
-                  <FieldLabel required>邮箱</FieldLabel>
+                  <FieldLabel required>{copy.drawer.emailLabel}</FieldLabel>
                   <FieldControl
                     type="email"
                     value={memberEmail}
-                    placeholder="name@company.com"
+                    placeholder={copy.drawer.emailPlaceholder}
                     onChange={(event) => setMemberEmail(event.target.value)}
                     required
                   />
-                  <FieldDescription>邀请链接发送到这个地址。</FieldDescription>
+                  <FieldDescription>{copy.drawer.emailDescription}</FieldDescription>
                   <FieldError match={memberEmailMissing || memberEmailInvalid}>
-                    {memberEmailMissing ? "请输入邮箱。" : "请输入有效的邮箱地址。"}
+                    {memberEmailMissing ? copy.drawer.emailMissing : copy.drawer.emailInvalid}
                   </FieldError>
                 </Field>
                 <Select
-                  label="角色"
+                  label={copy.drawer.roleLabel}
                   options={[
-                    { value: "admin", label: "管理员" },
-                    { value: "editor", label: "编辑" },
-                    { value: "viewer", label: "只读" },
+                    { value: "admin", label: roleLabels.admin },
+                    { value: "editor", label: roleLabels.editor },
+                    { value: "viewer", label: roleLabels.viewer },
                   ]}
                   value={memberRole}
                   onValueChange={(value) => {
@@ -649,9 +674,11 @@ export function SettingsPatternContent() {
               </form>
             </DrawerBody>
             <DrawerFooter>
-              <DrawerClose render={<Button variant="secondary" />}>取消</DrawerClose>
+              <DrawerClose render={<Button variant="secondary" />}>
+                {copy.drawer.cancel}
+              </DrawerClose>
               <Button type="submit" form="settings-add-member" loading={memberPending}>
-                发送邀请
+                {copy.drawer.submit}
               </Button>
             </DrawerFooter>
           </DrawerContent>
@@ -660,107 +687,56 @@ export function SettingsPatternContent() {
         <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
           <DialogContent role="alertdialog" size="sm" showClose={false}>
             <DialogHeader>
-              <DialogTitle>移除 {selectedIds.length} 名成员？</DialogTitle>
-              <DialogDescription>
-                移除后对方将立即失去工作区访问权限；确认后可在提示中撤销。
-              </DialogDescription>
+              <DialogTitle>{copy.confirm.title(selectedIds.length)}</DialogTitle>
+              <DialogDescription>{copy.confirm.description}</DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <Button variant="secondary" autoFocus onClick={() => setConfirmOpen(false)}>
-                取消
+                {copy.confirm.cancel}
               </Button>
               <Button variant="danger" onClick={confirmRemove}>
-                确认移除
+                {copy.confirm.confirmRemove}
               </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </Section>
 
-      <Section title="状态与规格" description="任务页覆盖的交互与反馈状态，可在上方「演示状态」直接复现。">
+      <Section title={copy.statesTitle} description={copy.statesDescription}>
         <div className="docs-state-stack docs-state-stack--two">
-          <div className="docs-state">
-            <span className="docs-state__label">保存流程</span>
-            <span className="docs-state__text">
-              等待保存 → 正在保存（按钮 loading + aria-busy）→ 已保存 Toast；字段错误显示 FieldError + 摘要 Alert；服务端错误映射回工作区名称并弹出错误 Toast。
-            </span>
-          </div>
-          <div className="docs-state">
-            <span className="docs-state__label">成员表状态</span>
-            <span className="docs-state__text">
-              正常（搜索 / 角色与状态筛选 / 排序 / 分页 / 选择）、加载中（role=status 骨架）、错误（role=alert + 重试）、空结果（清除筛选按钮）、紧凑密度。
-            </span>
-          </div>
-          <div className="docs-state">
-            <span className="docs-state__label">抽屉与确认</span>
-            <span className="docs-state__text">
-              添加成员使用右侧 Drawer（焦点陷阱、Esc/遮罩关闭、滚动锁、关闭后归还焦点）；移除所选进入 role=alertdialog 确认，取消按钮初始聚焦。
-            </span>
-          </div>
-          <div className="docs-state">
-            <span className="docs-state__label">撤销与异步目录</span>
-            <span className="docs-state__text">
-              移除确认后弹出带「撤销」的 Toast，撤销恢复成员行；审批人搜索 200ms 延迟显示加载行，目录错误显示 loadError 且不误报空结果。
-            </span>
-          </div>
+          {copy.states.map((state) => (
+            <div className="docs-state" key={state.label}>
+              <span className="docs-state__label">{state.label}</span>
+              <span className="docs-state__text">{state.text}</span>
+            </div>
+          ))}
         </div>
       </Section>
 
-      <Section title="契约与结构" description="整页只组合已公开的 VisibleUI API，没有内联行为补丁或未导出的内部原语。">
+      <Section title={copy.contractTitle} description={copy.contractDescription}>
         <ul className="docs-note-list">
-          <li>
-            <strong>表单：</strong> Field / Fieldset / NumberField / Combobox（单选异步 + 多选标签）/ Switch / Button；校验、错误关联与 pending 状态全部由组件契约完成。
-          </li>
-          <li>
-            <strong>数据：</strong> DataTable（基于 Table + TextField + Select + Checkbox + Skeleton）；行为列与筛选谓词由页面提供，DataTable 保持非受控分页与受控选择两种模式。
-          </li>
-          <li>
-            <strong>反馈与浮层：</strong> Drawer（右侧面板）、Dialog（role=alertdialog，size=sm，隐藏右上角关闭）、Toast（Provider 在应用根部，页面通过 useToast 添加）。
-          </li>
-          <li>
-            <strong>布局与样式：</strong> 页面只使用文档布局类与组件自带类（.vis-*）；颜色、间距、字体与圆角全部来自令牌，不新增主题。
-          </li>
+          {copy.contractNotes.map((note) => (
+            <li key={note.title}>
+              <strong>{note.title}</strong>
+              {note.body}
+            </li>
+          ))}
         </ul>
       </Section>
 
-      <Section title="无障碍与键盘">
-        <A11y
-          items={[
-            "表单错误通过 Field/FieldError 的 aria-invalid、aria-describedby 与 role=\"alert\" 播报；FieldsetLegend 为每组控件命名。",
-            "保存按钮 loading 时 aria-busy 并禁用；保存状态在 role=\"status\" 区域礼貌播报；服务端错误同时在 Alert 与字段错误出现。",
-            "Combobox 支持输入筛选、方向键高亮、Enter 选择、Esc 关闭回到输入框；多选标签可 Backspace 移除，异步加载/错误行可被读屏听到。",
-            "成员表使用原生表格语义；可排序表头带 aria-sort，筛选/搜索/分页/行选择均有可访问名称；行选择全选在当前页范围生效。",
-            "移除确认是 role=\"alertdialog\" 且取消按钮初始聚焦；Drawer 打开时焦点受限，关闭后归还给「添加成员」按钮；Toast 通过 live region 播报并提供撤销动作。",
-          ]}
-          keys={[
-            { keys: ["Tab"], action: "在表单、成员表与操作按钮间移动" },
-            { keys: ["Enter", "Space"], action: "提交表单、切换 Switch、打开成员抽屉/确认框" },
-            { keys: ["ArrowUp", "ArrowDown"], action: "步骤 NumberField 与移动 Combobox 选项" },
-            { keys: ["Esc"], action: "关闭 Combobox、Drawer 或确认对话框" },
-          ]}
-        />
+      <Section title={copy.a11yTitle}>
+        <A11y items={copy.a11yItems} keys={copy.keys} />
       </Section>
 
       <Section title="Do / Don't">
-        <DoDont
-          dos={[
-            "把保存成功、失败与待处理状态放在同一任务上下文：按钮 loading + 表单内错误 + Toast 全局反馈。",
-            "删除或批量移除成员前确认，并在确认后提供可撤销 Toast；保留服务端失败路径。",
-            "异步目录搜索保留已选项并用 loading/loadError 反馈，不把空结果与错误混成同一文案。",
-          ]}
-          donts={[
-            "不要为了演示而在页面里复制一套 Dialog/Drawer/Toast 行为；使用公开组件和状态属性。",
-            "不要把成员表筛选或分页交给未受控的隐藏状态；选择、筛选和排序的变化应可通过回调或受控 prop 获取。",
-            "不要在表单里用 Toast 替代字段错误；需要修改的字段必须在原处标红并关联错误消息。",
-          ]}
-        />
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
 
-      <Section title="性能与边界">
+      <Section title={copy.performanceTitle}>
         <ul className="docs-note-list">
-          <li>页面无新增第三方依赖；DataTable 使用客户端数组排序与过滤，适合文档/设置页数百行内；超过约 1000 行或复杂查询建议服务端过滤/分页并仅传入当前页。</li>
-          <li>保存、添加成员与异步搜索的模拟计时器在卸载时清理；Toast 自动关闭与动画只用 CSS 过渡，无 JS 动画库。</li>
-          <li>真实部署中 CSS/组件体积见构建门禁；若接入真实后端，把 420ms/260ms 的模拟替换为服务端 action 或 API 请求，并保留相同 loading/错误/撤销语义。</li>
+          {copy.performanceNotes.map((note, index) => (
+            <li key={index}>{note}</li>
+          ))}
         </ul>
       </Section>
     </>

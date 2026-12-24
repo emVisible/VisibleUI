@@ -1,81 +1,49 @@
 import { ArrowRight } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
 import { Section } from "../../components/PageBlocks";
+import { overviewCopy } from "../../content/overview";
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
 import { componentNavItems } from "../../nav";
+import { routePath } from "../../routes";
 import { tokenManifest } from "../../tokens";
 
-const principles = [
-  {
-    title: "直角与发丝线",
-    body: "圆角统一为 0，不使用阴影；层次由纸面 / 表面 / 浮起三层底色与 1px 边框表达。",
-  },
-  {
-    title: "单一令牌源",
-    body: "一份 DTCG JSON 投影出 CSS 变量、TypeScript、RN 主题与清单；组件 CSS 不出现任何裸色值。",
-  },
-  {
-    title: "Light / Dark 两种模式",
-    body: "同一套语义令牌提供 Light 与 Dark 两种取值，通过 data-mode 切换；不设主题预设。",
-  },
-  {
-    title: "无障碍与质量门禁",
-    body: "焦点、键盘与 ARIA 由 Base UI 原语提供；发布前通过对比度检查、组件单测、axe 与截图基线验证。",
-  },
-];
-
-const stats = [
-  { value: String(tokenManifest.length), label: "令牌叶子" },
-  { value: String(componentNavItems.length), label: "核心组件" },
-  { value: "128", label: "对比度校验" },
-  { value: "2", label: "模式 Light / Dark" },
-];
-
-const nextSteps = [
-  {
-    href: "#/start/quick-start",
-    title: "快速开始",
-    desc: "环境与安装、样式引入、第一个组件、Light / Dark 模式、按需导入与文案覆写。",
-  },
-  {
-    href: "#/start/components",
-    title: "组件索引",
-    desc: `${componentNavItems.length} 个组件按领域分组的入口与摘要。`,
-  },
-];
-
 export function IntroductionPage() {
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, overviewCopy);
+  const stats = copy.stats(tokenManifest.length, componentNavItems.length);
+  const nextSteps = copy.nextSteps(componentNavItems.length);
+
   return (
     <>
       <div className="docs-hero">
         <div className="docs-hero__brandline">
           <div>
-            <p className="docs-eyebrow">REACT COMPONENT LIBRARY · V0.5</p>
-            <h1>VisibleUI</h1>
+            <p className="docs-eyebrow">{copy.heroEyebrow}</p>
+            <h1>{copy.heroTitle}</h1>
           </div>
         </div>
         <p className="docs-hero__lead">
-          一个主题，两种模式；一份 DTCG 令牌，驱动 {componentNavItems.length} 个可访问的 React 19
-          组件——
+          {copy.heroLead(componentNavItems.length)}
           <br />
-          从 CSS、TypeScript 到 React Native，一处定义，处处可见。
+          {copy.heroLeadSub}
         </p>
         <div className="docs-hero__meta">
           <Badge tone="accent" dot>
-            Visible 统一主题
+            {copy.badgeTheme}
           </Badge>
-          <Badge tone="neutral">Light / Dark</Badge>
-          <Badge tone="neutral">React 19</Badge>
-          <Badge tone="neutral">Base UI 行为层</Badge>
-          <Badge tone="neutral">DTCG 2025.10</Badge>
+          <Badge tone="neutral">{copy.badgeMode}</Badge>
+          <Badge tone="neutral">{copy.badgeReact}</Badge>
+          <Badge tone="neutral">{copy.badgePrimitives}</Badge>
+          <Badge tone="neutral">{copy.badgeDtcg}</Badge>
         </div>
         <div className="docs-hero__actions">
           <a
             className="vis-button"
             data-variant="primary"
             data-size="md"
-            href="#/start/quick-start"
+            href={routePath(locale, "start/quick-start")}
           >
-            <span className="vis-button__label">快速开始</span>
+            <span className="vis-button__label">{copy.quickStartAction}</span>
             <span className="vis-button__icon" aria-hidden="true">
               <ArrowRight size={15} />
             </span>
@@ -84,9 +52,9 @@ export function IntroductionPage() {
             className="vis-button"
             data-variant="secondary"
             data-size="md"
-            href="#/start/components"
+            href={routePath(locale, "start/components")}
           >
-            <span className="vis-button__label">浏览组件</span>
+            <span className="vis-button__label">{copy.browseComponentsAction}</span>
           </a>
         </div>
       </div>
@@ -100,9 +68,9 @@ export function IntroductionPage() {
         ))}
       </div>
 
-      <Section title="设计约定">
+      <Section title={copy.principlesTitle}>
         <div className="docs-card-grid docs-card-grid--two">
-          {principles.map((item) => (
+          {copy.principles.map((item) => (
             <div className="docs-info-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
@@ -111,10 +79,14 @@ export function IntroductionPage() {
         </div>
       </Section>
 
-      <Section title="开始使用" description="按顺序完成安装与第一个组件，或直接按领域查找组件。">
+      <Section title={copy.getStartedTitle} description={copy.getStartedDescription}>
         <div className="docs-card-grid docs-card-grid--two">
           {nextSteps.map((step) => (
-            <a className="docs-link-card" href={step.href} key={step.href}>
+            <a
+              className="docs-link-card"
+              href={routePath(locale, step.slug)}
+              key={step.slug}
+            >
               <span className="docs-link-card__title">
                 {step.title}
                 <ArrowRight size={14} aria-hidden="true" />

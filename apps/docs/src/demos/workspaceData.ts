@@ -1,4 +1,6 @@
 import type { ComboboxOption } from "@visible-ui/react";
+import type { DocsLocale } from "../routes";
+import { patternsCopy } from "../content/patterns";
 
 export type MemberRole = "owner" | "admin" | "editor" | "viewer";
 export type MemberStatus = "active" | "invited" | "suspended";
@@ -12,19 +14,6 @@ export interface WorkspaceMember {
   seats: number;
   lastActive: string;
 }
-
-export const ROLE_LABELS: Record<MemberRole, string> = {
-  owner: "所有者",
-  admin: "管理员",
-  editor: "编辑",
-  viewer: "只读",
-};
-
-export const STATUS_LABELS: Record<MemberStatus, string> = {
-  active: "已启用",
-  invited: "待接受",
-  suspended: "已停用",
-};
 
 export const MEMBERS: WorkspaceMember[] = [
   {
@@ -101,20 +90,33 @@ export const MEMBERS: WorkspaceMember[] = [
   },
 ];
 
-export const PEOPLE_OPTIONS: ComboboxOption[] = [
-  { value: "ada", label: "Ada Lovelace", description: "ada@ametrine.dev · Owner" },
-  { value: "grace", label: "Grace Hopper", description: "grace@ametrine.dev · Admin" },
-  { value: "linus", label: "Linus Torvalds", description: "linus@ametrine.dev · Editor" },
-  { value: "margaret", label: "Margaret Hamilton", description: "margaret@ametrine.dev · Editor" },
-  { value: "alan", label: "Alan Turing", description: "alan@ametrine.dev · Viewer" },
-  { value: "barbara", label: "Barbara Liskov", description: "barbara@ametrine.dev · Admin" },
-  { value: "donald", label: "Donald Knuth", description: "donald@ametrine.dev · Viewer" },
-  { value: "katherine", label: "Katherine Johnson", description: "katherine@ametrine.dev · Editor" },
-];
+export function getRoleLabels(locale: DocsLocale): Record<MemberRole, string> {
+  return patternsCopy[locale].workspace.roleLabels;
+}
 
-export const CHANNEL_OPTIONS: ComboboxOption[] = [
-  { value: "email", label: "邮件", description: "发送到工作区所有管理员" },
-  { value: "slack", label: "Slack", description: "#workspace-alerts 频道" },
-  { value: "webhook", label: "Webhook", description: "POST 到已配置的 HTTPS 端点" },
-  { value: "sms", label: "短信", description: "仅用于严重事故（需开启）" },
-];
+export function getStatusLabels(locale: DocsLocale): Record<MemberStatus, string> {
+  return patternsCopy[locale].workspace.statusLabels;
+}
+
+export function getPeopleOptions(locale: DocsLocale): ComboboxOption[] {
+  const { peopleRoleLabels } = patternsCopy[locale].workspace;
+  return MEMBERS.map((member) => ({
+    value: member.id.replace(/^m-/, ""),
+    label: member.name,
+    description: `${member.email} · ${peopleRoleLabels[member.role]}`,
+  }));
+}
+
+export function getChannelOptions(locale: DocsLocale): ComboboxOption[] {
+  return patternsCopy[locale].workspace.channelOptions.map((option) => ({
+    value: option.value,
+    label: option.label,
+    description: option.description,
+  }));
+}
+
+/** Legacy locale-agnostic exports kept for pages not yet migrated to localized copy. */
+export const ROLE_LABELS = getRoleLabels("zh-CN");
+export const STATUS_LABELS = getStatusLabels("zh-CN");
+export const PEOPLE_OPTIONS = getPeopleOptions("zh-CN");
+export const CHANNEL_OPTIONS = getChannelOptions("zh-CN");

@@ -5,7 +5,7 @@ import type { FocusEventHandler, ReactNode } from "react";
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
 import { Minus, Plus } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { useMessages } from "../provider";
+import { useLocale, useMessages } from "../provider";
 
 export interface NumberFieldProps {
   /** Visible label. Omit when composing inside Field/FieldLabel. */
@@ -66,7 +66,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     step = 1,
     smallStep,
     largeStep,
-    locale,
+    locale: localeProp,
     format,
     disabled = false,
     readOnly = false,
@@ -87,6 +87,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   const autoId = useId();
   const inputId = id ?? `vis-number-field-${autoId}`;
   const messages = useMessages();
+  const contextLocale = useLocale();
+  const locale = localeProp ?? contextLocale;
   const hasOwnChrome = label != null || description != null || error != null;
   const descriptionId =
     description != null && !error ? `${inputId}-description` : undefined;

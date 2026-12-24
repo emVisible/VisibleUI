@@ -1,83 +1,83 @@
 # Select
 
-下拉单选控件，支持键盘、类型查找与空状态。
+Single-select dropdown with keyboard support, type-ahead and an empty state.
 
-## 实时示例
+## Live demo
 
-点击或用键盘打开列表；试试方向键高亮、Enter 选择、Esc 关闭与字母键查找。
+Click or use the keyboard to open the list; try arrow keys to highlight, Enter to select, Esc to close and letter keys to type ahead.
 
 ```
 <Select
-  label="字体栈"
-  description="用于正文与界面文字。"
-  placeholder="选择字体栈"
+  label="Font stack"
+  description="Used for body and interface text."
+  placeholder="Choose a font stack"
   options={options}
   value={value}
   onValueChange={setValue}
 />
 ```
 
-## 状态
+## States
 
-- **默认 · 占位**
-- **已选值**
+- **Default · placeholder**
+- **Selected value**
 - **sm · 32px**
-- **带说明**
-- **错误**
-- **禁用**
+- **With description**
+- **Error**
+- **Disabled**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| options | { value: string; label: ReactNode; disabled?: boolean }[] | — | 选项列表；空数组时显示 emptyMessage。 |
-| value / defaultValue | string \| null | — | 受控 / 非受控值；null 显示 placeholder。 |
-| onValueChange | (value: string \| null) => void | — | 选中项变化时回调，参数为选项 value。 |
-| placeholder | ReactNode | — | 未选择时触发器内的提示文字。 |
-| label | ReactNode | — | 字段标签，通过 htmlFor 关联触发器。 |
-| description / error | ReactNode | — | 说明或错误，经 aria-describedby 关联；错误时设置 aria-invalid。 |
-| size | "sm" \| "md" | "md" | 触发器高度 32 / 36px。 |
-| disabled / required | boolean | — | 禁用或必填状态。 |
-| name | string | — | 表单字段名（Base UI 会渲染隐藏 input 参与提交）。 |
-| aria-label / aria-labelledby | string | — | 没有可见 label 时提供可访问名称。 |
-| className / triggerClassName | string | — | 分别作用于外层字段容器与触发器按钮。 |
-| side | "top" \| "bottom" | "bottom" | 弹出列表优先出现的方向。 |
-| alignItemWithTrigger | boolean | false | 让选中项与触发器文字对齐（Base UI 原生能力）。 |
-| emptyMessage | ReactNode | "No options" | options 为空时的空状态文案。 |
+| options | { value: string; label: ReactNode; disabled?: boolean }[] | — | List of options; shows emptyMessage when the array is empty. |
+| value / defaultValue | string \| null | — | Controlled / uncontrolled value; null shows the placeholder. |
+| onValueChange | (value: string \| null) => void | — | Called when the selected option changes, with the option value as argument. |
+| placeholder | ReactNode | — | Hint text inside the trigger when nothing is selected. |
+| label | ReactNode | — | Field label linked to the trigger via htmlFor. |
+| description / error | ReactNode | — | Description or error linked via aria-describedby; sets aria-invalid on error. |
+| size | "sm" \| "md" | "md" | Trigger height 32 / 36px. |
+| disabled / required | boolean | — | Disabled or required state. |
+| name | string | — | Form field name (Base UI renders a hidden input for submission). |
+| aria-label / aria-labelledby | string | — | Provide an accessible name when there is no visible label. |
+| className / triggerClassName | string | — | Applied to the outer field container and the trigger button respectively. |
+| side | "top" \| "bottom" | "bottom" | Preferred direction for the popup list. |
+| alignItemWithTrigger | boolean | false | Aligns the selected item with the trigger text (native Base UI behavior). |
+| emptyMessage | ReactNode | "No options" | Empty-state message when options is empty. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- 触发器是 role="combobox" 的按钮，带 aria-haspopup="listbox" 与 aria-expanded。
-- label 通过 htmlFor 关联触发器 id；说明与错误通过 aria-describedby 关联。
-- 弹出列表使用 role="listbox" 与 role="option"，选中项带 aria-selected，禁用项跳过选择。
-- 弹出层通过 Portal 挂载到 body，但仍在根 data-mode 的 CSS 变量作用域内。
-- 禁用态使用原生 disabled / aria-disabled，触发器不可打开列表。
+- The trigger is a button with role="combobox", aria-haspopup="listbox" and aria-expanded.
+- label links to the trigger id via htmlFor; description and error are linked via aria-describedby.
+- The popup list uses role="listbox" and role="option", selected items carry aria-selected, and disabled items skip selection.
+- The popup mounts to body through a Portal but stays within the root data-mode CSS variable scope.
+- Disabled state uses native disabled / aria-disabled so the trigger cannot open the list.
 
-### 键盘
+### Keyboard
 
-- **`Enter` + `Space` + `↓`**: 打开列表并高亮当前项
-- **`↑` + `↓`**: 在选项之间移动高亮
-- **`Home` + `End`**: 跳到首项 / 末项
-- **`a–z`**: 按文本类型查找选项（Base UI 内置）
-- **`Enter`**: 选择高亮项并关闭列表
-- **`Esc`**: 关闭列表，焦点回到触发器
+- **`Enter` + `Space` + `↓`**: Open the list and highlight the current item
+- **`↑` + `↓`**: Move the highlight between options
+- **`Home` + `End`**: Jump to the first / last item
+- **`a–z`**: Type-ahead lookup by option text (built into Base UI)
+- **`Enter`**: Select the highlighted option and close the list
+- **`Esc`**: Close the list and return focus to the trigger
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 选项不超过 10–15 个时使用 Select；更长的列表考虑可搜索的选择器或筛选。
-- 给出明确的空白占位文案，例如「选择字体栈」，而不是「请选择」。
-- 禁用选项保留在列表里，帮助用户理解为什么不可用。
+- Use Select when there are up to 10–15 options; for longer lists consider a searchable picker or filtering.
+- Give explicit placeholder copy such as "Choose a font stack" rather than "Select".
+- Keep disabled options in the list to help users understand why they are unavailable.
 
-### 避免
+### Avoid
 
-- 不要用 Select 承担二元开关——使用 Switch。
-- 不要省略 label；没有可见空间时至少提供 aria-label。
-- 不要依赖 placeholder 传达字段用途，它会在选择后消失。
+- Don't use Select for binary toggles; use Switch.
+- Don't omit label; when there is no visible space, provide at least aria-label.
+- Don't rely on placeholder to convey the field's purpose; it disappears after selection.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

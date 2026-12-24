@@ -314,7 +314,7 @@ test.describe("component interactions", () => {
     await trigger.click();
     dialog = page.getByRole("dialog", { name: "重命名工作区" });
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("button", { name: "Close" }).click();
+    await dialog.getByRole("button", { name: "关闭" }).click();
     await expect(dialog).toBeHidden();
 
     // Backdrop click
@@ -332,7 +332,7 @@ test.describe("component interactions", () => {
       const sized = page.getByRole("dialog", { name: `尺寸 ${size}` });
       await expect(sized).toBeVisible();
       await expect(sized).toHaveAttribute("data-size", size);
-      await sized.getByRole("button", { name: "Close" }).click();
+      await sized.locator(".vis-dialog__close").click();
       await expect(sized).toBeHidden();
     }
   });

@@ -1,70 +1,70 @@
 # Alert
 
-页内反馈条，用四种语义色调传达结果、风险与需要用户注意的状态。
+Inline feedback bar using four semantic tones to convey results, risks and states needing attention.
 
-## 实时示例
+## Live demo
 
-四种色调各带一个关闭按钮；关闭后可通过「恢复全部」重置。
+Each of the four tones has a dismiss button; once dismissed, use "Restore all" to reset.
 
 ```
 <Alert
   tone="warning"
-  title="令牌版本即将过期"
+  title="Token version expiring soon"
   onDismiss={() => dismiss("tokens")}
 >
-  当前令牌与已构建产物不一致，请重新运行 pnpm build:tokens。
+  Current tokens are out of sync with built artifacts. Re-run pnpm build:tokens.
 </Alert>
 ```
 
-## 状态
+## States
 
-- **无标题 · 仅正文**
-- **仅图标 · 无标题**
-- **隐藏图标**
-- **带动作**
+- **No title · Body only**
+- **Icon only · No title**
+- **Hide icon**
+- **With action**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| tone | "info" \| "success" \| "warning" \| "danger" | "info" | 语义色调，决定浅底、边框、图标与文字颜色。 |
-| title | ReactNode | — | 加粗标题，帮助你一眼看清结论。 |
-| icon | ReactNode \| null | 按 tone 选择 | 覆盖默认图标；传 null 可隐藏图标。 |
-| action | ReactNode | — | 右侧动作区，例如「重试」或「查看日志」按钮。 |
-| onDismiss | () => void | — | 提供后显示关闭按钮；点击时调用。 |
-| dismissLabel | string | "Dismiss" | 关闭按钮的 aria-label，建议描述具体提示。 |
-| role | string | warning/danger → "alert"，其余 → "status" | 可按需覆盖 live region 角色。 |
-| …rest | HTMLAttributes<HTMLDivElement> | — | 其余 div 属性透传。 |
+| tone | "info" \| "success" \| "warning" \| "danger" | "info" | Semantic tone that sets the soft background, border, icon and text colors. |
+| title | ReactNode | — | Bold title that lets you see the takeaway at a glance. |
+| icon | ReactNode \| null | Chosen by tone | Overrides the default icon; pass null to hide it. |
+| action | ReactNode | — | Action area on the right, such as a Retry or View logs button. |
+| onDismiss | () => void | — | Shows a dismiss button when provided; called on click. |
+| dismissLabel | string | "Dismiss" | aria-label for the dismiss button; describe the specific alert. |
+| role | string | warning/danger → "alert", others → "status" | Optionally override the live region role. |
+| …rest | HTMLAttributes<HTMLDivElement> | — | Remaining div attributes are forwarded. |
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- 警告与危险默认 role="alert"（ assertive ），信息与成功默认 role="status"（ polite ），可按需覆盖。
-- 图标容器带 aria-hidden，正文保留完整语义；关闭按钮的可访问名称来自 dismissLabel。
-- 正文使用 fg.primary，标题使用对应状态色，在 soft 浅底上对比度均 ≥ 4.5:1（已纳入门禁）。
-- action 区可放链接或按钮，保持至少 8px 间距；关闭按钮 24px 命中区域。
-- 若提示是异步出现的，live region 会在插入 DOM 时自动播报；静态提示不会打断读屏。
+- Warning and danger default to role="alert" (assertive); info and success default to role="status" (polite). Both can be overridden.
+- The icon container is aria-hidden while the body keeps full semantics; the dismiss button's accessible name comes from dismissLabel.
+- Body text uses fg.primary and titles use the matching status color, all at ≥ 4.5:1 contrast on the soft background (covered by the gate).
+- The action area can hold a link or button with at least 8px spacing; the dismiss button has a 24px hit area.
+- If an alert appears asynchronously, the live region announces it when inserted into the DOM; static alerts do not interrupt screen readers.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 在动作区按钮与关闭按钮之间移动
-- **`Enter` + `Space`**: 触发动作或关闭提示
+- **`Tab`**: Move between the action button and dismiss button
+- **`Enter` + `Space`**: Trigger the action or dismiss the alert
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 标题写结论（「构建失败」），正文写原因与下一步。
-- 可恢复的问题提供动作（重试 / 查看日志），关闭按钮只隐藏不解决。
-- 同一时刻同一类提示只出现一条，避免多条横幅叠在一起。
+- Put the conclusion in the title ("Build failed") and the cause and next step in the body.
+- Offer an action for recoverable issues (Retry / View logs); dismissing only hides the alert and does not resolve it.
+- Show only one alert of each kind at a time to avoid stacked banners.
 
-### 避免
+### Avoid
 
-- 不要用 Alert 承载需要用户输入的表单；用 Dialog 或页内表单。
-- 不要用 danger 色调表达普通提示，这会稀释真正危险的信号。
-- 不要自动消失关键错误；让用户自己关闭或解决问题后再消失。
+- Don't put forms that need user input in an Alert; use a Dialog or an inline form.
+- Don't use the danger tone for ordinary notices; it dilutes genuinely dangerous signals.
+- Don't auto-dismiss critical errors; let the user dismiss them or clear them after resolving the issue.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

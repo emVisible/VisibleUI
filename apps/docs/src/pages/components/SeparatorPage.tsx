@@ -10,28 +10,21 @@ import {
   Section,
   StateGrid,
 } from "../../components/PageBlocks";
-
-const code = `<Separator />
-
-<Separator orientation="vertical" />
-
-<Separator decorative />`;
+import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { separatorCopy } from "../../content/components/separator";
 
 export function SeparatorPage() {
+  const copy = pickCopy(useDocsLocale(), separatorCopy);
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
 
   return (
     <>
-      <PageHeader
-        eyebrow="COMPONENTS · LAYOUT"
-        title="Separator"
-        lead="1px 发丝分隔线，用于划分内容或工具栏分组。"
-      />
+      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
-      <Section title="实时示例" description="切换方向，观察水平内容分隔与垂直工具栏分组。">
+      <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo
           layout="column"
-          code={code}
+          code={copy.code}
           controls={
             <Control label="orientation">
               <Select
@@ -51,39 +44,37 @@ export function SeparatorPage() {
         >
           {orientation === "horizontal" ? (
             <div className="docs-sep-block">
-              <p>令牌构建完成</p>
+              <p>{copy.demoBuiltLabel}</p>
               <Separator />
-              <p className="docs-caption">
-                197 个令牌叶子已生成 CSS、TS、RN 主题与清单。
-              </p>
+              <p className="docs-caption">{copy.demoBuiltCaption}</p>
             </div>
           ) : (
             <div className="docs-sep-toolbar">
-              <span>文档</span>
+              <span>{copy.demoDocs}</span>
               <Separator orientation="vertical" />
-              <span>令牌</span>
+              <span>{copy.demoTokens}</span>
               <Separator orientation="vertical" />
-              <span>组件</span>
+              <span>{copy.demoComponents}</span>
             </div>
           )}
         </Demo>
       </Section>
 
-      <Section title="状态">
+      <Section title={copy.statesTitle}>
         <StateGrid
           items={[
             {
-              label: "horizontal · 语义分隔符",
+              label: copy.stateHorizontalLabel,
               children: (
                 <div className="docs-sep-block">
-                  <span className="docs-caption">构建产物</span>
+                  <span className="docs-caption">{copy.stateHorizontalBefore}</span>
                   <Separator />
-                  <span className="docs-caption">对比度门禁</span>
+                  <span className="docs-caption">{copy.stateHorizontalAfter}</span>
                 </div>
               ),
             },
             {
-              label: "vertical · 工具栏",
+              label: copy.stateVerticalLabel,
               children: (
                 <div className="docs-sep-toolbar">
                   <span>CSS</span>
@@ -95,23 +86,23 @@ export function SeparatorPage() {
               ),
             },
             {
-              label: "decorative · 仅装饰",
+              label: copy.stateDecorativeLabel,
               children: (
                 <div className="docs-sep-block">
-                  <span className="docs-caption">读屏会忽略这条线</span>
+                  <span className="docs-caption">{copy.stateDecorativeBefore}</span>
                   <Separator decorative />
-                  <span className="docs-caption">role=none + aria-hidden</span>
+                  <span className="docs-caption">{copy.stateDecorativeAfter}</span>
                 </div>
               ),
             },
             {
-              label: "卡片内分隔",
+              label: copy.stateCardLabel,
               children: (
                 <Card padding="sm" style={{ width: "100%" }}>
                   <CardContent>
-                    <p className="docs-card-copy">上面的说明文字</p>
+                    <p className="docs-card-copy">{copy.stateCardBefore}</p>
                     <Separator className="docs-sep-spaced" />
-                    <p className="docs-card-copy">下面的补充文字</p>
+                    <p className="docs-card-copy">{copy.stateCardAfter}</p>
                   </CardContent>
                 </Card>
               ),
@@ -120,56 +111,37 @@ export function SeparatorPage() {
         />
       </Section>
 
-      <Section title="Props">
+      <Section title={copy.propsTitle}>
         <PropsTable
-          caption="Separator props"
+          caption={copy.propsCaption}
           rows={[
             {
               name: "orientation",
               type: '"horizontal" | "vertical"',
               default: '"horizontal"',
-              description: "水平为 1px 高、撑满容器；垂直为 1px 宽、随父容器高度拉伸。",
+              description: copy.propsOrientationDesc,
             },
             {
               name: "decorative",
               type: "boolean",
               default: "false",
-              description: "为 true 时设置 role=\"none\" 与 aria-hidden=\"true\"，读屏忽略。",
+              description: copy.propsDecorativeDesc,
             },
             {
               name: "className / …rest",
               type: "HTMLAttributes<HTMLDivElement>",
-              description: "根 div 的样式类与其余属性透传。",
+              description: copy.propsRestDesc,
             },
           ]}
         />
       </Section>
 
-      <Section title="无障碍">
-        <A11y
-          items={[
-            "默认渲染 role=\"separator\" 与 aria-orientation，读屏会在内容之间播报分隔。",
-            "纯视觉用途（如卡片内的留白装饰）传 decorative：role=\"none\" + aria-hidden=\"true\"。",
-            "分隔符不可聚焦、不响应点击；不要把需要操作的功能做成分隔线。",
-            "颜色使用 border.default（比 border.subtle 更清晰），在画布、表面与浮起层上均可辨认。",
-            "垂直分隔符不设置固定高度，由 align-self: stretch 跟随父容器行高；父容器需有明确高度（如 32px 工具栏）。",
-          ]}
-        />
+      <Section title={copy.a11yTitle}>
+        <A11y items={copy.a11yItems} />
       </Section>
 
       <Section title="Do / Don't">
-        <DoDont
-          dos={[
-            "用 Separator 划分同一区域内的内容层级，或工具栏里的分组。",
-            "结构上有意义时保留默认语义分隔符；只是装饰时传 decorative。",
-            "垂直分隔符放在有明确高度的横向容器里（工具栏、按钮组）。",
-          ]}
-          donts={[
-            "不要用分隔线堆叠出表格或卡片栅格——那是边框的职责。",
-            "不要在已经用标题与留白清晰分组的区域再加多余分隔线。",
-            "不要依赖分隔线表达唯一的关键信息；它只辅助结构。",
-          ]}
-        />
+        <DoDont dos={copy.dos} donts={copy.donts} />
       </Section>
     </>
   );

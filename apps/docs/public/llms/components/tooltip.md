@@ -1,73 +1,73 @@
 # Tooltip
 
-悬浮或聚焦时的简短说明。
+Short explanation shown on hover or focus.
 
-## 实时示例
+## Live demo
 
-悬停或按 Tab 聚焦触发任意示例；气泡 300ms 后打开，按 Esc 关闭。
+Hover or press Tab to focus any demo trigger; the tooltip opens after 300ms and closes with Esc.
 
 ```
-<Tooltip content="复制链接">
-  <IconButton icon={<Copy size={16} />} label="复制链接" />
+<Tooltip content="Copy link">
+  <IconButton icon={<Copy size={16} />} label="Copy link" />
 </Tooltip>
 
-<Tooltip content="切换为 Dark 模式" side="bottom" delay={300}>
+<Tooltip content="Switch to Dark mode" side="bottom" delay={300}>
   <Button variant="secondary" iconStart={<Moon size={14} />}>
-    切换模式
+    Switch mode
   </Button>
 </Tooltip>
 ```
 
-## 状态
+## States
 
-- **关闭（默认）**: 气泡不在 DOM 中；触发器保持既有名称与描述。
-- **悬停打开**: 指针停留 delay 毫秒后打开；移出或点击后关闭。
-- **键盘聚焦**: Tab 聚焦触发器时立即打开，并设置 aria-describedby。
-- **Esc 关闭**: 按 Esc 关闭气泡；焦点仍停留在触发器上。
+- **Closed (default)**: The tooltip is not in the DOM; the trigger keeps its existing name and description.
+- **Open on hover**: The pointer rests for delay ms to open; closes on pointer leave or click.
+- **Keyboard focus**: Opens immediately when Tab focuses the trigger and sets aria-describedby.
+- **Close with Esc**: Press Esc to close the tooltip; focus remains on the trigger.
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| content | ReactNode | — | 气泡内容，建议一两个短句；可包含简单文本与行内代码。 |
-| children | ReactElement | — | 唯一触发器元素；Tooltip 的触发属性会合并到它上面（不需要额外包裹 div）。 |
-| side | "top" \| "bottom" \| "left" \| "right" | "top" | 优先出现的一侧，空间不足时自动翻转。 |
-| align | "start" \| "center" \| "end" | "center" | 相对于触发器的对齐方式。 |
-| sideOffset | number | 6 | 气泡与触发器之间的像素间距。 |
-| delay | number | 300 | 悬停后延迟打开毫秒数；键盘聚焦立即打开。 |
-| disabled | boolean | false | 禁用时不打开气泡，也不拦截触发器的其他行为。 |
-| open / defaultOpen / onOpenChange | 受控或非受控 | — | 需要程序化控制时使用；TooltipProvider 可为多个气泡提供共享延迟。 |
+| content | ReactNode | — | Tooltip content; one or two short sentences work best and may include simple text and inline code. |
+| children | ReactElement | — | The single trigger element; Tooltip's trigger attributes merge onto it (no extra wrapper div needed). |
+| side | "top" \| "bottom" \| "left" \| "right" | "top" | Preferred side; flips automatically when space is tight. |
+| align | "start" \| "center" \| "end" | "center" | Alignment relative to the trigger. |
+| sideOffset | number | 6 | Pixel spacing between the tooltip and the trigger. |
+| delay | number | 300 | Milliseconds to wait after hover before opening; keyboard focus opens immediately. |
+| disabled | boolean | false | When disabled, the tooltip does not open and other trigger behavior is not intercepted. |
+| open / defaultOpen / onOpenChange | Controlled or uncontrolled | — | Use for programmatic control; TooltipProvider can share delay across multiple tooltips. |
 
-## 无障碍与键盘
+## Accessibility & keyboard
 
-### 无障碍
+### Accessibility
 
-- 气泡渲染 role="tooltip"；打开时触发器通过 aria-describedby 指向气泡 id，关闭时移除该关联。
-- 悬停与键盘聚焦都可触发；按 Esc 关闭；disabled 时不渲染气泡。
-- 触发器本身必须有可访问名称（如 IconButton 的 label）；Tooltip 只是补充说明，不替代名称。
-- 气泡内容只放简短文字，不放链接、按钮或表单控件——交互元素请放入 Popover 或 Dialog。
-- 气泡使用反色墨块（fg.primary 底、fg.inverse 文字），两种模式对比度 ≥ 12:1；等宽 11px 小字。
+- The tooltip renders role="tooltip"; while open, the trigger points aria-describedby at the tooltip id, and the association is removed on close.
+- Both hover and keyboard focus trigger it; Esc closes it; when disabled, no tooltip renders.
+- The trigger itself must have an accessible name (such as IconButton's label); Tooltip only supplements it and never replaces the name.
+- Tooltip content is for short text only — no links, buttons, or form controls; put interactive elements in Popover or Dialog.
+- The tooltip uses an inverted ink block (fg.primary background, fg.inverse text) with ≥ 12:1 contrast in both modes; small 11px monospace type.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 聚焦触发器立即显示气泡
-- **`Esc`**: 关闭气泡，焦点留在触发器
-- **`Tab`**: 离开触发器后气泡自动关闭
+- **`Tab`**: Focus the trigger and show the tooltip immediately
+- **`Esc`**: Close the tooltip while focus stays on the trigger
+- **`Tab`**: Leave the trigger and close the tooltip automatically
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 为图标按钮、截断的文本或陌生图标补充简短解释。
-- 气泡文案与触发器的可访问名称保持一致或互补，不写矛盾信息。
-- 需要展示较长说明或富内容时，改用 Popover、Dialog 或页内说明文字。
+- Add short explanations for icon buttons, truncated text, or unfamiliar icons.
+- Keep tooltip copy consistent with or complementary to the trigger's accessible name; never contradict it.
+- For longer explanations or rich content, use Popover, Dialog, or inline page copy instead.
 
-### 避免
+### Avoid
 
-- 不要把关键信息只放在 Tooltip 里——触屏与键盘用户可能看不到。
-- 不要在气泡里放按钮、链接或输入框，也不要在其中嵌套另一个 Tooltip。
-- 不要给每个元素都加 Tooltip；可见文字已经清楚时它是多余的。
+- Don't put critical information only in a Tooltip — touch and keyboard users may not see it.
+- Don't place buttons, links, or inputs in a tooltip, and don't nest another Tooltip inside it.
+- Don't add a Tooltip to every element; when visible text is already clear, it is redundant.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

@@ -2,8 +2,10 @@
 
 import { createContext, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
+import { enUS } from "./locales/en-US";
+import { zhCN } from "./locales/zh-CN";
 
-/** Default copy used by components when no VisibleUIProvider is present. */
+/** Component-owned copy. Local component props always override these values. */
 export interface VisibleUIMessages {
   alertDismiss: string;
   codeCopy: string;
@@ -16,81 +18,92 @@ export interface VisibleUIMessages {
   comboboxClear: string;
   comboboxToggle: string;
   comboboxRemove: string;
+  comboboxEmptyMessage: string;
+  comboboxLoadingMessage: string;
+  selectEmptyMessage: string;
   toastDismiss: string;
   toastRegion: string;
+  dataTableLabel: string;
+  dataTableSearchPlaceholder: string;
+  dataTableSearchLabel: string;
+  dataTableClearSearchLabel: string;
+  dataTableLoadingLabel: string;
+  dataTableRetryLabel: string;
+  dataTableEmptyMessage: string;
+  dataTableClearFiltersLabel: string;
+  dataTableAllLabel: string;
+  dataTableSelectAllLabel: string;
+  dataTableSelectRowLabel: (row: unknown) => string;
+  dataTablePreviousPageLabel: string;
+  dataTableNextPageLabel: string;
+  dataTablePageSizeLabel: string;
+  dataTablePageStatus: (page: number, totalPages: number) => string;
 }
 
 export type PartialVisibleUIMessages = Partial<VisibleUIMessages>;
 
-export const DEFAULT_MESSAGES: VisibleUIMessages = {
-  alertDismiss: "Dismiss",
-  codeCopy: "Copy",
-  codeCopied: "Copied",
-  codeCopyFailed: "Copy failed",
-  dialogClose: "Close",
-  linkExternalHint: "(opens in a new tab)",
-  numberFieldDecrement: "Decrease",
-  numberFieldIncrement: "Increase",
-  comboboxClear: "Clear",
-  comboboxToggle: "Toggle options",
-  comboboxRemove: "Remove",
-  toastDismiss: "Dismiss notification",
-  toastRegion: "Notifications",
-};
+export const DEFAULT_MESSAGES: VisibleUIMessages = enUS;
 
 const MessagesContext = createContext<VisibleUIMessages | null>(null);
+const LocaleContext = createContext<string>("en-US");
+
+function resolveLocaleMessages(locale: string): VisibleUIMessages {
+  return /^zh(?:-|$)/i.test(locale.trim()) ? zhCN : enUS;
+}
+
+function mergeMessages(
+  base: VisibleUIMessages,
+  overrides?: PartialVisibleUIMessages
+): VisibleUIMessages {
+  if (!overrides) return base;
+  const merged = { ...base };
+  for (const key of Object.keys(overrides) as (keyof VisibleUIMessages)[]) {
+    const value = overrides[key];
+    if (value !== undefined) {
+      (merged as Record<string, unknown>)[key] = value;
+    }
+  }
+  return merged;
+}
 
 export interface VisibleUIProviderProps {
+  /** BCP 47 locale used to pick built-in copy and as the default NumberField locale. @default "en-US" */
+  locale?: string;
   messages?: PartialVisibleUIMessages;
   children: ReactNode;
 }
 
 /**
- * Optional copy provider. Components keep their default English copy and local
- * props still win; wrap the app to translate built-in labels once.
+ * Optional locale and copy provider. Merge order: component local props >
+ * provider `messages` > built-in locale pack (`en-US` / `zh-CN`) > English
+ * defaults. Pass an explicit locale in SSR to keep server and client markup
+ * identical.
  */
-export function VisibleUIProvider({ messages, children }: VisibleUIProviderProps) {
-  const value = useMemo<VisibleUIMessages>(
-    () => ({
-      alertDismiss: messages?.alertDismiss ?? DEFAULT_MESSAGES.alertDismiss,
-      codeCopy: messages?.codeCopy ?? DEFAULT_MESSAGES.codeCopy,
-      codeCopied: messages?.codeCopied ?? DEFAULT_MESSAGES.codeCopied,
-      codeCopyFailed: messages?.codeCopyFailed ?? DEFAULT_MESSAGES.codeCopyFailed,
-      dialogClose: messages?.dialogClose ?? DEFAULT_MESSAGES.dialogClose,
-      linkExternalHint: messages?.linkExternalHint ?? DEFAULT_MESSAGES.linkExternalHint,
-      numberFieldDecrement:
-        messages?.numberFieldDecrement ?? DEFAULT_MESSAGES.numberFieldDecrement,
-      numberFieldIncrement:
-        messages?.numberFieldIncrement ?? DEFAULT_MESSAGES.numberFieldIncrement,
-      comboboxClear: messages?.comboboxClear ?? DEFAULT_MESSAGES.comboboxClear,
-      comboboxToggle: messages?.comboboxToggle ?? DEFAULT_MESSAGES.comboboxToggle,
-      comboboxRemove: messages?.comboboxRemove ?? DEFAULT_MESSAGES.comboboxRemove,
-      toastDismiss: messages?.toastDismiss ?? DEFAULT_MESSAGES.toastDismiss,
-      toastRegion: messages?.toastRegion ?? DEFAULT_MESSAGES.toastRegion,
-    }),
-    [
-      messages?.alertDismiss,
-      messages?.codeCopy,
-      messages?.codeCopied,
-      messages?.codeCopyFailed,
-      messages?.dialogClose,
-      messages?.linkExternalHint,
-      messages?.numberFieldDecrement,
-      messages?.numberFieldIncrement,
-      messages?.comboboxClear,
-      messages?.comboboxToggle,
-      messages?.comboboxRemove,
-      messages?.toastDismiss,
-      messages?.toastRegion,
-    ],
+export function VisibleUIProvider({
+  locale = "en-US",
+  messages,
+  children,
+}: VisibleUIProviderProps) {
+  const resolvedLocale = locale.trim() || "en-US";
+  const value = useMemo(
+    () => mergeMessages(resolveLocaleMessages(resolvedLocale), messages),
+    [resolvedLocale, messages]
   );
-  return <MessagesContext.Provider value={value}>{children}</MessagesContext.Provider>;
+  return (
+    <LocaleContext.Provider value={resolvedLocale}>
+      <MessagesContext.Provider value={value}>{children}</MessagesContext.Provider>
+    </LocaleContext.Provider>
+  );
 }
 
 export function useMessages(): VisibleUIMessages {
   return useContext(MessagesContext) ?? DEFAULT_MESSAGES;
 }
 
-export function useMessage(key: keyof VisibleUIMessages): string {
+export function useLocale(): string {
+  return useContext(LocaleContext);
+}
+
+export function useMessage<K extends keyof VisibleUIMessages>(key: K): VisibleUIMessages[K] {
   return useMessages()[key];
 }

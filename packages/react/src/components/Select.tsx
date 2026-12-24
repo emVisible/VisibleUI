@@ -6,6 +6,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, modeFromElement } from "../utils/portalMode";
+import { useMessages } from "../provider";
 
 export interface SelectOption {
   value: string;
@@ -64,13 +65,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     triggerClassName,
     side = "bottom",
     alignItemWithTrigger = false,
-    emptyMessage = "No options",
+    emptyMessage,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
   },
   ref
 ) {
   const autoId = useId();
+  const messages = useMessages();
+  const resolvedEmptyMessage = emptyMessage ?? messages.selectEmptyMessage;
   const triggerId = id ?? `vis-select-${autoId}`;
   const descriptionId = description != null && !error ? `${triggerId}-description` : undefined;
   const errorId = error ? `${triggerId}-error` : undefined;
@@ -140,7 +143,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           >
             <SelectPrimitive.Popup className="vis-select-popup">
               {options.length === 0 ? (
-                <div className="vis-select-empty">{emptyMessage}</div>
+                <div className="vis-select-empty">{resolvedEmptyMessage}</div>
               ) : (
                 <SelectPrimitive.List className="vis-select-list">
                   {options.map((option) => (

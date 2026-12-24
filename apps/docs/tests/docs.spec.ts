@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { ROUTES, collectPageErrors, openRoute, routeInfo, setMode } from "./helpers";
+import { ROUTES, collectPageErrors, openRoute, routeInfo, setMode, TEST_LOCALES } from "./helpers";
+import { routePath } from "../src/routes";
 
 test.describe("docs shell & routing", () => {
   test("overview loads with hero, search, mode toggle and no console errors", async ({
@@ -11,7 +12,7 @@ test.describe("docs shell & routing", () => {
     await expect(page.getByText("一个主题，两种模式", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
     await expect(page.getByLabel("搜索文档")).toBeVisible();
-    await expect(page.locator('.docs-link-card[href="#/start/quick-start"]')).toBeVisible();
+    await expect(page.locator('.docs-link-card[href^="/zh/start/quick-start"]')).toBeVisible();
     await expect(page.getByRole("heading", { name: "设计约定" })).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -30,7 +31,7 @@ test.describe("docs shell & routing", () => {
 
     await openRoute(page, "start/components");
     await expect(
-      page.locator('.docs-page .docs-link-card[href^="#/components/"]')
+      page.locator('.docs-page .docs-link-card[href^="/zh/components/"]')
     ).toHaveCount(30);
   });
 
@@ -64,7 +65,7 @@ test.describe("docs shell & routing", () => {
       }
       await expect(page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")).toHaveAttribute(
         "href",
-        `#/${route.slug}`
+        routePath("zh-CN", route.slug)
       );
       await expect(page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")).toHaveCount(1);
 
@@ -90,18 +91,18 @@ test.describe("docs shell & routing", () => {
     expect(errors).toEqual([]);
   });
 
-  test("unknown hash shows a 404 page with a way back", async ({ page }) => {
-    await page.goto("/#/does-not-exist");
-    await expect(page.getByRole("heading", { level: 1, name: "页面不存在" })).toBeVisible();
-    await expect(page).toHaveTitle("页面不存在 · VisibleUI");
-    await page.getByRole("link", { name: "回到简介" }).click();
+  test("unknown path shows a 404 page with a way back", async ({ page }) => {
+    await page.goto("/does-not-exist");
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(page).toHaveTitle("Page not found · VisibleUI");
+    await page.getByRole("link", { name: "Back to introduction" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
-    await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
+    await expect(page).toHaveTitle("VisibleUI — A token-first design system");
   });
 
   test("hash navigation moves focus to main content", async ({ page }) => {
     await openRoute(page, "overview");
-    await page.locator('#docs-sidebar .vis-nav-list__link[href="#/components/button"]').click();
+    await page.locator('#docs-sidebar .vis-nav-list__link[href="/zh/components/button"]').click();
     const info = routeInfo("components/button");
     await expect(
       page.getByRole("heading", { level: 1, name: info.heading, exact: true })
@@ -185,6 +186,65 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".docs-empty")).toBeVisible();
   });
 });
+
+  test("English routes render with English chrome and language switch preserves the page", async ({
+    page,
+  }) => {
+    const errors = collectPageErrors(page);
+    await openRoute(page, "components/button", "en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page).toHaveTitle("Button · VisibleUI");
+    const langGroup = page.getByRole("group", { name: "Language" });
+    await expect(langGroup.getByRole("link", { name: "EN" })).toHaveAttribute(
+      "aria-current",
+      "true"
+    );
+    const zhLink = langGroup.getByRole("link", { name: "中文" });
+    await expect(zhLink).toHaveAttribute("href", "/zh/components/button");
+    await zhLink.click();
+    await expect(page).toHaveURL(/\/zh\/components\/button$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await expect(page.getByRole("heading", { level: 1, name: "Button" })).toBeVisible();
+    const zhLangGroup = page.getByRole("group", { name: "语言" });
+    await zhLangGroup.getByRole("link", { name: "EN" }).click();
+    await expect(page).toHaveURL(/\/components\/button$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    expect(errors).toEqual([]);
+  });
+
+  test("all English routes render without hash links or horizontal overflow", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = collectPageErrors(page);
+    for (const route of ROUTES) {
+      await openRoute(page, route.slug, "en");
+      await expect(page.locator('#docs-main .docs-route a[href^="#/"]')).toHaveCount(0);
+      const overflow = await page.evaluate(() => {
+        const doc = document.documentElement;
+        return doc.scrollWidth - doc.clientWidth;
+      });
+      expect(overflow, `horizontal overflow on en ${route.slug}`).toBeLessThanOrEqual(1);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test("legacy hash and pattern URLs redirect to canonical paths", async ({ page }) => {
+    await page.goto("/#/components/button");
+    await expect(page).toHaveURL(/\/components\/button$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Button" })).toBeVisible();
+
+    await page.goto("/#/patterns/table-toolbar");
+    await expect(page).toHaveURL(/\/patterns$/);
+    await expect(page.getByRole("tab", { name: "Table toolbar & filters" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+
+    await page.goto("/zh/start/installation");
+    await expect(page).toHaveURL(/\/zh\/start\/quick-start$/);
+    await expect(page.getByRole("heading", { level: 1, name: "快速开始" })).toBeVisible();
+  });
 
 test.describe("mobile navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });

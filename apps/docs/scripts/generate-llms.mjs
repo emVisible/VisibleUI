@@ -3,7 +3,8 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
-import { navGroups } from "../src/nav.ts";
+import { localizedNavGroups } from "../src/i18n/nav.ts";
+import { DOCS_LOCALES, routePath } from "../src/routes.ts";
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(docsRoot, "public");
@@ -12,8 +13,23 @@ const checkMode = process.argv.includes("--check");
 const port = 4188;
 const baseUrl = `http://127.0.0.1:${port}`;
 
-const items = navGroups.flatMap((group) =>
-  group.items.map((item) => ({ ...item, group: group.title })),
+const SITE_URL = (process.env.SITE_URL ?? "http://localhost:4173").replace(/\/+$/, "");
+
+const localeDir = (locale) => (locale.code === "en" ? "" : "zh");
+
+const itemsByLocale = Object.fromEntries(
+  DOCS_LOCALES.map((locale) => {
+    const groups = localizedNavGroups(locale.code);
+    return [
+      locale.code,
+      {
+        groups,
+        items: groups.flatMap((group) =>
+          group.items.map((item) => ({ ...item, group: group.title }))
+        ),
+      },
+    ];
+  })
 );
 
 function normalizeMarkdown(markdown) {
@@ -233,7 +249,7 @@ const extractPage = () => {
   return children(main);
 };
 
-function validateLinks(markdown, label, slugs, files) {
+function validateLinks(markdown, label, slugs, files, routePaths) {
   const errors = [];
   let count = 0;
   const linkPattern = /\[[^\]]*\]\(([^)]+)\)/g;
@@ -250,8 +266,11 @@ function validateLinks(markdown, label, slugs, files) {
     }
     if (target.startsWith("#")) continue;
     if (target.startsWith("/")) {
-      const relativeTarget = target.split("#")[0].replace(/^\/+/, "");
-      if (!files.has(relativeTarget)) errors.push(`${label}: dead public link ${target}`);
+      const pathname = target.split("#")[0].split("?")[0];
+      const relativeTarget = pathname.replace(/^\/+/, "");
+      if (routePaths.has(pathname.replace(/\/+$/, "") || "/")) continue;
+      if (files.has(relativeTarget)) continue;
+      errors.push(`${label}: dead public or route link ${target}`);
       continue;
     }
     errors.push(`${label}: unexpected relative link ${target}`);
@@ -281,54 +300,105 @@ async function generate() {
     preview: { port, strictPort: true, host: "127.0.0.1" },
   });
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? "chrome" });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, locale: "zh-CN" });
-  const pages = new Map();
+  const generatedFiles = new Map();
   const errors = [];
+  let markdownCount = 0;
+  const routePaths = new Set();
+
   try {
-    for (let index = 0; index < items.length; index += 1) {
-      const item = items[index];
-      await page.goto(`${baseUrl}/?llms=${index}#/${item.slug}`, { waitUntil: "networkidle" });
-      await page.locator("#docs-main h1").first().waitFor({ timeout: 15_000 });
-      const body = normalizeMarkdown(await page.evaluate(extractPage));
-      const lines = body.split("\n");
-      const h1Index = lines.findIndex((line) => line.startsWith("# "));
-      const title = h1Index >= 0 ? lines[h1Index] : `# ${item.label}`;
-      const rest = h1Index >= 0 ? lines.slice(h1Index + 1) : lines;
-      const markdown = normalizeMarkdown(
-        `${title}\n\n${rest.join("\n")}\n---\n\n[返回文档索引](/llms.txt)\n`,
-      );
-      pages.set(`llms/${item.slug}.md`, markdown);
+    for (const locale of DOCS_LOCALES) {
+      const { groups, items } = itemsByLocale[locale.code];
+      for (const item of items) routePaths.add(routePath(locale.code, item.slug));
+    }
+
+    for (const locale of DOCS_LOCALES) {
+      const { groups, items } = itemsByLocale[locale.code];
+      const page = await browser.newPage({
+        viewport: { width: 1280, height: 860 },
+        locale: locale.code === "zh-CN" ? "zh-CN" : "en-US",
+      });
+      try {
+        for (let index = 0; index < items.length; index += 1) {
+          const item = items[index];
+          const path = routePath(locale.code, item.slug);
+          await page.goto(`${baseUrl}${path}?llms=${index}`, { waitUntil: "networkidle" });
+          await page.locator("#docs-main h1").first().waitFor({ timeout: 15_000 });
+          const body = normalizeMarkdown(await page.evaluate(extractPage));
+          const lines = body.split("\n");
+          const h1Index = lines.findIndex((line) => line.startsWith("# "));
+          const title = h1Index >= 0 ? lines[h1Index] : `# ${item.label}`;
+          const rest = h1Index >= 0 ? lines.slice(h1Index + 1) : lines;
+          const dir = localeDir(locale);
+          const indexHref = dir ? `/${dir}/llms.txt` : "/llms.txt";
+          const backLabel = locale.code === "zh-CN" ? "返回文档索引" : "Back to docs index";
+          const markdown = normalizeMarkdown(
+            `${title}\n\n${rest.join("\n")}\n---\n\n[${backLabel}](${indexHref})\n`,
+          );
+          const file = dir ? `${dir}/llms/${item.slug}.md` : `llms/${item.slug}.md`;
+          generatedFiles.set(file, markdown);
+          markdownCount += 1;
+        }
+      } finally {
+        await page.close();
+      }
+
+      const summaryEn =
+        "VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 30 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS.";
+      const summaryZh =
+        "VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、30 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS。";
+      const indexLines = [
+        "# VisibleUI",
+        "",
+        `> ${locale.code === "zh-CN" ? summaryZh : summaryEn}`,
+        ">",
+      ];
+      if (locale.code === "zh-CN") {
+        indexLines.push("> 本目录由 `apps/docs` 单一源生成：`zh/llms.txt` 是中文页面索引，每页 Markdown 位于 `/zh/llms/<slug>.md`。请勿手改。");
+      } else {
+        indexLines.push("> Generated from the `apps/docs` single source: this index lists English pages; each Markdown page lives at `/llms/<slug>.md`. Do not edit by hand. Use `/zh/llms.txt` for the Chinese index.");
+      }
+      indexLines.push("", `Base URL: ${SITE_URL}/`, "");
+      for (const group of groups) {
+        indexLines.push(`## ${group.title}`, "");
+        for (const item of group.items) {
+          const dir = localeDir(locale);
+          const href = dir ? `/${dir}/llms/${item.slug}.md` : `/llms/${item.slug}.md`;
+          indexLines.push(`- [${item.label}](${href}): ${item.summary ?? ""}`);
+        }
+        indexLines.push("");
+      }
+      if (locale.code === "en") {
+        indexLines.push("## 中文", "", "- [简体中文索引](/zh/llms.txt)", "");
+      } else {
+        indexLines.push("## English", "", "- [English index](/llms.txt)", "");
+      }
+      const indexFile = localeDir(locale) ? `${localeDir(locale)}/llms.txt` : "llms.txt";
+      generatedFiles.set(indexFile, normalizeMarkdown(indexLines.join("\n")));
     }
   } finally {
     await browser.close();
     await new Promise((resolveClose) => server.httpServer.close(resolveClose));
   }
 
-  const indexLines = [
-    "# VisibleUI",
-    "",
-    "> VisibleUI — a token-first design system with one unified theme Visible (Light / Dark), 27 accessible React 19 components, DTCG tokens, Base UI behavior primitives and zero-runtime CSS.",
-    ">",
-    "> 本目录由 `apps/docs` 单一源生成：`llms.txt` 是页面索引，每页 Markdown 位于 `/llms/<slug>.md`。请勿手改。",
-    "",
-  ];
-  for (const group of navGroups) {
-    indexLines.push(`## ${group.title}`, "");
-    for (const item of group.items) {
-      indexLines.push(`- [${item.label}](/llms/${item.slug}.md): ${item.summary ?? ""}`);
-    }
-    indexLines.push("");
-  }
-  const llmsIndex = normalizeMarkdown(indexLines.join("\n"));
-
-  const slugs = new Set(items.map((item) => item.slug));
-  const generatedFiles = new Map([["llms.txt", llmsIndex], ...pages]);
+  const slugs = new Set(itemsByLocale.en.items.map((item) => item.slug));
   let internalLinkCount = 0;
   for (const [file, content] of generatedFiles) {
-    const result = validateLinks(content, file, slugs, generatedFiles);
+    const result = validateLinks(content, file, slugs, generatedFiles, routePaths);
     errors.push(...result.errors);
     internalLinkCount += result.count;
   }
+
+  const listGeneratedMarkdown = () => {
+    const output = [];
+    for (const locale of DOCS_LOCALES) {
+      const dirName = localeDir(locale);
+      const dir = dirName ? join(publicDir, dirName, "llms") : join(publicDir, "llms");
+      for (const entry of listMarkdownFiles(dir)) {
+        output.push(dirName ? `${dirName}/llms/${entry}` : `llms/${entry}`);
+      }
+    }
+    return output;
+  };
 
   if (checkMode) {
     const stale = [];
@@ -343,20 +413,19 @@ async function generate() {
       }
       if (existing !== content) stale.push(`${file}: out of date`);
     }
-    const existingFiles = listMarkdownFiles(llmsDir).map((file) => `llms/${file}`);
+    const existingFiles = new Set(listGeneratedMarkdown());
     for (const file of existingFiles) {
       if (!generatedFiles.has(file)) stale.push(`${file}: extra file`);
     }
-    const extraRoot = readdirSync(publicDir).filter(
-      (entry) => entry.endsWith(".md") && entry !== "llms.txt",
-    );
-    for (const entry of extraRoot) stale.push(`${entry}: extra root markdown file`);
+    for (const entry of readdirSync(publicDir)) {
+      if (entry.endsWith(".md") && entry !== "llms.txt") stale.push(`${entry}: extra root markdown file`);
+    }
     if (stale.length > 0 || errors.length > 0) {
       for (const item of [...errors, ...stale]) console.error(`FAIL ${item}`);
       throw new Error(`docs llms check failed (${errors.length} link errors, ${stale.length} stale files)`);
     }
     console.log(
-      `PASS docs llms check: ${pages.size} markdown pages + llms.txt match docs source; ${internalLinkCount} internal links valid`,
+      `PASS docs llms check: ${markdownCount} markdown pages + 2 llms indexes match docs source; ${internalLinkCount} internal links valid`,
     );
     return;
   }
@@ -365,16 +434,19 @@ async function generate() {
     for (const error of errors) console.error(`FAIL ${error}`);
     throw new Error("docs llms generation found dead internal links");
   }
-  rmSync(llmsDir, { recursive: true, force: true });
+  rmSync(join(publicDir, "llms"), { recursive: true, force: true });
+  rmSync(join(publicDir, "zh", "llms"), { recursive: true, force: true });
+  writeFileSync(join(publicDir, "llms.txt"), generatedFiles.get("llms.txt"));
+  mkdirSync(join(publicDir, "zh"), { recursive: true });
+  writeFileSync(join(publicDir, "zh", "llms.txt"), generatedFiles.get("zh/llms.txt"));
   for (const [file, content] of generatedFiles) {
+    if (file === "llms.txt" || file.endsWith("/llms.txt")) continue;
     const fullPath = join(publicDir, file);
     mkdirSync(dirname(fullPath), { recursive: true });
     writeFileSync(fullPath, content);
-    console.log(
-      `wrote ${relative(docsRoot, fullPath)} (${content.length} chars)`,
-    );
+    console.log(`wrote ${relative(docsRoot, fullPath)} (${content.length} chars)`);
   }
-  console.log(`Generated ${pages.size} markdown pages + llms.txt`);
+  console.log(`Generated ${markdownCount} markdown pages + 2 llms indexes`);
 }
 
 try {

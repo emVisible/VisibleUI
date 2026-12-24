@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { routePath } from "../src/routes";
 
 export interface RouteInfo {
   slug: string;
@@ -131,16 +132,28 @@ export function routeInfo(slug: string): RouteInfo {
   return info;
 }
 
-export async function openRoute(page: Page, slug: string): Promise<void> {
+export type TestLocale = "en" | "zh-CN";
+
+export const TEST_LOCALES: TestLocale[] = ["zh-CN", "en"];
+
+export async function openRoute(
+  page: Page,
+  slug: string,
+  locale: TestLocale = "zh-CN"
+): Promise<void> {
   const info = routeInfo(slug);
-  await page.goto(`/#/${slug}`);
-  await expect(
-    page.getByRole("heading", { level: 1, name: info.heading, exact: true })
-  ).toBeVisible();
+  await page.goto(routePath(locale, slug));
+  if (locale === "zh-CN") {
+    await expect(
+      page.getByRole("heading", { level: 1, name: info.heading, exact: true })
+    ).toBeVisible();
+  } else {
+    await expect(page.locator("#docs-main h1").first()).toBeVisible();
+  }
 }
 
 export async function setMode(page: Page, mode: "light" | "dark"): Promise<void> {
-  const group = page.getByRole("group", { name: "颜色模式" });
+  const group = page.getByRole("group", { name: /颜色模式|Color mode/ });
   await group.getByRole("button", { name: mode === "light" ? "Light" : "Dark", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
   await page.evaluate(

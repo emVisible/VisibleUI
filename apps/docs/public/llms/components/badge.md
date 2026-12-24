@@ -1,64 +1,64 @@
 # Badge
 
-等宽标签，用于元数据、计数与状态标记。
+Monospace label for metadata, counts and status markers.
 
-## 实时示例
+## Live demo
 
-切换右上角模式，观察浅色底与文字在两种模式下的映射。
+Switch the mode in the top-right corner to see how soft backgrounds and text map in both modes.
 
 ```
-<Badge tone="success" dot>已发布</Badge>
-<Badge tone="accent" icon={<Sparkles size={12} />}>新功能</Badge>
-<Badge tone="warning" size="md">待审核</Badge>
+<Badge tone="success" dot>Published</Badge>
+<Badge tone="accent" icon={<Sparkles size={12} />}>New feature</Badge>
+<Badge tone="warning" size="md">Pending review</Badge>
 ```
 
-## 状态与规格
+## States and specs
 
-| 色调 | 前景 | 边框 | 典型用途 |
+| Tone | Foreground | Border | Typical use |
 | --- | --- | --- | --- |
-| neutral | fg.secondary | border.default | 草稿、标签、分类 |
-| accent | accent.fg | accent.border（+ accent.soft 底） | 新功能、选中、强调 |
-| success | status.successFg | status.successBorder | 已发布、通过、完成 |
-| warning | status.warningFg | status.warningBorder | 待审核、将过期 |
-| danger | status.dangerFg | status.dangerBorder | 失败、阻塞、破坏性 |
-| info | status.infoFg | status.infoBorder | 提示、说明、链接态 |
+| neutral | fg.secondary | border.default | Drafts, tags, categories |
+| accent | accent.fg | accent.border (+ accent.soft fill) | New features, selection, emphasis |
+| success | status.successFg | status.successBorder | Published, passed, complete |
+| warning | status.warningFg | status.warningBorder | Pending review, expiring soon |
+| danger | status.dangerFg | status.dangerBorder | Failed, blocked, destructive |
+| info | status.infoFg | status.infoBorder | Tips, notes, link states |
 
-尺寸：sm 高 20px / 字号 10.5px；md 高 24px / 字号 11px。等宽字体、大写、字距 0.06em，圆角为 0。
+Sizes: sm is 20px tall with a 10.5px font; md is 24px tall with an 11px font. Monospace, uppercase, 0.06em tracking, zero radius.
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| tone | "neutral" \| "accent" \| "success" \| "warning" \| "danger" \| "info" | "neutral" | 语义色调，映射到对应的前景 / 浅底 / 边框令牌。 |
-| size | "sm" \| "md" | "sm" | 高度 20 / 24px。 |
-| dot | boolean | false | 前置状态圆点，使用 currentColor 并标记 aria-hidden。 |
-| icon | ReactNode | — | 前置装饰图标（建议 12px），包裹在 aria-hidden 容器中。 |
-| …rest | HTMLAttributes<HTMLSpanElement> | — | 其余 span 属性透传。 |
+| tone | "neutral" \| "accent" \| "success" \| "warning" \| "danger" \| "info" | "neutral" | Semantic tone mapped to the matching foreground, soft background and border tokens. |
+| size | "sm" \| "md" | "sm" | Height 20 / 24px. |
+| dot | boolean | false | Leading status dot using currentColor and marked aria-hidden. |
+| icon | ReactNode | — | Leading decorative icon (12px recommended), wrapped in an aria-hidden container. |
+| …rest | HTMLAttributes<HTMLSpanElement> | — | Remaining span attributes are forwarded. |
 
-## 无障碍
+## Accessibility
 
-### 无障碍
+### Accessibility
 
-- Badge 是纯展示的 <span>，不可聚焦也不响应点击；需要操作时请使用 Button 或链接。
-- 六种色调的文字在画布、表面与浮起层上的对比度全部 ≥ 4.5:1，并同时被对比度门禁覆盖。
-- 状态方点（5px，0 圆角）与图标为装饰元素，标记 aria-hidden="true"，不重复朗读。
-- 颜色不是唯一的信息载体：保留明确的文字标签（如「已发布」而非只有绿点）。
-- 尺寸小、字重中等，适合与标题或表格单元格并排；不要单独承担操作入口。
+- Badge is a display-only <span>: not focusable and does not respond to clicks. Use Button or a link when an action is needed.
+- Text in all six tones meets ≥ 4.5:1 contrast on canvas, surface and raised backgrounds, and is covered by the contrast gate.
+- The status dot (5px, zero radius) and icons are decorative and marked aria-hidden="true" so they are not announced twice.
+- Color is never the only carrier of meaning: keep an explicit text label (such as "Published" rather than just a green dot).
+- Small and medium-weight, suited to sit beside headings or in table cells; never make it the only action entry point.
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 用文字直接表达状态（已发布 / 待审核 / 已阻塞），再配色调强化。
-- 同一列表里同一含义只使用一种色调，保持语义一致。
-- 在标题旁或元数据行使用 sm 尺寸，md 留给需要更醒目的摘要区域。
+- State the status in words (Published / Pending review / Blocked) and reinforce it with tone.
+- Use one tone per meaning within a list to keep semantics consistent.
+- Use the sm size beside headings or in metadata rows; reserve md for summary areas that need more emphasis.
 
-### 避免
+### Avoid
 
-- 不要用 Badge 充当按钮或链接——它没有焦点态与键盘交互。
-- 不要用颜色暗示不存在的严重性，例如把普通分类标成 danger。
-- 不要在一行里堆叠三种以上色调的 Badge，视觉噪音会盖过内容。
+- Don't use Badge as a button or link — it has no focus state or keyboard interaction.
+- Don't imply severity that doesn't exist, such as marking an ordinary category as danger.
+- Don't stack three or more Badge tones in one row; visual noise will drown out the content.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)

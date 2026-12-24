@@ -1,54 +1,54 @@
 # Field
 
-可组合的表单字段底座，自动关联标签、描述、错误与 ARIA 属性。
+Composable form field foundation that links labels, descriptions, errors and ARIA attributes automatically.
 
-## 实时示例
+## Live demo
 
-完整账户表单：必填校验、字段说明、服务端错误与提交反馈。点击保存查看错误，切换服务端错误模拟外部校验失败。
+Full account form: required validation, helper text, server errors and submit feedback. Click Save to see errors, or toggle the server error switch to simulate an external validation failure.
 
 ```
 <form onSubmit={save}>
   <Fieldset>
-    <FieldsetLegend>账户设置</FieldsetLegend>
+    <FieldsetLegend>Account settings</FieldsetLegend>
     <Field name="workspace" invalid={nameMissing}>
-      <FieldLabel required>工作区名称</FieldLabel>
+      <FieldLabel required>Workspace name</FieldLabel>
       <FieldControl value={name} onChange={(e) => setName(e.target.value)} required />
-      <FieldDescription>显示在侧边栏与邀请邮件中。</FieldDescription>
-      <FieldError match={nameMissing}>名称为必填项。</FieldError>
+      <FieldDescription>Shown in the sidebar and invitation emails.</FieldDescription>
+      <FieldError match={nameMissing}>Name is required.</FieldError>
     </Field>
     <Field name="email" invalid={Boolean(emailError)}>
-      <FieldLabel required>邮箱</FieldLabel>
+      <FieldLabel required>Email</FieldLabel>
       <FieldControl type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <FieldError match={Boolean(emailError)}>{emailError}</FieldError>
     </Field>
-    <Button type="submit">保存设置</Button>
+    <Button type="submit">Save settings</Button>
   </Fieldset>
 </form>
 ```
 
-## 状态与规格
+## States and specs
 
-- **默认 + 描述**
-- **必填**
-- **错误**
-- **禁用**
+- **Default + description**
+- **Required**
+- **Error**
+- **Disabled**
 - **Fieldset**
 
 ## Props
 
-| Prop | 类型 | 默认 | 说明 |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| Field.name / disabled / invalid / validate | Base UI Field.Root props | — | 字段名（表单提交/服务端错误映射）、禁用、外部无效态；validate 支持同步/异步自定义校验。 |
-| Field.validationMode / validationDebounceTime | "onSubmit" \| "onBlur" \| "onChange" / number | — | 自定义校验触发时机与防抖；默认 onSubmit。 |
-| FieldLabel.required | boolean | false | 显示 aria-hidden 的必填星号；同时请给控件设置 required。 |
-| FieldControl | Base UI Field.Control props | — | 默认渲染 input；可通过 render 换成 textarea 等，原生属性和 ref 透传。 |
-| FieldDescription / FieldError | Base UI Description / Error props | — | 自动注册到控件 aria-describedby 的说明/错误；FieldError 支持 match 与外部 invalid 状态，默认 role=alert。 |
-| Fieldset / FieldsetLegend | Base UI Fieldset.Root / Legend props | — | 语义 fieldset + 共享 legend；disabled 会传播到内部控件。 |
-| className / render | string / Base UI render | — | className 与稳定.vis-* 类合并；render 继承 Base UI 委托语义（不额外暴露内部命名空间）。 |
+| Field.name / disabled / invalid / validate | Base UI Field.Root props | — | Field name (form submission / server error mapping), disabled, external invalid state; validate supports sync or async custom validation. |
+| Field.validationMode / validationDebounceTime | "onSubmit" \| "onBlur" \| "onChange" / number | — | When custom validation runs and its debounce; defaults to onSubmit. |
+| FieldLabel.required | boolean | false | Shows an aria-hidden required asterisk; also set required on the control. |
+| FieldControl | Base UI Field.Control props | — | Renders an input by default; use render for a textarea and similar elements; native props and ref are forwarded. |
+| FieldDescription / FieldError | Base UI Description / Error props | — | Description and error are registered to the control's aria-describedby; FieldError supports match and external invalid state, with role=alert by default. |
+| Fieldset / FieldsetLegend | Base UI Fieldset.Root / Legend props | — | Semantic fieldset with a shared legend; disabled propagates to inner controls. |
+| className / render | string / Base UI render | — | className merges with stable.vis-* classes; render inherits Base UI delegation semantics without exposing internal namespaces. |
 
-## 表单库与服务端错误集成
+## Form libraries and server errors
 
-VisibleUI 不自建表单状态库。Base UI Field 负责字段语义、原生约束与消息关联，状态交由 React Hook Form、TanStack Form 或应用本身。
+VisibleUI does not ship a form state library. Base UI Field owns field semantics, native constraints and message wiring, while state lives in React Hook Form, TanStack Form or your app.
 
 **React Hook Form**
 
@@ -91,38 +91,38 @@ VisibleUI 不自建表单状态库。Base UI Field 负责字段语义、原生�
 </form.Field>
 ```
 
-服务端错误：将外部 `invalid` 传给 `Field`，并用 `<FieldError match>` 显示错误文案；原生约束（required、minLength、pattern）继续由 Base UI Field 校验并关联 `aria-invalid` / `aria-describedby`。
+Server errors: pass an external `invalid` to `Field` and render the error message with `<FieldError match>`; native constraints (required, minLength, pattern) continue to be validated by Base UI Field and linked via `aria-invalid` / `aria-describedby`.
 
-## 无障碍与键盘
+## Accessibility and keyboard
 
-### 无障碍
+### Accessibility
 
-- FieldLabel 自动关联 FieldControl 的 id；没有可见标签时必须提供 aria-label。
-- FieldDescription 与 FieldError 自动进入控件的 aria-describedby；错误态同时设置 aria-invalid 与 data-invalid。
-- FieldError 默认 role="alert"，提交/校验失败后读屏会播报错误文本，并与控件消息 id 对应。
-- Fieldset 使用原生 fieldset，FieldsetLegend 作为可访问名称；disabled 传播给内部所有控件。
-- 使用原生约束时浏览器/Base UI 负责有效性状态；外部 invalid 适合服务端返回或表单库接管。
+- FieldLabel automatically links to the FieldControl id; provide aria-label when there is no visible label.
+- FieldDescription and FieldError automatically enter the control's aria-describedby; the error state also sets aria-invalid and data-invalid.
+- FieldError uses role="alert" by default, so screen readers announce the error text after submit or validation fails, matched to the control's message id.
+- Fieldset uses a native fieldset and FieldsetLegend provides the accessible name; disabled propagates to every inner control.
+- With native constraints the browser and Base UI own validity; external invalid suits server responses or form-library-managed state.
 
-### 键盘
+### Keyboard
 
-- **`Tab`**: 在字段控件间移动焦点
-- **`Shift` + `Tab`**: 返回上一个字段
-- **`Enter`**: 在表单内提交（按钮聚焦时）
+- **`Tab`**: Move focus between field controls
+- **`Shift` + `Tab`**: Return to the previous field
+- **`Enter`**: Submit from inside the form (when a button is focused)
 
 ## Do / Don't
 
-### 推荐
+### Recommended
 
-- 优先用 Field + FieldLabel + FieldControl 组合自定义字段；简单单行/多行/下拉继续用 TextField / TextArea / Select。
-- 把错误放在 FieldError 中，让屏幕阅读器通过 aria-describedby 读到；服务端错误与本地校验用同一文案通道。
-- 多个相关控件用 Fieldset + FieldsetLegend 成组，语义清楚且禁用态自动传播。
+- Prefer Field + FieldLabel + FieldControl for custom fields; keep TextField / TextArea / Select for simple single-line, multiline and dropdown inputs.
+- Put errors in FieldError so screen readers hear them via aria-describedby; server errors and local validation share the same message channel.
+- Group related controls with Fieldset + FieldsetLegend for clear semantics and automatic disabled propagation.
 
-### 避免
+### Avoid
 
-- 不要在应用里重复手写 label/for、aria-describedby 与错误 id；交给 Field 族自动连接。
-- 不要把 Field 当成表单状态库——复杂表单状态仍由 React Hook Form / TanStack Form / 应用管理。
-- 不要只改边框颜色表达错误，也不要省略错误文字或把错误藏起来只留颜色。
+- Don't hand-write label/for, aria-describedby and error ids in your app; let the Field family wire them automatically.
+- Don't treat Field as a form state library; complex form state still belongs to React Hook Form, TanStack Form or your app.
+- Don't express errors by border color alone, and don't omit error text or hide errors behind color only.
 
 ---
 
-[返回文档索引](/llms.txt)
+[Back to docs index](/llms.txt)
