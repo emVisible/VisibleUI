@@ -11,9 +11,9 @@ export interface ChromeCopy {
   clearSearch: string;
   navLabel: string;
   noResults: (query: string) => string;
-  sidebarMeta: string;
-  footerLeft: string;
-  footerRight: string;
+  contentRegion: string;
+  footerSource: string;
+  footerDocs: string;
   loading: string;
   overviewTitle: string;
   notFoundTitle: string;
@@ -43,9 +43,9 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     clearSearch: "Clear search",
     navLabel: "Site navigation",
     noResults: (query) => `No pages match “${query}”. Try “button”, “color” or “tokens”.`,
-    sidebarMeta: "Light / Dark",
-    footerLeft: "VisibleUI v0.5 · React 19",
-    footerRight: "DTCG tokens · Base UI behavior",
+    contentRegion: "Document content",
+    footerSource: "Source on GitHub",
+    footerDocs: "Agent-readable docs · llms.txt",
     loading: "Loading page…",
     overviewTitle: "VisibleUI — A token-first design system",
     notFoundTitle: "Page not found · VisibleUI",
@@ -73,9 +73,9 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     clearSearch: "清空搜索",
     navLabel: "站点目录",
     noResults: (query) => `没有匹配「${query}」的页面，试试「按钮」「颜色」或「令牌」。`,
-    sidebarMeta: "Light / Dark",
-    footerLeft: "VisibleUI v0.5 · React 19",
-    footerRight: "DTCG 令牌 · Base UI 行为层",
+    contentRegion: "文档内容",
+    footerSource: "在 GitHub 查看源码",
+    footerDocs: "AI 可读文档 · llms.txt",
     loading: "正在载入页面…",
     overviewTitle: "VisibleUI — 统一主题的设计系统",
     notFoundTitle: "页面不存在 · VisibleUI",

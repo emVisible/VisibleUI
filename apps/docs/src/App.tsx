@@ -441,7 +441,6 @@ export function App({
             <span className="docs-brand__version">v0.5</span>
           </a>
           <span className="docs-header__spacer" />
-          <span className="docs-header__hint">React 19</span>
           <div className="docs-lang-switch" role="group" aria-label={chrome.languageLabel}>
             {DOCS_LOCALES.map((item) => (
               <a
@@ -538,10 +537,6 @@ export function App({
                 )}
               </NavList>
             </ScrollArea>
-            <div className="docs-sidebar__foot">
-              <span>VisibleUI v0.5</span>
-              <span>{chrome.sidebarMeta}</span>
-            </div>
           </aside>
 
           <main id="docs-main" ref={mainRef} tabIndex={-1} className="docs-main">
@@ -549,7 +544,7 @@ export function App({
               ref={mainScrollRef}
               className="docs-main__scroll"
               tabIndex={0}
-              aria-label="文档内容"
+              aria-label={chrome.contentRegion}
             >
               <div className="docs-main__content">
                 <div className="docs-page" key={routeKey}>
@@ -560,8 +555,16 @@ export function App({
                   </div>
                   {isOverview || Page ? (
                     <footer className="docs-footer">
-                      <span>{chrome.footerLeft}</span>
-                      <span>{chrome.footerRight}</span>
+                      <a
+                        href="https://github.com/emVisible/VisibleUI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {chrome.footerSource}
+                      </a>
+                      <a href={locale === "zh-CN" ? "/zh/llms.txt" : "/llms.txt"}>
+                        {chrome.footerDocs}
+                      </a>
                     </footer>
                   ) : null}
                 </div>

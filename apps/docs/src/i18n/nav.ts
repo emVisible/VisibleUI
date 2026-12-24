@@ -4,13 +4,25 @@ import type { DocsLocale } from "../routes.ts";
 const GROUP_TITLES_EN: Record<string, string> = {
   开始: "Start",
   "Foundations 基础": "Foundations",
-  "组件 · 操作": "Components · Actions",
-  "组件 · 表单": "Components · Forms",
-  "组件 · 数据展示": "Components · Data",
-  "组件 · 反馈与布局": "Components · Feedback & layout",
-  "组件 · 导航与披露": "Components · Navigation & disclosure",
-  "组件 · 浮层": "Components · Overlays",
+  "组件 · 操作": "Actions",
+  "组件 · 表单": "Forms",
+  "组件 · 数据展示": "Data",
+  "组件 · 反馈与布局": "Feedback",
+  "组件 · 导航与披露": "Navigation",
+  "组件 · 浮层": "Overlays",
   "Patterns 模式": "Patterns",
+};
+
+const GROUP_TITLES_ZH: Record<string, string> = {
+  开始: "开始",
+  "Foundations 基础": "基础",
+  "组件 · 操作": "操作",
+  "组件 · 表单": "表单",
+  "组件 · 数据展示": "数据展示",
+  "组件 · 反馈与布局": "反馈与布局",
+  "组件 · 导航与披露": "导航与披露",
+  "组件 · 浮层": "浮层",
+  "Patterns 模式": "模式",
 };
 
 const ITEMS_EN: Record<string, { label: string; summary: string }> = {
@@ -149,7 +161,12 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
 };
 
 export function localizedNavGroups(locale: DocsLocale): NavGroup[] {
-  if (locale === "zh-CN") return navGroups;
+  if (locale === "zh-CN") {
+    return navGroups.map((group) => ({
+      ...group,
+      title: GROUP_TITLES_ZH[group.title] ?? group.title,
+    }));
+  }
   return navGroups.map((group) => ({
     ...group,
     title: GROUP_TITLES_EN[group.title] ?? group.title,

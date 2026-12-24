@@ -20,12 +20,12 @@ Base URL: http://localhost:4173/
 - [Tokens](/llms/foundations/tokens.md): A single DTCG source projected to CSS, TypeScript, React Native and a manifest.
 - [Contracts](/llms/foundations/contracts.md): White-box composition, CSS layers and variables, copy overrides, imports and RSC boundaries.
 
-## Components · Actions
+## Actions
 
 - [Button](/llms/components/button.md): Actions with four variants, three sizes and loading/disabled states.
 - [IconButton](/llms/components/icon-button.md): Square icon-only action button that requires an accessible name.
 
-## Components · Forms
+## Forms
 
 - [Checkbox](/llms/components/checkbox.md): Checkbox with indeterminate state; clicking the label toggles it.
 - [Combobox](/llms/components/combobox.md): Searchable single/multiple combobox with async search, loading and error states.
@@ -36,7 +36,7 @@ Base URL: http://localhost:4173/
 - [TextArea](/llms/components/text-area.md): Multiline text input sharing TextField's shell and validation semantics.
 - [TextField](/llms/components/text-field.md): Single-line input keeping label, description, error and affixes in one shell.
 
-## Components · Data
+## Data
 
 - [Badge](/llms/components/badge.md): Monospace label for metadata, counts and status.
 - [CodeBlock](/llms/components/code-block.md): Code block with syntax highlighting, copy button and copy feedback.
@@ -44,7 +44,7 @@ Base URL: http://localhost:4173/
 - [Kbd](/llms/components/kbd.md): Keycap style for shortcuts and key sequences.
 - [Table](/llms/components/table.md): Semantic data table with hairline grid and monospaced numeric columns.
 
-## Components · Feedback & layout
+## Feedback
 
 - [Alert](/llms/components/alert.md): Inline feedback bar using four semantic tones for results, risks and attention.
 - [Card](/llms/components/card.md): Content card composing title, description, body and actions.
@@ -53,14 +53,14 @@ Base URL: http://localhost:4173/
 - [Skeleton](/llms/components/skeleton.md): Loading placeholder supporting blocks and multiple text lines.
 - [Toast](/llms/components/toast.md): Global notification queue with auto-dismiss, undo actions and promise progress.
 
-## Components · Navigation & disclosure
+## Navigation
 
 - [Accordion](/llms/components/accordion.md): Disclosure list for FAQs and grouped notes.
 - [Link](/llms/components/link.md): Inline text link with automatic external icon and screen-reader hint.
 - [NavList](/llms/components/nav-list.md): Grouped navigation list for sidebars and indexes with numbered labels and 1/2-column grids.
 - [Tabs](/llms/components/tabs.md): Underline tabs for switching peer content in one region.
 
-## Components · Overlays
+## Overlays
 
 - [Dialog](/llms/components/dialog.md): Modal dialog with focus trap, Escape to close and focus restoration.
 - [Drawer](/llms/components/drawer.md): Edge drawer and bottom sheet with four placements, focus trap and scroll lock.

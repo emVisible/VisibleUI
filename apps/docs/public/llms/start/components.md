@@ -20,13 +20,13 @@ Browse all 30 components grouped by domain.
 
 [BadgeMonospace label for metadata, counts and status.](/components/badge)[CodeBlockCode block with syntax highlighting, copy button and copy feedback.](/components/code-block)[DataTableTable composition layer: search, filters, sorting, pagination, selection and density.](/components/data-table)[KbdKeycap style for shortcuts and key sequences.](/components/kbd)[TableSemantic data table with hairline grid and monospaced numeric columns.](/components/table)
 
-## Feedback & layout
+## Feedback
 
 6 components
 
 [AlertInline feedback bar using four semantic tones for results, risks and attention.](/components/alert)[CardContent card composing title, description, body and actions.](/components/card)[ScrollAreaToken-styled scroll container with native scrolling and a drawn hairline scrollbar.](/components/scroll-area)[Separator1px hairline divider for content or toolbar groups.](/components/separator)[SkeletonLoading placeholder supporting blocks and multiple text lines.](/components/skeleton)[ToastGlobal notification queue with auto-dismiss, undo actions and promise progress.](/components/toast)
 
-## Navigation & disclosure
+## Navigation
 
 4 components
 
