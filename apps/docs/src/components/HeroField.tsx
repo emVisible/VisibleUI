@@ -13,6 +13,7 @@ import { useMode } from "../mode";
  */
 
 const LOOP_SECONDS = 24;
+const INTRO_SECONDS = 2.6;
 const STATIC_PHASE = 1.15;
 const TAU = Math.PI * 2;
 const MAX_DPR = 2;
@@ -29,6 +30,7 @@ precision highp float;
 
 uniform vec2 uRes;
 uniform float uPhase;
+uniform float uIntro;
 uniform vec2 uPointer;
 uniform vec3 uCanvas;
 uniform vec3 uInk;
@@ -61,10 +63,12 @@ void main() {
   float sweepX = aspect * 0.42 * sin(uPhase - 0.6);
   float sweepDx = (p.x - sweepX) / 0.26;
   float sweep = exp(-sweepDx * sweepDx);
+  float accentIn = smoothstep(0.18, 0.92, uIntro);
 
   // Four VisibleMark-inspired ribbons: widest on top, tapering downward.
   for (int i = 0; i < 4; i++) {
     float fi = float(i);
+    float bi = smoothstep(0.0, 1.0, clamp((uIntro - fi * 0.12) / 0.62, 0.0, 1.0));
     float baseY = 0.30 - fi * 0.155;
     float halfW = 0.086 - fi * 0.015;
     float dip = 0.082 * (1.0 - fi * 0.12);
@@ -75,6 +79,7 @@ void main() {
 
     float center = baseY + wave1 + wave2 + wave3;
     center -= dip * exp(-(p.x * p.x) / 0.55);
+    center -= (1.0 - bi) * 0.055;
 
     // Ribbons lean toward the pointer near its horizontal position.
     float dx = p.x - ptr.x;
@@ -95,12 +100,12 @@ void main() {
       * smoothstep(aspect * 0.5, aspect * 0.5 - 0.26, p.x);
     float band = (soft * 0.62 + core * 0.38) * sheen * edgeFade;
 
-    inkField += band * (0.95 - fi * 0.10);
+    inkField += band * (0.95 - fi * 0.10) * bi;
 
     float glint = (core * (0.12 + 0.72 * lens) + soft * 0.35 * sweep)
       * (0.55 + 0.45 * sin(p.x * 1.70 - uPhase + fi * 2.2));
-    accentField += glint * edgeFade * (0.72 + fi * 0.12) * (0.42 + 0.58 * sheen);
-    accentField += core * sweep * edgeFade * 0.22 * (0.8 + 0.2 * lens);
+    accentField += glint * edgeFade * (0.72 + fi * 0.12) * (0.42 + 0.58 * sheen) * bi * accentIn;
+    accentField += core * sweep * edgeFade * 0.22 * (0.8 + 0.2 * lens) * bi * accentIn;
 
     // Crisp 1px-ish contour lines along each ribbon edge (pixel-sized in y)
     // plus a faint inner contour for depth.
@@ -110,10 +115,10 @@ void main() {
     float innerDist = abs(abs(dy) - w * 0.48);
     float innerLine = 1.0 - smoothstep(0.0, px * 1.3, innerDist);
     hairlines += (line + innerLine * 0.38) * edgeFade
-      * (0.32 + 0.68 * lens) * (0.82 - fi * 0.06);
+      * (0.32 + 0.68 * lens) * (0.82 - fi * 0.06) * bi * bi;
   }
 
-  accentField += lens * 0.18;
+  accentField += lens * 0.18 * accentIn;
 
   float vfade = smoothstep(0.0, 0.17, uv.y) * smoothstep(1.0, 0.80, uv.y);
   // Keep the left-hand headline calmer; let the field breathe toward the right.
@@ -129,7 +134,7 @@ void main() {
   // 24-step film grain doubles as dither against banding; wraps with the loop.
   float stepIndex = floor(uPhase / 6.28318530718 * 24.0);
   float grain = hash21(frag + vec2(stepIndex * 17.31, stepIndex * 9.73)) - 0.5;
-  col += grain * mix(0.014, 0.010, uDark);
+  col += grain * mix(0.014, 0.010, uDark) * smoothstep(0.0, 0.45, uIntro);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -149,6 +154,7 @@ interface GlState {
   buffer: WebGLBuffer;
   uRes: WebGLUniformLocation | null;
   uPhase: WebGLUniformLocation | null;
+  uIntro: WebGLUniformLocation | null;
   uPointer: WebGLUniformLocation | null;
   uCanvas: WebGLUniformLocation | null;
   uInk: WebGLUniformLocation | null;
@@ -269,6 +275,7 @@ function createGl(canvas: HTMLCanvasElement): GlState | null {
     buffer,
     uRes: gl.getUniformLocation(program, "uRes"),
     uPhase: gl.getUniformLocation(program, "uPhase"),
+    uIntro: gl.getUniformLocation(program, "uIntro"),
     uPointer: gl.getUniformLocation(program, "uPointer"),
     uCanvas: gl.getUniformLocation(program, "uCanvas"),
     uInk: gl.getUniformLocation(program, "uInk"),
@@ -317,6 +324,7 @@ export function HeroField() {
     let lastTime = 0;
     let hasDrawn = false;
     let phase = STATIC_PHASE;
+    let intro = 0;
     let palette: Palette | null = null;
     let paletteMode: string | null = null;
     const pointer = { x: 0.5, y: 0.46 };
@@ -350,6 +358,7 @@ export function HeroField() {
       gl.useProgram(program);
       gl.uniform2f(glState.uRes, width, height);
       gl.uniform1f(glState.uPhase, phase);
+      gl.uniform1f(glState.uIntro, intro);
       gl.uniform2f(glState.uPointer, pointer.x, pointer.y);
       gl.uniform3fv(glState.uCanvas, palette.canvas);
       gl.uniform3fv(glState.uInk, palette.ink);
@@ -374,6 +383,7 @@ export function HeroField() {
       const dt = Math.min(Math.max((time - lastTime) / 1000, 0), 0.1);
       lastTime = time;
       phase = (phase + (dt * TAU) / LOOP_SECONDS) % TAU;
+      intro = Math.min(1, intro + dt / INTRO_SECONDS);
       const ease = 1 - Math.exp(-dt * 3.6);
       pointer.x += (target.x - pointer.x) * ease;
       pointer.y += (target.y - pointer.y) * ease;
@@ -394,6 +404,7 @@ export function HeroField() {
       if (!visible || document.hidden) return;
       if (reducedRef.current) {
         phase = STATIC_PHASE;
+        intro = 1;
         pointer.x = 0.5;
         pointer.y = 0.46;
         draw();
@@ -413,6 +424,7 @@ export function HeroField() {
       if (!shouldAnimate()) {
         if (reducedRef.current) {
           phase = STATIC_PHASE;
+          intro = 1;
           pointer.x = 0.5;
           pointer.y = 0.46;
         }

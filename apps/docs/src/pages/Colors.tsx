@@ -1,4 +1,4 @@
-import { Badge } from "@visible-ui/react";
+import { Badge, ScrollArea } from "@visible-ui/react";
 import { contrastRatio } from "../color";
 import { colorsCopy } from "../content/foundations/colors";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
@@ -77,7 +77,8 @@ export function ColorsPage() {
         title={copy.primitiveTitle}
         description={copy.primitiveDescription}
       >
-        <div
+        <ScrollArea
+          axis="horizontal"
           className="docs-table-wrap docs-scale-wrap"
           tabIndex={0}
           role="region"
@@ -102,14 +103,14 @@ export function ColorsPage() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollArea>
       </Section>
 
       <Section
         title={copy.contrastTitle}
         description={copy.contrastDescription}
       >
-        <div className="docs-table-wrap">
+        <ScrollArea axis="horizontal" className="docs-table-wrap">
           <table className="docs-table">
             <thead>
               <tr>
@@ -148,7 +149,7 @@ export function ColorsPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="docs-caption">{copy.contrastCaptionBefore}<code>pnpm check:contrast</code>{copy.contrastCaptionAfter}</p>
       </Section>
     </>

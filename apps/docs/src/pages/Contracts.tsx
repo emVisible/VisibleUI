@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Alert, Button, Link, VisibleUIProvider } from "@visible-ui/react";
+import { Alert, Button, Link, ScrollArea, VisibleUIProvider } from "@visible-ui/react";
 import { CodeBlock, PageHeader, Section } from "../components/PageBlocks";
 import { contractsCopy } from "../content/foundations/contracts";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
@@ -87,7 +87,8 @@ export function ContractsPage() {
             </Link>
           </div>
         </VisibleUIProvider>
-        <div
+        <ScrollArea
+          axis="horizontal"
           className="docs-table-wrap"
           tabIndex={0}
           role="region"
@@ -109,7 +110,7 @@ export function ContractsPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="docs-note">{copy.variablesNoteBefore}<code>docs/architecture.md</code>{copy.variablesNoteAfter}</p>
       </Section>
 

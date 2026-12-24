@@ -1,5 +1,5 @@
 import { CircleCheck, CircleDot, Sparkles } from "@visible-ui/icons";
-import { Badge } from "@visible-ui/react";
+import { Badge, ScrollArea } from "@visible-ui/react";
 import {
   A11y,
   Demo,
@@ -62,7 +62,7 @@ export function BadgePage() {
       </Section>
 
       <Section title={copy.specsTitle}>
-        <div className="docs-table-wrap">
+        <ScrollArea axis="horizontal" className="docs-table-wrap">
           <table className="docs-table">
             <thead>
               <tr>
@@ -83,7 +83,7 @@ export function BadgePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="docs-caption">{copy.specCaption}</p>
       </Section>
 

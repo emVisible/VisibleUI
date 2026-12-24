@@ -743,7 +743,6 @@
   border: 1px solid var(--vis-color-border-default);
   border-radius: 0;
   background-color: var(--vis-color-bg-canvas);
-  overflow-x: auto;
 }
 
 .docs-table {
@@ -784,11 +783,6 @@
   color: var(--vis-color-fg-primary);
   white-space: normal;
   overflow-wrap: anywhere;
-}
-
-.docs-table-wrap:focus-visible {
-  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
-  outline-offset: -2px;
 }
 
 .docs-table td.docs-table__type {
@@ -1022,7 +1016,7 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity var(--vis-motion-duration-slow) var(--vis-motion-ease-out);
+  transition: opacity 1400ms var(--vis-motion-ease-out);
 }
 
 .docs-hero__field[data-ready="true"] canvas {
@@ -1128,6 +1122,7 @@
 .docs-hero__eyebrow {
   align-self: flex-end;
   margin: -6px 0 0;
+  animation-delay: 480ms;
   font-family: var(--vis-font-family-mono);
   font-size: var(--vis-font-size-xs);
   font-weight: var(--vis-font-weight-medium);
@@ -1135,6 +1130,32 @@
   text-transform: uppercase;
   color: var(--vis-color-fg-tertiary);
   opacity: 0.7;
+}
+
+.docs-hero__lead,
+.docs-hero__meta,
+.docs-hero__actions,
+.docs-hero__eyebrow {
+  animation: docs-hero-item-in 620ms var(--vis-motion-ease-out) backwards;
+}
+
+.docs-hero__lead {
+  animation-delay: 180ms;
+}
+
+.docs-hero__meta {
+  animation-delay: 270ms;
+}
+
+.docs-hero__actions {
+  animation-delay: 360ms;
+}
+
+@keyframes docs-hero-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 .docs-hero__lead {
@@ -1474,9 +1495,21 @@
   color: var(--vis-color-fg-secondary);
 }
 
-.docs-prompt .vis-code-block__pre {
-  max-height: 520px;
-  overflow-y: auto;
+.docs-prompt-scroll {
+  max-height: 560px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-surface);
+}
+
+.docs-prompt-scroll .vis-code-block {
+  border: 0;
+  overflow: visible;
+}
+
+.docs-prompt .vis-code-block__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 .docs-info-card {
@@ -2080,7 +2113,6 @@
 
 .docs-token-table {
   max-height: 520px;
-  overflow: auto;
 }
 
 .docs-token-table thead th {
@@ -2846,11 +2878,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .docs-hero__band,
-  .docs-hero__word::after {
+  .docs-hero__word::after,
+  .docs-hero__lead,
+  .docs-hero__meta,
+  .docs-hero__actions,
+  .docs-hero__eyebrow {
     animation: none;
   }
 
   .docs-hero__band {
+    transition: none;
+  }
+
+  .docs-hero__field canvas {
     transition: none;
   }
 }

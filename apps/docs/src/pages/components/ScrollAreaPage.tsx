@@ -204,6 +204,18 @@ export function ScrollAreaPage() {
               description: copy.propsScrollbarDesc,
             },
             {
+              name: "autoHide",
+              type: "boolean",
+              default: "true",
+              description: copy.propsAutoHideDesc,
+            },
+            {
+              name: "autoHideDelay",
+              type: "number",
+              default: "1200",
+              description: copy.propsAutoHideDelayDesc,
+            },
+            {
               name: "viewportClassName",
               type: "string",
               description: copy.propsViewportClassNameDesc,

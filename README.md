@@ -30,7 +30,7 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **RSC-ready and tree-shakable by default.** All 30 components ship subpath exports (`@visible-ui/react/button`, `/field`, `/combobox`, `/toast`, `/drawer`, `/data-table`…), modules keep `"use client"` boundaries for Next App Router, and the root import stays compatible. Styles are one explicit `@visible-ui/react/styles.css` import — no Tailwind or PostCSS config, no runtime CSS-in-JS.
 - **Performance gates in CI.** Package budgets: JS ≤ 90 kB min / 21 kB gzip, CSS ≤ 75 kB min / 10 kB gzip. A Button-only consumer build is checked for unused component leakage, while the Vite and Next fixtures consume built package artifacts and assert new subpath markers.
 - **Task-loop forms & feedback.** `Field`/`Fieldset`, `NumberField` (steps, min/max, formatting, disabled/read-only), `Combobox` (single/multiple, async search, loading/error, chips), `ToastProvider`/`useToast` (queue, live region, undo action, promise), `Drawer` (four placements, bottom Sheet, focus trap/scroll lock) and `DataTable` (search, filters, sorting, pagination, selection, density, empty/loading/error) — all without a form-state or JS animation library.
-- **Layout & navigation primitives.** `ScrollArea` keeps native wheel/touch/keyboard scrolling in an inner viewport and draws a token-styled 4px hairline scrollbar (vertical, horizontal or both; `scrollbar="hidden"` hides the rail while native scrolling stays available; drag, rail click, `--vis-scroll-area-*` variables); `NavList` renders indexed, grouped navigation with mono labels, trailing hairlines, 1/2-column grids, current-page accent rules and an optional meta slot. The docs shell uses both for its sidebar and main scroller.
+- **Layout & navigation primitives.** `ScrollArea` keeps native wheel/touch/keyboard scrolling in an inner viewport and draws a token-styled 4px hairline scrollbar that fades out after 1.2s idle by default (vertical, horizontal or both; `autoHide` / `autoHideDelay` tune it; `scrollbar="hidden"` hides the rail while native scrolling stays available; drag, rail click, `--vis-scroll-area-*` variables); `NavList` renders indexed, grouped navigation with mono labels, trailing hairlines, 1/2-column grids, current-page accent rules and an optional meta slot. The docs shell uses both for its sidebar and main scroller.
 - **CodeBlock with syntax highlighting.** `CodeBlock` tokenizes TSX/TS, CSS, bash, JSON and HTML (auto-detected or explicit), renders an accessible focusable pre with token colors, and ships a copy button with visible Copied/Failed feedback, a polite live region and `codeCopy` / `codeCopied` / `codeCopyFailed` provider messages; `onCopy` receives the raw source.
 - **Locale contract without an i18n runtime.** `VisibleUIProvider` accepts an explicit BCP 47 `locale` (default `en-US`) with built-in `en-US` / `zh-CN` packs (`@visible-ui/react/locale/en`, `/locale/zh-cn`), partial `messages` overrides and local props on top. All component-owned copy — including DataTable, Select, Combobox, CodeBlock, NumberField and Toast — resolves through one chain; `useLocale()` feeds `NumberField` formatting. Explicit locale on the server keeps SSR markup stable; no runtime dependency, no RTL claim yet.
 - **Patterns as first-class docs.** Four task-level patterns run real interactions: Settings task page, Form errors & submission (RHF/TanStack/RSC action), Confirm & undo (alertdialog + toast action), and Table toolbar/filter (`DataTable`). `VisibleUIProvider` overrides built-in copy for Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast while local props still win.
@@ -39,7 +39,7 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **Visible Field hero loop.** The introduction hero frames a dependency-free WebGL layer: four VisibleMark-inspired ink ribbons drift and breathe over a seamless 24s loop, traced by 1px contour lines, with a pointer-reactive aperture, a slow light sweep, token-derived Light/Dark colors, grain/dither, off-screen/hidden pausing, a static frame under reduced motion and silent fallback without WebGL.
 - **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 40 routes in English (`/`) and Simplified Chinese (`/zh`), with path-based routing, per-page static HTML prerendered during build, language switching that keeps the current page, live playgrounds, search, Light/Dark switching and a mobile drawer. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
 - **AI-readable by default (v0.5).** `pnpm docs:generate` builds 80 Markdown pages (40 per language) + `/llms.txt` and `/zh/llms.txt` from the docs single source (including the style prompt page); `pnpm docs:check` fails on stale/missing/extra files or dead internal links (244 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 150 unit tests, 235 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, style prompt copy, Visible Field loop/reduced-motion, axe-core, 56 visual baselines), docs llms/SEO/i18n/style-prompt gates.
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 152 unit tests, 235 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, style prompt copy, Visible Field loop/reduced-motion, axe-core, 56 visual baselines), docs llms/SEO/i18n/style-prompt gates.
 
 ## Packages
 
@@ -142,7 +142,7 @@ Path routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{
 | --- | --- |
 | `pnpm build:tokens` | Generate CSS / TS / RN / manifest from the DTCG source |
 | `pnpm check:contrast` | WCAG 2.2 contrast gate (128 pairs) |
-| `pnpm test` | Unit tests: tokens 6, icons 5, react 135, native 4 (150 total) |
+| `pnpm test` | Unit tests: tokens 6, icons 5, react 137, native 4 (152 total) |
 | `pnpm build` | Build tokens → icons → react → native → RSC/consumer fixtures → docs |
 | `pnpm typecheck` | Type-check React source + tests and docs source/tests |
 | `pnpm check:size` | Package size budgets, Button-only tree-shaking, RSC boundary and prerender checks |
@@ -165,10 +165,10 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), display/focus/layer tokens, RN parity |
 | Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
 | Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry (2:1, 2× width from `size`) |
-| React tests | 135 / 135 across 25 files — behavior, white-box contract, locale packs + message merge order, complete component copy coverage, Field/Fieldset, NumberField, Combobox, Toast, Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
+| React tests | 137 / 137 across 25 files — behavior, white-box contract, locale packs + message merge order, complete component copy coverage, Field/Fieldset, NumberField, Combobox, Toast, Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
 | Docs E2E | 235 / 235 — all 40 routes in both languages; English route overflow/language switch/legacy URL flows; interaction, keyboard, scrollbar, code-copy, style-prompt copy and Visible Field loop/reduced-motion flows; llms.txt/Markdown UTF-8 response headers; 168 axe checks (40 routes × 2 locales × Light/Dark plus 8 open-overlay checks) with 0 critical or serious findings; 56 screenshot baselines (49 Chinese + 7 English) including mobile |
-| Size, RSC & consumer | JS 84.40 kB raw / 19.88 kB gzip ≤ 90 / 21; CSS 65.86 kB raw / 8.62 kB gzip ≤ 75 / 10; 30 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 66.09 kB CSS with 0 unused markers; consumer main fixture 526.20 kB JS / 66.09 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock; Next App Router build and prerender markers pass |
+| Size, RSC & consumer | JS 85.17 kB raw / 20.09 kB gzip ≤ 90 / 21; CSS 67.62 kB raw / 8.80 kB gzip ≤ 75 / 10; 30 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 67.85 kB CSS with 0 unused markers; consumer main fixture 526.86 kB JS / 67.85 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock; Next App Router build and prerender markers pass |
 | AI-readable docs | 80 Markdown pages (40 per language) + `/llms.txt` and `/zh/llms.txt` generated from the docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **244 internal links valid**); prerender/SEO/i18n gates added |
 | Style prompt gate | `pnpm check:style-prompt` PASS — en + zh-CN full/compact prompts, 30 components, 258 CSS variables, 94 references verified; `/llms/start/style-prompt.md` and its Chinese mirror carry both prompts; copy button E2E verified |
 | Build | `pnpm build` green: tokens, icons, react (multi-entry `dist` + CSS + d.ts), native, RSC/consumer fixtures, docs (route-level code splitting; `/llms.txt` + `/llms/**` copied to dist) |
@@ -247,7 +247,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **默认支持 RSC 与按需裁剪。** 全部 30 个组件提供子路径导出（`@visible-ui/react/button`、`/field`、`/combobox`、`/toast`、`/drawer`、`/data-table`…），模块保留 `"use client"` 边界供 Next App Router 使用，根入口保持兼容。样式只需显式 `import "@visible-ui/react/styles.css"`，无需 Tailwind/PostCSS 配置，也没有运行时 CSS-in-JS。
 - **CI 性能门禁。** 整包预算：JS ≤ 90 kB min / 21 kB gzip，CSS ≤ 75 kB min / 10 kB gzip；只导入 Button 的消费构建检查未使用组件泄漏，Vite 与 Next 夹具直接消费打包产物并断言新子路径标记。
 - **任务闭环表单与反馈。** `Field`/`Fieldset`、`NumberField`（步进/范围/格式化/禁用/只读）、`Combobox`（单选/多选、异步搜索、loading/错误、标签）、`ToastProvider`/`useToast`（队列、live region、撤销 action、promise）、`Drawer`（四方向、底部 Sheet、焦点陷阱/滚动锁）与 `DataTable`（搜索、筛选、排序、分页、选择、密度、空/载/错状态）——不依赖表单状态库或 JS 动画库。
-- **布局与导航原语。** `ScrollArea` 在内部 viewport 保留原生滚轮、触摸与键盘滚动，由组件绘制 4px 直角发丝滑块（纵向、横向或双向；`scrollbar="hidden"` 隐藏轨道且保留原生滚动；支持拖动、点击轨道定位与 `--vis-scroll-area-*` 变量）；`NavList` 提供编号分组导航：等宽组标题与引导线、1 / 2 列索引网格、当前页强调条与可选 `meta` 位。文档站自身的侧栏与主滚动区域都由这两个组件构建。
+- **布局与导航原语。** `ScrollArea` 在内部 viewport 保留原生滚轮、触摸与键盘滚动，由组件绘制 4px 直角发丝滑块，默认静止 1.2s 后透明淡出、滚动时立即出现（纵向、横向或双向；`autoHide` / `autoHideDelay` 可调；`scrollbar="hidden"` 隐藏轨道且保留原生滚动；支持拖动、点击轨道定位与 `--vis-scroll-area-*` 变量）；`NavList` 提供编号分组导航：等宽组标题与引导线、1 / 2 列索引网格、当前页强调条与可选 `meta` 位。文档站自身的侧栏与主滚动区域都由这两个组件构建。
 - **带语法高亮的 CodeBlock。** `CodeBlock` 内置 TSX/TS、CSS、bash、JSON 与 HTML 的词法着色（自动识别或显式指定），输出可聚焦的 pre，并提供复制按钮、可见的已复制/失败反馈、polite live region 与 `codeCopy` / `codeCopied` / `codeCopyFailed` 文案键；`onCopy` 收到原始源码。
 - **轻量 locale 契约，无 i18n 运行时。** `VisibleUIProvider` 接受显式 BCP 47 `locale`（默认 `en-US`），内置 `en-US` / `zh-CN` 语言包（`@visible-ui/react/locale/en`、`/locale/zh-cn`），并保留局部 `messages` 覆写与组件 props 最高优先级；DataTable、Select、Combobox、CodeBlock、NumberField、Toast 等全部组件自有文案都走同一覆盖链，`useLocale()` 为 `NumberField` 提供默认格式化 locale。SSR 显式传 locale 保持服务端/客户端标记一致；零新增运行时依赖，暂不宣称 RTL 支持。
 - **模式（Pattern）文档。** 4 个任务级模式带真实交互：设置页任务页、表单错误与提交（RHF/TanStack/RSC action）、确认与撤销（alertdialog + Toast action）、表格工具栏与筛选（`DataTable`）。`VisibleUIProvider` 可集中覆写 Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast 内置文案，组件局部 props 始终优先。
@@ -256,7 +256,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **Visible Field 首页循环动效。** 简介页 hero 使用零依赖 WebGL 层：四条取自 VisibleMark 的墨带在 24 秒无缝循环里缓慢流动、呼吸，配 1px 发丝轮廓线、指针光圈、缓慢光扫与颗粒抖动；颜色只取自 Light/Dark 语义令牌，离屏/隐藏暂停、减少动效静态帧与无 WebGL 静默降级。
 - **双语、静态预渲染文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：40 条路由提供英文（`/`）与简体中文（`/zh`），路径路由 + 构建期逐页静态 HTML 预渲染，语言切换保留当前页面；包含实时示例、搜索、Light / Dark 切换与移动端抽屉。每页输出 title/description/canonical/OG、双向 `hreflang` + `x-default`、Markdown alternate/describedby 链接与真实 JSON-LD；构建期生成 `sitemap.xml` 与 `robots.txt`（生产环境设置 `SITE_URL`）。
 - **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 80 页 Markdown（每语言 40 页，含风格提示词页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 244 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
-- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、150 条单元测试、235 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、风格提示词复制、Visible Field 循环/减少动效、axe-core、56 张截图基线）、docs llms / SEO / i18n / 风格提示词门禁。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、152 条单元测试、235 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、风格提示词复制、Visible Field 循环/减少动效、axe-core、56 张截图基线）、docs llms / SEO / i18n / 风格提示词门禁。
 
 ### 包结构
 
@@ -359,7 +359,7 @@ pnpm dev          # http://localhost:4173
 | --- | --- |
 | `pnpm build:tokens` | 由 DTCG JSON 生成 CSS / TS / RN / manifest |
 | `pnpm check:contrast` | WCAG 2.2 对比度门禁（128 组） |
-| `pnpm test` | 单元测试：tokens 6、icons 5、react 135、native 4（共 150） |
+| `pnpm test` | 单元测试：tokens 6、icons 5、react 137、native 4（共 152） |
 | `pnpm build` | 依次构建 tokens → icons → react → native → RSC/消费夹具 → docs |
 | `pnpm typecheck` | 类型检查 React 源码 + 测试与 docs 源码/测试 |
 | `pnpm check:size` | 整包体积门禁、Button-only 裁剪、RSC 边界与预渲染检查 |
@@ -380,10 +380,10 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、显示字号 / 焦点 / 层级令牌、RN 同源 |
 | 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
 | 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何（2:1、`size` 推导双倍宽度） |
-| React 测试 | 135 / 135（25 个文件）—— 行为、白盒契约、locale 语言包与覆盖链、组件文案完整覆盖、Field/Fieldset、NumberField、Combobox、Toast、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
+| React 测试 | 137 / 137（25 个文件）—— 行为、白盒契约、locale 语言包与覆盖链、组件文案完整覆盖、Field/Fieldset、NumberField、Combobox、Toast、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
 | 文档 E2E | 235 / 235 —— 40 条路由覆盖双语；英文路由溢出/语言切换/旧 URL 兼容；交互、键盘、滚动条、代码复制、风格提示词复制与 Visible Field 循环/减少动效流程；llms.txt/Markdown UTF-8 响应头；168 次 axe（40 路由 × 2 语言 × Light/Dark + 8 个打开态检查）0 critical/serious；56 张截图基线（中文 49 + 英文 7，含移动端） |
-| 体积、RSC 与消费夹具 | JS 84.40 kB 原始 / 19.88 kB gzip ≤ 90 / 21；CSS 65.86 kB 原始 / 8.62 kB gzip ≤ 75 / 10；30 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 66.09 kB CSS、未使用标记 0；消费主夹具 526.20 kB JS / 66.09 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock；Next App Router 构建与预渲染标记通过 |
+| 体积、RSC 与消费夹具 | JS 85.17 kB 原始 / 20.09 kB gzip ≤ 90 / 21；CSS 67.62 kB 原始 / 8.80 kB gzip ≤ 75 / 10；30 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 67.85 kB CSS、未使用标记 0；消费主夹具 526.86 kB JS / 67.85 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock；Next App Router 构建与预渲染标记通过 |
 | AI 可读文档 | 从 docs 单一源生成 80 页 Markdown（每语言 40 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**244 条站内链接有效**）；新增预渲染 / SEO / i18n 门禁 |
 | 风格提示词门禁 | `pnpm check:style-prompt` PASS —— en + zh-CN 完整版/精简版提示词、30 个组件、258 个 CSS 变量、94 条引用已验证；`/llms/start/style-prompt.md` 与中文镜像包含两版提示词；复制按钮已由 E2E 验证 |
 | 构建 | `pnpm build` 全绿：tokens、icons、react（多入口 `dist` + CSS + d.ts）、native、RSC/消费夹具、docs（按页面懒加载；`/llms.txt` + `/llms/**` 复制进 dist） |

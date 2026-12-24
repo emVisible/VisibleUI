@@ -7,6 +7,10 @@ async function settle(page: Page): Promise<void> {
   await page.waitForTimeout(250);
 }
 
+// Static, motion-reduced frame keeps animation timers (ScrollArea fade, field
+// field intro, hero reveal) deterministic across runs and CI hosts.
+test.use({ reducedMotion: "reduce" });
+
 test.describe("visual baselines", () => {
   test("overview light and dark", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });

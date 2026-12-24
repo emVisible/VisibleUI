@@ -110,7 +110,7 @@ pnpm typecheck                           # React source/tests + docs source/test
 pnpm check:contrast                      # 128 pairings across Light and Dark
 pnpm check:size                          # package budgets + Button-only tree-shaking + consumer/RSC markers
 pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 135 tests / 25 files
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 137 tests / 25 files
 pnpm docs:generate                       # regenerate public/llms.txt + zh/llms.txt and 80 Markdown pages
 pnpm docs:check                          # fail on stale/missing/extra generated docs or dead internal links
 pnpm check:style-prompt                  # validate style prompt token/path/export/command refs, length and English CJK

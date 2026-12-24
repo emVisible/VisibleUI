@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { ArrowRight } from "@visible-ui/icons";
-import { CodeBlock, Tabs, TabsContent, TabsList, TabsTrigger } from "@visible-ui/react";
+import { CodeBlock, ScrollArea, Tabs, TabsContent, TabsList, TabsTrigger } from "@visible-ui/react";
 import { PageHeader, Section } from "../../components/PageBlocks";
 import { stylePromptCopy } from "../../content/start/style-prompt";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
@@ -47,24 +47,36 @@ export function StylePromptPage() {
             <div className="docs-prompt-panel">
               <h2>{copy.fullTitle}</h2>
               <p>{copy.fullDescription}</p>
-              <CodeBlock
-                className="docs-code-block docs-prompt"
-                language="text"
-                filename={copy.fullFilename}
-                code={fullPrompt}
-              />
+              <ScrollArea
+                className="docs-prompt-scroll"
+                tabIndex={0}
+                aria-label={copy.fullTitle}
+              >
+                <CodeBlock
+                  className="docs-code-block docs-prompt"
+                  language="text"
+                  filename={copy.fullFilename}
+                  code={fullPrompt}
+                />
+              </ScrollArea>
             </div>
           </TabsContent>
           <TabsContent value="compact" keepMounted>
             <div className="docs-prompt-panel">
               <h2>{copy.compactTitle}</h2>
               <p>{copy.compactDescription}</p>
-              <CodeBlock
-                className="docs-code-block docs-prompt"
-                language="text"
-                filename={copy.compactFilename}
-                code={compactPrompt}
-              />
+              <ScrollArea
+                className="docs-prompt-scroll"
+                tabIndex={0}
+                aria-label={copy.compactTitle}
+              >
+                <CodeBlock
+                  className="docs-code-block docs-prompt"
+                  language="text"
+                  filename={copy.compactFilename}
+                  code={compactPrompt}
+                />
+              </ScrollArea>
             </div>
           </TabsContent>
         </Tabs>

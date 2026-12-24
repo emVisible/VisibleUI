@@ -1,3 +1,4 @@
+import { ScrollArea } from "@visible-ui/react";
 import { DoDont, PageHeader, Section } from "../components/PageBlocks";
 import { typographyCopy } from "../content/foundations/typography";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
@@ -48,7 +49,7 @@ export function TypographyPage() {
         title={copy.sizesTitle}
         description={copy.sizesDescription}
       >
-        <div className="docs-table-wrap">
+        <ScrollArea axis="horizontal" className="docs-table-wrap">
           <table className="docs-table docs-type-table">
             <thead>
               <tr>
@@ -72,7 +73,7 @@ export function TypographyPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       </Section>
 
       <Section

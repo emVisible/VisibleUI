@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CircleCheck, CircleX } from "@visible-ui/icons";
-import { CodeBlock as UiCodeBlock, Kbd } from "@visible-ui/react";
+import { CodeBlock as UiCodeBlock, Kbd, ScrollArea } from "@visible-ui/react";
 import { useDocsLocale } from "../i18n/DocsI18n";
 import { chromeCopy } from "../content/chrome";
 
@@ -94,7 +94,8 @@ export interface PropRow {
 export function PropsTable({ rows, caption }: { rows: PropRow[]; caption?: string }) {
   const chrome = chromeCopy[useDocsLocale()];
   return (
-    <div
+    <ScrollArea
+      axis="horizontal"
       className="docs-table-wrap"
       tabIndex={0}
       role="region"
@@ -121,7 +122,7 @@ export function PropsTable({ rows, caption }: { rows: PropRow[]; caption?: strin
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollArea>
   );
 }
 

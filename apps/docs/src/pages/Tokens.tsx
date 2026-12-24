@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "@visible-ui/icons";
-import { TextField } from "@visible-ui/react";
+import { ScrollArea, TextField } from "@visible-ui/react";
 import { CodeBlock, PageHeader, Section } from "../components/PageBlocks";
 import { tokensCopy } from "../content/foundations/tokens";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
@@ -107,7 +107,8 @@ export function TokensPage() {
         {filtered.length === 0 ? (
           <p className="docs-empty">{copy.empty(query)}</p>
         ) : (
-          <div
+          <ScrollArea
+            axis="both"
             className="docs-table-wrap docs-token-table"
             tabIndex={0}
             role="region"
@@ -144,7 +145,7 @@ export function TokensPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollArea>
         )}
       </Section>
     </>

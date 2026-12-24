@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NavList, NavListGroup, NavListLink, ScrollArea } from "../src";
 
@@ -182,7 +182,53 @@ describe("ScrollArea", () => {
     const region = screen.getByRole("region", { name: "隐藏滚动条" });
     const root = region.closest(".vis-scroll-area");
     expect(root).toHaveAttribute("data-scrollbar", "hidden");
+    expect(root).toHaveAttribute("data-scrollbar-auto", "true");
     expect(region).toHaveClass("vis-scroll-area__viewport");
     expect(region).toHaveAttribute("tabindex", "0");
+  });
+
+  it("auto-hides the drawn scrollbar after idle and reveals it on scroll", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <ScrollArea aria-label="自动隐藏滚动条" autoHideDelay={1000}>
+          <span>Content</span>
+        </ScrollArea>
+      );
+      const region = screen.getByRole("region", { name: "自动隐藏滚动条" });
+      const root = region.closest(".vis-scroll-area") as HTMLElement;
+      expect(root).toHaveAttribute("data-scrollbar-auto", "true");
+      expect(root).toHaveAttribute("data-scrollbar-visible", "true");
+
+      act(() => {
+        vi.advanceTimersByTime(999);
+      });
+      expect(root).toHaveAttribute("data-scrollbar-visible", "true");
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(root).toHaveAttribute("data-scrollbar-visible", "false");
+
+      fireEvent.scroll(region);
+      expect(root).toHaveAttribute("data-scrollbar-visible", "true");
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(root).toHaveAttribute("data-scrollbar-visible", "false");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the scrollbar permanently visible when autoHide is disabled", () => {
+    render(
+      <ScrollArea aria-label="常显滚动条" autoHide={false}>
+        <span>Content</span>
+      </ScrollArea>
+    );
+    const region = screen.getByRole("region", { name: "常显滚动条" });
+    const root = region.closest(".vis-scroll-area") as HTMLElement;
+    expect(root).not.toHaveAttribute("data-scrollbar-auto");
+    expect(root).not.toHaveAttribute("data-scrollbar-visible");
   });
 });

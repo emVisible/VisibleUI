@@ -14,6 +14,10 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   axis?: "vertical" | "horizontal" | "both";
   /** Whether to draw the scrollbar rail; scrolling stays native either way. @default "visible" */
   scrollbar?: "visible" | "hidden";
+  /** Fade the drawn scrollbar out after inactivity; scrolling shows it again. @default true */
+  autoHide?: boolean;
+  /** Idle time in ms before the scrollbar fades when autoHide is on. @default 1200 */
+  autoHideDelay?: number;
   /** Class for the inner scrolling viewport. */
   viewportClassName?: string;
   children?: ReactNode;
@@ -38,7 +42,17 @@ function clamp(value: number, min: number, max: number): number {
  * follow `--vis-scroll-area-*` variables.
  */
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { axis = "vertical", scrollbar = "visible", className, style, viewportClassName, children, ...props },
+  {
+    axis = "vertical",
+    scrollbar = "visible",
+    autoHide = true,
+    autoHideDelay = 1200,
+    className,
+    style,
+    viewportClassName,
+    children,
+    ...props
+  },
   ref
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -47,6 +61,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
   const horizontalThumbRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const frameRef = useRef<number | null>(null);
+  const hideTimerRef = useRef<number | undefined>(undefined);
 
   const {
     tabIndex,
@@ -158,36 +173,74 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     });
   }, [updateMetrics]);
 
+  const showScrollbar = useCallback(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (!autoHide) {
+      delete root.dataset.scrollbarVisible;
+      if (hideTimerRef.current !== undefined) {
+        window.clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = undefined;
+      }
+      return;
+    }
+    root.dataset.scrollbarVisible = "true";
+    if (hideTimerRef.current !== undefined) window.clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = window.setTimeout(() => {
+      hideTimerRef.current = undefined;
+      if (rootRef.current) rootRef.current.dataset.scrollbarVisible = "false";
+    }, Math.max(autoHideDelay, 0));
+  }, [autoHide, autoHideDelay]);
+
   useLayoutEffect(() => {
     updateMetrics();
   });
+
+  useEffect(() => {
+    if (!autoHide) {
+      if (rootRef.current) delete rootRef.current.dataset.scrollbarVisible;
+      return;
+    }
+    showScrollbar();
+    return () => {
+      if (hideTimerRef.current !== undefined) {
+        window.clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = undefined;
+      }
+    };
+  }, [autoHide, showScrollbar]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const root = rootRef.current;
     updateMetrics();
-    const observer = new ResizeObserver(() => scheduleUpdate());
+    const refresh = () => {
+      scheduleUpdate();
+      showScrollbar();
+    };
+    const observer = new ResizeObserver(refresh);
     observer.observe(viewport);
     if (root) {
       for (const child of Array.from(viewport.children)) observer.observe(child);
     }
-    window.addEventListener("resize", scheduleUpdate);
-    const mutation = new MutationObserver(() => scheduleUpdate());
+    window.addEventListener("resize", refresh);
+    const mutation = new MutationObserver(refresh);
     if (root) mutation.observe(viewport, { childList: true, subtree: true, characterData: true });
     return () => {
       observer.disconnect();
       mutation.disconnect();
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", refresh);
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
     };
-  }, [updateMetrics, scheduleUpdate]);
+  }, [updateMetrics, scheduleUpdate, showScrollbar]);
 
   const handleScroll = (event: ReactUIEvent<HTMLDivElement>) => {
     scheduleUpdate();
+    showScrollbar();
     onScroll?.(event);
   };
 
@@ -196,6 +249,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     if (!viewport) return;
     event.preventDefault();
     event.stopPropagation();
+    showScrollbar();
     event.currentTarget.setPointerCapture(event.pointerId);
     const isVerticalAxis = dragAxis === "vertical";
     const track = isVerticalAxis ? viewport.clientHeight : viewport.clientWidth;
@@ -230,6 +284,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     if (drag.axis === "vertical") viewport.scrollTop = next;
     else viewport.scrollLeft = next;
     scheduleUpdate();
+    showScrollbar();
   };
 
   const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -247,6 +302,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     const viewport = viewportRef.current;
     const rail = event.currentTarget;
     if (!viewport) return;
+    showScrollbar();
     const rect = rail.getBoundingClientRect();
     const isVertical = railAxis === "vertical";
     const position = isVertical ? event.clientY - rect.top : event.clientX - rect.left;
@@ -274,6 +330,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       className={cx("vis-scroll-area", className)}
       data-axis={axis}
       data-scrollbar={scrollbar}
+      data-scrollbar-auto={autoHide ? "true" : undefined}
       style={style}
       {...rootProps}
     >
