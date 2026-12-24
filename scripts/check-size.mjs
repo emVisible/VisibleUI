@@ -42,8 +42,8 @@ if (missingDirective.length > 0) {
   );
   failed = true;
 }
-if (componentOutputs.length < 27) {
-  console.error(`FAIL: expected component outputs, found ${componentOutputs.length}`);
+if (componentOutputs.length < 29) {
+  console.error(`FAIL: expected at least 29 component outputs, found ${componentOutputs.length}`);
   failed = true;
 }
 console.log(`RSC boundaries: ${componentOutputs.length} component modules keep "use client"`);
