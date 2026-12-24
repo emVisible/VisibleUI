@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import type { MutableRefObject, Ref } from "react";
+import type { Ref, RefObject } from "react";
 
 /**
  * Portal content mounts under <body>, so it cannot inherit CSS variables from a
@@ -17,7 +17,7 @@ export function modeFromElement(element: Element | null | undefined): string | u
  */
 export function usePortalMode(
   open: boolean,
-  triggerRef: MutableRefObject<HTMLElement | null> | undefined
+  triggerRef: RefObject<HTMLElement | null> | undefined
 ): string | undefined {
   const [mode, setMode] = useState<string | undefined>(undefined);
 
@@ -43,5 +43,5 @@ export function usePortalMode(
 
 export function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
   if (typeof ref === "function") ref(value);
-  else if (ref) (ref as MutableRefObject<T | null>).current = value;
+  else if (ref) (ref as { current: T | null }).current = value;
 }

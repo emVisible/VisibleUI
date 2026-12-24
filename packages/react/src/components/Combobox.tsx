@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronDown, LoaderCircle, X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, modeFromElement } from "../utils/portalMode";
+import { assignRef, usePortalMode } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 export interface ComboboxOption {
@@ -117,9 +117,9 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const resolvedLoadingMessage = loadingMessage ?? messages.comboboxLoadingMessage;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [innerOpen, setInnerOpen] = useState(false);
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
   const isControlled = openProp !== undefined;
   const open = isControlled ? openProp : innerOpen;
+  const portalMode = usePortalMode(open, inputRef);
   const descriptionId = description != null && !error ? `${inputId}-description` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   const describedBy = [descriptionId, errorId].filter(Boolean).join(" ") || undefined;
@@ -162,14 +162,25 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         marked.push(element);
       });
     };
+    let cancelled = false;
+    let scheduled = false;
+    const scheduleInert = () => {
+      if (scheduled || cancelled) return;
+      scheduled = true;
+      queueMicrotask(() => {
+        scheduled = false;
+        if (!cancelled) applyInert();
+      });
+    };
     applyInert();
-    const observer = new MutationObserver(applyInert);
+    const observer = new MutationObserver(scheduleInert);
     observer.observe(document.body, {
       attributes: true,
       subtree: true,
       attributeFilter: ["aria-hidden"],
     });
     return () => {
+      cancelled = true;
       observer.disconnect();
       for (const element of marked) {
         element.removeAttribute("inert");
@@ -180,7 +191,6 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (!isControlled) setInnerOpen(nextOpen);
-    if (nextOpen) setPortalMode(modeFromElement(inputRef.current));
     onOpenChange?.(nextOpen);
   };
 

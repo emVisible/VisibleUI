@@ -1,10 +1,10 @@
 "use client";
 
-import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
+import { cloneElement, isValidElement, useId, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { ComponentProps } from "react";
-import { modeFromElement } from "../utils/portalMode";
+import { usePortalMode } from "../utils/portalMode";
 
 export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>;
 
@@ -53,11 +53,7 @@ export function Tooltip({
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : uncontrolledOpen;
   const triggerRef = useRef<HTMLElement | null>(null);
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (isOpen) setPortalMode(modeFromElement(triggerRef.current));
-  }, [isOpen]);
+  const portalMode = usePortalMode(isOpen, triggerRef);
 
   const childDescribedBy = isValidElement(children)
     ? (children.props as { "aria-describedby"?: string })["aria-describedby"]

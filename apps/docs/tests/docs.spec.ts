@@ -144,6 +144,20 @@ test.describe("docs shell & routing", () => {
     expect(lightAccent.toLowerCase()).toBe("#696179");
   });
 
+  test("llms.txt and Markdown docs are served as UTF-8 text", async ({ page }) => {
+    for (const [url, type, needle] of [
+      ["/llms.txt", "text/plain; charset=utf-8", "VisibleUI"],
+      ["/zh/llms.txt", "text/plain; charset=utf-8", "组件"],
+      ["/zh/llms/components/button.md", "text/markdown; charset=utf-8", "按钮"],
+    ] as const) {
+      const response = await page.request.get(url);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe(type);
+      const bytes = Buffer.from(await response.body());
+      expect(bytes.toString("utf8")).toContain(needle);
+    }
+  });
+
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");

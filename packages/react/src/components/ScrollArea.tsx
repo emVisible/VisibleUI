@@ -46,6 +46,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
   const verticalThumbRef = useRef<HTMLDivElement>(null);
   const horizontalThumbRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
+  const frameRef = useRef<number | null>(null);
 
   const {
     tabIndex,
@@ -81,24 +82,38 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
 
     const hasVertical = axis === "vertical" || axis === "both";
     const hasHorizontal = axis === "horizontal" || axis === "both";
+    let minLength: number | undefined;
+    const readMinLength = () => {
+      if (minLength === undefined) {
+        minLength =
+          parseFloat(
+            getComputedStyle(root).getPropertyValue("--vis-scroll-area-thumb-min-length") || "24"
+          ) || 24;
+      }
+      return minLength;
+    };
 
     if (hasVertical) {
       const range = viewport.scrollHeight - viewport.clientHeight;
       const overflowing = range > 1;
-      root.dataset.overflowY = String(overflowing);
+      const overflow = String(overflowing);
+      if (root.dataset.overflowY !== overflow) root.dataset.overflowY = overflow;
       const thumb = verticalThumbRef.current;
       if (thumb) {
         if (overflowing) {
           const track = viewport.clientHeight;
-          const minLength = parseFloat(
-            getComputedStyle(root).getPropertyValue("--vis-scroll-area-thumb-min-length") || "24"
+          const length = clamp(
+            (viewport.clientHeight / viewport.scrollHeight) * track,
+            readMinLength(),
+            track
           );
-          const length = clamp((viewport.clientHeight / viewport.scrollHeight) * track, minLength, track);
           const maxOffset = Math.max(track - length, 0);
           const offset = range > 0 ? (viewport.scrollTop / range) * maxOffset : 0;
-          thumb.style.height = `${length}px`;
-          thumb.style.transform = `translate3d(0, ${offset}px, 0)`;
-        } else {
+          const height = `${length}px`;
+          const transform = `translate3d(0px, ${offset}px, 0px)`;
+          if (thumb.style.height !== height) thumb.style.height = height;
+          if (thumb.style.transform !== transform) thumb.style.transform = transform;
+        } else if (thumb.style.height !== "0px") {
           thumb.style.height = "0px";
         }
       }
@@ -107,25 +122,41 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     if (hasHorizontal) {
       const range = viewport.scrollWidth - viewport.clientWidth;
       const overflowing = range > 1;
-      root.dataset.overflowX = String(overflowing);
+      const overflow = String(overflowing);
+      if (root.dataset.overflowX !== overflow) root.dataset.overflowX = overflow;
       const thumb = horizontalThumbRef.current;
       if (thumb) {
         if (overflowing) {
           const track = viewport.clientWidth;
-          const minLength = parseFloat(
-            getComputedStyle(root).getPropertyValue("--vis-scroll-area-thumb-min-length") || "24"
+          const length = clamp(
+            (viewport.clientWidth / viewport.scrollWidth) * track,
+            readMinLength(),
+            track
           );
-          const length = clamp((viewport.clientWidth / viewport.scrollWidth) * track, minLength, track);
           const maxOffset = Math.max(track - length, 0);
           const offset = range > 0 ? (viewport.scrollLeft / range) * maxOffset : 0;
-          thumb.style.width = `${length}px`;
-          thumb.style.transform = `translate3d(${offset}px, 0, 0)`;
-        } else {
+          const width = `${length}px`;
+          const transform = `translate3d(${offset}px, 0px, 0px)`;
+          if (thumb.style.width !== width) thumb.style.width = width;
+          if (thumb.style.transform !== transform) thumb.style.transform = transform;
+        } else if (thumb.style.width !== "0px") {
           thumb.style.width = "0px";
         }
       }
     }
   }, [axis]);
+
+  const scheduleUpdate = useCallback(() => {
+    if (frameRef.current !== null) return;
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      updateMetrics();
+      return;
+    }
+    frameRef.current = window.requestAnimationFrame(() => {
+      frameRef.current = null;
+      updateMetrics();
+    });
+  }, [updateMetrics]);
 
   useLayoutEffect(() => {
     updateMetrics();
@@ -136,23 +167,27 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     if (!viewport) return;
     const root = rootRef.current;
     updateMetrics();
-    const observer = new ResizeObserver(() => updateMetrics());
+    const observer = new ResizeObserver(() => scheduleUpdate());
     observer.observe(viewport);
     if (root) {
       for (const child of Array.from(viewport.children)) observer.observe(child);
     }
-    window.addEventListener("resize", updateMetrics);
-    const mutation = new MutationObserver(() => updateMetrics());
+    window.addEventListener("resize", scheduleUpdate);
+    const mutation = new MutationObserver(() => scheduleUpdate());
     if (root) mutation.observe(viewport, { childList: true, subtree: true, characterData: true });
     return () => {
       observer.disconnect();
       mutation.disconnect();
-      window.removeEventListener("resize", updateMetrics);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
     };
-  }, [updateMetrics]);
+  }, [updateMetrics, scheduleUpdate]);
 
   const handleScroll = (event: ReactUIEvent<HTMLDivElement>) => {
-    updateMetrics();
+    scheduleUpdate();
     onScroll?.(event);
   };
 
@@ -194,7 +229,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     );
     if (drag.axis === "vertical") viewport.scrollTop = next;
     else viewport.scrollLeft = next;
-    updateMetrics();
+    scheduleUpdate();
   };
 
   const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -226,7 +261,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     } else {
       viewport.scrollLeft = ratio * (viewport.scrollWidth - viewport.clientWidth);
     }
-    updateMetrics();
+    scheduleUpdate();
   };
 
   const showVertical = axis === "vertical" || axis === "both";

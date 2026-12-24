@@ -17,15 +17,15 @@
 - 根入口：`import { Button, Card } from "@visible-ui/react"`（兼容既有用法；打包器可 tree-shake）。
 - 按组件入口：`import { Button } from "@visible-ui/react/button"`；当前覆盖全部 30 个组件入口（含 `field`、`combobox`、`number-field`、`toast`、`drawer`、`data-table`、`nav-list`、`scroll-area`、`code-block`）。
 - 基础入口：`import { VisibleUIProvider } from "@visible-ui/react/provider"`；Toast 入口 `@visible-ui/react/toast` 同时导出 `ToastProvider` / `useToast` 与子部件。
-- 样式：显式 `import "@visible-ui/react/styles.css"`；不需要 Tailwind/PostCSS 配置。样式文件保持单份（当前约 7.3 kB gzip），组件 JS 不重复注入样式。
+- 样式：显式 `import "@visible-ui/react/styles.css"`；不需要 Tailwind/PostCSS 配置。样式文件保持单份（当前约 8.6 kB gzip），组件 JS 不重复注入样式。
 - 每个使用 hooks/context/forwardRef/客户端 API 的组件模块在源文件顶部声明 `"use client"`；构建保留组件模块边界，Next App Router 可从 Server Component 直接消费。
 
 ### 构建与体积
 
 - `packages/react` 使用多入口库构建（根入口、provider、30 个按组件入口），共享 chunk 由 Rolldown 输出，保留模块级 `"use client"`。
 - 体积门禁（`pnpm check:size`，由 `pnpm check` 执行；v0.4 根据新增 5 个组件的实测在 roadmap §8 调整）：
-  - 整包 JS 汇总 ≤ **80 kB** min / **17 kB** gzip；
-  - 整包 CSS ≤ **70 kB** min / **9 kB** gzip；
+  - 整包 JS 汇总 ≤ **90 kB** min / **21 kB** gzip（v0.4 起 80/17，i18n 语言包后调整为 90/21）；
+  - 整包 CSS ≤ **75 kB** min / **10 kB** gzip（v0.4 起 70/9，i18n 后调整为 75/10）；
   - 只导入 `@visible-ui/react/button` 的 consumer 构建不得包含未用组件代码（含新增 5 个组件标记）；
   - consumer 主夹具需包含 Field/Combobox/NumberField/Toast/Drawer/DataTable 打包产物标记；RSC 夹具预渲染需含 Field、NumberField、Provider 文案；
   - 超出预算或新增依赖必须在 PR/Change Log 写明理由与影响；不能通过删无障碍/语义换体积。
@@ -143,14 +143,16 @@ import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="z
 - **内容**：`apps/docs/src/content/{pages}` 每页导出 `{ en, "zh-CN" }` typed copy（`const zh: typeof en` 保证键一致，含 `metaTitle`/`metaDescription` 与演示/代码/aria 文案）；`src/content/chrome.ts` 与 `src/i18n/nav.ts` 提供 chrome/导航双语；页面组件只消费 `pickCopy(useDocsLocale(), …)`，交互逻辑只写一份；`zh-CN` 保留中文原文，`en` 不得残留 CJK。
 - **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 78 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。
 - **SEO/GEO**：`src/seo.ts` 由同一路由/文案清单生成每页 title/description/canonical/OG/Twitter、`rel="alternate" hreflang="en|zh-CN|x-default"`、`rel="alternate" type="text/markdown"`、`rel="describedby"`、`WebSite`/`SoftwareApplication`/`TechArticle`/`BreadcrumbList` JSON-LD；`SITE_URL` 提供生产绝对 URL（默认 `http://localhost:4173`）；Google Search 忽略 llms.txt，该层服务于 AI agents。
-- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 39 页与 `/zh/llms.txt` + 中文 39 页；`pnpm docs:check` 校验 78 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（234 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。
+- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 39 页与 `/zh/llms.txt` + 中文 39 页；`pnpm docs:check` 校验 78 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（234 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。`/llms.txt`、`/zh/llms.txt` 与 `.md` 页面返回 UTF-8 `Content-Type`（`apps/docs/vite.config.ts` 覆盖 dev/preview，`apps/docs/vercel.json` 覆盖 Vercel），浏览器直接打开不乱码。
 - **门禁**：`pnpm check` 含 docs typecheck、`check:size`、`docs:check`、`check:seo`（78 页静态 head/JSON-LD/hreflang/canonical/404/sitemap/robots）、`check:i18n`（英文主内容无 CJK、中文存在）与 E2E（双语路由/axe/交互/视觉）。
 - 当前不做 MCP server / Agent Skills / registry / eject；RTL 与 `direction` 公开 API 未实现；`docs/blueprint-i18n.md` §4 记录验证与限制。
 
 ## 8. 验收与门禁
 
 - 单测：`pnpm test`（tokens、icons、react、native）；react 覆盖契约、i18n、Field、NumberField、Combobox、Toast、Drawer、DataTable、表单库集成与既有行为。
+- 类型检查：`pnpm typecheck`（React 源码 + 测试文件、docs 源码/测试）；`pnpm check` 已包含。
+- CI：GitHub Actions `.github/workflows/check.yml` 在 push/PR 运行 `pnpm check`（Node 24 + Playwright bundled Chromium；Linux 上跳过 macOS 截图基线的像素对比，其余视觉流程/交互/axe 照常执行）。
 - 消费验证：`pnpm --filter @visible-ui/consumer-smoke build`、`pnpm --filter @visible-ui/rsc-smoke build`。
 - 体积/裁剪/RSC 指令：`pnpm check:size`。
-- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 docs typecheck、docs:check、check:seo、check:i18n）。
+- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 React/docs typecheck、docs:check、check:seo、check:i18n；CI 同款命令）。
 - 基线环境：Chrome 159/macOS；Safari/Firefox 与真实读屏人工清单按 `blueprint-v0.4.md` §4 记录，不把未验证项写成已通过。

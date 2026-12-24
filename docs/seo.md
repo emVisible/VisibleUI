@@ -9,6 +9,7 @@
 - **构建命令**：`pnpm build`（或 `pnpm --filter @visible-ui/docs build` 在包已构建后运行）。`apps/docs` 的构建会先 `vite build` 再 `vite build --ssr` + `node scripts/prerender.mjs`，不需要浏览器或外网；输出 `dist/` 下的静态 HTML。
 - **输出目录**：`apps/docs/dist`（Vercel 项目若以 `apps/docs` 为 Root Directory，Output Directory 为 `dist`；若以仓库根为项目，请确保输出/重写指向 `apps/docs/dist`）。目录式路由 `/components/button`、`/zh/components/button` 由静态服务器直接返回 `index.html`；未知路径应返回 404（`404.html`，中文 404 在 `zh/404.html`，可在 Vercel routes 中按 `/zh/*` 映射到 404 状态）。
 - **静态文件检查**：`dist/llms.txt`、`dist/zh/llms.txt`、`dist/llms/<slug>.md`、`dist/zh/llms/<slug>.md`、`dist/sitemap.xml`、`dist/robots.txt`、`dist/404.html`、`dist/zh/404.html` 应存在。
+- **UTF-8 响应头**：直接打开 `/llms.txt`、`/zh/llms.txt` 与 `.md` 页面不能乱码。本地 dev/preview 由 `apps/docs/vite.config.ts` 返回 `text/plain; charset=utf-8` / `text/markdown; charset=utf-8`；`apps/docs/vercel.json` 在 Vercel 以 `apps/docs` 为项目根目录时设置同等响应头。若用其他静态托管或仓库根目录部署，请在托管侧为 `*.txt`（llms 索引）与 `/llms/**/*.md` 配置同样 charset。
 
 ## 2. 发布后验证清单（需主人账号权限）
 

@@ -15,9 +15,12 @@ pnpm test         # unit tests: tokens + icons + react + native
 pnpm test:e2e     # builds everything, then runs Playwright against the docs app
 ```
 
-Playwright uses the locally installed Google Chrome by default (`channel: "chrome"`).
-To use Playwright's bundled Chromium instead, run `pnpm exec playwright install chromium` in
-`apps/docs` and set `PW_CHANNEL=chromium` when running the e2e tests.
+Playwright uses the locally installed Google Chrome by default (`channel: "chrome"`). In CI
+(`CI=true`) it uses bundled Chromium; locally run `pnpm exec playwright install chromium` in
+`apps/docs` and set `PW_CHANNEL=chromium` to do the same. The GitHub Actions workflow
+(`.github/workflows/check.yml`) runs `pnpm check` on every push and pull request; screenshot
+pixel comparison is skipped there because baselines are captured on macOS/Chrome (visual flows
+and all other assertions still run).
 
 ## Repository layout
 
@@ -100,10 +103,11 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 ## Tests, contrast and visual baselines
 
 ```bash
+pnpm typecheck                           # React source/tests + docs source/tests
 pnpm check:contrast                      # 128 pairings across Light and Dark
 pnpm check:size                          # package budgets + Button-only tree-shaking + consumer/RSC markers
 pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
-pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 133 tests / 25 files
+pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 135 tests / 25 files
 pnpm docs:generate                       # regenerate public/llms.txt + zh/llms.txt and 78 Markdown pages
 pnpm docs:check                          # fail on stale/missing/extra generated docs or dead internal links
 pnpm check:seo                           # validate static heads, canonical/hreflang, JSON-LD, sitemap, robots, 404
@@ -145,7 +149,7 @@ export const separatorCopy = { en, "zh-CN": zh };
 - Internal links use `routePath(locale, slug)` from `apps/docs/src/routes.ts`; never hard-code `#/`.
 - Terminology (full table: `docs/i18n/glossary.md`): component 组件 · token 令牌 · pattern 模式 · primitive 原语 · slot 槽位 · state 状态 ·
   variant 变体 · focus ring 焦点环 · code block 代码块 · copy 文案 · props Prop（保留）.
-- Gates: `pnpm --filter @visible-ui/docs typecheck`, `pnpm check:i18n`, `pnpm check:seo`,
+- Gates: `pnpm typecheck`, `pnpm check:i18n`, `pnpm check:seo`,
   `pnpm docs:check`, and `pnpm check` must stay green. Do not hand-edit generated
   `apps/docs/public/llms*` or `dist/**`; regenerate them.
 - `SITE_URL` (for example `https://docs.example.com`) feeds canonical/hreflang/sitemap absolute URLs;

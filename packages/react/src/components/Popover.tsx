@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ComponentProps, ComponentRef, MutableRefObject } from "react";
+import type { ComponentProps, ComponentRef, RefObject } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
@@ -21,7 +21,7 @@ export type PopoverCloseProps = ComponentProps<typeof PopoverPrimitive.Close>;
 
 interface PopoverContextValue {
   open: boolean;
-  triggerRef: MutableRefObject<HTMLElement | null>;
+  triggerRef: RefObject<HTMLElement | null>;
 }
 
 const PopoverContext = createContext<PopoverContextValue | null>(null);

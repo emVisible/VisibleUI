@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, modeFromElement } from "../utils/portalMode";
+import { assignRef, usePortalMode } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 export interface SelectOption {
@@ -81,7 +81,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   // Portaled listbox must keep the mode of the subtree that opened it.
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const portalMode = usePortalMode(open, triggerRef);
   const setTriggerRef = (node: HTMLButtonElement | null) => {
     triggerRef.current = node;
     assignRef(ref, node);
@@ -111,9 +112,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         onValueChange={
           onValueChange ? (nextValue) => onValueChange(nextValue as string | null) : undefined
         }
-        onOpenChange={(open) => {
-          if (open) setPortalMode(modeFromElement(triggerRef.current));
-        }}
+        onOpenChange={(nextOpen) => setOpen(nextOpen)}
         disabled={disabled}
         required={required}
         name={name}

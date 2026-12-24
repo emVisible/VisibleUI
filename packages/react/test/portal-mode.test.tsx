@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   Button,
@@ -46,6 +46,32 @@ describe("portaled layers inherit the nearest data-mode", () => {
     const dialog = await screen.findByRole("dialog", { name: "Settings" });
     expect(dialog.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
     expect(document.querySelector(".vis-dialog__backdrop")).toHaveAttribute("data-mode", "dark");
+  });
+
+  it("updates the portal mode when the trigger subtree mode changes while open", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-mode="light" data-testid="mode-scope">
+        <Dialog>
+          <DialogTrigger render={<Button />}>Open themed</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Themed</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </div>
+    );
+    await user.click(screen.getByRole("button", { name: "Open themed" }));
+    const dialog = await screen.findByRole("dialog", { name: "Themed" });
+    expect(dialog.closest("[data-mode]")).toHaveAttribute("data-mode", "light");
+    act(() => {
+      screen.getByTestId("mode-scope").setAttribute("data-mode", "dark");
+    });
+    await waitFor(() =>
+      expect(screen.getByRole("dialog", { name: "Themed" }).closest("[data-mode]")).toHaveAttribute(
+        "data-mode",
+        "dark"
+      )
+    );
   });
 
   it("Dialog adds no explicit mode when the trigger has none (root mode applies)", async () => {

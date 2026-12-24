@@ -37,7 +37,7 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
 - **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 39 routes in English (`/`) and Simplified Chinese (`/zh`), with path-based routing, per-page static HTML prerendered during build, language switching that keeps the current page, live playgrounds, search, Light/Dark switching and a mobile drawer. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
 - **AI-readable by default (v0.5).** `pnpm docs:generate` builds 78 Markdown pages (39 per language) + `/llms.txt` and `/zh/llms.txt` from the docs single source; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (234 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 148 unit tests, 226 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, axe-core, 53 visual baselines), docs llms/SEO/i18n gates.
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 150 unit tests, 227 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, axe-core, 53 visual baselines), docs llms/SEO/i18n gates.
 
 ## Packages
 
@@ -140,19 +140,20 @@ Path routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{
 | --- | --- |
 | `pnpm build:tokens` | Generate CSS / TS / RN / manifest from the DTCG source |
 | `pnpm check:contrast` | WCAG 2.2 contrast gate (128 pairs) |
-| `pnpm test` | Unit tests: tokens 6, icons 5, react 133, native 4 (148 total) |
+| `pnpm test` | Unit tests: tokens 6, icons 5, react 135, native 4 (150 total) |
 | `pnpm build` | Build tokens → icons → react → native → RSC/consumer fixtures → docs |
+| `pnpm typecheck` | Type-check React source + tests and docs source/tests |
 | `pnpm check:size` | Package size budgets, Button-only tree-shaking, RSC boundary and prerender checks |
-| `pnpm check` | Full gate: tests, contrast, build, docs typecheck, size check, docs llms/SEO/i18n checks and E2E |
+| `pnpm check` | Full gate (same as CI): tests, contrast, build, typecheck, size check, docs llms/SEO/i18n checks and E2E |
 | `pnpm docs:generate` | Regenerate both `llms.txt` indexes + 78 Markdown docs from the built docs app |
 | `pnpm docs:check` | Verify generated docs are not stale and all internal links resolve |
 | `pnpm check:seo` | Validate prerendered heads, canonical/hreflang, JSON-LD, sitemap, robots and 404 |
 | `pnpm check:i18n` | Validate English pages have no leftover CJK and Chinese copy is present |
-| `pnpm test:e2e` | Build, then run the 226 Playwright tests |
+| `pnpm test:e2e` | Build, then run the 227 Playwright tests |
 | `pnpm dev` | Start the docs dev server on port 4173 |
 | `pnpm changeset` | Record a change (the four publishable packages form a fixed group) |
 
-Playwright uses the locally installed Google Chrome by default (`channel: "chrome"`), so no browser download is required. To use Playwright's bundled Chromium, run `pnpm exec playwright install chromium` in `apps/docs` and set `PW_CHANNEL=chromium`.
+Playwright uses the locally installed Google Chrome by default (`channel: "chrome"`), so no browser download is required. In CI (`CI=true`) it uses bundled Chromium and runs `pnpm check`; screenshot pixel comparison is skipped there because baselines are captured on macOS/Chrome, while visual flows and all other assertions still run. Locally run `pnpm exec playwright install chromium` in `apps/docs` and set `PW_CHANNEL=chromium` to use bundled Chromium.
 
 ## Quality (v0.5, verified)
 
@@ -161,10 +162,10 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | Token tests (`packages/tokens`) | 6 / 6 — DTCG structure, alias resolution, Light/Dark semantics, contrast, sharp geometry (0 radius, no shadows, flat raised surface), display/focus/layer tokens, RN parity |
 | Contrast gate | 128 / 128 pairs pass (text ≥ 4.5:1, non-text and focus ring ≥ 3:1) |
 | Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry (2:1, 2× width from `size`) |
-| React tests | 133 / 133 across 25 files — behavior, white-box contract, locale packs + message merge order, complete component copy coverage, Field/Fieldset, NumberField, Combobox, Toast, Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
+| React tests | 135 / 135 across 25 files — behavior, white-box contract, locale packs + message merge order, complete component copy coverage, Field/Fieldset, NumberField, Combobox, Toast, Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
-| Docs E2E | 226 / 226 — all 39 routes in both languages; English route overflow/language switch/legacy URL flows; interaction, keyboard, scrollbar and code-copy flows; 164 axe checks (39 routes × 2 locales × Light/Dark plus 8 open-overlay checks) with 0 critical or serious findings; 53 screenshot baselines (47 Chinese + 6 English) including mobile |
-| Size, RSC & consumer | JS 84.02 kB raw / 19.82 kB gzip ≤ 90 / 21; CSS 65.86 kB raw / 8.62 kB gzip ≤ 75 / 10; 30 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 66.09 kB CSS with 0 unused markers; consumer main fixture 525.42 kB JS / 66.09 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock; Next App Router build and prerender markers pass |
+| Docs E2E | 227 / 227 — all 39 routes in both languages; English route overflow/language switch/legacy URL flows; interaction, keyboard, scrollbar and code-copy flows; llms.txt/Markdown UTF-8 response headers; 164 axe checks (39 routes × 2 locales × Light/Dark plus 8 open-overlay checks) with 0 critical or serious findings; 53 screenshot baselines (47 Chinese + 6 English) including mobile |
+| Size, RSC & consumer | JS 84.40 kB raw / 19.88 kB gzip ≤ 90 / 21; CSS 65.86 kB raw / 8.62 kB gzip ≤ 75 / 10; 30 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 66.09 kB CSS with 0 unused markers; consumer main fixture 526.20 kB JS / 66.09 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock; Next App Router build and prerender markers pass |
 | AI-readable docs | 78 Markdown pages (39 per language) + `/llms.txt` and `/zh/llms.txt` generated from the docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **234 internal links valid**); prerender/SEO/i18n gates added |
 | Build | `pnpm build` green: tokens, icons, react (multi-entry `dist` + CSS + d.ts), native, RSC/consumer fixtures, docs (route-level code splitting; `/llms.txt` + `/llms/**` copied to dist) |
 
@@ -249,7 +250,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
 - **双语、静态预渲染文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：39 条路由提供英文（`/`）与简体中文（`/zh`），路径路由 + 构建期逐页静态 HTML 预渲染，语言切换保留当前页面；包含实时示例、搜索、Light / Dark 切换与移动端抽屉。每页输出 title/description/canonical/OG、双向 `hreflang` + `x-default`、Markdown alternate/describedby 链接与真实 JSON-LD；构建期生成 `sitemap.xml` 与 `robots.txt`（生产环境设置 `SITE_URL`）。
 - **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 78 页 Markdown（每语言 39 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 234 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
-- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、148 条单元测试、226 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、axe-core、53 张截图基线）、docs llms / SEO / i18n 门禁。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、150 条单元测试、227 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、axe-core、53 张截图基线）、docs llms / SEO / i18n 门禁。
 
 ### 包结构
 
@@ -352,17 +353,18 @@ pnpm dev          # http://localhost:4173
 | --- | --- |
 | `pnpm build:tokens` | 由 DTCG JSON 生成 CSS / TS / RN / manifest |
 | `pnpm check:contrast` | WCAG 2.2 对比度门禁（128 组） |
-| `pnpm test` | 单元测试：tokens 6、icons 5、react 133、native 4（共 148） |
+| `pnpm test` | 单元测试：tokens 6、icons 5、react 135、native 4（共 150） |
 | `pnpm build` | 依次构建 tokens → icons → react → native → RSC/消费夹具 → docs |
+| `pnpm typecheck` | 类型检查 React 源码 + 测试与 docs 源码/测试 |
 | `pnpm check:size` | 整包体积门禁、Button-only 裁剪、RSC 边界与预渲染检查 |
-| `pnpm check` | 总门禁：单测、对比度、构建、docs 类型检查、体积检查、docs llms/SEO/i18n 校验与 E2E |
+| `pnpm check` | 总门禁（与 CI 相同）：单测、对比度、构建、类型检查、体积检查、docs llms/SEO/i18n 校验与 E2E |
 | `pnpm docs:generate` | 从已构建 docs 重新生成两种语言的 `llms.txt` 与 78 页 Markdown |
 | `pnpm docs:check` | 校验生成文档不过期、无死链 |
-| `pnpm test:e2e` | 构建后运行 226 条 Playwright 测试 |
+| `pnpm test:e2e` | 构建后运行 227 条 Playwright 测试 |
 | `pnpm dev` | 启动文档开发服务器（4173） |
 | `pnpm changeset` | 记录变更（四个可发布包为固定版本组） |
 
-Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下载浏览器；若已安装 Playwright Chromium，可在 `apps/docs` 下以 `PW_CHANNEL=chromium` 运行。
+Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下载浏览器。CI（`CI=true`）使用 bundled Chromium 并运行 `pnpm check`，其中跳过 macOS/Chrome 截图基线的像素对比（视觉流程与其他断言照常执行）。本地若已安装 Playwright Chromium，可在 `apps/docs` 下以 `PW_CHANNEL=chromium` 运行。
 
 ### 质量验证（v0.5 实测）
 
@@ -371,10 +373,10 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 令牌测试 | 6 / 6 —— DTCG 结构、别名解析、双模式语义、对比度、锐利几何（0 圆角、无阴影、平面浮起层）、显示字号 / 焦点 / 层级令牌、RN 同源 |
 | 对比度门禁 | 128 / 128 组通过（文本 ≥ 4.5:1，非文本与焦点环 ≥ 3:1） |
 | 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何（2:1、`size` 推导双倍宽度） |
-| React 测试 | 133 / 133（25 个文件）—— 行为、白盒契约、locale 语言包与覆盖链、组件文案完整覆盖、Field/Fieldset、NumberField、Combobox、Toast、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
+| React 测试 | 135 / 135（25 个文件）—— 行为、白盒契约、locale 语言包与覆盖链、组件文案完整覆盖、Field/Fieldset、NumberField、Combobox、Toast、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
-| 文档 E2E | 226 / 226 —— 39 条路由覆盖双语；英文路由溢出/语言切换/旧 URL 兼容；交互、键盘、滚动条与代码复制流程；164 次 axe（39 路由 × 2 语言 × Light/Dark + 8 个打开态检查）0 critical/serious；53 张截图基线（中文 47 + 英文 6，含移动端） |
-| 体积、RSC 与消费夹具 | JS 84.02 kB 原始 / 19.82 kB gzip ≤ 90 / 21；CSS 65.86 kB 原始 / 8.62 kB gzip ≤ 75 / 10；30 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 66.09 kB CSS、未使用标记 0；消费主夹具 525.42 kB JS / 66.09 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock；Next App Router 构建与预渲染标记通过 |
+| 文档 E2E | 227 / 227 —— 39 条路由覆盖双语；英文路由溢出/语言切换/旧 URL 兼容；交互、键盘、滚动条与代码复制流程；llms.txt/Markdown UTF-8 响应头；164 次 axe（39 路由 × 2 语言 × Light/Dark + 8 个打开态检查）0 critical/serious；53 张截图基线（中文 47 + 英文 6，含移动端） |
+| 体积、RSC 与消费夹具 | JS 84.40 kB 原始 / 19.88 kB gzip ≤ 90 / 21；CSS 65.86 kB 原始 / 8.62 kB gzip ≤ 75 / 10；30 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 66.09 kB CSS、未使用标记 0；消费主夹具 526.20 kB JS / 66.09 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock；Next App Router 构建与预渲染标记通过 |
 | AI 可读文档 | 从 docs 单一源生成 78 页 Markdown（每语言 39 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**234 条站内链接有效**）；新增预渲染 / SEO / i18n 门禁 |
 | 构建 | `pnpm build` 全绿：tokens、icons、react（多入口 `dist` + CSS + d.ts）、native、RSC/消费夹具、docs（按页面懒加载；`/llms.txt` + `/llms/**` 复制进 dist） |
 

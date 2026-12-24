@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NavList, NavListGroup, NavListLink, ScrollArea } from "../src";
 
@@ -121,6 +121,56 @@ describe("ScrollArea", () => {
     const both = screen.getByRole("region", { name: "双向滚动" });
     expect(both.closest(".vis-scroll-area")).toHaveAttribute("data-axis", "both");
     expect(both.parentElement?.querySelectorAll(".vis-scroll-area__rail")).toHaveLength(2);
+  });
+
+  it("batches scroll updates into an animation frame and keeps the thumb size stable", () => {
+    const queued: FrameRequestCallback[] = [];
+    const originalRaf = window.requestAnimationFrame;
+    const originalCancel = window.cancelAnimationFrame;
+    window.requestAnimationFrame = ((callback: FrameRequestCallback) => {
+      queued.push(callback);
+      return queued.length;
+    }) as typeof window.requestAnimationFrame;
+    window.cancelAnimationFrame = (() => undefined) as typeof window.cancelAnimationFrame;
+    try {
+      const onScroll = vi.fn();
+      const { rerender } = render(
+        <ScrollArea aria-label="调度滚动" onScroll={onScroll}>
+          <p>Content</p>
+        </ScrollArea>
+      );
+      const region = screen.getByRole("region", { name: "调度滚动" });
+      Object.defineProperty(region, "scrollHeight", { value: 400, configurable: true });
+      Object.defineProperty(region, "clientHeight", { value: 100, configurable: true });
+      rerender(
+        <ScrollArea aria-label="调度滚动" onScroll={onScroll}>
+          <p>Content</p>
+        </ScrollArea>
+      );
+      const root = region.closest(".vis-scroll-area") as HTMLElement;
+      const thumb = root.querySelector(".vis-scroll-area__thumb") as HTMLElement;
+      expect(root).toHaveAttribute("data-overflow-y", "true");
+      expect(thumb.style.height).toBe("25px");
+      expect(thumb.style.transform).toBe("translate3d(0px, 0px, 0px)");
+
+      queued.length = 0;
+      (region as HTMLElement).scrollTop = 300;
+      fireEvent.scroll(region);
+      fireEvent.scroll(region);
+      expect(queued).toHaveLength(1);
+      expect(onScroll).toHaveBeenCalledTimes(2);
+      queued[0](0);
+      expect(thumb.style.height).toBe("25px");
+      expect(thumb.style.transform).toBe("translate3d(0px, 75px, 0px)");
+
+      fireEvent.scroll(region);
+      expect(queued).toHaveLength(2);
+      queued[1](0);
+      expect(thumb.style.height).toBe("25px");
+    } finally {
+      window.requestAnimationFrame = originalRaf;
+      window.cancelAnimationFrame = originalCancel;
+    }
   });
 
   it("supports hiding the drawn scrollbar while keeping the scroll viewport", () => {

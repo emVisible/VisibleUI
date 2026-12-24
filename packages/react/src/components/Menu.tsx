@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ComponentProps, ComponentRef, MutableRefObject, ReactNode } from "react";
+import type { ComponentProps, ComponentRef, RefObject, ReactNode } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
@@ -20,7 +20,7 @@ export type MenuTriggerProps = ComponentProps<typeof MenuPrimitive.Trigger>;
 
 interface MenuContextValue {
   open: boolean;
-  triggerRef: MutableRefObject<HTMLElement | null>;
+  triggerRef: RefObject<HTMLElement | null>;
 }
 
 const MenuContext = createContext<MenuContextValue | null>(null);

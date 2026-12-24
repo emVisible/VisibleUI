@@ -4,16 +4,15 @@ import {
   createContext,
   forwardRef,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import type { ComponentProps, ComponentRef, HTMLAttributes, MutableRefObject } from "react";
+import type { ComponentProps, ComponentRef, HTMLAttributes, RefObject } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, modeFromElement } from "../utils/portalMode";
+import { assignRef, usePortalMode } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
@@ -24,7 +23,7 @@ export type DialogCloseProps = ComponentProps<typeof DialogPrimitive.Close>;
 
 interface DialogContextValue {
   open: boolean;
-  triggerRef: MutableRefObject<HTMLElement | null>;
+  triggerRef: RefObject<HTMLElement | null>;
 }
 
 const DialogContext = createContext<DialogContextValue | null>(null);
@@ -134,12 +133,8 @@ export const DialogContent = forwardRef<
 ) {
   const context = useContext(DialogContext);
   const messages = useMessages();
-  const [portalMode, setPortalMode] = useState<string | undefined>(undefined);
   const resolvedCloseLabel = closeLabel ?? messages.dialogClose;
-
-  useEffect(() => {
-    if (context?.open) setPortalMode(modeFromElement(context.triggerRef.current));
-  }, [context?.open, context]);
+  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
     <DialogPrimitive.Portal>
