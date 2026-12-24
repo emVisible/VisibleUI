@@ -10,7 +10,7 @@
 - `@visible-ui/icons`：Lucide 封装 + VisibleUI 标记；`sideEffects: false`。
 - `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**。
 - `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件（RN 切片按 ADR v0.5 延后，见 `docs/adr-v0.5-gate.md`）。
-- `apps/docs`：双语文档站与验收夹具（`src/routes.ts` 单一路由/locale 清单，英文 `/`、中文 `/zh`；`src/content/**` 为 typed locale 文案；构建时 Vite SSR 预渲染 78 页静态 HTML + sitemap/robots）；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt`、`/zh/llms.txt` + 每语言每页 `/llms/<slug>.md`、`/zh/llms/<slug>.md`）由 docs 单一源生成。
+- `apps/docs`：双语文档站与验收夹具（`src/routes.ts` 单一路由/locale 清单，英文 `/`、中文 `/zh`；`src/content/**` 为 typed locale 文案；构建时 Vite SSR 预渲染 80 页静态 HTML + sitemap/robots）；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt`、`/zh/llms.txt` + 每语言每页 `/llms/<slug>.md`、`/zh/llms/<slug>.md`）由 docs 单一源生成。
 
 ### 导入方式
 
@@ -139,12 +139,13 @@ import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="z
 
 ## 7. 双语文档、静态预渲染与 AI 可读文档
 
-- **Locale/路由**：`apps/docs/src/routes.ts` 是唯一清单：`en`（无前缀，`/`）/`zh-CN`（`/zh`）、39 条 slug、canonical path、旧 `#/slug` 与 `patterns/*`/`start/installation` 别名；默认英文，中文镜像 `/zh/...`；不按浏览器语言自动跳转。
+- **Locale/路由**：`apps/docs/src/routes.ts` 是唯一清单：`en`（无前缀，`/`）/`zh-CN`（`/zh`）、40 条 slug、canonical path、旧 `#/slug` 与 `patterns/*`/`start/installation` 别名；默认英文，中文镜像 `/zh/...`；不按浏览器语言自动跳转。
 - **内容**：`apps/docs/src/content/{pages}` 每页导出 `{ en, "zh-CN" }` typed copy（`const zh: typeof en` 保证键一致，含 `metaTitle`/`metaDescription` 与演示/代码/aria 文案）；`src/content/chrome.ts` 与 `src/i18n/nav.ts` 提供 chrome/导航双语；页面组件只消费 `pickCopy(useDocsLocale(), …)`，交互逻辑只写一份；`zh-CN` 保留中文原文，`en` 不得残留 CJK。
-- **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 78 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。
+- **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 80 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。
 - **SEO/GEO**：`src/seo.ts` 由同一路由/文案清单生成每页 title/description/canonical/OG/Twitter、`rel="alternate" hreflang="en|zh-CN|x-default"`、`rel="alternate" type="text/markdown"`、`rel="describedby"`、`WebSite`/`SoftwareApplication`/`TechArticle`/`BreadcrumbList` JSON-LD；`SITE_URL` 提供生产绝对 URL（默认 `http://localhost:4173`）；Google Search 忽略 llms.txt，该层服务于 AI agents。
-- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 39 页与 `/zh/llms.txt` + 中文 39 页；`pnpm docs:check` 校验 78 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（234 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。`/llms.txt`、`/zh/llms.txt` 与 `.md` 页面返回 UTF-8 `Content-Type`（`apps/docs/vite.config.ts` 覆盖 dev/preview，`apps/docs/vercel.json` 覆盖 Vercel），浏览器直接打开不乱码。
-- **门禁**：`pnpm check` 含 docs typecheck、`check:size`、`docs:check`、`check:seo`（78 页静态 head/JSON-LD/hreflang/canonical/404/sitemap/robots）、`check:i18n`（英文主内容无 CJK、中文存在）与 E2E（双语路由/axe/交互/视觉）。
+- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 40 页与 `/zh/llms.txt` + 中文 40 页；`pnpm docs:check` 校验 80 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（244 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。`/llms.txt`、`/zh/llms.txt` 与 `.md` 页面返回 UTF-8 `Content-Type`（`apps/docs/vite.config.ts` 覆盖 dev/preview，`apps/docs/vercel.json` 覆盖 Vercel），浏览器直接打开不乱码。
+- **风格提示词（Style prompt）**：`/start/style-prompt` 与 `/zh/start/style-prompt` 提供完整版 + 精简版可复制提示词（`apps/docs/src/content/start/style-prompt.ts`；`apps/docs/src/pages/start/StylePromptPage.tsx`）。内容事实（关键语义色、字号/间距/圆角/动效/焦点刻度、30 个组件清单）由 `apps/docs/src/stylePromptFacts.ts` 从令牌 manifest 与导航派生，供页面与 `apps/docs/scripts/check-style-prompt.mjs` 共用；提示词是给 AI 的入口，权威仍是令牌源、契约与组件文档。`check:style-prompt` 校验 token/路径/子路径导出/命令引用、7 节结构与关键规则、长度区间及英文无 CJK，并接入 `pnpm check`；提示词正文同时进入 `/llms/start/style-prompt.md` 与中文镜像。
+- **门禁**：`pnpm check` 含 docs typecheck、`check:size`、`docs:check`、`check:style-prompt`、`check:seo`（80 页静态 head/JSON-LD/hreflang/canonical/404/sitemap/robots）、`check:i18n`（英文主内容无 CJK、中文存在）与 E2E（双语路由/axe/交互/视觉）。
 - 当前不做 MCP server / Agent Skills / registry / eject；RTL 与 `direction` 公开 API 未实现；`docs/blueprint-i18n.md` §4 记录验证与限制。
 
 ## 8. 验收与门禁
@@ -154,5 +155,5 @@ import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="z
 - CI：GitHub Actions `.github/workflows/check.yml` 在 push/PR 运行 `pnpm check`（Node 24 + Playwright bundled Chromium；Linux 上跳过 macOS 截图基线的像素对比，其余视觉流程/交互/axe 照常执行）。
 - 消费验证：`pnpm --filter @visible-ui/consumer-smoke build`、`pnpm --filter @visible-ui/rsc-smoke build`。
 - 体积/裁剪/RSC 指令：`pnpm check:size`。
-- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 React/docs typecheck、docs:check、check:seo、check:i18n；CI 同款命令）。
+- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；风格提示词：`pnpm check:style-prompt`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 React/docs typecheck、docs:check、check:style-prompt、check:seo、check:i18n；CI 同款命令）。
 - 基线环境：Chrome 159/macOS；Safari/Firefox 与真实读屏人工清单按 `blueprint-v0.4.md` §4 记录，不把未验证项写成已通过。

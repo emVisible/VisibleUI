@@ -84,8 +84,11 @@ and all other assertions still run).
   integration test (`test/forms.test.tsx`) passing; form state stays in the application/library, not
   in VisibleUI.
 - Add a docs page under `apps/docs/src/pages/components/` with the standard sections: live demo,
-  states, Props, accessibility & keyboard, Do / Don't. Register it in `apps/docs/src/nav.ts` and
-  `apps/docs/src/App.tsx`; task-level composites belong under `apps/docs/src/pages/patterns/`.
+  states, Props, accessibility & keyboard, Do / Don't. Register it in `apps/docs/src/nav.ts`,
+  `apps/docs/src/i18n/nav.ts`, `apps/docs/src/routes.ts`, `apps/docs/src/App.tsx` and
+  `apps/docs/tests/helpers.ts`; task-level composites belong under `apps/docs/src/pages/patterns/`.
+  The copyable AI style prompt lives at `apps/docs/src/content/start/style-prompt.ts`; keep the
+  component inventory and contract references aligned when exports or tokens change.
 - Reuse existing public pieces instead of inventing parallel APIs: destructive confirmation reuses
   `Dialog` with `role="alertdialog"` (no second confirm modal), Toast action/promise lives in
   `ToastProvider`/`useToast`, and `DataTable` composes `Table` primitives rather than replacing
@@ -108,14 +111,15 @@ pnpm check:contrast                      # 128 pairings across Light and Dark
 pnpm check:size                          # package budgets + Button-only tree-shaking + consumer/RSC markers
 pnpm --filter @visible-ui/rsc-smoke build # Next App Router fixture
 pnpm --filter @visible-ui/react test     # Vitest + Testing Library (jsdom), 135 tests / 25 files
-pnpm docs:generate                       # regenerate public/llms.txt + zh/llms.txt and 78 Markdown pages
+pnpm docs:generate                       # regenerate public/llms.txt + zh/llms.txt and 80 Markdown pages
 pnpm docs:check                          # fail on stale/missing/extra generated docs or dead internal links
+pnpm check:style-prompt                  # validate style prompt token/path/export/command refs, length and English CJK
 pnpm check:seo                           # validate static heads, canonical/hreflang, JSON-LD, sitemap, robots, 404
 pnpm check:i18n                          # English routes CJK-free + Chinese copy present
-pnpm test:e2e                            # Playwright docs tests incl. axe and 53 visual baselines
+pnpm test:e2e                            # Playwright docs tests incl. axe and 56 visual baselines
 ```
 
-Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (53 files) and were captured on macOS
+Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (56 files) and were captured on macOS
 with Chrome 159 (1280x860, plus 390x844 mobile). Rendering differs slightly across operating systems;
 regenerate baselines on your platform with:
 
@@ -149,9 +153,17 @@ export const separatorCopy = { en, "zh-CN": zh };
 - Internal links use `routePath(locale, slug)` from `apps/docs/src/routes.ts`; never hard-code `#/`.
 - Terminology (full table: `docs/i18n/glossary.md`): component 组件 · token 令牌 · pattern 模式 · primitive 原语 · slot 槽位 · state 状态 ·
   variant 变体 · focus ring 焦点环 · code block 代码块 · copy 文案 · props Prop（保留）.
-- Gates: `pnpm typecheck`, `pnpm check:i18n`, `pnpm check:seo`,
+- Gates: `pnpm typecheck`, `pnpm check:i18n`, `pnpm check:seo`, `pnpm check:style-prompt`,
   `pnpm docs:check`, and `pnpm check` must stay green. Do not hand-edit generated
   `apps/docs/public/llms*` or `dist/**`; regenerate them.
+- **Style prompt stays in sync.** `apps/docs/src/content/start/style-prompt.ts` holds the copyable
+  full and compact prompts; facts come from the token manifest and navigation through
+  `apps/docs/src/stylePromptFacts.ts`. When you rename token paths, add/remove component exports,
+  change docs paths or rename root check commands, run `pnpm check:style-prompt` and update the prompt
+  prose (and its matching en / zh-CN rules) before committing. The gate rejects unknown `--vis-*`
+  variables, missing paths/exports/commands, missing required sections, length budget violations and
+  CJK in the English prompt. The authoritative rules remain the token source, Contracts page and
+  component docs — never duplicate a second full spec into the prompt.
 - `SITE_URL` (for example `https://docs.example.com`) feeds canonical/hreflang/sitemap absolute URLs;
   local builds default to `http://localhost:4173`. See `docs/seo.md` for production setup.
 

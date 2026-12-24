@@ -22,6 +22,8 @@
 | props | Props | 页面章节标题固定为 `Props` |
 | Do / Don't | Do / Don't | 章节标题固定英文 |
 | token leaf | 令牌叶子 | — |
+| style prompt | 风格提示词 | 不译为「风格沿用」；给 AI 的可复制提示词，权威仍是令牌源/契约/组件文档 |
+| merge-ready | 可合入 | 产出通过仓库门禁、交由主人审核合并的改动；不等于自动 push/merge |
 
 ## 写作约束
 

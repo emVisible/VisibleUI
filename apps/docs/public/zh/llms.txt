@@ -10,6 +10,7 @@ Base URL: http://localhost:4173/
 
 - [简介](/zh/llms/overview.md): VisibleUI 是什么、核心数据与设计约定。
 - [快速开始](/zh/llms/start/quick-start.md): 环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。
+- [风格提示词](/zh/llms/start/style-prompt.md): 把 VisibleUI 的视觉语法、组件契约与合入规格交给 AI 的完整/精简提示词。
 - [组件索引](/zh/llms/start/components.md): 全部组件按领域分组的入口与职责摘要。
 
 ## 基础

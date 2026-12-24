@@ -35,6 +35,7 @@ export const DEFAULT_LOCALE: DocsLocale = "en";
 export const ROUTE_SLUGS: string[] = [
   "overview",
   "start/quick-start",
+  "start/style-prompt",
   "start/components",
   "foundations/colors",
   "foundations/typography",

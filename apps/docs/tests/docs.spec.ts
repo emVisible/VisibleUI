@@ -53,7 +53,7 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first()).toBeVisible();
   });
 
-  test("renders all 39 pages with required sections and updates title/nav", async ({
+  test("renders all 40 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -161,7 +161,7 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(40);
 
     await search.fill("对话框");
     await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
@@ -177,7 +177,7 @@ test.describe("docs shell & routing", () => {
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(40);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {
@@ -258,6 +258,10 @@ test.describe("docs shell & routing", () => {
     await page.goto("/zh/start/installation");
     await expect(page).toHaveURL(/\/zh\/start\/quick-start$/);
     await expect(page.getByRole("heading", { level: 1, name: "快速开始" })).toBeVisible();
+
+    await page.goto("/#/start/style-prompt");
+    await expect(page).toHaveURL(/\/start\/style-prompt$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Style prompt" })).toBeVisible();
   });
 
 test.describe("mobile navigation", () => {

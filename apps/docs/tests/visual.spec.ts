@@ -18,6 +18,19 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("overview-dark.png");
   });
 
+  test("style prompt page light and dark plus English", async ({ page }) => {
+    await openRoute(page, "start/style-prompt");
+    await settle(page);
+    await expect(page).toHaveScreenshot("style-prompt-light.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("style-prompt-dark.png");
+    await setMode(page, "light");
+    await openRoute(page, "start/style-prompt", "en");
+    await settle(page);
+    await expect(page).toHaveScreenshot("en-style-prompt-light.png");
+  });
+
   test("foundations: colors light and dark", async ({ page }) => {
     await openRoute(page, "foundations/colors");
     await settle(page);

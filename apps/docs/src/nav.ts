@@ -26,6 +26,13 @@ const gettingStarted: NavItem[] = [
     summary: "环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。",
   },
   {
+    slug: "start/style-prompt",
+    label: "风格提示词",
+    keywords:
+      "风格 提示词 prompt ai vibe coding 规范 沿用 style 指南 merge 合入 main 设计 提示词",
+    summary: "把 VisibleUI 的视觉语法、组件契约与合入规格交给 AI 的完整/精简提示词。",
+  },
+  {
     slug: "start/components",
     label: "组件索引",
     keywords: "components index 组件索引 列表 目录 全部 components",

@@ -13,7 +13,7 @@
 
 ## 2. 发布后验证清单（需主人账号权限）
 
-1. **Search Console**：添加/验证站点域名（DNS 或 HTML 文件验证），设置默认 URL 前缀；提交 `sitemap.xml`；等待「网页」报告抓取 78 个 URL（39 × en / zh-CN）。
+1. **Search Console**：添加/验证站点域名（DNS 或 HTML 文件验证），设置默认 URL 前缀；提交 `sitemap.xml`；等待「网页」报告抓取 80 个 URL（40 × en / zh-CN）。
 2. **Bing Webmaster Tools**：导入 Search Console 或添加站点，提交同一 sitemap。
 3. **抽查索引**：用 URL Inspection 检查 `/`、`/zh`、`/components/button`、`/zh/components/button`；确认 HTML 正文、canonical、hreflang、snippet 与页面语言一致。
 4. **AI 搜索/AI 摘要**：Search Console 的「Generative AI performance / Insights」报告（上线并产生曝光后）观察主题与引用页面；记录日期与结论，**不以排名或引用量做承诺**。
@@ -29,14 +29,15 @@ SITE_URL=https://docs.example.com pnpm build
 pnpm --filter @visible-ui/docs typecheck
 pnpm check:size
 pnpm docs:check
+pnpm check:style-prompt
 pnpm check:seo
 pnpm check:i18n
 pnpm --filter @visible-ui/docs test:e2e
 # 或统一：pnpm check（使用默认 localhost 生成 head；生产构建请显式传 SITE_URL）
 ```
 
-- `check:seo` 扫描 78 页静态 HTML：`<html lang>`、title/description、canonical、OG、`hreflang`（en / zh-CN / x-default 双向）、Markdown alternate/describedby、JSON-LD 可解析、SSR 正文、sitemap 78 URL 与 hreflang、robots、404 noindex。
-- `check:i18n` 扫描双语言主内容：英文页无 CJK、中文页存在中文；`docs:check` 验证 78 篇 Markdown + 2 个 `llms.txt` 与源同步、234 条站内链接有效。
+- `check:seo` 扫描 80 页静态 HTML：`<html lang>`、title/description、canonical、OG、`hreflang`（en / zh-CN / x-default 双向）、Markdown alternate/describedby、JSON-LD 可解析、SSR 正文、sitemap 80 URL 与 hreflang、robots、404 noindex。
+- `check:i18n` 扫描双语言主内容：英文页无 CJK、中文页存在中文；`check:style-prompt` 校验风格提示词引用与英文提示词无 CJK（`check:i18n` 会跳过 `<pre>` 内容）；`docs:check` 验证 80 篇 Markdown + 2 个 `llms.txt` 与源同步、244 条站内链接有效。
 - 修改路由/文案/元数据后不要手改 `apps/docs/public/llms*`；运行 `pnpm build && pnpm docs:generate` 再跑 `docs:check`。
 
 ## 4. 已知边界

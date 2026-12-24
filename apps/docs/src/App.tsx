@@ -37,6 +37,10 @@ type PageModule = { default: ComponentType };
 export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
   "start/quick-start": () =>
     import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage })),
+  "start/style-prompt": () =>
+    import("./pages/start/StylePromptPage").then((m) => ({
+      default: m.StylePromptPage,
+    })),
   "start/components": () =>
     import("./pages/start/ComponentsIndexPage").then((m) => ({
       default: m.ComponentsIndexPage,

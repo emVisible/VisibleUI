@@ -2,6 +2,14 @@
 
 VisibleUI milestones follow the Forge blueprints in `docs/blueprint-*.md`; package versions remain `0.1.0` and are not published to npm yet. Version notes are grouped by milestone (v0.5 is the current docs/AI-readable milestone).
 
+## Unreleased — 2026-12-24 · 风格提示词（Style prompt）
+
+- **Added** `风格提示词 / Style prompt` docs page under `01 开始` at `/start/style-prompt` and `/zh/start/style-prompt` (`apps/docs/src/pages/start/StylePromptPage.tsx`, bilingual `apps/docs/src/content/start/style-prompt.ts`): three usage steps, tabbed **Full** and **Compact** copyable prompts, four coverage cards, authority/limits note and related links. Prompt blocks use the existing `CodeBlock` copy button with visible/announced feedback and a docs-scoped wrapped, height-limited reading area; no component API change.
+- **Added** `apps/docs/src/stylePromptFacts.ts`: derives key semantic color values, type/space/radius/focus/motion tokens, the 30-component inventory and subpaths from the token manifest and navigation so the prompt cannot silently fork from the design tokens.
+- **Added** `pnpm check:style-prompt` (`apps/docs/scripts/check-style-prompt.mjs`, wired into `pnpm check`): validates token/CSS-variable references (258 definitions), repository paths, `@visible-ui/react` subpath exports, `pnpm` commands, 7-section structure and required rule markers in both locales, prompt length budgets, English prompt free of CJK (existing `check:i18n` skips `<pre>`) and Chinese completeness. Tested against broken path/command mutations before restoring.
+- **Docs / tests**: 40 routes × 2 locales → 80 prerendered HTML pages, `sitemap.xml` 80 URLs, `llms.txt` + 80 Markdown pages (244 internal links, including `/llms/start/style-prompt.md` and `/zh/llms/start/style-prompt.md` with both prompts); docs copy test covers Tabs keyboard switching + clipboard contents for both prompts; axe checks 168 (40 routes × 2 locales × Light/Dark + 8 overlays) 0 critical/serious; visual baselines 56 (all 53 refreshed for the new sidebar entry + 3 for the new page zh Light/Dark and en Light); E2E 233 passed. Unit tests remain 150 (React 135 / 25 files).
+- **Docs sync**: README (English/Chinese), `docs/architecture.md`, `CONTRIBUTING.md` (style-prompt maintenance rule + check command), `docs/seo.md`, and `docs/blueprint-style-prompt.md` (confirmed v1.0 execution record). No runtime dependencies, component APIs, tokens, themes or package sizes changed (JS 84.40 kB raw / 19.88 kB gzip; CSS 65.86 kB raw / 8.62 kB gzip).
+
 ## Unreleased — 2026-12-23 · 双语、语言契约、静态预渲染与 SEO/GEO 地基
 
 - **Added** `ScrollArea` (`@visible-ui/react/scroll-area`), `NavList` / `NavListGroup` / `NavListLink` (`@visible-ui/react/nav-list`), `CodeBlock` (`@visible-ui/react/code-block`) and locale exports (`@visible-ui/react/locale/en`, `/locale/zh-cn`, root `enUS` / `zhCN`); 30 components total, no new runtime dependency.

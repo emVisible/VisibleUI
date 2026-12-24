@@ -1268,6 +1268,76 @@
   gap: 12px;
 }
 
+.docs-card-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.docs-prompt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-prompt-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: 0;
+  background-color: var(--vis-color-bg-surface);
+}
+
+.docs-prompt-step__index {
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-xs);
+  letter-spacing: var(--vis-font-tracking-wide);
+  color: var(--vis-color-accent-fg);
+}
+
+.docs-prompt-step h3 {
+  margin: 0;
+  font-size: var(--vis-font-size-base);
+  font-weight: var(--vis-font-weight-medium);
+  letter-spacing: 0.01em;
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-prompt-step p {
+  margin: 0;
+  font-size: var(--vis-font-size-md);
+  line-height: 1.55;
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-prompt-tabs {
+  --vis-tabs-gap: 22px;
+}
+
+.docs-prompt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.docs-prompt-panel > p {
+  margin: 0;
+  max-width: 780px;
+  font-size: var(--vis-font-size-base);
+  line-height: var(--vis-font-leading-relaxed);
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-prompt .vis-code-block__pre {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
 .docs-info-card {
   display: flex;
   flex-direction: column;
@@ -2137,6 +2207,7 @@
   .docs-mode-grid,
   .docs-mark-grid,
   .docs-card-grid,
+  .docs-prompt-steps,
   .docs-spec-grid,
   .docs-duration-list,
   .docs-motion-demos,

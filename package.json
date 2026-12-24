@@ -22,10 +22,11 @@
     "test": "pnpm build:tokens && pnpm test:tokens && pnpm test:icons && pnpm test:react && pnpm test:native",
     "test:e2e": "pnpm build && pnpm --filter @visible-ui/docs test:e2e",
     "check:contrast": "pnpm --filter @visible-ui/tokens check:contrast",
-    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm typecheck && pnpm check:size && pnpm docs:check && pnpm check:seo && pnpm check:i18n && pnpm --filter @visible-ui/docs test:e2e",
+    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm typecheck && pnpm check:size && pnpm docs:check && pnpm check:style-prompt && pnpm check:seo && pnpm check:i18n && pnpm --filter @visible-ui/docs test:e2e",
     "check:size": "node scripts/check-size.mjs",
     "docs:generate": "pnpm --filter @visible-ui/docs docs:generate",
     "docs:check": "pnpm --filter @visible-ui/docs docs:check",
+    "check:style-prompt": "pnpm --filter @visible-ui/docs check:style-prompt",
     "check:seo": "pnpm --filter @visible-ui/docs check:seo",
     "check:i18n": "pnpm --filter @visible-ui/docs check:i18n",
     "typecheck": "pnpm --filter @visible-ui/react typecheck && pnpm --filter @visible-ui/docs typecheck"

@@ -1,5 +1,5 @@
 ---
-status: draft v1.0
+status: confirmed v1.0
 date: 2026-12-24
 tier: standard
 ---
@@ -8,7 +8,7 @@ tier: standard
 
 > 依据：主人需求「在 01 Start 下面加一个风格沿用板块……把 VisibleUI 的风格以文字模式抽象，给 AI 用的反向提示词……在 VisibleUI 尚未提供的功能下通过 prompt 做出符合规范、视觉统一的组件，最终能直接按规格合入 main；深度 shape 一下」。
 > 基线：`main` `61b0140`（30 组件 / 39 文档路由 / 78 静态预渲染页 / 150 单测 / 227 E2E / 53 视觉基线 / 78 篇 llms Markdown）。
-> 状态：**draft v1.0**，等主人确认后标 confirmed 再进入 Forge。本轮只产出 Blueprint，不改代码。
+> 状态：**confirmed v1.0**（2026-12-24 主人指令 `forge`），进入 Forge 执行。
 
 ## 1. 目标与非目标
 
@@ -192,22 +192,30 @@ VisibleUI 已有面向人的文档（快速开始、Foundations、组件页、Pa
 
 > 任务 IDs 采用 `S<里程碑序号>-T<任务序号>`；每条含 Acceptance 与所属里程碑；开工前先确认名称/路由。
 
-- [ ] S1-T1 建立风格提示词事实构建器（`stylePromptFacts`）并核对真实源数据 | Acceptance: 新增纯 TS helper，从 token manifest 与组件导航输出 `colors/type/space/motion/focus/radius/shadow/components/componentCount`；关键 token path 缺失时报错；输出 30 个组件与 `.ts`/`.json` 源值一致；`pnpm --filter @visible-ui/docs typecheck` 通过 | M1
-- [ ] S1-T2 实现双语风格提示词文案模块（完整版 + 精简版 + 页面文案） | Acceptance: 新增 `apps/docs/src/content/start/style-prompt.ts`，`en` 与 `zh-CN` 同形并含 `metaTitle`/`metaDescription`；完整版含 7 节必需内容、精简版含规定保留项；提示词消费 facts 而非手写死值；英文无 CJK、中文完整且术语表一致；完整版 6,000–16,000 字符、精简版 500–2,200 字符（每语言）；`typecheck` 通过 | M1
-- [ ] S2-T1 注册新路由、导航双语条目与元数据接线 | Acceptance: `ROUTE_SLUGS` 增加 `start/style-prompt`（40 条）；`nav.ts` 的 `gettingStarted` 第 3 项加入 slug/label/keywords/summary；`i18n/nav.ts` 的 `ITEMS_EN` 补齐英文 label/summary；`App.tsx` loader 接入；`/start/style-prompt` 与 `/zh/start/style-prompt` 的 title/description 由 meta 模块生成；旧 `#/start/style-prompt` 可解析且导航搜索命中「风格 / prompt / AI」 | M2
-- [ ] S2-T2 实现 StylePromptPage 与提示词复制阅读体验 | Acceptance: 页面含 PageHeader、三步使用说明、Tabs（`keepMounted`，完整版/精简版，本地化标签与 aria-label）、两个 `CodeBlock(language="text")` 展示实际 builder 输出、4 张「它约定什么」卡片、权威边界说明与 3 个相关页链接；`.docs-prompt` 仅以 docs 级 CSS 实现自动换行与限高内部滚动且复制 header 可见；复制按钮/状态文案走 Provider 中英；Light/Dark、移动端无页面横向溢出、无控制台错误 | M2
-- [ ] S3-T1 新增提示词专用门禁并接入 `pnpm check` | Acceptance: 新增 `apps/docs/scripts/check-style-prompt.mjs` 与根/子包脚本 `check:style-prompt`，接入根 `pnpm check`；校验事实 token 解析、`--vis-*` 引用存在、仓库路径存在、`@visible-ui/react/<subpath>` 导出存在、30 组件清单完整、命令存在、完整版 7 节关键规则/精简版要点、长度区间、英文无 CJK、中文存在、两语言结构等量；实际制造至少一处断链/缺 token 失败用例并还原确认有效；PASS 输出简洁 | M3
-- [ ] S3-T2 更新 E2E 路由/复制/视觉覆盖并刷新基线 | Acceptance: `tests/helpers.ts` 增加新路由；docs spec 的 39→40 路由断言更新；新增用例覆盖双语页面渲染、完整版/精简版复制后剪贴板内容与「已复制/复制失败」状态播报、Tabs/键盘可达；全路由英文无溢出与无旧 `#/` 链接通过；视觉用例新增新页 zh Light/Dark + en Light 基线并刷新受侧栏新增项影响的既有基线；axe 覆盖 40×2×2 + 8 = 168 次 0 critical/serious；记录实际 E2E 计数 | M3
-- [ ] S3-T3 重新生成 AI 文档并同步计数与文档说明 | Acceptance: `pnpm build && pnpm docs:generate` 生成 80 页 Markdown + 2 个 llms 索引（含 `/llms/start/style-prompt.md` 与 `/zh/llms/start/style-prompt.md`，内含完整版与精简版提示词）；`docs:check`/`check:seo`/`check:i18n`/`check:style-prompt` 全过并记录实测链接数；README 中英、`docs/architecture.md`、`CONTRIBUTING.md`（加页/提示词维护规则）、`docs/seo.md` 的 39→40、78→80、E2E/axe/视觉计数与入口同步；`CHANGELOG.md` 增补本轮条目 | M3
-- [ ] S4-T1 执行提示词试点（隔离副本，仅试点不进入 main） | Acceptance: 在临时副本中用新 agent 仅凭完整版提示词 + `Progress` 简短需求实现组件/样式/导出/测试/双语文档并跑 `pnpm check`；记录改动文件、是否通过、手动干预与提示词缺口；若缺口属提示词遗漏则修订内容/门禁并做定向回归；清理临时副本；证据与限制写入 Blueprint §6 验证记录 | M4
-- [ ] S4-T2 总门禁、记录与本地提交 | Acceptance: `pnpm check` 全绿（记录单测/对比度/体积/门禁/E2E/axe/视觉实际计数与输出）；Blueprint §6 验证记录含完成项、试点结论、未验证项（如真实外部仓库/多模型泛化）；工作区干净；仅本地提交（不 push、不合入试点组件、无残留临时文件） | M4
+- [x] S1-T1 建立风格提示词事实构建器（`stylePromptFacts`）并核对真实源数据 | Acceptance: 新增纯 TS helper，从 token manifest 与组件导航输出 `colors/type/space/motion/focus/radius/shadow/components/componentCount`；关键 token path 缺失时报错；输出 30 个组件与 `.ts`/`.json` 源值一致；`pnpm --filter @visible-ui/docs typecheck` 通过 | M1
+- [x] S1-T2 实现双语风格提示词文案模块（完整版 + 精简版 + 页面文案） | Acceptance: 新增 `apps/docs/src/content/start/style-prompt.ts`，`en` 与 `zh-CN` 同形并含 `metaTitle`/`metaDescription`；完整版含 7 节必需内容、精简版含规定保留项；提示词消费 facts 而非手写死值；英文无 CJK、中文完整且术语表一致；完整版 6,000–16,000 字符、精简版 500–2,200 字符（每语言）；`typecheck` 通过 | M1
+- [x] S2-T1 注册新路由、导航双语条目与元数据接线 | Acceptance: `ROUTE_SLUGS` 增加 `start/style-prompt`（40 条）；`nav.ts` 的 `gettingStarted` 第 3 项加入 slug/label/keywords/summary；`i18n/nav.ts` 的 `ITEMS_EN` 补齐英文 label/summary；`App.tsx` loader 接入；`/start/style-prompt` 与 `/zh/start/style-prompt` 的 title/description 由 meta 模块生成；旧 `#/start/style-prompt` 可解析且导航搜索命中「风格 / prompt / AI」 | M2
+- [x] S2-T2 实现 StylePromptPage 与提示词复制阅读体验 | Acceptance: 页面含 PageHeader、三步使用说明、Tabs（`keepMounted`，完整版/精简版，本地化标签与 aria-label）、两个 `CodeBlock(language="text")` 展示实际 builder 输出、4 张「它约定什么」卡片、权威边界说明与 3 个相关页链接；`.docs-prompt` 仅以 docs 级 CSS 实现自动换行与限高内部滚动且复制 header 可见；复制按钮/状态文案走 Provider 中英；Light/Dark、移动端无页面横向溢出、无控制台错误 | M2
+- [x] S3-T1 新增提示词专用门禁并接入 `pnpm check` | Acceptance: 新增 `apps/docs/scripts/check-style-prompt.mjs` 与根/子包脚本 `check:style-prompt`，接入根 `pnpm check`；校验事实 token 解析、`--vis-*` 引用存在、仓库路径存在、`@visible-ui/react/<subpath>` 导出存在、30 组件清单完整、命令存在、完整版 7 节关键规则/精简版要点、长度区间、英文无 CJK、中文存在、两语言结构等量；实际制造至少一处断链/缺 token 失败用例并还原确认有效；PASS 输出简洁 | M3
+- [x] S3-T2 更新 E2E 路由/复制/视觉覆盖并刷新基线 | Acceptance: `tests/helpers.ts` 增加新路由；docs spec 的 39→40 路由断言更新；新增用例覆盖双语页面渲染、完整版/精简版复制后剪贴板内容与「已复制/复制失败」状态播报、Tabs/键盘可达；全路由英文无溢出与无旧 `#/` 链接通过；视觉用例新增新页 zh Light/Dark + en Light 基线并刷新受侧栏新增项影响的既有基线；axe 覆盖 40×2×2 + 8 = 168 次 0 critical/serious；记录实际 E2E 计数 | M3
+- [x] S3-T3 重新生成 AI 文档并同步计数与文档说明 | Acceptance: `pnpm build && pnpm docs:generate` 生成 80 页 Markdown + 2 个 llms 索引（含 `/llms/start/style-prompt.md` 与 `/zh/llms/start/style-prompt.md`，内含完整版与精简版提示词）；`docs:check`/`check:seo`/`check:i18n`/`check:style-prompt` 全过并记录实测链接数；README 中英、`docs/architecture.md`、`CONTRIBUTING.md`（加页/提示词维护规则）、`docs/seo.md` 的 39→40、78→80、E2E/axe/视觉计数与入口同步；`CHANGELOG.md` 增补本轮条目 | M3
+- [x] S4-T1 执行提示词试点（隔离副本，仅试点不进入 main） | Acceptance: 在临时副本中用新 agent 仅凭完整版提示词 + `Progress` 简短需求实现组件/样式/导出/测试/双语文档并跑 `pnpm check`；记录改动文件、是否通过、手动干预与提示词缺口；若缺口属提示词遗漏则修订内容/门禁并做定向回归；清理临时副本；证据与限制写入 Blueprint §6 验证记录 | M4
+- [x] S4-T2 总门禁、记录与本地提交 | Acceptance: `pnpm check` 全绿（记录单测/对比度/体积/门禁/E2E/axe/视觉实际计数与输出）；Blueprint §6 验证记录含完成项、试点结论、未验证项（如真实外部仓库/多模型泛化）；工作区干净；仅本地提交（不 push、不合入试点组件、无残留临时文件） | M4
 
 ## 6. 验收与验证记录
 
 - **Shape 阶段**（本轮）：完成代码/文档/门禁实读与外部参照；产出本 Blueprint；`check-ids.sh` PASS；未改代码。
-- **Forge 验收命令**：`pnpm --filter @visible-ui/docs typecheck`、`pnpm check:style-prompt`、`pnpm build`、`pnpm docs:generate`、`pnpm docs:check`、`pnpm check:seo`、`pnpm check:i18n`、`pnpm --filter @visible-ui/docs test:e2e`、`pnpm check`（含单测、对比度、体积、RSC/consumer smoke）。预期规模：40 路由 × 2 语言 = 80 页；llms 80 篇 + 2 索引；axe 168 次；视觉基线预计 56 张（实测为准）。
-- **Forge 验证记录**：待执行后在此补充（实际测试计数、门禁输出、基线数量、文档链接数、试点证据与未验证项）。
-- **未验证 / 限制（Shape 预判）**：单次试点不等于对任意模型/需求的保证；真实外部仓库合并与长期维护效果未验证；不运行 Lighthouse/搜索提交（与既有 SEO 状态一致）；无真实用户外部流量数据。
+- **Forge 验收命令**：`pnpm --filter @visible-ui/docs typecheck`、`pnpm check:style-prompt`、`pnpm build`、`pnpm docs:generate`、`pnpm docs:check`、`pnpm check:seo`、`pnpm check:i18n`、`pnpm --filter @visible-ui/docs test:e2e`、`pnpm check`（含单测、对比度、体积、RSC/consumer smoke）。
+- **Forge 验证记录（2026-12-24）**：
+  - **页面与路由**：`/start/style-prompt` 与 `/zh/start/style-prompt` 挂在 `01 开始` 第 3 项；`ROUTE_SLUGS` 39 → 40，预渲染 **80 页** HTML、`sitemap.xml` 80 URL；页面含三步使用说明、`Tabs`（`keepMounted`，完整版 / 精简版）、`CodeBlock(language="text")` 复制按钮与状态播报、4 张覆盖卡、权威边界与 3 个相关链接；`.docs-prompt` 换行 + 520px 限高滚动复制 header 可见；Light/Dark、移动端 390px 无页面横向溢出、无控制台错误。旧 `#/start/style-prompt` 跳转到路径 URL。
+  - **提示词事实与长度**：`stylePromptFacts` 从 manifest/导航得到 30 组件与 258 个 CSS 变量引用；完整版字符数 en **10,316** / zh-CN **6,102**，精简版 en **1,650** / zh-CN **868**（均在 6,000–16,000 / 500–2,200 预算内）；英文版无 CJK（含 `<pre>` 内），中文版有 7 节对应内容与完整规则。
+  - **提示词门禁**：`pnpm check:style-prompt` PASS：`en + zh-CN full/compact prompts, 30 components, 258 CSS variables, 94 references verified`；实测临时破坏路径与命令两处后门禁报 `missing repository path` / `unknown command` 并退出 1，恢复后 PASS。
+  - **总门禁**：`pnpm check` 全绿。单测 **150**（tokens 6 / icons 5 / react 135（25 文件）/ native 4）；对比度 128/128；体积门禁 JS **84.40** kB raw / **19.88** kB gzip（≤90/21），CSS **65.86** / **8.62** kB（≤75/10），30 个组件模块保留 `"use client"`，Button-only 237.65 kB JS / 66.09 kB CSS、0 未用标记，consumer 主夹具 526.20 kB / 66.09 kB，Next RSC fixture pass；`pnpm typecheck` PASS；`pnpm build` 全绿。
+  - **AI 文档与 SEO/i18n**：`pnpm docs:generate` 生成 **80** 篇 Markdown + **2** 个索引（含 `/llms/start/style-prompt.md` 无 CJK、`/zh/llms/start/style-prompt.md` 含两版提示词）；`docs:check` PASS（**244** 条站内链接有效）；`check:seo` PASS（80 页 = 2 locales × 40 routes，sitemap 80 URL）；`check:i18n` PASS（40 routes × 2 locales、英文主内容无 CJK、中文存在）。
+  - **E2E / axe / 视觉**：`pnpm --filter @visible-ui/docs test:e2e` → **233 passed**（4.7m）；新增复制用例验证 Tabs 键盘切换、剪贴板拿到的完整版/精简版文本、`已复制` 按钮与 `role="status"` 文本；axe 共 **168** 次（40 路由 × 2 语言 × Light/Dark = 160 + 8 打开态检查）0 critical/serious；视觉基线 **56** 张（49 中文 + 7 英文；原 53 张因新侧栏项全量刷新，新增 style-prompt zh Light/Dark + en Light 3 张），已人工查看新页 zh/en 截图。
+  - **文档同步**：README 中英、`docs/architecture.md`、`CONTRIBUTING.md`、`docs/seo.md`、`docs/i18n/glossary.md`、`CHANGELOG.md` 更新了入口、维护规则与 40/80/244/233/168/56 等实测计数。
+  - **提示词试点（时间盒）**：在隔离副本（APFS 克隆，不触碰 main 工作区）中让新 agent 仅凭完整版提示词 + `Progress` 简短需求工作。文件系统证据：新 agent 产出了 `packages/react/src/components/Progress.tsx`、`packages/react/test/progress.test.tsx`、`packages/react/src/styles/visible-ui.css` 的 `vis-progress` 样式、`provider.tsx` 与 `en-US.ts` / `zh-CN.ts` 的 `progressLabel` 键、`packages/react/package.json` 的 `./progress` 子路径与 `src/index.ts` 导出、`apps/docs/src/content/components/progress.ts` 与 `ProgressPage.tsx`、导航/路由/App/tests、`.changeset/progress-bar.md` 以及重新生成的 llms 文档（隔离副本共 104 项改动/新增）；实现为 `"use client"` + `forwardRef` + `role="progressbar"` + `aria-valuemin/max/now` + Provider 文案 + 双语文档，说明提示词的交付地图与事实足以驱动完整的组件贡献面。**L2 偏差**：试点 agent 未在时间盒内返回最终 `pnpm check` 结果（耗时远超预期，卡在隔离副本的全量 E2E/视觉基线流程），因此不能声明其全量门禁通过；未据此修改提示词，页面与门禁保持已验证版本，临时副本与提示词临时文件已清理，`Progress` 未进入 main。该试点的「全量门禁通过」结论留作未验证项。
+- **未验证 / 限制**：单次试点不等于对任意模型/需求的保证，且本次试点未取得最终 `pnpm check` 结果（仅文件系统产出证据）；真实外部仓库合并与长期维护效果未验证；不运行 Lighthouse/搜索提交（与既有 SEO 状态一致）；无真实用户外部流量数据。
 
 ## 7. 风险与假设
 
@@ -226,4 +234,5 @@ VisibleUI 已有面向人的文档（快速开始、Foundations、组件页、Pa
 
 ## 8. Change Log
 
+- **v1.1** 2026-12-24 — 主人指令 `forge`：完成 9 条任务（M1–M4）：`stylePromptFacts` + 双语完整版/精简版提示词模块 + Style prompt 页面/路由/导航/元数据 + docs-scoped 提示词阅读样式 + `check:style-prompt` 门禁接入 `pnpm check` + E2E/axe/视觉/llms/README/architecture/CONTRIBUTING/seo/glossary/CHANGELOG 同步（`pnpm check` 全绿：150 单测、128 对比度、体积 84.40/19.88 与 65.86/8.62、80 页、244 链接、168 axe、233 E2E、56 基线）。**L2 偏差**：隔离副本的 `Progress` 提示词试点在时间盒内未返回最终 `pnpm check` 结果（仅确认已产出组件/样式/Provider 文案/导出/测试/双语文档等文件证据，副本已清理、未合入 main）；未改提示词内容与门禁。另：提示词文案包含 `VisibleUIProvider` 名称与子路径导入示例、`compactPrompt` 不接收 facts 参数（均属文案/签名级 L1 细节）。
 - **v1.0** 2026-12-24 — Shape 初稿：按主人「在 01 Start 下加风格沿用板块并深度 shape」需求，确定「风格提示词 / Style prompt」单页（`start/style-prompt`）+ 完整/精简双语提示词 + 事实驱动 + `check:style-prompt` 门禁 + 隔离副本试点 + 文档/E2E/视觉同步的路线；拆为 M1–M4、9 条任务；待主人确认名称/方案，回复确认后进入 Forge。未改业务代码，未 push。

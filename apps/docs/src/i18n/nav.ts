@@ -31,6 +31,11 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
     label: "Quick start",
     summary: "Environment, installation, styles, first component, modes, imports and copy.",
   },
+  "start/style-prompt": {
+    label: "Style prompt",
+    summary:
+      "Copyable full and compact prompts that hand VisibleUI's visual grammar, contracts and merge map to AI.",
+  },
   "start/components": { label: "Component index", summary: "All components grouped by domain." },
   "foundations/colors": {
     label: "Colors",

@@ -35,9 +35,10 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **Locale contract without an i18n runtime.** `VisibleUIProvider` accepts an explicit BCP 47 `locale` (default `en-US`) with built-in `en-US` / `zh-CN` packs (`@visible-ui/react/locale/en`, `/locale/zh-cn`), partial `messages` overrides and local props on top. All component-owned copy — including DataTable, Select, Combobox, CodeBlock, NumberField and Toast — resolves through one chain; `useLocale()` feeds `NumberField` formatting. Explicit locale on the server keeps SSR markup stable; no runtime dependency, no RTL claim yet.
 - **Patterns as first-class docs.** Four task-level patterns run real interactions: Settings task page, Form errors & submission (RHF/TanStack/RSC action), Confirm & undo (alertdialog + toast action), and Table toolbar/filter (`DataTable`). `VisibleUIProvider` overrides built-in copy for Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast while local props still win.
 - **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
-- **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 39 routes in English (`/`) and Simplified Chinese (`/zh`), with path-based routing, per-page static HTML prerendered during build, language switching that keeps the current page, live playgrounds, search, Light/Dark switching and a mobile drawer. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
-- **AI-readable by default (v0.5).** `pnpm docs:generate` builds 78 Markdown pages (39 per language) + `/llms.txt` and `/zh/llms.txt` from the docs single source; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (234 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 150 unit tests, 227 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, axe-core, 53 visual baselines), docs llms/SEO/i18n gates.
+- **Copyable style prompt for AI.** The \`风格提示词 / Style prompt\` page (\`/start/style-prompt\`, \`/zh/start/style-prompt\`) ships a full and a compact prompt for AI coding tools: visual grammar, token/CSS contracts, component state and accessibility rules, patterns and copy tone, the repository merge map and a self-check. Prompt facts (semantic values, type/space/motion scales, the 30-component inventory and subpaths) come from the live token manifest and navigation, and \`pnpm check:style-prompt\` validates referenced tokens, paths, exports and commands plus CJK-free English and prompt length.
+- **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 40 routes in English (`/`) and Simplified Chinese (`/zh`), with path-based routing, per-page static HTML prerendered during build, language switching that keeps the current page, live playgrounds, search, Light/Dark switching and a mobile drawer. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
+- **AI-readable by default (v0.5).** `pnpm docs:generate` builds 80 Markdown pages (40 per language) + `/llms.txt` and `/zh/llms.txt` from the docs single source (including the style prompt page); `pnpm docs:check` fails on stale/missing/extra files or dead internal links (244 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 150 unit tests, 233 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, style prompt copy, axe-core, 56 visual baselines), docs llms/SEO/i18n/style-prompt gates.
 
 ## Packages
 
@@ -126,13 +127,13 @@ Every component page in the docs includes a live demo, states, props, accessibil
 pnpm dev          # http://localhost:4173
 ```
 
-Path routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,components}`, `/foundations/{colors,typography,motion,tokens,contracts}`, `/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`, and one tabbed patterns page `/patterns`. Chinese pages mirror the same paths under `/zh/...`; legacy `#/slug` links redirect to path URLs.
+Path routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts}`, `/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`, and one tabbed patterns page `/patterns`. Chinese pages mirror the same paths under `/zh/...`; legacy `#/slug` links redirect to path URLs.
 
 - The mode switch only toggles `data-mode` and persists to `localStorage`; the initial mode follows `prefers-color-scheme`.
 - The tokens page filters the full manifest and resolves semantic colors for the current mode; the colors page computes contrast ratios live.
 - On screens ≤ 960px the sidebar becomes a drawer (Escape or backdrop closes it).
-- **Static, bilingual docs:** `pnpm build` prerenders all 39 routes in English and Chinese (`dist/**/index.html`), plus `404.html`, `zh/404.html`, `sitemap.xml` and `robots.txt`. `SITE_URL` supplies canonical/hreflang/sitemap URLs (defaults to `http://localhost:4173` locally). `pnpm check:seo` validates metadata/JSON-LD/alternates and `pnpm check:i18n` validates CJK-free English pages and Chinese copy parity.
-- **AI-readable docs:** after `pnpm build`, `pnpm docs:generate` writes `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md` (39 English pages) and `zh/llms.txt` + `zh/llms/<slug>.md` (39 Chinese pages); `pnpm docs:check` verifies generated files and internal links (234 links). Do not hand-edit generated files. No MCP/Skills yet.
+- **Static, bilingual docs:** `pnpm build` prerenders all 40 routes in English and Chinese (`dist/**/index.html`), plus `404.html`, `zh/404.html`, `sitemap.xml` and `robots.txt`. `SITE_URL` supplies canonical/hreflang/sitemap URLs (defaults to `http://localhost:4173` locally). `pnpm check:seo` validates metadata/JSON-LD/alternates and `pnpm check:i18n` validates CJK-free English pages and Chinese copy parity.
+- **AI-readable docs:** after `pnpm build`, `pnpm docs:generate` writes `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md` (40 English pages) and `zh/llms.txt` + `zh/llms/<slug>.md` (40 Chinese pages); `pnpm docs:check` verifies generated files and internal links (244 links). Do not hand-edit generated files. No MCP/Skills yet.
 
 ## Scripts
 
@@ -144,12 +145,13 @@ Path routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{
 | `pnpm build` | Build tokens → icons → react → native → RSC/consumer fixtures → docs |
 | `pnpm typecheck` | Type-check React source + tests and docs source/tests |
 | `pnpm check:size` | Package size budgets, Button-only tree-shaking, RSC boundary and prerender checks |
-| `pnpm check` | Full gate (same as CI): tests, contrast, build, typecheck, size check, docs llms/SEO/i18n checks and E2E |
-| `pnpm docs:generate` | Regenerate both `llms.txt` indexes + 78 Markdown docs from the built docs app |
+| `pnpm check` | Full gate (same as CI): tests, contrast, build, typecheck, size check, docs llms/style-prompt/SEO/i18n checks and E2E |
+| `pnpm docs:generate` | Regenerate both `llms.txt` indexes + 80 Markdown docs from the built docs app |
 | `pnpm docs:check` | Verify generated docs are not stale and all internal links resolve |
+| `pnpm check:style-prompt` | Validate style prompt token/path/export/command references, sections, lengths and CJK-free English |
 | `pnpm check:seo` | Validate prerendered heads, canonical/hreflang, JSON-LD, sitemap, robots and 404 |
 | `pnpm check:i18n` | Validate English pages have no leftover CJK and Chinese copy is present |
-| `pnpm test:e2e` | Build, then run the 227 Playwright tests |
+| `pnpm test:e2e` | Build, then run the 233 Playwright tests |
 | `pnpm dev` | Start the docs dev server on port 4173 |
 | `pnpm changeset` | Record a change (the four publishable packages form a fixed group) |
 
@@ -164,9 +166,10 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry (2:1, 2× width from `size`) |
 | React tests | 135 / 135 across 25 files — behavior, white-box contract, locale packs + message merge order, complete component copy coverage, Field/Fieldset, NumberField, Combobox, Toast, Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
-| Docs E2E | 227 / 227 — all 39 routes in both languages; English route overflow/language switch/legacy URL flows; interaction, keyboard, scrollbar and code-copy flows; llms.txt/Markdown UTF-8 response headers; 164 axe checks (39 routes × 2 locales × Light/Dark plus 8 open-overlay checks) with 0 critical or serious findings; 53 screenshot baselines (47 Chinese + 6 English) including mobile |
+| Docs E2E | 233 / 233 — all 40 routes in both languages; English route overflow/language switch/legacy URL flows; interaction, keyboard, scrollbar, code-copy and style-prompt copy flows; llms.txt/Markdown UTF-8 response headers; 168 axe checks (40 routes × 2 locales × Light/Dark plus 8 open-overlay checks) with 0 critical or serious findings; 56 screenshot baselines (49 Chinese + 7 English) including mobile |
 | Size, RSC & consumer | JS 84.40 kB raw / 19.88 kB gzip ≤ 90 / 21; CSS 65.86 kB raw / 8.62 kB gzip ≤ 75 / 10; 30 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 66.09 kB CSS with 0 unused markers; consumer main fixture 526.20 kB JS / 66.09 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock; Next App Router build and prerender markers pass |
-| AI-readable docs | 78 Markdown pages (39 per language) + `/llms.txt` and `/zh/llms.txt` generated from the docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **234 internal links valid**); prerender/SEO/i18n gates added |
+| AI-readable docs | 80 Markdown pages (40 per language) + `/llms.txt` and `/zh/llms.txt` generated from the docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **244 internal links valid**); prerender/SEO/i18n gates added |
+| Style prompt gate | `pnpm check:style-prompt` PASS — en + zh-CN full/compact prompts, 30 components, 258 CSS variables, 94 references verified; `/llms/start/style-prompt.md` and its Chinese mirror carry both prompts; copy button E2E verified |
 | Build | `pnpm build` green: tokens, icons, react (multi-entry `dist` + CSS + d.ts), native, RSC/consumer fixtures, docs (route-level code splitting; `/llms.txt` + `/llms/**` copied to dist) |
 
 See [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4 for v0.5 verification evidence and known gaps (v0.4 evidence in [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4; v0.3 in [docs/roadmap.md](docs/roadmap.md) §9).
@@ -248,9 +251,10 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **轻量 locale 契约，无 i18n 运行时。** `VisibleUIProvider` 接受显式 BCP 47 `locale`（默认 `en-US`），内置 `en-US` / `zh-CN` 语言包（`@visible-ui/react/locale/en`、`/locale/zh-cn`），并保留局部 `messages` 覆写与组件 props 最高优先级；DataTable、Select、Combobox、CodeBlock、NumberField、Toast 等全部组件自有文案都走同一覆盖链，`useLocale()` 为 `NumberField` 提供默认格式化 locale。SSR 显式传 locale 保持服务端/客户端标记一致；零新增运行时依赖，暂不宣称 RTL 支持。
 - **模式（Pattern）文档。** 4 个任务级模式带真实交互：设置页任务页、表单错误与提交（RHF/TanStack/RSC action）、确认与撤销（alertdialog + Toast action）、表格工具栏与筛选（`DataTable`）。`VisibleUIProvider` 可集中覆写 Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast 内置文案，组件局部 props 始终优先。
 - **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
-- **双语、静态预渲染文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：39 条路由提供英文（`/`）与简体中文（`/zh`），路径路由 + 构建期逐页静态 HTML 预渲染，语言切换保留当前页面；包含实时示例、搜索、Light / Dark 切换与移动端抽屉。每页输出 title/description/canonical/OG、双向 `hreflang` + `x-default`、Markdown alternate/describedby 链接与真实 JSON-LD；构建期生成 `sitemap.xml` 与 `robots.txt`（生产环境设置 `SITE_URL`）。
-- **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 78 页 Markdown（每语言 39 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 234 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
-- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、150 条单元测试、227 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、axe-core、53 张截图基线）、docs llms / SEO / i18n 门禁。
+- **给 AI 的可复制风格提示词。** 「风格提示词 / Style prompt」页（`/start/style-prompt`、`/zh/start/style-prompt`）提供完整版与精简版提示词：视觉语法、令牌/CSS 契约、组件状态与无障碍规则、模式与文案调性、仓库合入规格及完成前自检。提示词里的语义色值、字号/间距/动效刻度、30 个组件清单与子路径来自真实 manifest 与导航；`pnpm check:style-prompt` 校验引用的令牌、路径、子路径导出、命令、章节、长度与英文无 CJK。
+- **双语、静态预渲染文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：40 条路由提供英文（`/`）与简体中文（`/zh`），路径路由 + 构建期逐页静态 HTML 预渲染，语言切换保留当前页面；包含实时示例、搜索、Light / Dark 切换与移动端抽屉。每页输出 title/description/canonical/OG、双向 `hreflang` + `x-default`、Markdown alternate/describedby 链接与真实 JSON-LD；构建期生成 `sitemap.xml` 与 `robots.txt`（生产环境设置 `SITE_URL`）。
+- **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 80 页 Markdown（每语言 40 页，含风格提示词页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 244 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、150 条单元测试、233 条 Playwright 测试（双语路由、交互、键盘、滚动条、代码复制、风格提示词复制、axe-core、56 张截图基线）、docs llms / SEO / i18n / 风格提示词门禁。
 
 ### 包结构
 
@@ -339,13 +343,13 @@ theme.motion.duration.base;   // 220（ms）
 pnpm dev          # http://localhost:4173
 ```
 
-路径路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,components}`、`/foundations/{colors,typography,motion,tokens,contracts}`、`/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及用 Tabs 切换四类任务的单一模式页 `/patterns`。中文页面使用 `/zh/...` 镜像同一路径；旧 `#/slug` 链接会跳转到路径 URL。
+路径路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts}`、`/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及用 Tabs 切换四类任务的单一模式页 `/patterns`。中文页面使用 `/zh/...` 镜像同一路径；旧 `#/slug` 链接会跳转到路径 URL。
 
 - 模式切换只改 `data-mode` 并持久化到 `localStorage`；初始模式跟随 `prefers-color-scheme`。
 - 令牌页可筛选完整清单并按当前模式解析语义色；颜色页实时计算对比度。
 - 屏幕 ≤ 960px 时侧栏收为抽屉，支持 Esc 与遮罩关闭。
-- **双语静态预渲染文档：** `pnpm build` 为全部 39 条路由预渲染英文与中文 HTML（`dist/**/index.html`），并生成 `404.html`、`zh/404.html`、`sitemap.xml`、`robots.txt`。`SITE_URL` 提供 canonical/hreflang/sitemap 绝对 URL（本地默认 `http://localhost:4173`）。`pnpm check:seo` 校验元数据/JSON-LD/语言交替，`pnpm check:i18n` 校验英文页面无中文残留与中文文案存在。
-- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md`（英文 39 页）与 `zh/llms.txt` + `zh/llms/<slug>.md`（中文 39 页）；`pnpm docs:check` 校验生成物与站内链接（234 条）；不要手改生成物。暂不做 MCP/Skills。
+- **双语静态预渲染文档：** `pnpm build` 为全部 40 条路由预渲染英文与中文 HTML（`dist/**/index.html`），并生成 `404.html`、`zh/404.html`、`sitemap.xml`、`robots.txt`。`SITE_URL` 提供 canonical/hreflang/sitemap 绝对 URL（本地默认 `http://localhost:4173`）。`pnpm check:seo` 校验元数据/JSON-LD/语言交替，`pnpm check:i18n` 校验英文页面无中文残留与中文文案存在。
+- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md`（英文 40 页）与 `zh/llms.txt` + `zh/llms/<slug>.md`（中文 40 页）；`pnpm docs:check` 校验生成物与站内链接（244 条）；不要手改生成物。暂不做 MCP/Skills。
 
 ### 脚本
 
@@ -357,10 +361,11 @@ pnpm dev          # http://localhost:4173
 | `pnpm build` | 依次构建 tokens → icons → react → native → RSC/消费夹具 → docs |
 | `pnpm typecheck` | 类型检查 React 源码 + 测试与 docs 源码/测试 |
 | `pnpm check:size` | 整包体积门禁、Button-only 裁剪、RSC 边界与预渲染检查 |
-| `pnpm check` | 总门禁（与 CI 相同）：单测、对比度、构建、类型检查、体积检查、docs llms/SEO/i18n 校验与 E2E |
-| `pnpm docs:generate` | 从已构建 docs 重新生成两种语言的 `llms.txt` 与 78 页 Markdown |
+| `pnpm check` | 总门禁（与 CI 相同）：单测、对比度、构建、类型检查、体积检查、docs llms/风格提示词/SEO/i18n 校验与 E2E |
+| `pnpm docs:generate` | 从已构建 docs 重新生成两种语言的 `llms.txt` 与 80 页 Markdown |
 | `pnpm docs:check` | 校验生成文档不过期、无死链 |
-| `pnpm test:e2e` | 构建后运行 227 条 Playwright 测试 |
+| `pnpm check:style-prompt` | 校验风格提示词的令牌/路径/导出/命令引用、章节、长度与英文无 CJK |
+| `pnpm test:e2e` | 构建后运行 233 条 Playwright 测试 |
 | `pnpm dev` | 启动文档开发服务器（4173） |
 | `pnpm changeset` | 记录变更（四个可发布包为固定版本组） |
 
@@ -375,9 +380,10 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何（2:1、`size` 推导双倍宽度） |
 | React 测试 | 135 / 135（25 个文件）—— 行为、白盒契约、locale 语言包与覆盖链、组件文案完整覆盖、Field/Fieldset、NumberField、Combobox、Toast、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
-| 文档 E2E | 227 / 227 —— 39 条路由覆盖双语；英文路由溢出/语言切换/旧 URL 兼容；交互、键盘、滚动条与代码复制流程；llms.txt/Markdown UTF-8 响应头；164 次 axe（39 路由 × 2 语言 × Light/Dark + 8 个打开态检查）0 critical/serious；53 张截图基线（中文 47 + 英文 6，含移动端） |
+| 文档 E2E | 233 / 233 —— 40 条路由覆盖双语；英文路由溢出/语言切换/旧 URL 兼容；交互、键盘、滚动条、代码复制与风格提示词复制流程；llms.txt/Markdown UTF-8 响应头；168 次 axe（40 路由 × 2 语言 × Light/Dark + 8 个打开态检查）0 critical/serious；56 张截图基线（中文 49 + 英文 7，含移动端） |
 | 体积、RSC 与消费夹具 | JS 84.40 kB 原始 / 19.88 kB gzip ≤ 90 / 21；CSS 65.86 kB 原始 / 8.62 kB gzip ≤ 75 / 10；30 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 66.09 kB CSS、未使用标记 0；消费主夹具 526.20 kB JS / 66.09 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea/CodeBlock；Next App Router 构建与预渲染标记通过 |
-| AI 可读文档 | 从 docs 单一源生成 78 页 Markdown（每语言 39 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**234 条站内链接有效**）；新增预渲染 / SEO / i18n 门禁 |
+| AI 可读文档 | 从 docs 单一源生成 80 页 Markdown（每语言 40 页）+ `/llms.txt` 与 `/zh/llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**244 条站内链接有效**）；新增预渲染 / SEO / i18n 门禁 |
+| 风格提示词门禁 | `pnpm check:style-prompt` PASS —— en + zh-CN 完整版/精简版提示词、30 个组件、258 个 CSS 变量、94 条引用已验证；`/llms/start/style-prompt.md` 与中文镜像包含两版提示词；复制按钮已由 E2E 验证 |
 | 构建 | `pnpm build` 全绿：tokens、icons、react（多入口 `dist` + CSS + d.ts）、native、RSC/消费夹具、docs（按页面懒加载；`/llms.txt` + `/llms/**` 复制进 dist） |
 
 更细的证据与已知未验证项见 [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4（v0.4 证据见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4；v0.3 见 [docs/roadmap.md](docs/roadmap.md) §9）。

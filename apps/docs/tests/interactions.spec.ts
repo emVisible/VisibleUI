@@ -928,4 +928,42 @@ test.describe("component interactions", () => {
     );
     await expect(block.getByRole("button", { name: "复制" })).toBeVisible({ timeout: 3000 });
   });
+
+  test("Style prompt copies full and compact prompts with feedback", async ({ page }) => {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openRoute(page, "start/style-prompt");
+    const tabs = page.getByRole("tablist", { name: "提示词版本" });
+    const fullTab = tabs.getByRole("tab", { name: "完整版" });
+    const compactTab = tabs.getByRole("tab", { name: "精简版" });
+    await expect(fullTab).toHaveAttribute("aria-selected", "true");
+
+    const panels = page.locator(".vis-tabs__panel");
+    const fullBlock = panels.nth(0).locator(".vis-code-block");
+    await expect(panels.nth(0)).toBeVisible();
+    await expect(fullBlock).toContainText("0 圆角");
+    await expect(fullBlock).toContainText("packages/react/src/styles/visible-ui.css");
+    await fullBlock.getByRole("button", { name: "复制" }).click();
+    await expect(fullBlock.getByRole("button", { name: "已复制" })).toBeVisible();
+    await expect(fullBlock.getByRole("status")).toHaveText("已复制");
+    const fullText = await page.evaluate(() => navigator.clipboard.readText());
+    expect(fullText).toContain("# VisibleUI 风格提示词");
+    expect(fullText).toContain("packages/react/src/styles/visible-ui.css");
+    expect(fullText).toContain("VisibleUIProvider");
+    await expect(fullBlock.getByRole("button", { name: "复制" })).toBeVisible({ timeout: 3000 });
+
+    await fullTab.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(compactTab).toHaveAttribute("aria-selected", "true");
+    const compactBlock = panels.nth(1).locator(".vis-code-block");
+    await expect(panels.nth(0)).toBeHidden();
+    await expect(panels.nth(1)).toBeVisible();
+    await expect(compactBlock).toContainText("VisibleUI 尚未提供");
+    await compactBlock.getByRole("button", { name: "复制" }).click();
+    await expect(compactBlock.getByRole("button", { name: "已复制" })).toBeVisible();
+    await expect(compactBlock.getByRole("status")).toHaveText("已复制");
+    const compactText = await page.evaluate(() => navigator.clipboard.readText());
+    expect(compactText).toContain("VisibleUIProvider");
+    expect(compactText).not.toContain("# VisibleUI 风格提示词");
+    expect(compactText.length).toBeLessThan(fullText.length);
+  });
 });
