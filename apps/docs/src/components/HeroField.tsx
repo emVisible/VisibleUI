@@ -486,6 +486,7 @@ export function HeroField() {
     };
     const onContextRestored = () => {
       if (destroyed) return;
+      hasDrawn = false;
       if (initGl()) setUnavailable(false);
       sync();
     };
