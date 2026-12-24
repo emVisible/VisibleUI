@@ -1028,22 +1028,46 @@
   color: var(--vis-color-fg-primary);
 }
 
+/* VisibleMark-inspired title reveal: four horizontal bands slide in from
+   alternating sides and lock into the word, then a centered accent hairline
+   draws outward; bands tint in sequence on hover. */
 .docs-hero__word {
   position: relative;
-  display: inline-flex;
+  display: inline-grid;
   padding-bottom: 0.12em;
 }
 
-.docs-hero__letter {
-  display: inline-block;
+.docs-hero__band {
+  grid-area: 1 / 1;
+  display: block;
   color: var(--vis-color-fg-primary);
-  animation: docs-hero-letter 560ms var(--vis-motion-ease-out) both;
-  animation-delay: calc(var(--letter-index) * 42ms + 80ms);
+  animation: docs-hero-band 520ms var(--vis-motion-ease-out) backwards;
+  animation-delay: calc(var(--band-index) * 55ms + 80ms);
   transition: color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
-  transition-delay: calc(var(--letter-index) * 14ms);
+  transition-delay: calc(var(--band-index) * 30ms);
 }
 
-.docs-hero__word:hover .docs-hero__letter {
+.docs-hero__band[data-text]::before {
+  content: attr(data-text);
+}
+
+.docs-hero__band:nth-child(1) {
+  clip-path: inset(-0.12em -0.08em calc(75% - 1px) -0.08em);
+}
+
+.docs-hero__band:nth-child(2) {
+  clip-path: inset(calc(25% - 1px) -0.08em calc(50% - 1px) -0.08em);
+}
+
+.docs-hero__band:nth-child(3) {
+  clip-path: inset(calc(50% - 1px) -0.08em calc(25% - 1px) -0.08em);
+}
+
+.docs-hero__band:nth-child(4) {
+  clip-path: inset(calc(75% - 1px) -0.08em -0.12em -0.08em);
+}
+
+.docs-hero__word:hover .docs-hero__band {
   color: var(--vis-color-accent-fg);
 }
 
@@ -1055,27 +1079,21 @@
   left: 0;
   height: 2px;
   background-color: var(--vis-color-accent-default);
-  transform-origin: 0 50%;
-  animation: docs-hero-rule 480ms var(--vis-motion-ease-out) 520ms both;
+  transform-origin: 50% 50%;
+  animation: docs-hero-rule 480ms var(--vis-motion-ease-out) backwards;
+  animation-delay: 560ms;
 }
 
-@keyframes docs-hero-letter {
+@keyframes docs-hero-band {
   from {
-    clip-path: inset(-0.12em -0.08em 100% -0.08em);
-    transform: translateY(0.16em);
-  }
-  to {
-    clip-path: inset(-0.12em -0.08em -0.12em -0.08em);
-    transform: translateY(0);
+    opacity: 0;
+    transform: translateX(calc(var(--band-dir) * 0.28em));
   }
 }
 
 @keyframes docs-hero-rule {
   from {
     transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -2784,12 +2802,12 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .docs-hero__letter,
+  .docs-hero__band,
   .docs-hero__word::after {
     animation: none;
   }
 
-  .docs-hero__letter {
+  .docs-hero__band {
     transition: none;
   }
 }

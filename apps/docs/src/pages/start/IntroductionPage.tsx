@@ -8,7 +8,7 @@ import { componentNavItems } from "../../nav";
 import { routePath } from "../../routes";
 import { tokenManifest } from "../../tokens";
 
-const HERO_WORD = [..."VisibleUI"];
+const HERO_BANDS = [0, 1, 2, 3];
 
 export function IntroductionPage() {
   const locale = useDocsLocale();
@@ -23,15 +23,21 @@ export function IntroductionPage() {
           <div>
             <p className="docs-eyebrow">{copy.heroEyebrow}</p>
             <h1>
-              <span className="docs-visually-hidden">{copy.heroTitle}</span>
-              <span className="docs-hero__word" aria-hidden="true">
-                {HERO_WORD.map((letter, index) => (
+              <span className="docs-hero__word">
+                {HERO_BANDS.map((band) => (
                   <span
-                    className="docs-hero__letter"
-                    style={{ "--letter-index": index } as CSSProperties}
-                    key={`${letter}-${index}`}
+                    className="docs-hero__band"
+                    aria-hidden={band === 0 ? undefined : "true"}
+                    data-text={band === 0 ? undefined : copy.heroTitle}
+                    style={
+                      {
+                        "--band-index": band,
+                        "--band-dir": band % 2 === 0 ? 1 : -1,
+                      } as CSSProperties
+                    }
+                    key={band}
                   >
-                    {letter}
+                    {band === 0 ? copy.heroTitle : null}
                   </span>
                 ))}
               </span>
