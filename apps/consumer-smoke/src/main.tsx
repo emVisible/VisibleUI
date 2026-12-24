@@ -26,8 +26,10 @@ import {
   FieldsetLegend,
 } from "@visible-ui/react/field";
 import { Link } from "@visible-ui/react/link";
+import { NavList, NavListGroup, NavListLink } from "@visible-ui/react/nav-list";
 import { NumberField } from "@visible-ui/react/number-field";
 import { VisibleUIProvider } from "@visible-ui/react/provider";
+import { ScrollArea } from "@visible-ui/react/scroll-area";
 import { ToastProvider, useToast } from "@visible-ui/react/toast";
 import "@visible-ui/react/styles.css";
 
@@ -194,6 +196,17 @@ function ConsumerPage() {
       <Link href="https://github.com/emVisible/VisibleUI" external>
         VisibleUI repository
       </Link>
+
+      <ScrollArea style={{ maxHeight: 140 }}>
+        <NavList aria-label="Consumer navigation">
+          <NavListGroup index="01" label="Contracts">
+            <NavListLink href="#button">Button</NavListLink>
+            <NavListLink href="#scroll-area" current>
+              ScrollArea
+            </NavListLink>
+          </NavListGroup>
+        </NavList>
+      </ScrollArea>
     </main>
   );
 }

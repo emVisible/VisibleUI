@@ -30,7 +30,7 @@ const packages = [
   },
   {
     name: "@visible-ui/react",
-    desc: "27 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer 与 DataTable 组合层。",
+    desc: `${componentNavItems.length} 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer、DataTable 与 NavList / ScrollArea。`,
   },
   {
     name: "@visible-ui/native",
@@ -59,7 +59,7 @@ const principles = [
 
 const stats = [
   { value: String(tokenManifest.length), label: "令牌叶子" },
-  { value: "27", label: "核心组件" },
+  { value: String(componentNavItems.length), label: "核心组件" },
   { value: "128", label: "对比度校验" },
   { value: "2", label: "模式 Light / Dark" },
 ];
@@ -99,7 +99,7 @@ export function OverviewPage() {
           </div>
         </div>
         <p className="docs-hero__lead">
-          一个主题，两种模式。VisibleUI 是一套令牌优先的 React 19 组件库与设计系统：27 个可访问组件、单一
+          一个主题，两种模式。VisibleUI 是一套令牌优先的 React 19 组件库与设计系统：{componentNavItems.length} 个可访问组件、单一
           DTCG 令牌源（生成 CSS 变量、TypeScript 与 React Native 主题），支持按组件导入与 Next.js
           App Router。
         </p>

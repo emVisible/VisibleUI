@@ -7,252 +7,280 @@ export interface NavItem {
 
 export interface NavGroup {
   title: string;
+  /** Sidebar layout: items per row. @default 1 */
+  columns?: 1 | 2;
   items: NavItem[];
 }
 
+const overview: NavItem = {
+  slug: "overview",
+  label: "概览",
+  keywords: "overview 介绍 安装 快速开始 开始 index",
+  summary: "设计约定、包结构与快速开始。",
+};
+
+const foundations: NavItem[] = [
+  {
+    slug: "foundations/colors",
+    label: "颜色",
+    keywords: "colors color 色板 语义色 对比度 contrast light dark",
+    summary: "语义色随模式切换，primitive 色板与对比度门禁。",
+  },
+  {
+    slug: "foundations/typography",
+    label: "字体排印",
+    keywords: "typography font 字体 字号 行高 字重 serif sans mono",
+    summary: "衬线、无衬线、等宽三栈与字号/行高/字重阶梯。",
+  },
+  {
+    slug: "foundations/motion",
+    label: "动效",
+    keywords: "motion animation duration easing 动画 过渡 时长 缓动",
+    summary: "时长、缓动曲线与减少动效原则。",
+  },
+  {
+    slug: "foundations/tokens",
+    label: "令牌",
+    keywords: "tokens dtcg variables css 变量 manifest 生成 管线",
+    summary: "DTCG 单一令牌源、生成管线与完整令牌目录。",
+  },
+  {
+    slug: "foundations/contracts",
+    label: "契约",
+    keywords: "contracts architecture layer slots 契约 白盒 组合 变量 文案 i18n rsc 导出",
+    summary: "白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。",
+  },
+];
+
+const actions: NavItem[] = [
+  {
+    slug: "components/button",
+    label: "Button",
+    keywords: "按钮 主操作 次要 幽灵 危险 加载 button action",
+    summary: "触发操作。四种变体、三档高度、加载态与图标位。",
+  },
+  {
+    slug: "components/icon-button",
+    label: "IconButton",
+    keywords: "图标按钮 icon button 方形 工具条 可访问名称",
+    summary: "只有图标的方形操作按钮，必须提供可访问名称。",
+  },
+];
+
+const forms: NavItem[] = [
+  {
+    slug: "components/checkbox",
+    label: "Checkbox",
+    keywords: "复选框 checkbox 勾选 不确定 indeterminate 多选",
+    summary: "复选与不确定态，点击标签即可切换。",
+  },
+  {
+    slug: "components/combobox",
+    label: "Combobox",
+    keywords: "combobox autocomplete 组合框 搜索 多选 异步 chips 标签 输入",
+    summary: "可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。",
+  },
+  {
+    slug: "components/field",
+    label: "Field",
+    keywords: "field fieldset 表单 字段 底座 校验 错误 描述 fieldset legend",
+    summary: "可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。",
+  },
+  {
+    slug: "components/number-field",
+    label: "NumberField",
+    keywords: "number field 数字 步进 数值 格式化 输入 表单 预算 席位",
+    summary: "数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。",
+  },
+  {
+    slug: "components/select",
+    label: "Select",
+    keywords: "下拉选择 select combobox 选项 列表 表单",
+    summary: "下拉单选，支持键盘、类型查找与空状态。",
+  },
+  {
+    slug: "components/switch",
+    label: "Switch",
+    keywords: "开关 switch 切换 设置 二元 启用",
+    summary: "即时生效的二元设置开关。",
+  },
+  {
+    slug: "components/text-area",
+    label: "TextArea",
+    keywords: "多行文本 textarea 表单 文本域 描述",
+    summary: "多行文本输入，沿用输入框的字段外壳与校验语义。",
+  },
+  {
+    slug: "components/text-field",
+    label: "TextField",
+    keywords: "输入框 input 表单 文本 字段 错误 前后缀",
+    summary: "单行输入，带标签、说明、错误与前后缀。",
+  },
+];
+
+const dataDisplay: NavItem[] = [
+  {
+    slug: "components/badge",
+    label: "Badge",
+    keywords: "徽标 标签 badge 状态 色调 方点 等宽",
+    summary: "等宽标签，六种语义色调与方点/图标位。",
+  },
+  {
+    slug: "components/data-table",
+    label: "DataTable",
+    keywords: "datatable data table 数据表 排序 筛选 分页 选择 密度 组合 工具栏",
+    summary: "数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。",
+  },
+  {
+    slug: "components/kbd",
+    label: "Kbd",
+    keywords: "键盘 快捷键 按键 kbd keycap shortcut 键帽",
+    summary: "键帽样式，用于快捷键与按键序列。",
+  },
+  {
+    slug: "components/table",
+    label: "Table",
+    keywords: "表格 table 数据 列表 行 列 caption numeric",
+    summary: "语义化数据表格，发丝网格与等宽数字列。",
+  },
+];
+
+const feedbackLayout: NavItem[] = [
+  {
+    slug: "components/alert",
+    label: "Alert",
+    keywords: "提示 警告 通知 alert banner 反馈 关闭",
+    summary: "页内反馈条，四种色调、动作区与关闭按钮。",
+  },
+  {
+    slug: "components/card",
+    label: "Card",
+    keywords: "卡片 card 容器 面板 标题 页脚",
+    summary: "内容容器，组合标题、正文与操作区。",
+  },
+  {
+    slug: "components/scroll-area",
+    label: "ScrollArea",
+    keywords: "scroll scrollbar 滚动 滚动条 滚动区域 overflow scrollarea 滑块",
+    summary: "令牌化滚动容器：直角细滑块、纵向/横向/双向与可变轨道变量。",
+  },
+  {
+    slug: "components/separator",
+    label: "Separator",
+    keywords: "分隔线 分割线 divider rule hairline 布局",
+    summary: "1px 发丝分隔线，水平或垂直。",
+  },
+  {
+    slug: "components/skeleton",
+    label: "Skeleton",
+    keywords: "骨架屏 加载 loading placeholder skeleton 占位",
+    summary: "加载占位，支持方块与文本行。",
+  },
+  {
+    slug: "components/toast",
+    label: "Toast",
+    keywords: "toast 通知 提示 反馈 live region 撤销 队列 promise",
+    summary: "全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。",
+  },
+];
+
+const navigationDisclosure: NavItem[] = [
+  {
+    slug: "components/accordion",
+    label: "Accordion",
+    keywords: "折叠 手风琴 faq accordion 展开 收起",
+    summary: "发丝线折叠面板，方向键移动、单项或多项展开。",
+  },
+  {
+    slug: "components/link",
+    label: "Link",
+    keywords: "链接 文本 行内 external 外链 anchor 下划线",
+    summary: "行内文本链接，支持外链图标与读屏提示。",
+  },
+  {
+    slug: "components/nav-list",
+    label: "NavList",
+    keywords: "nav navigation 导航 侧栏 sidebar 目录 列表 navlist 分组",
+    summary: "分组导航列表：编号组标题与引导线、双列索引、当前项强调条与可选 meta。",
+  },
+  {
+    slug: "components/tabs",
+    label: "Tabs",
+    keywords: "标签页 tabs 切换 面板 选项卡 键盘 下划线",
+    summary: "下划线标签页，方向键移动焦点并自动激活。",
+  },
+];
+
+const overlays: NavItem[] = [
+  {
+    slug: "components/dialog",
+    label: "Dialog",
+    keywords: "对话框 弹窗 modal dialog 焦点 Esc 遮罩",
+    summary: "模态对话框，带焦点陷阱、Esc 关闭与焦点归还。",
+  },
+  {
+    slug: "components/drawer",
+    label: "Drawer",
+    keywords: "drawer sheet 抽屉 侧边 面板 底部 浮层 模态 滑动",
+    summary: "边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。",
+  },
+  {
+    slug: "components/menu",
+    label: "Menu",
+    keywords: "菜单 动作 menu 下拉 dropdown 危险项 快捷键",
+    summary: "键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。",
+  },
+  {
+    slug: "components/popover",
+    label: "Popover",
+    keywords: "浮层 气泡 弹出 popover 筛选 非模态",
+    summary: "带交互内容的非模态浮层，直角面板无阴影。",
+  },
+  {
+    slug: "components/tooltip",
+    label: "Tooltip",
+    keywords: "提示气泡 tooltip 悬浮 hover 聚焦 说明",
+    summary: "悬浮或聚焦时的简短说明，Esc 可关闭。",
+  },
+];
+
+const patterns: NavItem[] = [
+  {
+    slug: "patterns/settings",
+    label: "设置页",
+    keywords: "settings 设置 工作区 任务 闭环 pattern 示例 成员 保存 撤销",
+    summary: "v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。",
+  },
+  {
+    slug: "patterns/form-errors",
+    label: "表单错误与提交",
+    keywords: "form errors 表单 错误 提交 校验 服务端 pending rhf tanstack rsc action",
+    summary: "字段校验、服务端错误映射、pending/成功状态与表单库集成示例。",
+  },
+  {
+    slug: "patterns/confirm-undo",
+    label: "确认与撤销",
+    keywords: "confirm undo 确认 撤销 破坏性 删除 吊销 alertdialog toast 恢复",
+    summary: "危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。",
+  },
+  {
+    slug: "patterns/table-toolbar",
+    label: "表格工具栏与筛选",
+    keywords: "table toolbar filter 表格 工具栏 筛选 搜索 分页 空态 错误 密度 datatable",
+    summary: "数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。",
+  },
+];
+
 export const navGroups: NavGroup[] = [
-  {
-    title: "开始",
-    items: [
-      {
-        slug: "overview",
-        label: "概览",
-        keywords: "overview 介绍 安装 快速开始 开始 index",
-        summary: "设计约定、包结构与快速开始。",
-      },
-    ],
-  },
-  {
-    title: "Foundations 基础",
-    items: [
-      {
-        slug: "foundations/colors",
-        label: "颜色",
-        keywords: "colors color 色板 语义色 对比度 contrast light dark",
-        summary: "语义色随模式切换，primitive 色板与对比度门禁。",
-      },
-      {
-        slug: "foundations/typography",
-        label: "字体排印",
-        keywords: "typography font 字体 字号 行高 字重 serif sans mono",
-        summary: "衬线、无衬线、等宽三栈与字号/行高/字重阶梯。",
-      },
-      {
-        slug: "foundations/motion",
-        label: "动效",
-        keywords: "motion animation duration easing 动画 过渡 时长 缓动",
-        summary: "时长、缓动曲线与减少动效原则。",
-      },
-      {
-        slug: "foundations/tokens",
-        label: "令牌",
-        keywords: "tokens dtcg variables css 变量 manifest 生成 管线",
-        summary: "DTCG 单一令牌源、生成管线与完整令牌目录。",
-      },
-      {
-        slug: "foundations/contracts",
-        label: "契约",
-        keywords: "contracts architecture layer slots 契约 白盒 组合 变量 文案 i18n rsc 导出",
-        summary: "白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。",
-      },
-    ],
-  },
-  {
-    title: "Components 组件",
-    items: [
-      {
-        slug: "components/field",
-        label: "Field",
-        keywords: "field fieldset 表单 字段 底座 校验 错误 描述 fieldset legend",
-        summary: "可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。",
-      },
-      {
-        slug: "components/button",
-        label: "Button",
-        keywords: "按钮 主操作 次要 幽灵 危险 加载 button action",
-        summary: "触发操作。四种变体、三档高度、加载态与图标位。",
-      },
-      {
-        slug: "components/icon-button",
-        label: "IconButton",
-        keywords: "图标按钮 icon button 方形 工具条 可访问名称",
-        summary: "只有图标的方形操作按钮，必须提供可访问名称。",
-      },
-      {
-        slug: "components/link",
-        label: "Link",
-        keywords: "链接 文本 行内 external 外链 anchor 下划线",
-        summary: "行内文本链接，支持外链图标与读屏提示。",
-      },
-      {
-        slug: "components/text-field",
-        label: "TextField",
-        keywords: "输入框 input 表单 文本 字段 错误 前后缀",
-        summary: "单行输入，带标签、说明、错误与前后缀。",
-      },
-      {
-        slug: "components/text-area",
-        label: "TextArea",
-        keywords: "多行文本 textarea 表单 文本域 描述",
-        summary: "多行文本输入，沿用输入框的字段外壳与校验语义。",
-      },
-      {
-        slug: "components/select",
-        label: "Select",
-        keywords: "下拉选择 select combobox 选项 列表 表单",
-        summary: "下拉单选，支持键盘、类型查找与空状态。",
-      },
-      {
-        slug: "components/combobox",
-        label: "Combobox",
-        keywords: "combobox autocomplete 组合框 搜索 多选 异步 chips 标签 输入",
-        summary: "可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。",
-      },
-      {
-        slug: "components/number-field",
-        label: "NumberField",
-        keywords: "number field 数字 步进 数值 格式化 输入 表单 预算 席位",
-        summary: "数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。",
-      },
-      {
-        slug: "components/checkbox",
-        label: "Checkbox",
-        keywords: "复选框 checkbox 勾选 不确定 indeterminate 多选",
-        summary: "复选与不确定态，点击标签即可切换。",
-      },
-      {
-        slug: "components/switch",
-        label: "Switch",
-        keywords: "开关 switch 切换 设置 二元 启用",
-        summary: "即时生效的二元设置开关。",
-      },
-      {
-        slug: "components/badge",
-        label: "Badge",
-        keywords: "徽标 标签 badge 状态 色调 方点 等宽",
-        summary: "等宽标签，六种语义色调与方点/图标位。",
-      },
-      {
-        slug: "components/kbd",
-        label: "Kbd",
-        keywords: "键盘 快捷键 按键 kbd keycap shortcut 键帽",
-        summary: "键帽样式，用于快捷键与按键序列。",
-      },
-      {
-        slug: "components/table",
-        label: "Table",
-        keywords: "表格 table 数据 列表 行 列 caption numeric",
-        summary: "语义化数据表格，发丝网格与等宽数字列。",
-      },
-      {
-        slug: "components/data-table",
-        label: "DataTable",
-        keywords: "datatable data table 数据表 排序 筛选 分页 选择 密度 组合 工具栏",
-        summary: "数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。",
-      },
-      {
-        slug: "components/alert",
-        label: "Alert",
-        keywords: "提示 警告 通知 alert banner 反馈 关闭",
-        summary: "页内反馈条，四种色调、动作区与关闭按钮。",
-      },
-      {
-        slug: "components/toast",
-        label: "Toast",
-        keywords: "toast 通知 提示 反馈 live region 撤销 队列 promise",
-        summary: "全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。",
-      },
-      {
-        slug: "components/card",
-        label: "Card",
-        keywords: "卡片 card 容器 面板 标题 页脚",
-        summary: "内容容器，组合标题、正文与操作区。",
-      },
-      {
-        slug: "components/separator",
-        label: "Separator",
-        keywords: "分隔线 分割线 divider rule hairline 布局",
-        summary: "1px 发丝分隔线，水平或垂直。",
-      },
-      {
-        slug: "components/skeleton",
-        label: "Skeleton",
-        keywords: "骨架屏 加载 loading placeholder skeleton 占位",
-        summary: "加载占位，支持方块与文本行。",
-      },
-      {
-        slug: "components/popover",
-        label: "Popover",
-        keywords: "浮层 气泡 弹出 popover 筛选 非模态",
-        summary: "带交互内容的非模态浮层，直角面板无阴影。",
-      },
-      {
-        slug: "components/menu",
-        label: "Menu",
-        keywords: "菜单 动作 menu 下拉 dropdown 危险项 快捷键",
-        summary: "键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。",
-      },
-      {
-        slug: "components/accordion",
-        label: "Accordion",
-        keywords: "折叠 手风琴 faq accordion 展开 收起",
-        summary: "发丝线折叠面板，方向键移动、单项或多项展开。",
-      },
-      {
-        slug: "components/tabs",
-        label: "Tabs",
-        keywords: "标签页 tabs 切换 面板 选项卡 键盘 下划线",
-        summary: "下划线标签页，方向键移动焦点并自动激活。",
-      },
-      {
-        slug: "components/dialog",
-        label: "Dialog",
-        keywords: "对话框 弹窗 modal dialog 焦点 Esc 遮罩",
-        summary: "模态对话框，带焦点陷阱、Esc 关闭与焦点归还。",
-      },
-      {
-        slug: "components/drawer",
-        label: "Drawer",
-        keywords: "drawer sheet 抽屉 侧边 面板 底部 浮层 模态 滑动",
-        summary: "边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。",
-      },
-      {
-        slug: "components/tooltip",
-        label: "Tooltip",
-        keywords: "提示气泡 tooltip 悬浮 hover 聚焦 说明",
-        summary: "悬浮或聚焦时的简短说明，Esc 可关闭。",
-      },
-    ],
-  },
-  {
-    title: "Patterns 模式",
-    items: [
-      {
-        slug: "patterns/settings",
-        label: "设置页",
-        keywords: "settings 设置 工作区 任务 闭环 pattern 示例 成员 保存 撤销",
-        summary: "v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。",
-      },
-      {
-        slug: "patterns/form-errors",
-        label: "表单错误与提交",
-        keywords: "form errors 表单 错误 提交 校验 服务端 pending rhf tanstack rsc action",
-        summary: "字段校验、服务端错误映射、pending/成功状态与表单库集成示例。",
-      },
-      {
-        slug: "patterns/confirm-undo",
-        label: "确认与撤销",
-        keywords: "confirm undo 确认 撤销 破坏性 删除 吊销 alertdialog toast 恢复",
-        summary: "危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。",
-      },
-      {
-        slug: "patterns/table-toolbar",
-        label: "表格工具栏与筛选",
-        keywords: "table toolbar filter 表格 工具栏 筛选 搜索 分页 空态 错误 密度 datatable",
-        summary: "数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。",
-      },
-    ],
-  },
+  { title: "开始", items: [overview] },
+  { title: "Foundations 基础", columns: 2, items: foundations },
+  { title: "组件 · 操作", columns: 2, items: actions },
+  { title: "组件 · 表单", columns: 2, items: forms },
+  { title: "组件 · 数据展示", columns: 2, items: dataDisplay },
+  { title: "组件 · 反馈与布局", columns: 2, items: feedbackLayout },
+  { title: "组件 · 导航与披露", columns: 2, items: navigationDisclosure },
+  { title: "组件 · 浮层", columns: 2, items: overlays },
+  { title: "Patterns 模式", items: patterns },
 ];
 
 export const allNavItems = navGroups.flatMap((group) => group.items);

@@ -108,6 +108,14 @@
       "types": "./dist/components/Separator.d.ts",
       "import": "./dist/components/Separator.js"
     },
+    "./nav-list": {
+      "types": "./dist/components/NavList.d.ts",
+      "import": "./dist/components/NavList.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/components/ScrollArea.d.ts",
+      "import": "./dist/components/ScrollArea.js"
+    },
     "./skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "import": "./dist/components/Skeleton.js"

@@ -1,6 +1,6 @@
 /*
  * VisibleUI component styles — unified "Visible" theme (Light / Dark).
- * Visual direction: sharp editorial tool (Axis × Stoa).
+ * Visual direction: sharp editorial system.
  *   · square corners (radius tokens are 0), 1px hairline borders, no shadows
  *   · flat paper / warm-black surfaces; elevation = surface step + border
  *   · muted slate-violet accent; olive / ochre / brick status colors
@@ -1691,6 +1691,243 @@
   }
 
   /* --------------------------------------------------------------------------
+   * NavList — indexed table-of-contents navigation
+   * ------------------------------------------------------------------------ */
+
+  .vis-nav-list {
+    --vis-nav-list-gap: 18px;
+    --vis-nav-list-group-gap: 4px;
+    --vis-nav-list-item-height: 30px;
+    --vis-nav-list-padding-x: 10px;
+    --vis-nav-list-font-size: var(--vis-font-size-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vis-nav-list-gap);
+    color: var(--vis-color-fg-secondary);
+  }
+
+  .vis-nav-list__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vis-nav-list-group-gap);
+    min-width: 0;
+  }
+
+  .vis-nav-list__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 6px;
+    font-family: var(--vis-font-family-mono);
+    font-size: 10.5px;
+    font-weight: var(--vis-font-weight-medium);
+    letter-spacing: var(--vis-font-tracking-wide);
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--vis-color-fg-tertiary);
+  }
+
+  .vis-nav-list__label::after {
+    content: "";
+    flex: 1 1 12px;
+    min-width: 12px;
+    height: 1px;
+    background-color: var(--vis-color-border-subtle);
+  }
+
+  .vis-nav-list__index {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vis-nav-list__label-text {
+    min-width: 0;
+  }
+
+  .vis-nav-list__items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vis-nav-list__group[data-columns="2"] .vis-nav-list__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2px;
+  }
+
+  .vis-nav-list__item {
+    min-width: 0;
+  }
+
+  .vis-nav-list__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--vis-nav-list-item-height);
+    padding: 0 var(--vis-nav-list-padding-x);
+    border-radius: var(--vis-radius-sm);
+    color: var(--vis-color-fg-secondary);
+    font-family: var(--vis-font-family-sans);
+    font-size: var(--vis-nav-list-font-size);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition:
+      background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
+      color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+  }
+
+  .vis-nav-list__link:hover,
+  .vis-nav-list__link[aria-current="page"] {
+    background-color: var(--vis-color-bg-surface);
+    color: var(--vis-color-fg-primary);
+  }
+
+  .vis-nav-list__link[aria-current="page"] {
+    font-weight: var(--vis-font-weight-medium);
+    box-shadow: inset 2px 0 0 var(--vis-color-accent-default);
+  }
+
+  .vis-nav-list__link:focus-visible {
+    outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .vis-nav-list__link-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vis-nav-list__meta {
+    flex: none;
+    margin-left: auto;
+    font-family: var(--vis-font-family-mono);
+    font-size: 10.5px;
+    color: var(--vis-color-fg-tertiary);
+  }
+
+  /* --------------------------------------------------------------------------
+   * ScrollArea — token-styled scroll container with a drawn hairline scrollbar
+   * ------------------------------------------------------------------------ */
+
+  .vis-scroll-area {
+    --vis-scroll-area-size: 8px;
+    --vis-scroll-area-thumb-size: 4px;
+    --vis-scroll-area-thumb: var(--vis-color-border-strong);
+    --vis-scroll-area-thumb-hover: var(--vis-color-accent-default);
+    --vis-scroll-area-thumb-active: var(--vis-color-accent-active);
+    --vis-scroll-area-thumb-min-length: 24px;
+    --vis-scroll-area-track: transparent;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .vis-scroll-area__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .vis-scroll-area__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vis-scroll-area[data-axis="vertical"] .vis-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-right: var(--vis-scroll-area-size);
+  }
+
+  .vis-scroll-area[data-axis="horizontal"] .vis-scroll-area__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: var(--vis-scroll-area-size);
+  }
+
+  .vis-scroll-area[data-axis="both"] .vis-scroll-area__viewport {
+    overflow: auto;
+    padding-right: var(--vis-scroll-area-size);
+    padding-bottom: var(--vis-scroll-area-size);
+  }
+
+  .vis-scroll-area__viewport:focus-visible {
+    outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+    outline-offset: calc(var(--vis-focus-offset) * -1);
+  }
+
+  .vis-scroll-area__rail {
+    position: absolute;
+    display: none;
+    background-color: var(--vis-scroll-area-track);
+    touch-action: none;
+  }
+
+  .vis-scroll-area__rail[data-orientation="vertical"] {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--vis-scroll-area-size);
+  }
+
+  .vis-scroll-area__rail[data-orientation="horizontal"] {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--vis-scroll-area-size);
+  }
+
+  .vis-scroll-area[data-overflow-y="true"] .vis-scroll-area__rail[data-orientation="vertical"],
+  .vis-scroll-area[data-overflow-x="true"] .vis-scroll-area__rail[data-orientation="horizontal"] {
+    display: block;
+  }
+
+  .vis-scroll-area__thumb {
+    position: absolute;
+    border-radius: var(--vis-radius-sm);
+    background-color: var(--vis-scroll-area-thumb);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+  }
+
+  .vis-scroll-area__rail[data-orientation="vertical"] .vis-scroll-area__thumb {
+    top: 0;
+    right: calc((var(--vis-scroll-area-size) - var(--vis-scroll-area-thumb-size)) / 2);
+    width: var(--vis-scroll-area-thumb-size);
+    height: 0;
+  }
+
+  .vis-scroll-area__rail[data-orientation="horizontal"] .vis-scroll-area__thumb {
+    left: 0;
+    bottom: calc((var(--vis-scroll-area-size) - var(--vis-scroll-area-thumb-size)) / 2);
+    height: var(--vis-scroll-area-thumb-size);
+    width: 0;
+  }
+
+  .vis-scroll-area__rail:hover .vis-scroll-area__thumb {
+    background-color: var(--vis-scroll-area-thumb-hover);
+  }
+
+  .vis-scroll-area__thumb:active {
+    background-color: var(--vis-scroll-area-thumb-active);
+    cursor: grabbing;
+  }
+
+  /* --------------------------------------------------------------------------
    * Combobox — searchable single/multiple select
    * ------------------------------------------------------------------------ */
 
@@ -2751,7 +2988,9 @@
     .vis-toast,
     .vis-drawer__backdrop,
     .vis-drawer__panel,
-    .vis-data-table__sort {
+    .vis-data-table__sort,
+    .vis-nav-list__link,
+    .vis-scroll-area__thumb {
       transition-duration: 0.01ms;
     }
 

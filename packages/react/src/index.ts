@@ -114,6 +114,20 @@ export type { KbdProps } from "./components/Kbd";
 export { Separator } from "./components/Separator";
 export type { SeparatorProps } from "./components/Separator";
 
+export {
+  NavList,
+  NavListGroup,
+  NavListLink,
+} from "./components/NavList";
+export type {
+  NavListGroupProps,
+  NavListLinkProps,
+  NavListProps,
+} from "./components/NavList";
+
+export { ScrollArea } from "./components/ScrollArea";
+export type { ScrollAreaProps } from "./components/ScrollArea";
+
 export { Skeleton } from "./components/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton";
 

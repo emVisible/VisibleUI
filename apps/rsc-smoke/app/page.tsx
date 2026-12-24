@@ -10,6 +10,7 @@ import {
 } from "@visible-ui/react/field";
 import { NumberField } from "@visible-ui/react/number-field";
 import { VisibleUIProvider } from "@visible-ui/react/provider";
+import { ScrollArea } from "@visible-ui/react/scroll-area";
 import { ToastProvider } from "@visible-ui/react/toast";
 import { FieldForm } from "./client/field-form";
 import { InteractiveDemo } from "./client/interactive";
@@ -65,7 +66,9 @@ export default function Page() {
               </Fieldset>
 
               <div style={{ marginTop: 24 }}>
-                <FieldForm />
+                <ScrollArea style={{ maxHeight: 320, border: "1px solid #dcd9d2", padding: 16 }}>
+                  <FieldForm />
+                </ScrollArea>
               </div>
             </CardContent>
           </Card>

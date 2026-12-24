@@ -18,7 +18,7 @@ test.describe("docs shell & routing", () => {
     expect(errors).toEqual([]);
   });
 
-  test("renders all 37 pages with required sections and updates title/nav", async ({
+  test("renders all 39 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -28,11 +28,11 @@ test.describe("docs shell & routing", () => {
       if (route.slug !== "overview") {
         await expect(page).toHaveTitle(`${route.navLabel} · VisibleUI`);
       }
-      await expect(page.locator(".docs-nav__link[aria-current='page']")).toHaveAttribute(
+      await expect(page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")).toHaveAttribute(
         "href",
         `#/${route.slug}`
       );
-      await expect(page.locator(".docs-nav__link[aria-current='page']")).toHaveCount(1);
+      await expect(page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")).toHaveCount(1);
 
       if (route.isComponent) {
         for (const heading of ["实时示例", "Props", "Do / Don't"]) {
@@ -67,7 +67,7 @@ test.describe("docs shell & routing", () => {
 
   test("hash navigation moves focus to main content", async ({ page }) => {
     await openRoute(page, "overview");
-    await page.locator('.docs-nav__link[href="#/components/button"]').click();
+    await page.locator('#docs-sidebar .vis-nav-list__link[href="#/components/button"]').click();
     const info = routeInfo("components/button");
     await expect(
       page.getByRole("heading", { level: 1, name: info.heading, exact: true })
@@ -116,23 +116,23 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(37);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
 
     await search.fill("对话框");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(1);
-    await expect(page.locator(".docs-nav__link")).toHaveText("Dialog");
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveText("Dialog");
 
     await search.fill("颜色");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(1);
-    await expect(page.locator(".docs-nav__link")).toHaveText("颜色");
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveText("颜色");
 
     await search.fill("zzzz");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(0);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(0);
     await expect(page.locator(".docs-nav__empty")).toContainText("没有匹配「zzzz」");
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator(".docs-nav__link")).toHaveCount(37);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

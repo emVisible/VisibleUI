@@ -1,6 +1,6 @@
 # VisibleUI
 
-一个主题，两种模式。VisibleUI 是一套令牌优先的 React 19 组件库与设计系统：27 个可访问组件、单一 DTCG 令牌源（生成 CSS 变量、TypeScript 与 React Native 主题），支持按组件导入与 Next.js App Router。
+一个主题，两种模式。VisibleUI 是一套令牌优先的 React 19 组件库与设计系统：29 个可访问组件、单一 DTCG 令牌源（生成 CSS 变量、TypeScript 与 React Native 主题），支持按组件导入与 Next.js App Router。
 
 Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 
@@ -8,7 +8,7 @@ Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 
 197令牌叶子
 
-27核心组件
+29核心组件
 
 128对比度校验
 
@@ -71,7 +71,7 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 ### `@visible-ui/react`
 
-27 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer 与 DataTable 组合层。
+29 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer、DataTable 与 NavList / ScrollArea。
 
 ### `@visible-ui/native`
 
@@ -99,7 +99,7 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 每个组件页都包含实时示例、状态矩阵、Props、无障碍与键盘说明，以及 Do / Don't。
 
-[Field可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。](#/components/field)[Button触发操作。四种变体、三档高度、加载态与图标位。](#/components/button)[IconButton只有图标的方形操作按钮，必须提供可访问名称。](#/components/icon-button)[Link行内文本链接，支持外链图标与读屏提示。](#/components/link)[TextField单行输入，带标签、说明、错误与前后缀。](#/components/text-field)[TextArea多行文本输入，沿用输入框的字段外壳与校验语义。](#/components/text-area)[Select下拉单选，支持键盘、类型查找与空状态。](#/components/select)[Combobox可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。](#/components/combobox)[NumberField数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。](#/components/number-field)[Checkbox复选与不确定态，点击标签即可切换。](#/components/checkbox)[Switch即时生效的二元设置开关。](#/components/switch)[Badge等宽标签，六种语义色调与方点/图标位。](#/components/badge)[Kbd键帽样式，用于快捷键与按键序列。](#/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](#/components/table)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](#/components/data-table)[Alert页内反馈条，四种色调、动作区与关闭按钮。](#/components/alert)[Toast全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。](#/components/toast)[Card内容容器，组合标题、正文与操作区。](#/components/card)[Separator1px 发丝分隔线，水平或垂直。](#/components/separator)[Skeleton加载占位，支持方块与文本行。](#/components/skeleton)[Popover带交互内容的非模态浮层，直角面板无阴影。](#/components/popover)[Menu键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。](#/components/menu)[Accordion发丝线折叠面板，方向键移动、单项或多项展开。](#/components/accordion)[Tabs下划线标签页，方向键移动焦点并自动激活。](#/components/tabs)[Dialog模态对话框，带焦点陷阱、Esc 关闭与焦点归还。](#/components/dialog)[Drawer边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。](#/components/drawer)[Tooltip悬浮或聚焦时的简短说明，Esc 可关闭。](#/components/tooltip)
+[Button触发操作。四种变体、三档高度、加载态与图标位。](#/components/button)[IconButton只有图标的方形操作按钮，必须提供可访问名称。](#/components/icon-button)[Checkbox复选与不确定态，点击标签即可切换。](#/components/checkbox)[Combobox可搜索的单选/多选组合框，支持异步 loading/错误、标签与清空。](#/components/combobox)[Field可组合表单底座：Field/Fieldset/FieldLabel/FieldControl 与服务端错误、表单库集成。](#/components/field)[NumberField数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。](#/components/number-field)[Select下拉单选，支持键盘、类型查找与空状态。](#/components/select)[Switch即时生效的二元设置开关。](#/components/switch)[TextArea多行文本输入，沿用输入框的字段外壳与校验语义。](#/components/text-area)[TextField单行输入，带标签、说明、错误与前后缀。](#/components/text-field)[Badge等宽标签，六种语义色调与方点/图标位。](#/components/badge)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](#/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](#/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](#/components/table)[Alert页内反馈条，四种色调、动作区与关闭按钮。](#/components/alert)[Card内容容器，组合标题、正文与操作区。](#/components/card)[ScrollArea令牌化滚动容器：直角细滑块、纵向/横向/双向与可变轨道变量。](#/components/scroll-area)[Separator1px 发丝分隔线，水平或垂直。](#/components/separator)[Skeleton加载占位，支持方块与文本行。](#/components/skeleton)[Toast全局 Toast 队列：aria-live、自动关闭、撤销 action 与 promise。](#/components/toast)[Accordion发丝线折叠面板，方向键移动、单项或多项展开。](#/components/accordion)[Link行内文本链接，支持外链图标与读屏提示。](#/components/link)[NavList分组导航列表：编号组标题与引导线、双列索引、当前项强调条与可选 meta。](#/components/nav-list)[Tabs下划线标签页，方向键移动焦点并自动激活。](#/components/tabs)[Dialog模态对话框，带焦点陷阱、Esc 关闭与焦点归还。](#/components/dialog)[Drawer边缘抽屉与底部 Sheet：四向 placement、焦点陷阱与滚动锁。](#/components/drawer)[Menu键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。](#/components/menu)[Popover带交互内容的非模态浮层，直角面板无阴影。](#/components/popover)[Tooltip悬浮或聚焦时的简短说明，Esc 可关闭。](#/components/tooltip)
 
 ---
 

@@ -88,6 +88,8 @@ const requiredConsumerMarkers = [
   "vis-toast__viewport",
   "vis-drawer__panel",
   "vis-data-table",
+  "vis-nav-list__link",
+  "vis-scroll-area",
   "关闭",
 ];
 const missingConsumerMarkers = requiredConsumerMarkers.filter(
@@ -121,6 +123,8 @@ const forbidden = [
   "vis-menu__item",
   "vis-popover__description",
   "vis-select-trigger",
+  "vis-nav-list",
+  "vis-scroll-area",
 ];
 const leaked = forbidden.filter((marker) => buttonOnlySource.includes(marker));
 if (leaked.length > 0) {
@@ -146,6 +150,7 @@ if (!existsSync(rscBuild)) {
   const rscMarkers = [
     "vis-field__control",
     "vis-number-field__group",
+    "vis-scroll-area",
     "Server-rendered fieldset",
     "关闭",
   ];

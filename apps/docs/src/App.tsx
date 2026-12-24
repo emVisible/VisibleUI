@@ -2,7 +2,14 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import type { ElementType } from "react";
 import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
 import {
+  Card,
   IconButton,
+  NavList,
+  NavListGroup,
+  NavListLink,
+  ScrollArea,
+  Separator,
+  Skeleton,
   TextField,
   ToastProvider,
   VisibleUIProvider,
@@ -103,6 +110,12 @@ const DrawerPage = lazy(() =>
 const DataTablePage = lazy(() =>
   import("./pages/components/DataTablePage").then((m) => ({ default: m.DataTablePage }))
 );
+const ScrollAreaPage = lazy(() =>
+  import("./pages/components/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))
+);
+const NavListPage = lazy(() =>
+  import("./pages/components/NavListPage").then((m) => ({ default: m.NavListPage }))
+);
 const SettingsPatternPage = lazy(() =>
   import("./pages/patterns/SettingsPatternPage").then((m) => ({
     default: m.SettingsPatternPage,
@@ -158,6 +171,8 @@ const PAGES: Record<string, ElementType> = {
   "components/toast": ToastPage,
   "components/drawer": DrawerPage,
   "components/data-table": DataTablePage,
+  "components/scroll-area": ScrollAreaPage,
+  "components/nav-list": NavListPage,
   "patterns/settings": SettingsPatternPage,
   "patterns/form-errors": FormErrorsPatternPage,
   "patterns/confirm-undo": ConfirmUndoPatternPage,
@@ -193,12 +208,35 @@ function NotFoundPage() {
   );
 }
 
+function PageLoading() {
+  return (
+    <div className="docs-loading" role="status" aria-busy="true">
+      <span className="docs-visually-hidden">正在载入页面…</span>
+      <div className="docs-loading__header" aria-hidden="true">
+        <Skeleton width={116} height={10} />
+        <Skeleton width={232} height={36} />
+        <Skeleton lines={2} height={12} lastLineWidth="56%" />
+      </div>
+      <Separator decorative />
+      <div className="docs-loading__cards" aria-hidden="true">
+        <Card padding="sm">
+          <Skeleton lines={4} height={12} lastLineWidth="64%" />
+        </Card>
+        <Card padding="sm">
+          <Skeleton lines={3} height={12} lastLineWidth="72%" />
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const [mode, setMode] = useState<TokenMode>(readInitialMode);
   const [route, setRoute] = useState<string>(parseHash);
   const [query, setQuery] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const mainScrollRef = useRef<HTMLDivElement>(null);
   const firstRoute = useRef(true);
 
   useEffect(() => {
@@ -234,7 +272,7 @@ export function App() {
       firstRoute.current = false;
       return;
     }
-    window.scrollTo({ top: 0 });
+    mainScrollRef.current?.scrollTo({ top: 0 });
     mainRef.current?.focus({ preventScroll: true });
   }, [route]);
 
@@ -248,9 +286,13 @@ export function App() {
   }, [navOpen]);
 
   const filteredGroups = useMemo(() => {
+    const indexed = navGroups.map((group, index) => ({
+      ...group,
+      index: String(index + 1).padStart(2, "0"),
+    }));
     const q = query.trim().toLowerCase();
-    if (!q) return navGroups;
-    return navGroups
+    if (!q) return indexed;
+    return indexed
       .map((group) => ({
         ...group,
         items: group.items.filter((item) =>
@@ -363,30 +405,35 @@ export function App() {
                 ) : undefined
               }
             />
-            <nav className="docs-nav" aria-label="站点目录">
-              {filteredGroups.length === 0 ? (
-                <p className="docs-nav__empty">
-                  没有匹配「{query.trim()}」的页面，试试「按钮」「颜色」或「令牌」。
-                </p>
-              ) : (
-                filteredGroups.map((group) => (
-                  <div className="docs-nav__group" key={group.title}>
-                    <p className="docs-nav__title">{group.title}</p>
-                    {group.items.map((item) => (
-                      <a
-                        key={item.slug}
-                        href={`#/${item.slug}`}
-                        className="docs-nav__link"
-                        aria-current={route === item.slug ? "page" : undefined}
-                        onClick={() => setNavOpen(false)}
-                      >
-                        {item.label}
-                      </a>
-                    ))}
-                  </div>
-                ))
-              )}
-            </nav>
+            <ScrollArea className="docs-sidebar__scroll">
+              <NavList aria-label="站点目录" className="docs-nav">
+                {filteredGroups.length === 0 ? (
+                  <p className="docs-nav__empty">
+                    没有匹配「{query.trim()}」的页面，试试「按钮」「颜色」或「令牌」。
+                  </p>
+                ) : (
+                  filteredGroups.map((group) => (
+                    <NavListGroup
+                      key={group.title}
+                      index={group.index}
+                      label={group.title}
+                      columns={group.columns ?? 1}
+                    >
+                      {group.items.map((item) => (
+                        <NavListLink
+                          key={item.slug}
+                          href={`#/${item.slug}`}
+                          current={route === item.slug}
+                          onClick={() => setNavOpen(false)}
+                        >
+                          {item.label}
+                        </NavListLink>
+                      ))}
+                    </NavListGroup>
+                  ))
+                )}
+              </NavList>
+            </ScrollArea>
             <div className="docs-sidebar__foot">
               <span>VisibleUI v0.5</span>
               <span>Light / Dark</span>
@@ -394,23 +441,26 @@ export function App() {
           </aside>
 
           <main id="docs-main" ref={mainRef} tabIndex={-1} className="docs-main">
-            <div className="docs-page" key={route}>
-              <Suspense
-                fallback={
-                  <p className="docs-loading" role="status">
-                    正在载入页面…
-                  </p>
-                }
-              >
-                {Page ? <Page /> : <NotFoundPage />}
-              </Suspense>
-              {isOverview || Page ? (
-                <footer className="docs-footer">
-                  <span>VisibleUI v0.5 · React 19</span>
-                  <span>DTCG 令牌 · Base UI 行为层</span>
-                </footer>
-              ) : null}
-            </div>
+            <ScrollArea
+              ref={mainScrollRef}
+              className="docs-main__scroll"
+              tabIndex={0}
+              aria-label="文档内容"
+            >
+              <div className="docs-main__content">
+                <div className="docs-page" key={route}>
+                  <Suspense fallback={<PageLoading />}>
+                    {Page ? <Page /> : <NotFoundPage />}
+                  </Suspense>
+                  {isOverview || Page ? (
+                    <footer className="docs-footer">
+                      <span>VisibleUI v0.5 · React 19</span>
+                      <span>DTCG 令牌 · Base UI 行为层</span>
+                    </footer>
+                  ) : null}
+                </div>
+              </div>
+            </ScrollArea>
           </main>
         </div>
           </div>

@@ -62,6 +62,8 @@ const VARIABLES = [
   ["DataTable", "--vis-data-table-gap · radius · toolbar-gap · cell-padding-y/x"],
   ["Link / Kbd", "--vis-link-color · underline-offset · --vis-kbd-height · min-width · padding-x"],
   ["Separator / Skeleton", "--vis-separator-thickness · --vis-skeleton-line-height"],
+  ["NavList", "--vis-nav-list-gap · group-gap · item-height · padding-x · font-size"],
+  ["ScrollArea", "--vis-scroll-area-size · thumb · thumb-hover · thumb-inset · track"],
 ];
 
 export function ContractsPage() {
@@ -223,7 +225,7 @@ export function ContractsPage() {
       >
         <ul className="docs-note-list">
           <li>
-            <a href="/llms.txt">/llms.txt</a>：全部 37 页的标题、摘要、站内链接与分组索引。
+            <a href="/llms.txt">/llms.txt</a>：全部 39 页的标题、摘要、站内链接与分组索引。
           </li>
           <li>
             <code>/llms/&lt;slug&gt;.md</code>：每页 Markdown（标题、说明、示例、Props、无障碍/键盘、Do / Don't 与 Pattern 边界）。

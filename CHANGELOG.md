@@ -2,6 +2,14 @@
 
 VisibleUI milestones follow the Forge blueprints in `docs/blueprint-*.md`; package versions remain `0.1.0` and are not published to npm yet. Version notes are grouped by milestone (v0.5 is the current docs/AI-readable milestone).
 
+## Unreleased — 2026-12-23 · 滚动与导航原语、文档壳层
+
+- **Added** `ScrollArea` (`@visible-ui/react/scroll-area`): keeps native wheel/touch/keyboard scrolling in an inner viewport and draws a token-styled sharp scrollbar (8px gutter, centred 4px hairline thumb; vertical, horizontal or both) with pointer drag, rail click, ResizeObserver/MutationObserver metric updates and `--vis-scroll-area-*` variables (`size`, `thumb-size`, `thumb`, `thumb-hover`, `thumb-active`, `thumb-min-length`, `track`).
+- **Added** `NavList` / `NavListGroup` / `NavListLink` (`@visible-ui/react/nav-list`): grouped navigation list with optional numbered mono group labels and trailing hairlines, 1/2-column item grids, current-page accent rule + `aria-current="page"`, optional `meta` slot, native anchors and `<nav>`/`<ul>` landmarks.
+- **Changed** docs shell rebuilt on these components: sidebar and main content scroll with `ScrollArea` (no native scrollbar), the 39-page nav uses grouped 2-column `NavList` with stable section indices, the lazy-route fallback is a `Skeleton` + `Card` page proof instead of plain text, `.docs-body` max-width widens 1440 → 1600 and page column 860 → 960.
+- **Docs** added ScrollArea and NavList component pages, contract variable rows, regenerated `llms.txt` + 39 Markdown pages, updated README/architecture/CHANGELOG counts and visual baselines.
+- **No new runtime dependency, token or theme change.** Component count 27 → 29; budgets unchanged (JS ≤ 80 kB / 17 kB gzip, CSS ≤ 70 kB / 9 kB gzip).
+
 ## v0.5 — 2026-12-23 · 跨端判定与 AI 可读文档
 
 - **Added** `llms.txt` index and per-page Markdown under `apps/docs/public/llms/` generated from the docs single source (`apps/docs/src/nav.ts` + rendered docs pages).

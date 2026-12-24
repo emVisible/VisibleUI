@@ -15,14 +15,14 @@
 ### 导入方式
 
 - 根入口：`import { Button, Card } from "@visible-ui/react"`（兼容既有用法；打包器可 tree-shake）。
-- 按组件入口：`import { Button } from "@visible-ui/react/button"`；当前覆盖全部 27 个组件入口（21 个既有组件 + `field`、`combobox`、`number-field`、`toast`、`drawer`、`data-table`）。
+- 按组件入口：`import { Button } from "@visible-ui/react/button"`；当前覆盖全部 29 个组件入口（含 `field`、`combobox`、`number-field`、`toast`、`drawer`、`data-table`、`nav-list`、`scroll-area`）。
 - 基础入口：`import { VisibleUIProvider } from "@visible-ui/react/provider"`；Toast 入口 `@visible-ui/react/toast` 同时导出 `ToastProvider` / `useToast` 与子部件。
 - 样式：显式 `import "@visible-ui/react/styles.css"`；不需要 Tailwind/PostCSS 配置。样式文件保持单份（当前约 7.3 kB gzip），组件 JS 不重复注入样式。
 - 每个使用 hooks/context/forwardRef/客户端 API 的组件模块在源文件顶部声明 `"use client"`；构建保留组件模块边界，Next App Router 可从 Server Component 直接消费。
 
 ### 构建与体积
 
-- `packages/react` 使用多入口库构建（根入口、provider、27 个按组件入口），共享 chunk 由 Rolldown 输出，保留模块级 `"use client"`。
+- `packages/react` 使用多入口库构建（根入口、provider、29 个按组件入口），共享 chunk 由 Rolldown 输出，保留模块级 `"use client"`。
 - 体积门禁（`pnpm check:size`，由 `pnpm check` 执行；v0.4 根据新增 5 个组件的实测在 roadmap §8 调整）：
   - 整包 JS 汇总 ≤ **80 kB** min / **17 kB** gzip；
   - 整包 CSS ≤ **70 kB** min / **9 kB** gzip；
@@ -149,7 +149,7 @@ VisibleUI 组件是**可拆的白盒部件**，不是不可拆黑盒：
 
 - `llms.txt` 索引与每页 Markdown（`/llms/<slug>.md`）由 `apps/docs/scripts/generate-llms.mjs` 从 `apps/docs/src/nav.ts` + docs 实际渲染内容生成；输出到 `apps/docs/public/` 并随 docs 构建复制进 `dist`。
 - 生成物是 docs 源的派生投影，**禁止手改**：修改 docs 页面/导航后执行 `pnpm build && pnpm docs:generate`。
-- `pnpm docs:check`（接入 `pnpm check`）校验：37 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
+- `pnpm docs:check`（接入 `pnpm check`）校验：39 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
 - 当前不做 MCP server / Agent Skills / registry / eject；触发条件与重评记录在 `docs/adr-v0.5-gate.md`。
 
 ## 8. 验收与门禁

@@ -853,4 +853,52 @@ test.describe("component interactions", () => {
     await page.getByRole("option", { name: "全部", exact: true }).click();
     await expect(rows).toHaveCount(4);
   });
+
+  test("ScrollArea demo draws a thumb, scrolls by wheel/rail and stays a named region", async ({
+    page,
+  }) => {
+    await openRoute(page, "components/scroll-area");
+    const root = page.locator(".docs-demo .vis-scroll-area").first();
+    const viewport = root.locator(".vis-scroll-area__viewport");
+    const thumb = root.locator(".vis-scroll-area__thumb");
+    await expect(viewport).toHaveAttribute("role", "region");
+    await expect(viewport).toHaveAccessibleName("纵向滚动示例");
+    await expect(root).toHaveAttribute("data-overflow-y", "true");
+    await expect(thumb).toHaveCSS("width", "4px");
+
+    const firstTransform = await thumb.evaluate((el) => (el as HTMLElement).style.transform);
+    await viewport.hover();
+    await page.mouse.wheel(0, 120);
+    await expect
+      .poll(async () => thumb.evaluate((el) => (el as HTMLElement).style.transform))
+      .not.toBe(firstTransform);
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+
+    await viewport.evaluate((el) => {
+      el.scrollTop = 0;
+    });
+    const rail = root.locator(".vis-scroll-area__rail[data-orientation='vertical']");
+    const railBox = await rail.boundingBox();
+    expect(railBox).not.toBeNull();
+    if (railBox) {
+      await page.mouse.click(railBox.x + railBox.width / 2, railBox.y + railBox.height - 12);
+    }
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+
+    const thumbBox = await thumb.boundingBox();
+    expect(thumbBox).not.toBeNull();
+    if (thumbBox) {
+      await viewport.evaluate((el) => {
+        el.scrollTop = 0;
+      });
+      const box = await thumb.boundingBox();
+      if (box) {
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 48, { steps: 4 });
+        await page.mouse.up();
+      }
+      expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    }
+  });
 });

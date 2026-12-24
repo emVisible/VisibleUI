@@ -86,6 +86,18 @@ export const ROUTES: RouteInfo[] = [
     isComponent: true,
   },
   {
+    slug: "components/nav-list",
+    heading: "NavList",
+    navLabel: "NavList",
+    isComponent: true,
+  },
+  {
+    slug: "components/scroll-area",
+    heading: "ScrollArea",
+    navLabel: "ScrollArea",
+    isComponent: true,
+  },
+  {
     slug: "components/popover",
     heading: "Popover",
     navLabel: "Popover",
