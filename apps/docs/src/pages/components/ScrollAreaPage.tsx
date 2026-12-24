@@ -54,7 +54,7 @@ export function ScrollAreaPage() {
       <PageHeader
         eyebrow="COMPONENTS · LAYOUT"
         title="ScrollArea"
-        lead="令牌化滚动区域。原生溢出滚动（滚轮、触摸、键盘）保留在内部 viewport；可见滚动条由组件绘制：8px 槽位居中一条 4px 直角发丝滑块，悬停转强调色，长度与位置随内容比例更新。"
+        lead="令牌化滚动区域：内部保留原生滚动，由组件绘制直角发丝滑块。"
       />
 
       <Section title="实时示例" description="切换滚动轴：纵向列表、横向面板与双向矩阵共用同一容器与滑块样式。">
@@ -216,6 +216,12 @@ export function ScrollAreaPage() {
               type: '"vertical" | "horizontal" | "both"',
               default: '"vertical"',
               description: "滚动方向；同时决定显示纵向、横向或两条滚动轨道。",
+            },
+            {
+              name: "scrollbar",
+              type: '"visible" | "hidden"',
+              default: '"visible"',
+              description: "是否绘制滚动条轨道；hidden 隐藏滑块但保留原生滚动与键盘可达性。",
             },
             {
               name: "viewportClassName",

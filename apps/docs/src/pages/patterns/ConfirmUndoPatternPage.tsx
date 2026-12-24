@@ -14,7 +14,6 @@ import {
   CodeBlock,
   Demo,
   DoDont,
-  PageHeader,
   Section,
 } from "../../components/PageBlocks";
 
@@ -67,7 +66,7 @@ toast.add({
   actionProps: { children: "撤销", onClick: restore },
 });`;
 
-export function ConfirmUndoPatternPage() {
+export function ConfirmUndoPatternContent() {
   const toast = useToast();
   const [tokens, setTokens] = useState<ApiToken[]>(INITIAL_TOKENS);
   const [target, setTarget] = useState<ApiToken | null>(null);
@@ -145,12 +144,6 @@ export function ConfirmUndoPatternPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="PATTERNS · DESTRUCTIVE"
-        title="确认与撤销"
-        lead="破坏性操作使用 role=alertdialog 确认：初始焦点落在取消，Esc/取消关闭并把焦点归还触发按钮，确认时按钮 loading 防止重复；执行后立即移除条目，并提供带「撤销」动作的 Toast 恢复。"
-      />
-
       <Section
         title="实时示例"
         description="吊销一个令牌观察确认与撤销流程；全部吊销后可一键恢复演示数据。"

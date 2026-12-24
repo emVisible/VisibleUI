@@ -1,6 +1,6 @@
 # ScrollArea
 
-令牌化滚动区域。原生溢出滚动（滚轮、触摸、键盘）保留在内部 viewport；可见滚动条由组件绘制：8px 槽位居中一条 4px 直角发丝滑块，悬停转强调色，长度与位置随内容比例更新。
+令牌化滚动区域：内部保留原生滚动，由组件绘制直角发丝滑块。
 
 ## 实时示例
 
@@ -29,6 +29,7 @@
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | axis | "vertical" \| "horizontal" \| "both" | "vertical" | 滚动方向；同时决定显示纵向、横向或两条滚动轨道。 |
+| scrollbar | "visible" \| "hidden" | "visible" | 是否绘制滚动条轨道；hidden 隐藏滑块但保留原生滚动与键盘可达性。 |
 | viewportClassName | string | — | 可选，附加到内部滚动 viewport 的类名。 |
 | tabIndex / role / aria-* / onScroll | HTMLAttributes<HTMLDivElement> | — | 转发到内部滚动 viewport；传入 aria-label 或 aria-labelledby 时 role 默认为 region，onScroll 在原生滚动后触发。 |
 | className / style / …rest | HTMLAttributes<HTMLDivElement> | — | 根容器样式类、尺寸与数据属性透传；ref 指向根容器。 |

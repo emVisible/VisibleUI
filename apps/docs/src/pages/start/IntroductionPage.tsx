@@ -32,14 +32,9 @@ const stats = [
 
 const nextSteps = [
   {
-    href: "#/start/installation",
-    title: "安装",
-    desc: "环境要求、包安装、样式引入、包结构与 Next.js / RSC 说明。",
-  },
-  {
     href: "#/start/quick-start",
     title: "快速开始",
-    desc: "第一个组件、Light / Dark 模式、按需导入、文案覆写与 React Native 主题。",
+    desc: "环境与安装、样式引入、第一个组件、Light / Dark 模式、按需导入与文案覆写。",
   },
   {
     href: "#/start/components",

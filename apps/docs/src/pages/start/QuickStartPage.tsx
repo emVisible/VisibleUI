@@ -1,6 +1,12 @@
 import { ArrowRight } from "@visible-ui/icons";
 import { CodeBlock, PageHeader, Section } from "../../components/PageBlocks";
+import { componentNavItems } from "../../nav";
 import { tokenValue } from "../../tokens";
+
+const installCode = `pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons`;
+
+const cssCode = `import "@visible-ui/tokens/css";
+import "@visible-ui/react/styles.css";`;
 
 const usageCode = `import "@visible-ui/tokens/css";
 import "@visible-ui/react/styles.css";
@@ -19,6 +25,17 @@ const subpathCode = `import { Button } from "@visible-ui/react/button";
 import { Field, FieldControl, FieldError, FieldLabel } from "@visible-ui/react/field";
 import { ToastProvider, useToast } from "@visible-ui/react/toast";`;
 
+const rscCode = `// app/layout.tsx
+import "@visible-ui/tokens/css";
+import "@visible-ui/react/styles.css";
+
+// app/page.tsx (Server Component)
+import { Button } from "@visible-ui/react/button";
+
+export default function Page() {
+  return <Button variant="primary">Save changes</Button>;
+}`;
+
 const providerCode = `import { VisibleUIProvider } from "@visible-ui/react/provider";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
@@ -27,6 +44,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       messages={{
         dialogClose: "关闭对话框",
         comboboxToggle: "展开选项",
+        codeCopy: "复制",
+        codeCopied: "已复制",
         toastDismiss: "关闭通知",
       }}
     >
@@ -44,6 +63,25 @@ theme.spacing[4];             // 16（number）
 theme.radius.md;              // 0（number）
 theme.typography.family.sans; // string[] 回退栈
 theme.motion.duration.base;   // 220（ms）`;
+
+const packages = [
+  {
+    name: "@visible-ui/tokens",
+    desc: "DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。",
+  },
+  {
+    name: "@visible-ui/icons",
+    desc: "基于 Lucide 的 24px 图标集与 VisibleMark 标志；已内联、使用 currentColor、默认装饰性。",
+  },
+  {
+    name: "@visible-ui/react",
+    desc: `${componentNavItems.length} 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer、DataTable、NavList、ScrollArea 与 CodeBlock。`,
+  },
+  {
+    name: "@visible-ui/native",
+    desc: "由同一令牌源生成的 React Native 主题，无第二份色表。",
+  },
+];
 
 const nextLinks = [
   {
@@ -88,19 +126,60 @@ export function QuickStartPage() {
       <PageHeader
         eyebrow="GETTING STARTED · QUICK START"
         title="快速开始"
-        lead="用最短路径把第一个 VisibleUI 组件放进页面，然后按需了解 Light / Dark 模式、子路径导入、文案覆写与 React Native 主题。"
+        lead="从环境、安装与样式引入，到第一个组件、模式、按需导入、文案覆写与 React Native 主题。"
       />
 
       <Section
+        title="环境要求"
+        description="Node.js ≥ 22 与 pnpm 11；React 与 React DOM 作为 peerDependencies 由应用提供（≥ 19）。"
+      >
+        <div className="docs-card-grid docs-card-grid--two">
+          <div className="docs-info-card">
+            <h3>Node.js ≥ 22</h3>
+            <p>构建脚本与测试使用 Node 22+ 运行时。</p>
+          </div>
+          <div className="docs-info-card">
+            <h3>pnpm 11</h3>
+            <p>仓库锁定 packageManager 为 pnpm@11.7.0；包之间使用 workspace 协议。</p>
+          </div>
+          <div className="docs-info-card">
+            <h3>React 19</h3>
+            <p>peerDependencies 要求 react 与 react-dom ≥ 19；行为原语来自 @base-ui/react。</p>
+          </div>
+          <div className="docs-info-card">
+            <h3>样式与构建</h3>
+            <p>无需 Tailwind、PostCSS 或运行时 CSS-in-JS；样式是两份显式导入的 CSS。</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        title="安装"
+        description="令牌、图标与 React 组件包一起安装；@visible-ui/native 仅在需要 React Native 主题时安装。"
+      >
+        <CodeBlock code={installCode} filename="终端" />
+        <p className="docs-caption">
+          当前包版本为 0.1.0，尚未发布到 npm；仓库内通过 pnpm workspace 消费与测试。
+        </p>
+      </Section>
+
+      <Section
+        title="引入样式"
+        description="在应用入口显式导入令牌 CSS 与组件 CSS；组件样式位于 @layer vis-tokens, vis-base, vis-components, vis-utils，覆盖优先使用组件级 --vis-<component>-* 变量。"
+      >
+        <CodeBlock code={cssCode} filename="src/main.tsx" />
+      </Section>
+
+      <Section
         title="第一个组件"
-        description="在应用入口引入令牌与组件样式，然后在任意 React 19 组件中使用。把 data-mode 设在 <html> 或任意子树根元素上即可切换 Light / Dark；未设置时默认 Light。"
+        description="在任意 React 19 组件中使用；把 data-mode 设在 <html> 或子树根元素上即可切换 Light / Dark，未设置时默认 Light。"
       >
         <CodeBlock code={usageCode} filename="src/Settings.tsx" />
       </Section>
 
       <Section
         title="主题与模式"
-        description="Light 与 Dark 共用同一套语义令牌；Portal 弹层（Select、Dialog、Tooltip 等）自动携带最近祖先的 data-mode。切换右上角模式开关，整站与所有浮层即时跟随。"
+        description="Light 与 Dark 共用同一套语义令牌；Portal 弹层自动携带最近祖先的 data-mode。切换右上角模式开关，整站与所有浮层即时跟随。"
       >
         <div className="docs-mode-grid">
           <ModeCard mode="light" />
@@ -109,10 +188,11 @@ export function QuickStartPage() {
       </Section>
 
       <Section
-        title="按需导入"
-        description="全部组件提供独立子路径入口，按需导入；根入口 @visible-ui/react 保持兼容。子路径模块保留 &quot;use client&quot; 边界，适用于 Next App Router 与 RSC。样式始终只需一份 @visible-ui/react/styles.css。"
+        title="按需导入与 RSC"
+        description="全部组件提供独立子路径入口，模块保留 &quot;use client&quot; 边界，可在 Server Component 中直接导入；样式始终只需一份组件 CSS。"
       >
         <CodeBlock code={subpathCode} filename="src/features/settings.tsx" />
+        <CodeBlock code={rscCode} filename="app/page.tsx" />
       </Section>
 
       <Section
@@ -124,9 +204,25 @@ export function QuickStartPage() {
 
       <Section
         title="React Native 主题"
-        description="@visible-ui/native 从同一 DTCG 令牌源生成 React Native 主题数据（当前仅主题），与 Web 共享语义色、间距、0 圆角、字体栈与动效时长。"
+        description="@visible-ui/native 从同一 DTCG 令牌源生成 React Native 主题数据（当前仅主题）。"
       >
         <CodeBlock code={nativeCode} filename="theme.ts" />
+      </Section>
+
+      <Section
+        title="包结构"
+        description="四个可发布包 + 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。"
+      >
+        <div className="docs-card-grid docs-card-grid--two">
+          {packages.map((pkg) => (
+            <div className="docs-info-card" key={pkg.name}>
+              <h3>
+                <code>{pkg.name}</code>
+              </h3>
+              <p>{pkg.desc}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section title="继续阅读">

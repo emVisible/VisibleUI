@@ -40,7 +40,6 @@ import type {
 import {
   A11y,
   DoDont,
-  PageHeader,
   Section,
 } from "../../components/PageBlocks";
 import {
@@ -131,7 +130,7 @@ function keepSelected(
   return [selectedOption, ...options];
 }
 
-export function SettingsPatternPage() {
+export function SettingsPatternContent() {
   const toast = useToast();
 
   // Profile + notification form
@@ -350,12 +349,6 @@ export function SettingsPatternPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="PATTERNS · SETTINGS"
-        title="设置页"
-        lead="v0.4 真实任务页：工作区资料、通知与审批、成员表与危险操作在同一条任务链里完成，全部由 VisibleUI 组件组成、无行为补丁。可在「演示状态」切换服务端错误、成员表加载/错误与目录错误，验证空/载/错/成功/pending/禁用与撤销状态。"
-      />
-
       <Section
         title="实时示例"
         description="完整工作区设置：表单校验 → pending → 保存成功/服务端错误；成员表支持搜索、筛选、排序、分页、选择、添加抽屉与确认移除撤销。"

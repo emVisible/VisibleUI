@@ -38,7 +38,7 @@ export function SelectPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="Select"
-        lead="下拉单选，基于 Base UI Select。触发器是标准 combobox 按钮；弹出列表是 bg.raised 的直角面板，选中项带 2px 强调色左线与 bg.selected，Portal 自动携带最近祖先的 data-mode。"
+        lead="下拉单选控件，支持键盘、类型查找与空状态。"
       />
 
       <Section

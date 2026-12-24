@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Alert } from "@visible-ui/react/alert";
+import { CodeBlock } from "@visible-ui/react/code-block";
 import { Button } from "@visible-ui/react/button";
 import { Combobox } from "@visible-ui/react/combobox";
 import { DataTable } from "@visible-ui/react/data-table";
@@ -196,6 +197,8 @@ function ConsumerPage() {
       <Link href="https://github.com/emVisible/VisibleUI" external>
         VisibleUI repository
       </Link>
+
+      <CodeBlock code={'const ready = true;'} filename="consumer.ts" />
 
       <ScrollArea style={{ maxHeight: 140 }}>
         <NavList aria-label="Consumer navigation">

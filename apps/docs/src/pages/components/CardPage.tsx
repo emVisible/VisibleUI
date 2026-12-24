@@ -45,7 +45,7 @@ export function CardPage() {
       <PageHeader
         eyebrow="COMPONENTS · LAYOUT"
         title="Card"
-        lead="内容容器，把标题、说明、正文与操作区组合成一张可扫读的卡片。bg.surface 平面、1px border.subtle、0 圆角；标题默认衬线 500，头部与页脚以发丝线分隔。"
+        lead="把标题、说明、正文与操作区组合成一张可扫读的内容卡片。"
       />
 
       <Section title="实时示例" description="切换内边距档位；卡片标题为衬线 17px，操作区右对齐。">

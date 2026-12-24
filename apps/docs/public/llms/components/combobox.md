@@ -1,6 +1,6 @@
 # Combobox
 
-可输入筛选的单选/多选组合框：Base UI 行为原语负责键盘、清空、Esc 关闭与焦点归还；支持客户端过滤，也支持由 loading / loadError / onInputValueChange 驱动的异步远程搜索。
+可搜索的单选或多选组合框，支持异步搜索、加载与错误态。
 
 ## 实时示例
 

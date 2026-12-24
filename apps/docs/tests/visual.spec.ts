@@ -220,7 +220,7 @@ test.describe("visual baselines", () => {
   });
 
   test("v0.4 patterns: settings, form errors, confirm undo, table toolbar", async ({ page }) => {
-    await openRoute(page, "patterns/settings");
+    await openRoute(page, "patterns");
     await settle(page);
     await expect(page).toHaveScreenshot("settings-light.png");
     await setMode(page, "dark");
@@ -228,20 +228,25 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("settings-dark.png");
     await setMode(page, "light");
 
-    await openRoute(page, "patterns/form-errors");
+    await page.getByRole("tab", { name: "表单错误与提交" }).click();
     await settle(page);
     await expect(page).toHaveScreenshot("form-errors-light.png");
 
-    await openRoute(page, "patterns/confirm-undo");
+    await page.getByRole("tab", { name: "确认与撤销" }).click();
     await settle(page);
     await expect(page).toHaveScreenshot("confirm-undo-light.png");
-    await page.locator(".docs-demo").first().getByRole("button", { name: "吊销" }).first().click();
+    await page
+      .locator(".vis-tabs__panel:not([hidden]) .docs-demo")
+      .first()
+      .getByRole("button", { name: "吊销" })
+      .first()
+      .click();
     await expect(page.getByRole("alertdialog", { name: "吊销「生产部署令牌」？" })).toBeVisible();
     await settle(page);
     await expect(page).toHaveScreenshot("confirm-dialog.png");
     await page.keyboard.press("Escape");
 
-    await openRoute(page, "patterns/table-toolbar");
+    await page.getByRole("tab", { name: "表格工具栏与筛选" }).click();
     await settle(page);
     await expect(page).toHaveScreenshot("table-toolbar-light.png");
   });

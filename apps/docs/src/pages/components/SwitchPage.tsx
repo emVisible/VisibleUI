@@ -28,7 +28,7 @@ export function SwitchPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="Switch"
-        lead="即时生效的二元设置开关：36×20 的直角轨道配 14×14 方片滑块，选中时整块转为灰紫强调色。角色为 switch，带 aria-checked；点击标签同样切换。"
+        lead="即时生效的二元开关，点击标签同样切换。"
       />
 
       <Section

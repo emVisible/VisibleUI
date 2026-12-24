@@ -7,8 +7,7 @@
 ## 开始
 
 - [简介](/llms/overview.md): VisibleUI 是什么、核心数据与设计约定。
-- [安装](/llms/start/installation.md): 环境要求、安装命令、样式引入、包结构与 Next.js / RSC 说明。
-- [快速开始](/llms/start/quick-start.md): 第一个组件、Light / Dark 模式、按需导入、文案覆写与 React Native 主题。
+- [快速开始](/llms/start/quick-start.md): 环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。
 - [组件索引](/llms/start/components.md): 全部组件按领域分组的入口与职责摘要。
 
 ## Foundations 基础
@@ -38,6 +37,7 @@
 ## 组件 · 数据展示
 
 - [Badge](/llms/components/badge.md): 等宽标签，六种语义色调与方点/图标位。
+- [CodeBlock](/llms/components/code-block.md): 带语法高亮、复制按钮与复制反馈的代码块。
 - [DataTable](/llms/components/data-table.md): 数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。
 - [Kbd](/llms/components/kbd.md): 键帽样式，用于快捷键与按键序列。
 - [Table](/llms/components/table.md): 语义化数据表格，发丝网格与等宽数字列。
@@ -68,7 +68,4 @@
 
 ## Patterns 模式
 
-- [设置页](/llms/patterns/settings.md): v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。
-- [表单错误与提交](/llms/patterns/form-errors.md): 字段校验、服务端错误映射、pending/成功状态与表单库集成示例。
-- [确认与撤销](/llms/patterns/confirm-undo.md): 危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。
-- [表格工具栏与筛选](/llms/patterns/table-toolbar.md): 数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。
+- [模式](/llms/patterns.md): 四个真实任务页，用 Tabs 切换设置、表单、确认撤销与表格工具栏。

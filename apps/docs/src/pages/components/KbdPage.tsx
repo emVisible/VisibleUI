@@ -52,7 +52,7 @@ export function KbdPage() {
       <PageHeader
         eyebrow="COMPONENTS · DATA DISPLAY"
         title="Kbd"
-        lead="键帽样式，用于快捷键与按键序列。渲染原生 <kbd>：直角、1px 边框 + 2px 底边、等宽小字，在纸面与暖黑上同样清晰。"
+        lead="用于快捷键与按键序列的键帽样式。"
       />
 
       <Section title="实时示例" description="切换尺寸，或聚焦下方的按键捕获区域按下任意键。">

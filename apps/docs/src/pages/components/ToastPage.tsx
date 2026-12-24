@@ -103,7 +103,7 @@ export function ToastPage() {
       <PageHeader
         eyebrow="COMPONENTS · FEEDBACK"
         title="Toast"
-        lead="全局通知队列：基于 Base UI Toast，默认在右下角弹出，通过 aria-live 区域播报；支持自动关闭、悬停/聚焦暂停、关闭按钮、撤销 action 与 promise 进度。动画只用 CSS，并尊重减少动效偏好。"
+        lead="全局通知队列，支持自动关闭、撤销动作与 promise 进度。"
       />
 
       <Section

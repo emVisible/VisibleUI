@@ -27,7 +27,7 @@ export function TextAreaPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="TextArea"
-        lead="多行文本字段。沿用 TextField 的字段外壳、标签关联、说明与错误语义，支持垂直调整高度与多行输入。"
+        lead="多行文本输入，沿用 TextField 的字段外壳与校验语义。"
       />
 
       <Section title="实时示例" description="默认 4 行，可垂直拖拽调整；切换错误与禁用状态。">

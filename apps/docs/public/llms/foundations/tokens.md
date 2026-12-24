@@ -1,6 +1,6 @@
 # 令牌
 
-唯一事实源是 packages/tokens/tokens/visible.tokens.json（DTCG 2025.10 兼容）。构建脚本把它投影为 CSS 变量、TypeScript、React Native 主题与清单，组件与文档都只消费生成产物。
+DTCG 单一令牌源，构建脚本把它投影为 CSS 变量、TypeScript、React Native 主题与清单。
 
 ## 生成管线
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CircleCheck, CircleX } from "@visible-ui/icons";
-import { Kbd } from "@visible-ui/react";
+import { CodeBlock as UiCodeBlock, Kbd } from "@visible-ui/react";
 
 export function PageHeader({
   eyebrow,
@@ -64,26 +64,13 @@ export function Demo({
       >
         {children}
       </div>
-      {code ? (
-        <div className="docs-demo__code">
-          <pre>
-            <code>{code}</code>
-          </pre>
-        </div>
-      ) : null}
+      {code ? <UiCodeBlock className="docs-demo__code" code={code} /> : null}
     </div>
   );
 }
 
 export function CodeBlock({ code, filename }: { code: string; filename?: string }) {
-  return (
-    <div className="docs-code-block">
-      {filename ? <div className="docs-code-block__file">{filename}</div> : null}
-      <pre>
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
+  return <UiCodeBlock className="docs-code-block" code={code} filename={filename} />;
 }
 
 export function Control({ label, children }: { label: string; children: ReactNode }) {

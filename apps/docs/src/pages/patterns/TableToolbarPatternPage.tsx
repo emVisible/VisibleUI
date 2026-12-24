@@ -6,7 +6,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   Section,
 } from "../../components/PageBlocks";
 import {
@@ -108,7 +107,7 @@ const code = `<DataTable
   actions={<Button size="sm">添加成员</Button>}
 />`;
 
-export function TableToolbarPatternPage() {
+export function TableToolbarPatternContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [density, setDensity] = useState<"comfortable" | "compact">("comfortable");
@@ -116,12 +115,6 @@ export function TableToolbarPatternPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="PATTERNS · DATA"
-        title="表格工具栏与筛选"
-        lead="数据表组合模式：工具栏搜索 + 多列筛选 + 右侧批量操作，表格内排序、选择与分页，状态区处理加载/错误/空结果。Table 仍保持纯语义，不因组合层变复杂而污染基础组件。"
-      />
-
       <Section
         title="实时示例"
         description="输入不存在的成员名触发空结果与清除筛选；切换加载/错误/密度；勾选成员后在工具栏右侧执行批量操作。"

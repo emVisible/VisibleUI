@@ -30,7 +30,7 @@ export function LinkPage() {
       <PageHeader
         eyebrow="COMPONENTS · TYPOGRAPHY"
         title="Link"
-        lead="行内文本链接。始终保留下划线（1px + 3px 偏移，悬停加深），不靠颜色单独区分；外链可自动附带图标、target/rel 与读屏提示。"
+        lead="行内文本链接，可自动为外链补充图标与读屏提示。"
       />
 
       <Section title="实时示例" description="切换色调与外链模式，观察下划线、图标与可访问名称的变化。">

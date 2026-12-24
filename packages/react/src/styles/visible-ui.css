@@ -1691,6 +1691,104 @@
   }
 
   /* --------------------------------------------------------------------------
+   * CodeBlock — highlighted source with copy feedback
+   * ------------------------------------------------------------------------ */
+
+  .vis-code-block {
+    --vis-code-block-padding-x: 18px;
+    --vis-code-block-padding-y: 14px;
+    --vis-code-block-font-size: var(--vis-font-size-sm);
+    --vis-code-block-header-height: 36px;
+    --vis-code-block-bg: var(--vis-color-bg-surface);
+    --vis-code-block-header-bg: var(--vis-color-bg-subtle);
+    --vis-code-block-border: var(--vis-color-border-default);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--vis-code-block-border);
+    border-radius: var(--vis-radius-sm);
+    background-color: var(--vis-code-block-bg);
+  }
+
+  .vis-code-block__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vis-space-2);
+    min-height: var(--vis-code-block-header-height);
+    padding: 2px 6px 2px var(--vis-code-block-padding-x);
+    border-bottom: 1px solid var(--vis-color-border-subtle);
+    background-color: var(--vis-code-block-header-bg);
+  }
+
+  .vis-code-block__filename {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--vis-font-family-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--vis-color-fg-tertiary);
+  }
+
+  .vis-code-block__copy {
+    flex: none;
+  }
+
+  .vis-code-block__pre {
+    margin: 0;
+    padding: var(--vis-code-block-padding-y) var(--vis-code-block-padding-x);
+    overflow-x: auto;
+    background-color: var(--vis-code-block-bg);
+    color: var(--vis-color-fg-primary);
+    font-family: var(--vis-font-family-mono);
+    font-size: var(--vis-code-block-font-size);
+    line-height: 1.65;
+    tab-size: 2;
+  }
+
+  .vis-code-block__pre:focus-visible {
+    outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+    outline-offset: calc(var(--vis-focus-offset) * -1);
+  }
+
+  .vis-code-block__pre code {
+    font-family: inherit;
+  }
+
+  .vis-code-block__token--comment {
+    color: var(--vis-color-fg-tertiary);
+  }
+
+  .vis-code-block__token--string {
+    color: var(--vis-color-status-success-fg);
+  }
+
+  .vis-code-block__token--number {
+    color: var(--vis-color-status-warning-fg);
+  }
+
+  .vis-code-block__token--keyword {
+    color: var(--vis-color-accent-fg);
+  }
+
+  .vis-code-block__token--tag {
+    color: var(--vis-color-status-danger-fg);
+  }
+
+  .vis-code-block__token--attr,
+  .vis-code-block__token--property {
+    color: var(--vis-color-status-warning-fg);
+  }
+
+  .vis-code-block__token--punctuation {
+    color: var(--vis-color-fg-secondary);
+  }
+
+  /* --------------------------------------------------------------------------
    * NavList — indexed table-of-contents navigation
    * ------------------------------------------------------------------------ */
 
@@ -1892,6 +1990,14 @@
   .vis-scroll-area[data-overflow-y="true"] .vis-scroll-area__rail[data-orientation="vertical"],
   .vis-scroll-area[data-overflow-x="true"] .vis-scroll-area__rail[data-orientation="horizontal"] {
     display: block;
+  }
+
+  .vis-scroll-area[data-scrollbar="hidden"] .vis-scroll-area__viewport {
+    padding: 0;
+  }
+
+  .vis-scroll-area[data-scrollbar="hidden"][data-axis] .vis-scroll-area__rail {
+    display: none;
   }
 
   .vis-scroll-area__thumb {

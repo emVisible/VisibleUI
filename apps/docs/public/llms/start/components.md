@@ -1,6 +1,6 @@
 # 组件索引
 
-29 个组件按领域分组。每个组件页包含实时示例、状态矩阵、Props、无障碍与键盘说明，以及 Do / Don't。
+按领域分组浏览全部 30 个组件。
 
 ## 操作
 
@@ -16,9 +16,9 @@
 
 ## 数据展示
 
-4 个组件
+5 个组件
 
-[Badge等宽标签，六种语义色调与方点/图标位。](#/components/badge)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](#/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](#/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](#/components/table)
+[Badge等宽标签，六种语义色调与方点/图标位。](#/components/badge)[CodeBlock带语法高亮、复制按钮与复制反馈的代码块。](#/components/code-block)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](#/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](#/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](#/components/table)
 
 ## 反馈与布局
 

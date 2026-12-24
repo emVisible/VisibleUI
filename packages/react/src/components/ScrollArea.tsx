@@ -12,6 +12,8 @@ import { cx } from "../utils/cx";
 export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   /** Scroll axis. @default "vertical" */
   axis?: "vertical" | "horizontal" | "both";
+  /** Whether to draw the scrollbar rail; scrolling stays native either way. @default "visible" */
+  scrollbar?: "visible" | "hidden";
   /** Class for the inner scrolling viewport. */
   viewportClassName?: string;
   children?: ReactNode;
@@ -36,7 +38,7 @@ function clamp(value: number, min: number, max: number): number {
  * follow `--vis-scroll-area-*` variables.
  */
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { axis = "vertical", className, style, viewportClassName, children, ...props },
+  { axis = "vertical", scrollbar = "visible", className, style, viewportClassName, children, ...props },
   ref
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -236,6 +238,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       ref={setRootRef}
       className={cx("vis-scroll-area", className)}
       data-axis={axis}
+      data-scrollbar={scrollbar}
       style={style}
       {...rootProps}
     >

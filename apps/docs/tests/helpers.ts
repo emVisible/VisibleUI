@@ -10,7 +10,6 @@ export interface RouteInfo {
 
 export const ROUTES: RouteInfo[] = [
   { slug: "overview", heading: "VisibleUI", navLabel: "简介" },
-  { slug: "start/installation", heading: "安装", navLabel: "安装" },
   { slug: "start/quick-start", heading: "快速开始", navLabel: "快速开始" },
   { slug: "start/components", heading: "组件索引", navLabel: "组件索引" },
   { slug: "foundations/colors", heading: "颜色", navLabel: "颜色" },
@@ -68,6 +67,12 @@ export const ROUTES: RouteInfo[] = [
   { slug: "components/kbd", heading: "Kbd", navLabel: "Kbd", isComponent: true },
   { slug: "components/table", heading: "Table", navLabel: "Table", isComponent: true },
   {
+    slug: "components/code-block",
+    heading: "CodeBlock",
+    navLabel: "CodeBlock",
+    isComponent: true,
+  },
+  {
     slug: "components/data-table",
     heading: "DataTable",
     navLabel: "DataTable",
@@ -117,14 +122,7 @@ export const ROUTES: RouteInfo[] = [
   { slug: "components/dialog", heading: "Dialog", navLabel: "Dialog", isComponent: true },
   { slug: "components/drawer", heading: "Drawer", navLabel: "Drawer", isComponent: true },
   { slug: "components/tooltip", heading: "Tooltip", navLabel: "Tooltip", isComponent: true },
-  { slug: "patterns/settings", heading: "设置页", navLabel: "设置页" },
-  { slug: "patterns/form-errors", heading: "表单错误与提交", navLabel: "表单错误与提交" },
-  { slug: "patterns/confirm-undo", heading: "确认与撤销", navLabel: "确认与撤销" },
-  {
-    slug: "patterns/table-toolbar",
-    heading: "表格工具栏与筛选",
-    navLabel: "表格工具栏与筛选",
-  },
+  { slug: "patterns", heading: "模式", navLabel: "模式" },
 ];
 
 export function routeInfo(slug: string): RouteInfo {

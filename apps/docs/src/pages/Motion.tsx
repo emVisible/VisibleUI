@@ -28,7 +28,7 @@ export function MotionPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · MOTION"
         title="动效"
-        lead="短、快、可关闭。动效只用于交代状态变化与空间关系，时长集中在 140–320ms：换色 140ms、展开 220ms、大布局 320ms。所有动效均尊重 prefers-reduced-motion。"
+        lead="140–320ms 的时长与三条缓动曲线，并尊重减少动效偏好。"
       />
 
       <Section

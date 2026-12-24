@@ -116,6 +116,10 @@
       "types": "./dist/components/ScrollArea.d.ts",
       "import": "./dist/components/ScrollArea.js"
     },
+    "./code-block": {
+      "types": "./dist/components/CodeBlock.d.ts",
+      "import": "./dist/components/CodeBlock.js"
+    },
     "./skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "import": "./dist/components/Skeleton.js"

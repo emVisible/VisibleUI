@@ -31,7 +31,7 @@ export function SkeletonPage() {
       <PageHeader
         eyebrow="COMPONENTS · FEEDBACK"
         title="Skeleton"
-        lead="加载占位：直角平面块 + 1.6s 透明度脉冲，没有渐变扫光。支持单块与多行文本；本身装饰性（aria-hidden），加载状态由容器上的 aria-busy 与视觉隐藏文案承担。"
+        lead="加载占位组件，支持单块与多行文本脉冲。"
       />
 
       <Section title="实时示例" description="切换「加载中」，观察骨架与真实内容之间的切换、aria-busy 与读屏状态。">

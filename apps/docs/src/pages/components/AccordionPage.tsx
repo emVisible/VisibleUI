@@ -32,7 +32,7 @@ export function AccordionPage() {
       <PageHeader
         eyebrow="COMPONENTS · DISCLOSURE"
         title="Accordion"
-        lead="折叠面板，用于 FAQ 与分组说明。发丝线列表、衬线之外的中性无衬线问题文字、右侧箭头随展开旋转；基于 Base UI Accordion，并额外提供方向键 / Home / End 的触发器间移动。"
+        lead="折叠面板，用于 FAQ 与分组说明。"
       />
 
       <Section

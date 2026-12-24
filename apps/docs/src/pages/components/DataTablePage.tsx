@@ -112,7 +112,7 @@ export function DataTablePage() {
       <PageHeader
         eyebrow="COMPONENTS · DATA"
         title="DataTable"
-        lead="基于现有 Table 语义原语与 VisibleUI 控件的组合层：内置搜索、列筛选、排序（aria-sort）、分页、行选择（全选/不确定）、密度与空/载/错/重试状态。Table 本身保持纯语义，不引入虚拟滚动或重型数据依赖。"
+        lead="组合 Table 与现有控件的表格层：搜索、筛选、排序、分页、选择与密度。"
       />
 
       <Section

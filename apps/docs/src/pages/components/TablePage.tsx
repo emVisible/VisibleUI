@@ -56,7 +56,7 @@ export function TablePage() {
       <PageHeader
         eyebrow="COMPONENTS · DATA DISPLAY"
         title="Table"
-        lead="结构化数据表格，纯语义化原生 table + 自有直角样式：1px 发丝网格、等宽大写表头、numeric 列右对齐等宽数字、caption 置于底部说明数据。v0.2 不含排序、分页与虚拟滚动。"
+        lead="语义化数据表格，提供发丝网格与等宽数字列。"
       />
 
       <Section title="实时示例" description="切换状态筛选，表格行与底部状态同步更新；表格可横向滚动时通过 wrapperLabel 成为可聚焦区域。">

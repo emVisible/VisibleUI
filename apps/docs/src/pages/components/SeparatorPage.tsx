@@ -25,7 +25,7 @@ export function SeparatorPage() {
       <PageHeader
         eyebrow="COMPONENTS · LAYOUT"
         title="Separator"
-        lead="1px 发丝分隔线，用于划分内容或工具栏分组。水平贯穿容器，垂直随行高拉伸；可用 decorative 从读屏中隐藏，或被读屏识别为语义分隔符。"
+        lead="1px 发丝分隔线，用于划分内容或工具栏分组。"
       />
 
       <Section title="实时示例" description="切换方向，观察水平内容分隔与垂直工具栏分组。">

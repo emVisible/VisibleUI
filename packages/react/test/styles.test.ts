@@ -50,6 +50,7 @@ describe("VisibleUI stylesheet", () => {
       "button",
       "card",
       "checkbox",
+      "code-block",
       "combobox",
       "data-table",
       "dialog",

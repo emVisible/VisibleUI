@@ -29,7 +29,7 @@ export function NavListPage() {
       <PageHeader
         eyebrow="COMPONENTS · NAVIGATION"
         title="NavList"
-        lead="面向侧栏与目录的分组导航列表。组标题用等宽微标签配编号与右侧引导发丝线；组内支持 1 / 2 列索引网格，当前项用 2px 内缩强调条与表面底色标记。"
+        lead="面向侧栏与目录的分组导航列表，支持编号组标题、双列索引与当前项标记。"
       />
 
       <Section
@@ -141,7 +141,7 @@ export function NavListPage() {
                     </NavListLink>
                     <NavListLink
                       href="#components"
-                      meta="29"
+                      meta="30"
                       onClick={(event) => event.preventDefault()}
                     >
                       组件
@@ -156,7 +156,7 @@ export function NavListPage() {
                 <NavList aria-label="长标签示例" className="docs-nav-demo docs-nav-demo--compact">
                   <NavListGroup index="06" label="Patterns 模式">
                     <NavListLink
-                      href="#patterns/table-toolbar"
+                      href="#/patterns"
                       onClick={(event) => event.preventDefault()}
                     >
                       表格工具栏与筛选

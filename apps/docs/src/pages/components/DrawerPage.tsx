@@ -156,7 +156,7 @@ export function DrawerPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAYS"
         title="Drawer"
-        lead="边缘抽屉与底部 Sheet：基于 Base UI Drawer，支持四个方向（placement=bottom 即 Sheet）、焦点陷阱与归还、Esc/遮罩关闭、页面滚动锁与 Portal 模式继承；进出场只使用 CSS 过渡并尊重减少动效。"
+        lead="边缘抽屉与底部 Sheet，支持四向放置、焦点陷阱与滚动锁。"
       />
 
       <Section

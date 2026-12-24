@@ -31,6 +31,7 @@ const extractPage = () => {
 
   const SKIP_SELECTOR = [
     "svg",
+    ".vis-tabs__list",
     ".docs-footer",
     ".docs-demo__controls",
     ".docs-demo__preview",
@@ -158,8 +159,8 @@ const extractPage = () => {
       const code = element.querySelector(".docs-demo__code pre");
       return code ? codeBlock(code) : "";
     }
-    if (element.matches(".docs-code-block")) {
-      const filename = element.querySelector(".docs-code-block__file")?.textContent?.trim();
+    if (element.matches(".docs-code-block, .vis-code-block")) {
+      const filename = element.querySelector(".vis-code-block__filename")?.textContent?.trim();
       const pre = element.querySelector("pre");
       const body = pre ? codeBlock(pre) : "";
       if (!body) return "";
@@ -217,7 +218,7 @@ const extractPage = () => {
         inlineBuffer += node.textContent ?? "";
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         if (isSkipped(node)) continue;
-        if (isBlock(node) || node.matches(".docs-demo, .docs-code-block, .docs-state")) {
+        if (isBlock(node) || node.matches(".docs-demo, .docs-code-block, .vis-code-block, .docs-state")) {
           flush();
           output += block(node);
         } else {

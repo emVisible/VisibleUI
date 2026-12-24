@@ -110,7 +110,7 @@ export function DialogPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAY"
         title="Dialog"
-        lead="模态对话框，用于需要聚焦完成的任务与确认。基于 Base UI Dialog：焦点陷阱、Esc 关闭、遮罩点击关闭、滚动锁定与关闭后的焦点归还全部内置；视觉层是 bg.raised 直角面板、1px 边框，不投阴影。"
+        lead="模态对话框，内置焦点陷阱、Esc 关闭与焦点归还。"
       />
 
       <Section

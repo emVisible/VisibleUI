@@ -33,7 +33,7 @@ export function ButtonPage() {
       <PageHeader
         eyebrow="COMPONENTS · ACTIONS"
         title="Button"
-        lead="触发操作的主要入口。四种变体、三档高度（32 / 36 / 40px）、加载与禁用态；直角、1px 边框与 2px 焦点环。"
+        lead="触发操作的主按钮，提供四种变体、三档高度与加载/禁用态。"
       />
 
       <Section

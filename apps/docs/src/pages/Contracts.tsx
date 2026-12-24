@@ -11,6 +11,9 @@ const layerCode = `@layer vis-tokens, vis-base, vis-components, vis-utils;
 const messageCode = `<VisibleUIProvider
   messages={{
     alertDismiss: "关闭",
+    codeCopy: "复制",
+    codeCopied: "已复制",
+    codeCopyFailed: "复制失败",
     dialogClose: "关闭对话框",
     linkExternalHint: "（在新标签页打开）",
     numberFieldDecrement: "减少",
@@ -64,6 +67,7 @@ const VARIABLES = [
   ["Separator / Skeleton", "--vis-separator-thickness · --vis-skeleton-line-height"],
   ["NavList", "--vis-nav-list-gap · group-gap · item-height · padding-x · font-size"],
   ["ScrollArea", "--vis-scroll-area-size · thumb · thumb-hover · thumb-inset · track"],
+  ["CodeBlock", "--vis-code-block-padding-x · padding-y · font-size · header-height · bg · header-bg · border"],
 ];
 
 export function ContractsPage() {
@@ -72,7 +76,7 @@ export function ContractsPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · CONTRACTS"
         title="契约"
-        lead="VisibleUI 的白盒与性能契约：级联层、组件级 CSS 变量、可拆槽位与状态属性、可覆写文案，以及按组件导入与 RSC 边界。组件 API 与样式规则以本文和 docs/architecture.md 为准。"
+        lead="白盒组合、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界的契约。"
       />
 
       <Section
@@ -225,7 +229,7 @@ export function ContractsPage() {
       >
         <ul className="docs-note-list">
           <li>
-            <a href="/llms.txt">/llms.txt</a>：全部 42 页的标题、摘要、站内链接与分组索引。
+            <a href="/llms.txt">/llms.txt</a>：全部 39 页的标题、摘要、站内链接与分组索引。
           </li>
           <li>
             <code>/llms/&lt;slug&gt;.md</code>：每页 Markdown（标题、说明、示例、Props、无障碍/键盘、Do / Don't 与 Pattern 边界）。

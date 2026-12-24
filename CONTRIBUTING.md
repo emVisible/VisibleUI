@@ -25,7 +25,7 @@ To use Playwright's bundled Chromium instead, run `pnpm exec playwright install 
 | --- | --- |
 | `packages/tokens` | DTCG token source (`tokens/visible.tokens.json`), zero-dependency build script, contrast gate, generated CSS / TS / RN theme / manifest |
 | `packages/icons` | Curated Lucide icons + `VisibleMark`, decorative by default |
-| `packages/react` | 29 React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
+| `packages/react` | 30 React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
 | `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
 | `apps/docs` | Vite + React docs site, Playwright / axe / visual tests |
 | `apps/consumer-smoke` | Minimal Vite consumer proving per-component imports, tree-shaking and zero-config CSS |

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, startTransition, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { ElementType } from "react";
 import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
 import {
@@ -8,7 +8,6 @@ import {
   NavListGroup,
   NavListLink,
   ScrollArea,
-  Separator,
   Skeleton,
   TextField,
   ToastProvider,
@@ -20,180 +19,115 @@ import type { TokenMode } from "./tokens";
 import { PageHeader } from "./components/PageBlocks";
 import { IntroductionPage } from "./pages/start/IntroductionPage";
 
-const ColorsPage = lazy(() => import("./pages/Colors").then((m) => ({ default: m.ColorsPage })));
-const TypographyPage = lazy(() =>
-  import("./pages/Typography").then((m) => ({ default: m.TypographyPage }))
-);
-const MotionPage = lazy(() => import("./pages/Motion").then((m) => ({ default: m.MotionPage })));
-const TokensPage = lazy(() => import("./pages/Tokens").then((m) => ({ default: m.TokensPage })));
-const ContractsPage = lazy(() =>
-  import("./pages/Contracts").then((m) => ({ default: m.ContractsPage }))
-);
-const FieldPage = lazy(() =>
-  import("./pages/components/FieldPage").then((m) => ({ default: m.FieldPage }))
-);
-const AlertPage = lazy(() =>
-  import("./pages/components/AlertPage").then((m) => ({ default: m.AlertPage }))
-);
-const BadgePage = lazy(() =>
-  import("./pages/components/BadgePage").then((m) => ({ default: m.BadgePage }))
-);
-const ButtonPage = lazy(() =>
-  import("./pages/components/ButtonPage").then((m) => ({ default: m.ButtonPage }))
-);
-const CardPage = lazy(() =>
-  import("./pages/components/CardPage").then((m) => ({ default: m.CardPage }))
-);
-const CheckboxPage = lazy(() =>
-  import("./pages/components/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))
-);
-const DialogPage = lazy(() =>
-  import("./pages/components/DialogPage").then((m) => ({ default: m.DialogPage }))
-);
-const IconButtonPage = lazy(() =>
-  import("./pages/components/IconButtonPage").then((m) => ({ default: m.IconButtonPage }))
-);
-const SelectPage = lazy(() =>
-  import("./pages/components/SelectPage").then((m) => ({ default: m.SelectPage }))
-);
-const LinkPage = lazy(() =>
-  import("./pages/components/LinkPage").then((m) => ({ default: m.LinkPage }))
-);
-const KbdPage = lazy(() =>
-  import("./pages/components/KbdPage").then((m) => ({ default: m.KbdPage }))
-);
-const SeparatorPage = lazy(() =>
-  import("./pages/components/SeparatorPage").then((m) => ({ default: m.SeparatorPage }))
-);
-const SkeletonPage = lazy(() =>
-  import("./pages/components/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))
-);
-const TablePage = lazy(() =>
-  import("./pages/components/TablePage").then((m) => ({ default: m.TablePage }))
-);
-const PopoverPage = lazy(() =>
-  import("./pages/components/PopoverPage").then((m) => ({ default: m.PopoverPage }))
-);
-const MenuPage = lazy(() =>
-  import("./pages/components/MenuPage").then((m) => ({ default: m.MenuPage }))
-);
-const AccordionPage = lazy(() =>
-  import("./pages/components/AccordionPage").then((m) => ({ default: m.AccordionPage }))
-);
-const SwitchPage = lazy(() =>
-  import("./pages/components/SwitchPage").then((m) => ({ default: m.SwitchPage }))
-);
-const TabsPage = lazy(() =>
-  import("./pages/components/TabsPage").then((m) => ({ default: m.TabsPage }))
-);
-const TextAreaPage = lazy(() =>
-  import("./pages/components/TextAreaPage").then((m) => ({ default: m.TextAreaPage }))
-);
-const TextFieldPage = lazy(() =>
-  import("./pages/components/TextFieldPage").then((m) => ({ default: m.TextFieldPage }))
-);
-const TooltipPage = lazy(() =>
-  import("./pages/components/TooltipPage").then((m) => ({ default: m.TooltipPage }))
-);
-const ComboboxPage = lazy(() =>
-  import("./pages/components/ComboboxPage").then((m) => ({ default: m.ComboboxPage }))
-);
-const NumberFieldPage = lazy(() =>
-  import("./pages/components/NumberFieldPage").then((m) => ({ default: m.NumberFieldPage }))
-);
-const ToastPage = lazy(() =>
-  import("./pages/components/ToastPage").then((m) => ({ default: m.ToastPage }))
-);
-const DrawerPage = lazy(() =>
-  import("./pages/components/DrawerPage").then((m) => ({ default: m.DrawerPage }))
-);
-const DataTablePage = lazy(() =>
-  import("./pages/components/DataTablePage").then((m) => ({ default: m.DataTablePage }))
-);
-const InstallationPage = lazy(() =>
-  import("./pages/start/InstallationPage").then((m) => ({ default: m.InstallationPage }))
-);
-const QuickStartPage = lazy(() =>
-  import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage }))
-);
-const ComponentsIndexPage = lazy(() =>
-  import("./pages/start/ComponentsIndexPage").then((m) => ({ default: m.ComponentsIndexPage }))
-);
-const ScrollAreaPage = lazy(() =>
-  import("./pages/components/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))
-);
-const NavListPage = lazy(() =>
-  import("./pages/components/NavListPage").then((m) => ({ default: m.NavListPage }))
-);
-const SettingsPatternPage = lazy(() =>
-  import("./pages/patterns/SettingsPatternPage").then((m) => ({
-    default: m.SettingsPatternPage,
-  }))
-);
-const FormErrorsPatternPage = lazy(() =>
-  import("./pages/patterns/FormErrorsPatternPage").then((m) => ({
-    default: m.FormErrorsPatternPage,
-  }))
-);
-const ConfirmUndoPatternPage = lazy(() =>
-  import("./pages/patterns/ConfirmUndoPatternPage").then((m) => ({
-    default: m.ConfirmUndoPatternPage,
-  }))
-);
-const TableToolbarPatternPage = lazy(() =>
-  import("./pages/patterns/TableToolbarPatternPage").then((m) => ({
-    default: m.TableToolbarPatternPage,
-  }))
-);
+type PageModule = { default: ElementType };
+
+const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
+  "start/quick-start": () =>
+    import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage })),
+  "start/components": () =>
+    import("./pages/start/ComponentsIndexPage").then((m) => ({
+      default: m.ComponentsIndexPage,
+    })),
+  "foundations/colors": () =>
+    import("./pages/Colors").then((m) => ({ default: m.ColorsPage })),
+  "foundations/typography": () =>
+    import("./pages/Typography").then((m) => ({ default: m.TypographyPage })),
+  "foundations/motion": () =>
+    import("./pages/Motion").then((m) => ({ default: m.MotionPage })),
+  "foundations/tokens": () =>
+    import("./pages/Tokens").then((m) => ({ default: m.TokensPage })),
+  "foundations/contracts": () =>
+    import("./pages/Contracts").then((m) => ({ default: m.ContractsPage })),
+  "components/field": () =>
+    import("./pages/components/FieldPage").then((m) => ({ default: m.FieldPage })),
+  "components/button": () =>
+    import("./pages/components/ButtonPage").then((m) => ({ default: m.ButtonPage })),
+  "components/icon-button": () =>
+    import("./pages/components/IconButtonPage").then((m) => ({ default: m.IconButtonPage })),
+  "components/link": () =>
+    import("./pages/components/LinkPage").then((m) => ({ default: m.LinkPage })),
+  "components/kbd": () =>
+    import("./pages/components/KbdPage").then((m) => ({ default: m.KbdPage })),
+  "components/separator": () =>
+    import("./pages/components/SeparatorPage").then((m) => ({ default: m.SeparatorPage })),
+  "components/skeleton": () =>
+    import("./pages/components/SkeletonPage").then((m) => ({ default: m.SkeletonPage })),
+  "components/table": () =>
+    import("./pages/components/TablePage").then((m) => ({ default: m.TablePage })),
+  "components/popover": () =>
+    import("./pages/components/PopoverPage").then((m) => ({ default: m.PopoverPage })),
+  "components/menu": () =>
+    import("./pages/components/MenuPage").then((m) => ({ default: m.MenuPage })),
+  "components/accordion": () =>
+    import("./pages/components/AccordionPage").then((m) => ({ default: m.AccordionPage })),
+  "components/tabs": () =>
+    import("./pages/components/TabsPage").then((m) => ({ default: m.TabsPage })),
+  "components/dialog": () =>
+    import("./pages/components/DialogPage").then((m) => ({ default: m.DialogPage })),
+  "components/drawer": () =>
+    import("./pages/components/DrawerPage").then((m) => ({ default: m.DrawerPage })),
+  "components/tooltip": () =>
+    import("./pages/components/TooltipPage").then((m) => ({ default: m.TooltipPage })),
+  "components/checkbox": () =>
+    import("./pages/components/CheckboxPage").then((m) => ({ default: m.CheckboxPage })),
+  "components/switch": () =>
+    import("./pages/components/SwitchPage").then((m) => ({ default: m.SwitchPage })),
+  "components/badge": () =>
+    import("./pages/components/BadgePage").then((m) => ({ default: m.BadgePage })),
+  "components/alert": () =>
+    import("./pages/components/AlertPage").then((m) => ({ default: m.AlertPage })),
+  "components/card": () =>
+    import("./pages/components/CardPage").then((m) => ({ default: m.CardPage })),
+  "components/text-field": () =>
+    import("./pages/components/TextFieldPage").then((m) => ({ default: m.TextFieldPage })),
+  "components/text-area": () =>
+    import("./pages/components/TextAreaPage").then((m) => ({ default: m.TextAreaPage })),
+  "components/select": () =>
+    import("./pages/components/SelectPage").then((m) => ({ default: m.SelectPage })),
+  "components/combobox": () =>
+    import("./pages/components/ComboboxPage").then((m) => ({ default: m.ComboboxPage })),
+  "components/number-field": () =>
+    import("./pages/components/NumberFieldPage").then((m) => ({ default: m.NumberFieldPage })),
+  "components/toast": () =>
+    import("./pages/components/ToastPage").then((m) => ({ default: m.ToastPage })),
+  "components/data-table": () =>
+    import("./pages/components/DataTablePage").then((m) => ({ default: m.DataTablePage })),
+  "components/scroll-area": () =>
+    import("./pages/components/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage })),
+  "components/nav-list": () =>
+    import("./pages/components/NavListPage").then((m) => ({ default: m.NavListPage })),
+  "components/code-block": () =>
+    import("./pages/components/CodeBlockPage").then((m) => ({ default: m.CodeBlockPage })),
+  patterns: () =>
+    import("./pages/patterns/PatternsPage").then((m) => ({ default: m.PatternsPage })),
+};
 
 const PAGES: Record<string, ElementType> = {
   overview: IntroductionPage,
-  "start/installation": InstallationPage,
-  "start/quick-start": QuickStartPage,
-  "start/components": ComponentsIndexPage,
-  "foundations/colors": ColorsPage,
-  "foundations/typography": TypographyPage,
-  "foundations/motion": MotionPage,
-  "foundations/tokens": TokensPage,
-  "foundations/contracts": ContractsPage,
-  "components/field": FieldPage,
-  "components/button": ButtonPage,
-  "components/icon-button": IconButtonPage,
-  "components/text-field": TextFieldPage,
-  "components/text-area": TextAreaPage,
-  "components/select": SelectPage,
-  "components/link": LinkPage,
-  "components/kbd": KbdPage,
-  "components/separator": SeparatorPage,
-  "components/skeleton": SkeletonPage,
-  "components/table": TablePage,
-  "components/popover": PopoverPage,
-  "components/menu": MenuPage,
-  "components/accordion": AccordionPage,
-  "components/checkbox": CheckboxPage,
-  "components/switch": SwitchPage,
-  "components/badge": BadgePage,
-  "components/alert": AlertPage,
-  "components/card": CardPage,
-  "components/tabs": TabsPage,
-  "components/dialog": DialogPage,
-  "components/tooltip": TooltipPage,
-  "components/combobox": ComboboxPage,
-  "components/number-field": NumberFieldPage,
-  "components/toast": ToastPage,
-  "components/drawer": DrawerPage,
-  "components/data-table": DataTablePage,
-  "components/scroll-area": ScrollAreaPage,
-  "components/nav-list": NavListPage,
-  "patterns/settings": SettingsPatternPage,
-  "patterns/form-errors": FormErrorsPatternPage,
-  "patterns/confirm-undo": ConfirmUndoPatternPage,
-  "patterns/table-toolbar": TableToolbarPatternPage,
+  ...(Object.fromEntries(
+    Object.entries(PAGE_LOADERS).map(([slug, loader]) => [slug, lazy(loader)])
+  ) as Record<string, ElementType>),
 };
+
+const preloadedPages = new Set<string>();
+
+function preloadPage(slug: string): void {
+  const loader = PAGE_LOADERS[slug];
+  if (!loader || preloadedPages.has(slug)) return;
+  preloadedPages.add(slug);
+  void loader().catch(() => preloadedPages.delete(slug));
+}
+
+function normalizeRoute(raw: string): string {
+  if (!raw) return "overview";
+  if (raw === "start/installation") return "start/quick-start";
+  if (raw.startsWith("patterns/")) return "patterns";
+  return raw;
+}
 
 function parseHash(): string {
   const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
-  return raw || "overview";
+  return normalizeRoute(raw);
 }
 
 function readInitialMode(): TokenMode {
@@ -224,18 +158,24 @@ function PageLoading() {
   return (
     <div className="docs-loading" role="status" aria-busy="true">
       <span className="docs-visually-hidden">正在载入页面…</span>
-      <div className="docs-loading__header" aria-hidden="true">
-        <Skeleton width={116} height={10} />
-        <Skeleton width={232} height={36} />
-        <Skeleton lines={2} height={12} lastLineWidth="56%" />
+      <div className="docs-page-header docs-loading__header" aria-hidden="true">
+        <Skeleton width={112} height={10} />
+        <Skeleton width={248} height={40} />
+        <Skeleton lines={2} height={14} lastLineWidth="62%" />
       </div>
-      <Separator decorative />
-      <div className="docs-loading__cards" aria-hidden="true">
+      <div className="docs-section docs-loading__section" aria-hidden="true">
+        <Skeleton width={168} height={26} />
+        <Skeleton lines={2} height={14} lastLineWidth="58%" />
+        <Card padding="md" className="docs-loading__panel">
+          <Skeleton lines={5} height={12} lastLineWidth="72%" />
+        </Card>
+      </div>
+      <div className="docs-loading__grid" aria-hidden="true">
         <Card padding="sm">
-          <Skeleton lines={4} height={12} lastLineWidth="64%" />
+          <Skeleton lines={3} height={12} lastLineWidth="64%" />
         </Card>
         <Card padding="sm">
-          <Skeleton lines={3} height={12} lastLineWidth="72%" />
+          <Skeleton lines={3} height={12} lastLineWidth="52%" />
         </Card>
       </div>
     </div>
@@ -247,6 +187,7 @@ export function App() {
   const [route, setRoute] = useState<string>(parseHash);
   const [query, setQuery] = useState("");
   const [navOpen, setNavOpen] = useState(false);
+  const [isPending] = useTransition();
   const mainRef = useRef<HTMLElement>(null);
   const mainScrollRef = useRef<HTMLDivElement>(null);
   const firstRoute = useRef(true);
@@ -265,11 +206,36 @@ export function App() {
 
   useEffect(() => {
     const onHash = () => {
-      setRoute(parseHash());
+      const next = parseHash();
       setNavOpen(false);
+      startTransition(() => setRoute(next));
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const preload = () => {
+      if (cancelled) return;
+      for (const slug of Object.keys(PAGE_LOADERS)) preloadPage(slug);
+    };
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(preload, { timeout: 3000 });
+      return () => {
+        cancelled = true;
+        idleWindow.cancelIdleCallback?.(id);
+      };
+    }
+    const id = window.setTimeout(preload, 1200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(id);
+    };
   }, []);
 
   useEffect(() => {
@@ -321,6 +287,9 @@ export function App() {
     <ModeContext.Provider value={mode}>
       <VisibleUIProvider
         messages={{
+          codeCopy: "复制",
+          codeCopied: "已复制",
+          codeCopyFailed: "复制失败",
           toastDismiss: "关闭通知",
           toastRegion: "通知",
           numberFieldDecrement: "减少",
@@ -364,6 +333,7 @@ export function App() {
           </a>
           <span className="docs-header__spacer" />
           <span className="docs-header__hint">React 19</span>
+          <div className="docs-progress" data-active={isPending ? "true" : undefined} aria-hidden="true" />
           <div className="docs-mode-toggle" role="group" aria-label="颜色模式">
             <button
               type="button"
@@ -417,7 +387,7 @@ export function App() {
                 ) : undefined
               }
             />
-            <ScrollArea className="docs-sidebar__scroll">
+            <ScrollArea className="docs-sidebar__scroll" scrollbar="hidden">
               <NavList aria-label="站点目录" className="docs-nav">
                 {filteredGroups.length === 0 ? (
                   <p className="docs-nav__empty">
@@ -436,6 +406,8 @@ export function App() {
                           key={item.slug}
                           href={`#/${item.slug}`}
                           current={route === item.slug}
+                          onMouseEnter={() => preloadPage(item.slug)}
+                          onFocus={() => preloadPage(item.slug)}
                           onClick={() => setNavOpen(false)}
                         >
                           {item.label}
@@ -461,9 +433,11 @@ export function App() {
             >
               <div className="docs-main__content">
                 <div className="docs-page" key={route}>
-                  <Suspense fallback={<PageLoading />}>
-                    {Page ? <Page /> : <NotFoundPage />}
-                  </Suspense>
+                  <div className="docs-route">
+                    <Suspense fallback={<PageLoading />}>
+                      {Page ? <Page /> : <NotFoundPage />}
+                    </Suspense>
+                  </div>
                   {isOverview || Page ? (
                     <footer className="docs-footer">
                       <span>VisibleUI v0.5 · React 19</span>

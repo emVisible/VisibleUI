@@ -95,7 +95,7 @@ export function FieldPage() {
       <PageHeader
         eyebrow="COMPONENTS · FORMS"
         title="Field"
-        lead="可组合的表单底座：Field / Fieldset 基于 Base UI，自动连接标签、描述、错误、原生约束校验与 aria-describedby/aria-invalid。现有 TextField / TextArea / Select 继续作为独立字段壳；自定义组合、服务端错误或表单库集成时使用 Field 族。"
+        lead="可组合的表单字段底座，自动关联标签、描述、错误与 ARIA 属性。"
       />
 
       <Section

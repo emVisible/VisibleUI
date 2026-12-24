@@ -26,7 +26,7 @@ export function TabsPage() {
       <PageHeader
         eyebrow="COMPONENTS · NAVIGATION"
         title="Tabs"
-        lead="在同一区域切换同级内容。视觉是一条发丝下划线配 2px 强调色激活线，不用胶囊背景；行为基于 Base UI Tabs：方向键移动焦点并自动激活（activateOnFocus 默认开启），Home / End 跳转首尾。"
+        lead="在同一区域切换同级内容的下划线标签页。"
       />
 
       <Section

@@ -128,6 +128,9 @@ export type {
 export { ScrollArea } from "./components/ScrollArea";
 export type { ScrollAreaProps } from "./components/ScrollArea";
 
+export { CodeBlock } from "./components/CodeBlock";
+export type { CodeBlockLanguage, CodeBlockProps } from "./components/CodeBlock";
+
 export { Skeleton } from "./components/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton";
 

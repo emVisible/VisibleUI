@@ -122,4 +122,17 @@ describe("ScrollArea", () => {
     expect(both.closest(".vis-scroll-area")).toHaveAttribute("data-axis", "both");
     expect(both.parentElement?.querySelectorAll(".vis-scroll-area__rail")).toHaveLength(2);
   });
+
+  it("supports hiding the drawn scrollbar while keeping the scroll viewport", () => {
+    render(
+      <ScrollArea scrollbar="hidden" tabIndex={0} aria-label="隐藏滚动条">
+        <span>Still scrollable</span>
+      </ScrollArea>
+    );
+    const region = screen.getByRole("region", { name: "隐藏滚动条" });
+    const root = region.closest(".vis-scroll-area");
+    expect(root).toHaveAttribute("data-scrollbar", "hidden");
+    expect(region).toHaveClass("vis-scroll-area__viewport");
+    expect(region).toHaveAttribute("tabindex", "0");
+  });
 });

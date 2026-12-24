@@ -213,7 +213,7 @@ test.describe("component interactions", () => {
     await openRoute(page, "components/alert");
     const demo = page.locator(".docs-demo").first();
     await expect(demo.locator(".vis-alert")).toHaveCount(4);
-    await expect(demo.getByRole("status")).toHaveCount(2);
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toHaveCount(2);
     await expect(demo.getByRole("alert")).toHaveCount(2);
 
     await demo.getByRole("button", { name: "关闭对比度提示" }).click();
@@ -579,7 +579,7 @@ test.describe("component interactions", () => {
     const approver = demo.getByRole("combobox", { name: "审批人" });
     await approver.fill("Grace");
     await page.getByRole("option", { name: /Grace Hopper/ }).click();
-    await expect(demo.getByRole("status")).toContainText("当前审批人：grace");
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toContainText("当前审批人：grace");
 
     await approver.fill("");
     await approver.focus();
@@ -632,7 +632,7 @@ test.describe("component interactions", () => {
     const removed = page.getByRole("dialog", { name: "成员已移除" });
     await expect(removed).toBeVisible();
     await removed.getByRole("button", { name: "撤销" }).click();
-    await expect(demo.getByRole("status")).toContainText("撤销次数：1");
+    await expect(demo.locator(".docs-live")).toContainText("撤销次数：1");
 
     await demo.getByRole("button", { name: "Promise 进度" }).click();
     await expect(page.getByText("正在保存工作区设置…")).toBeVisible();
@@ -693,7 +693,7 @@ test.describe("component interactions", () => {
     await demo.getByRole("button", { name: "清空搜索" }).click();
 
     await demo.getByRole("switch", { name: "加载中" }).click();
-    await expect(demo.getByRole("status")).toContainText("正在加载成员");
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toContainText("正在加载成员");
     await demo.getByRole("switch", { name: "加载中" }).click();
     await demo.getByRole("switch", { name: "加载错误" }).click();
     await expect(demo.getByRole("alert")).toContainText("无法加载成员列表");
@@ -705,7 +705,8 @@ test.describe("component interactions", () => {
   test("Settings pattern completes save, validation, server error, drawer and undo flow", async ({
     page,
   }) => {
-    await openRoute(page, "patterns/settings");
+    await openRoute(page, "patterns");
+    await page.getByRole("tab", { name: "设置页" }).click();
     const task = page.locator(".docs-task-page");
     const name = task.getByRole("textbox", { name: "工作区名称" });
     const save = task.getByRole("button", { name: "保存设置" });
@@ -755,8 +756,9 @@ test.describe("component interactions", () => {
   });
 
   test("Form errors pattern handles field, server and success states", async ({ page }) => {
-    await openRoute(page, "patterns/form-errors");
-    const demo = page.locator(".docs-demo").first();
+    await openRoute(page, "patterns");
+    await page.getByRole("tab", { name: "表单错误与提交" }).click();
+    const demo = page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first();
     const submit = demo.getByRole("button", { name: "发送邀请" });
     await submit.click();
     await expect(demo.getByText("请输入有效的邮箱地址。")).toBeVisible();
@@ -771,15 +773,16 @@ test.describe("component interactions", () => {
 
     await demo.getByRole("switch", { name: "模拟服务端错误" }).click();
     await submit.click();
-    await expect(demo.getByRole("status")).toContainText("邀请已发送", { timeout: 3000 });
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toContainText("邀请已发送", { timeout: 3000 });
     await expect(page.getByRole("dialog", { name: "邀请已发送" })).toBeVisible();
   });
 
   test("Confirm undo pattern traps focus, confirms with pending and restores", async ({
     page,
   }) => {
-    await openRoute(page, "patterns/confirm-undo");
-    const demo = page.locator(".docs-demo").first();
+    await openRoute(page, "patterns");
+    await page.getByRole("tab", { name: "确认与撤销" }).click();
+    const demo = page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first();
     const list = demo.getByRole("group", { name: "API 令牌列表" });
     const trigger = demo.getByRole("button", { name: "吊销" }).first();
     await trigger.click();
@@ -799,14 +802,15 @@ test.describe("component interactions", () => {
     await expect(toast).toBeVisible();
     await toast.getByRole("button", { name: "撤销" }).click();
     await expect(list.getByText("生产部署令牌")).toBeVisible();
-    await expect(demo.getByRole("status")).toContainText("已恢复 1 次");
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toContainText("已恢复 1 次");
   });
 
   test("Table toolbar pattern filters, clears empty state and handles loading/error", async ({
     page,
   }) => {
-    await openRoute(page, "patterns/table-toolbar");
-    const demo = page.locator(".docs-demo").first();
+    await openRoute(page, "patterns");
+    await page.getByRole("tab", { name: "表格工具栏与筛选" }).click();
+    const demo = page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first();
     const search = demo.getByRole("textbox", { name: "搜索成员" });
     await search.fill("zzz");
     await expect(demo.locator(".vis-data-table__state").getByText("没有匹配的成员")).toBeVisible();
@@ -822,7 +826,7 @@ test.describe("component interactions", () => {
     await expect(demo.getByText("1–3 / 8")).toBeVisible();
 
     await demo.getByRole("switch", { name: "加载中" }).click();
-    await expect(demo.getByRole("status")).toContainText("正在加载成员");
+    await expect(demo.locator(".docs-demo__preview").getByRole("status")).toContainText("正在加载成员");
     await demo.getByRole("switch", { name: "加载中" }).click();
     await demo.getByRole("switch", { name: "加载错误" }).click();
     await expect(demo.getByRole("alert")).toContainText("无法加载成员列表");
@@ -858,6 +862,7 @@ test.describe("component interactions", () => {
     page,
   }) => {
     await openRoute(page, "components/scroll-area");
+    await page.waitForTimeout(300);
     const root = page.locator(".docs-demo .vis-scroll-area").first();
     const viewport = root.locator(".vis-scroll-area__viewport");
     const thumb = root.locator(".vis-scroll-area__thumb");
@@ -877,13 +882,16 @@ test.describe("component interactions", () => {
     await viewport.evaluate((el) => {
       el.scrollTop = 0;
     });
+    await expect
+      .poll(async () => thumb.evaluate((el) => (el as HTMLElement).style.transform))
+      .toBe(firstTransform);
     const rail = root.locator(".vis-scroll-area__rail[data-orientation='vertical']");
     const railBox = await rail.boundingBox();
     expect(railBox).not.toBeNull();
     if (railBox) {
       await page.mouse.click(railBox.x + railBox.width / 2, railBox.y + railBox.height - 12);
     }
-    expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await expect.poll(async () => viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
 
     const thumbBox = await thumb.boundingBox();
     expect(thumbBox).not.toBeNull();
@@ -891,6 +899,9 @@ test.describe("component interactions", () => {
       await viewport.evaluate((el) => {
         el.scrollTop = 0;
       });
+      await expect
+        .poll(async () => thumb.evaluate((el) => (el as HTMLElement).style.transform))
+        .toBe(firstTransform);
       const box = await thumb.boundingBox();
       if (box) {
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -898,7 +909,23 @@ test.describe("component interactions", () => {
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 48, { steps: 4 });
         await page.mouse.up();
       }
-      expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+      await expect.poll(async () => viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     }
+  });
+
+  test("CodeBlock copies source with visible and announced feedback", async ({ page }) => {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openRoute(page, "components/code-block");
+    const demo = page.locator(".docs-demo").first();
+    const block = demo.locator(".docs-demo__preview .vis-code-block");
+    const copy = block.getByRole("button", { name: "复制" });
+    await expect(block.locator(".vis-code-block__token--keyword").first()).toBeVisible();
+    await copy.click();
+    await expect(block.getByRole("button", { name: "已复制" })).toBeVisible();
+    await expect(block.getByRole("status")).toHaveText("已复制");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      'import { Button } from "@visible-ui/react/button";'
+    );
+    await expect(block.getByRole("button", { name: "复制" })).toBeVisible({ timeout: 3000 });
   });
 });

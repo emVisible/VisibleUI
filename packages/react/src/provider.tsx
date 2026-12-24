@@ -6,6 +6,9 @@ import type { ReactNode } from "react";
 /** Default copy used by components when no VisibleUIProvider is present. */
 export interface VisibleUIMessages {
   alertDismiss: string;
+  codeCopy: string;
+  codeCopied: string;
+  codeCopyFailed: string;
   dialogClose: string;
   linkExternalHint: string;
   numberFieldDecrement: string;
@@ -21,6 +24,9 @@ export type PartialVisibleUIMessages = Partial<VisibleUIMessages>;
 
 export const DEFAULT_MESSAGES: VisibleUIMessages = {
   alertDismiss: "Dismiss",
+  codeCopy: "Copy",
+  codeCopied: "Copied",
+  codeCopyFailed: "Copy failed",
   dialogClose: "Close",
   linkExternalHint: "(opens in a new tab)",
   numberFieldDecrement: "Decrease",
@@ -47,6 +53,9 @@ export function VisibleUIProvider({ messages, children }: VisibleUIProviderProps
   const value = useMemo<VisibleUIMessages>(
     () => ({
       alertDismiss: messages?.alertDismiss ?? DEFAULT_MESSAGES.alertDismiss,
+      codeCopy: messages?.codeCopy ?? DEFAULT_MESSAGES.codeCopy,
+      codeCopied: messages?.codeCopied ?? DEFAULT_MESSAGES.codeCopied,
+      codeCopyFailed: messages?.codeCopyFailed ?? DEFAULT_MESSAGES.codeCopyFailed,
       dialogClose: messages?.dialogClose ?? DEFAULT_MESSAGES.dialogClose,
       linkExternalHint: messages?.linkExternalHint ?? DEFAULT_MESSAGES.linkExternalHint,
       numberFieldDecrement:
@@ -61,6 +70,9 @@ export function VisibleUIProvider({ messages, children }: VisibleUIProviderProps
     }),
     [
       messages?.alertDismiss,
+      messages?.codeCopy,
+      messages?.codeCopied,
+      messages?.codeCopyFailed,
       messages?.dialogClose,
       messages?.linkExternalHint,
       messages?.numberFieldDecrement,

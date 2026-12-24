@@ -15,7 +15,7 @@ export function ComponentsIndexPage() {
       <PageHeader
         eyebrow="GETTING STARTED · COMPONENT INDEX"
         title="组件索引"
-        lead={`${componentNavItems.length} 个组件按领域分组。每个组件页包含实时示例、状态矩阵、Props、无障碍与键盘说明，以及 Do / Don't。`}
+        lead={`按领域分组浏览全部 ${componentNavItems.length} 个组件。`}
       />
 
       {groups.map((group) => (

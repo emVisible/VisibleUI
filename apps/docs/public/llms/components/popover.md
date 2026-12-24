@@ -1,6 +1,6 @@
 # Popover
 
-带交互内容的非模态浮层，基于 Base UI Popover。视觉是 bg.raised 直角面板、1px 边框、无阴影；标题与描述自动关联 aria-labelledby / aria-describedby，Portal 自动携带最近祖先的 data-mode。
+带交互内容的非模态浮层。
 
 ## 实时示例
 

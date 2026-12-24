@@ -30,7 +30,7 @@ export function MenuPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAY"
         title="Menu"
-        lead="动作菜单，基于 Base UI Menu。bg.raised 直角列表、1px 边框、无阴影；支持方向键、首尾键、类型查找与 Enter / Esc，危险项用砖红标示，禁用项与快捷键提示各就其位。"
+        lead="键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。"
       />
 
       <Section title="实时示例" description="点击「操作」或用键盘打开菜单；选择一项后读取下方状态。" >

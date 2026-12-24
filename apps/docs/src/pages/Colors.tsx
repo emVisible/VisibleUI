@@ -73,7 +73,7 @@ export function ColorsPage() {
       <PageHeader
         eyebrow="FOUNDATIONS · COLOR"
         title="颜色"
-        lead="语义色随 Light / Dark 切换，primitive 色板保持不变。组件只引用语义令牌，所有关键配对都经过 WCAG 2.2 对比度门禁。"
+        lead="语义色随 Light / Dark 切换，关键配对都经过 WCAG 2.2 对比度门禁。"
       />
 
       <Section

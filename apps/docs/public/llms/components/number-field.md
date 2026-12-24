@@ -1,6 +1,6 @@
 # NumberField
 
-数字步进输入框：基于 Base UI NumberField，支持步进按钮、键盘/方向键、min/max、Intl 格式化、禁用与只读；既可独立带标签/描述/错误，也可放进 Field / Fieldset 使用。
+带步进按钮与范围约束的数字输入框，可独立或嵌入 Field 使用。
 
 ## 实时示例
 
@@ -141,7 +141,7 @@ function SeatsForm() {
 }
 ```
 
-也可直接在 `<Field name="seats">` 内使用 `<NumberField aria-label="席位数" />`。表单错误、pending 与服务端错误模式见 [表单错误与提交](#/patterns/form-errors)。
+也可直接在 `<Field name="seats">` 内使用 `<NumberField aria-label="席位数" />`。表单错误、pending 与服务端错误模式见 [模式 · 表单错误与提交](#/patterns)。
 
 ## Props
 

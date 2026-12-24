@@ -43,7 +43,7 @@ export function PopoverPage() {
       <PageHeader
         eyebrow="COMPONENTS · OVERLAY"
         title="Popover"
-        lead="带交互内容的非模态浮层，基于 Base UI Popover。视觉是 bg.raised 直角面板、1px 边框、无阴影；标题与描述自动关联 aria-labelledby / aria-describedby，Portal 自动携带最近祖先的 data-mode。"
+        lead="带交互内容的非模态浮层。"
       />
 
       <Section title="实时示例" description="打开筛选面板勾选分类并应用；取消会还原选择，Esc 与外点也会关闭并归还焦点。">

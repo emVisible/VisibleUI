@@ -20,16 +20,10 @@ const gettingStarted: NavItem[] = [
     summary: "VisibleUI 是什么、核心数据与设计约定。",
   },
   {
-    slug: "start/installation",
-    label: "安装",
-    keywords: "installation install 安装 环境 node pnpm react 样式 css 包结构 next rsc 配置",
-    summary: "环境要求、安装命令、样式引入、包结构与 Next.js / RSC 说明。",
-  },
-  {
     slug: "start/quick-start",
     label: "快速开始",
-    keywords: "quick start 快速开始 用法 usage 主题 模式 data-mode provider 文案 react native 按需导入",
-    summary: "第一个组件、Light / Dark 模式、按需导入、文案覆写与 React Native 主题。",
+    keywords: "quick start 快速开始 安装 installation install 环境 node pnpm react 样式 css 包结构 next rsc 用法 usage 主题 模式 data-mode provider 文案 react native 按需导入",
+    summary: "环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。",
   },
   {
     slug: "start/components",
@@ -144,6 +138,12 @@ const dataDisplay: NavItem[] = [
     label: "Badge",
     keywords: "徽标 标签 badge 状态 色调 方点 等宽",
     summary: "等宽标签，六种语义色调与方点/图标位。",
+  },
+  {
+    slug: "components/code-block",
+    label: "CodeBlock",
+    keywords: "code codeblock 代码 代码块 高亮 highlight 复制 copy 语法",
+    summary: "带语法高亮、复制按钮与复制反馈的代码块。",
   },
   {
     slug: "components/data-table",
@@ -266,28 +266,11 @@ const overlays: NavItem[] = [
 
 const patterns: NavItem[] = [
   {
-    slug: "patterns/settings",
-    label: "设置页",
-    keywords: "settings 设置 工作区 任务 闭环 pattern 示例 成员 保存 撤销",
-    summary: "v0.4 真实任务页：工作区资料、通知审批、成员表、抽屉与确认撤销。",
-  },
-  {
-    slug: "patterns/form-errors",
-    label: "表单错误与提交",
-    keywords: "form errors 表单 错误 提交 校验 服务端 pending rhf tanstack rsc action",
-    summary: "字段校验、服务端错误映射、pending/成功状态与表单库集成示例。",
-  },
-  {
-    slug: "patterns/confirm-undo",
-    label: "确认与撤销",
-    keywords: "confirm undo 确认 撤销 破坏性 删除 吊销 alertdialog toast 恢复",
-    summary: "危险操作的确认弹层、初始焦点、焦点归还与撤销 Toast。",
-  },
-  {
-    slug: "patterns/table-toolbar",
-    label: "表格工具栏与筛选",
-    keywords: "table toolbar filter 表格 工具栏 筛选 搜索 分页 空态 错误 密度 datatable",
-    summary: "数据表组合模式：工具栏、筛选、排序、分页、选择与空/载/错状态。",
+    slug: "patterns",
+    label: "模式",
+    keywords:
+      "patterns 模式 设置页 settings 表单错误 form errors 确认 撤销 confirm undo 表格工具栏 table toolbar",
+    summary: "四个真实任务页，用 Tabs 切换设置、表单、确认撤销与表格工具栏。",
   },
 ];
 

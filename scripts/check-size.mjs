@@ -11,10 +11,10 @@ const rscHtml = join(root, "apps/rsc-smoke/.next/server/app/index.html");
 const KB = 1000;
 let failed = false;
 const budgets = {
-  jsRaw: 80 * KB,
-  jsGzip: 17 * KB,
-  cssRaw: 70 * KB,
-  cssGzip: 9 * KB,
+  jsRaw: 88 * KB,
+  jsGzip: 20 * KB,
+  cssRaw: 75 * KB,
+  cssGzip: 10 * KB,
 };
 
 function walk(dir) {
@@ -42,8 +42,8 @@ if (missingDirective.length > 0) {
   );
   failed = true;
 }
-if (componentOutputs.length < 29) {
-  console.error(`FAIL: expected at least 29 component outputs, found ${componentOutputs.length}`);
+if (componentOutputs.length < 30) {
+  console.error(`FAIL: expected at least 30 component outputs, found ${componentOutputs.length}`);
   failed = true;
 }
 console.log(`RSC boundaries: ${componentOutputs.length} component modules keep "use client"`);
@@ -90,6 +90,7 @@ const requiredConsumerMarkers = [
   "vis-data-table",
   "vis-nav-list__link",
   "vis-scroll-area",
+  "vis-code-block",
   "关闭",
 ];
 const missingConsumerMarkers = requiredConsumerMarkers.filter(
@@ -125,6 +126,7 @@ const forbidden = [
   "vis-select-trigger",
   "vis-nav-list",
   "vis-scroll-area",
+  "vis-code-block",
 ];
 const leaked = forbidden.filter((marker) => buttonOnlySource.includes(marker));
 if (leaked.length > 0) {

@@ -22,7 +22,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   Section,
 } from "../../components/PageBlocks";
 
@@ -167,7 +166,7 @@ const [state, formAction, pending] = useActionState(inviteAction, initialState);
 </Field>
 <Button type="submit" loading={pending}>发送邀请</Button>`;
 
-export function FormErrorsPatternPage() {
+export function FormErrorsPatternContent() {
   const toast = useToast();
   const [email, setEmail] = useState("ada@");
   const [seats, setSeats] = useState<number | null>(2);
@@ -234,12 +233,6 @@ export function FormErrorsPatternPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="PATTERNS · FORMS"
-        title="表单错误与提交"
-        lead="字段级校验、服务端错误映射、pending 与成功反馈的标准写法：Field/Fieldset 负责语义与 ARIA 关联，NumberField/Combobox 复用同一错误轨道，toast 只做完成反馈，不替代字段错误。"
-      />
-
       <Section
         title="实时示例"
         description="尝试清空邮箱、输入错误格式、把席位调到 1–10 之外、取消角色或打开服务端错误后提交。"
