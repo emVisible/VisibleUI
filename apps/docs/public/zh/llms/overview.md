@@ -1,6 +1,6 @@
 # VisibleUI
 
-一个主题，两种模式；一份 DTCG 令牌，驱动 30 个可访问的 React 19 组件—— 从 CSS、TypeScript 到 React Native，一处定义，处处可见。
+简约锐利的现代 UI 组件库。
 
 Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 

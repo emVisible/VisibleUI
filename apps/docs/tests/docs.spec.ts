@@ -9,7 +9,7 @@ test.describe("docs shell & routing", () => {
     const errors = collectPageErrors(page);
     await openRoute(page, "overview");
     await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
-    await expect(page.getByText("一个主题，两种模式", { exact: false }).first()).toBeVisible();
+    await expect(page.getByText("简约锐利的现代 UI 组件库", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
     await expect(page.getByLabel("搜索文档")).toBeVisible();
     await expect(page.locator('.docs-link-card[href^="/zh/start/quick-start"]')).toBeVisible();

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight, ExternalLink } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
 import { Section } from "../../components/PageBlocks";
@@ -6,6 +7,8 @@ import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
 import { componentNavItems } from "../../nav";
 import { routePath } from "../../routes";
 import { tokenManifest } from "../../tokens";
+
+const HERO_WORD = [..."VisibleUI"];
 
 export function IntroductionPage() {
   const locale = useDocsLocale();
@@ -19,14 +22,23 @@ export function IntroductionPage() {
         <div className="docs-hero__brandline">
           <div>
             <p className="docs-eyebrow">{copy.heroEyebrow}</p>
-            <h1>{copy.heroTitle}</h1>
+            <h1>
+              <span className="docs-visually-hidden">{copy.heroTitle}</span>
+              <span className="docs-hero__word" aria-hidden="true">
+                {HERO_WORD.map((letter, index) => (
+                  <span
+                    className="docs-hero__letter"
+                    style={{ "--letter-index": index } as CSSProperties}
+                    key={`${letter}-${index}`}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            </h1>
           </div>
         </div>
-        <p className="docs-hero__lead">
-          {copy.heroLead(componentNavItems.length)}
-          <br />
-          {copy.heroLeadSub}
-        </p>
+        <p className="docs-hero__lead">{copy.heroLead}</p>
         <div className="docs-hero__meta">
           <Badge tone="accent" dot>
             {copy.badgeTheme}

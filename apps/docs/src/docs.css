@@ -1028,6 +1028,57 @@
   color: var(--vis-color-fg-primary);
 }
 
+.docs-hero__word {
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 0.12em;
+}
+
+.docs-hero__letter {
+  display: inline-block;
+  color: var(--vis-color-fg-primary);
+  animation: docs-hero-letter 560ms var(--vis-motion-ease-out) both;
+  animation-delay: calc(var(--letter-index) * 42ms + 80ms);
+  transition: color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+  transition-delay: calc(var(--letter-index) * 14ms);
+}
+
+.docs-hero__word:hover .docs-hero__letter {
+  color: var(--vis-color-accent-fg);
+}
+
+.docs-hero__word::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--vis-color-accent-default);
+  transform-origin: 0 50%;
+  animation: docs-hero-rule 480ms var(--vis-motion-ease-out) 520ms both;
+}
+
+@keyframes docs-hero-letter {
+  from {
+    clip-path: inset(-0.12em -0.08em 100% -0.08em);
+    transform: translateY(0.16em);
+  }
+  to {
+    clip-path: inset(-0.12em -0.08em -0.12em -0.08em);
+    transform: translateY(0);
+  }
+}
+
+@keyframes docs-hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .docs-hero__lead {
   margin: 0;
   max-width: 660px;
@@ -2729,4 +2780,16 @@
 
 .docs-nav-demo--compact {
   max-width: 224px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-hero__letter,
+  .docs-hero__word::after {
+    animation: none;
+  }
+
+  .docs-hero__letter {
+    transition: none;
+  }
 }

@@ -4,9 +4,7 @@ const en = {
     "One theme with Light and Dark modes, driven by a single DTCG token source for accessible React 19 components.",
   heroEyebrow: "REACT COMPONENT LIBRARY · V0.5",
   heroTitle: "VisibleUI",
-  heroLead: (componentCount: number) =>
-    `One theme, two modes; one DTCG token source powering ${componentCount} accessible React 19 components —`,
-  heroLeadSub: "defined once from CSS and TypeScript to React Native, visible everywhere.",
+  heroLead: "A sharp, minimal modern UI component library.",
   badgeTheme: "Visible unified theme",
   badgeMode: "Light / Dark",
   badgeReact: "React 19",
@@ -63,9 +61,7 @@ const zh: typeof en = {
   metaDescription: "一个主题、两种模式；一份 DTCG 令牌，驱动可访问的 React 19 组件。",
   heroEyebrow: "REACT COMPONENT LIBRARY · V0.5",
   heroTitle: "VisibleUI",
-  heroLead: (componentCount: number) =>
-    `一个主题，两种模式；一份 DTCG 令牌，驱动 ${componentCount} 个可访问的 React 19 组件——`,
-  heroLeadSub: "从 CSS、TypeScript 到 React Native，一处定义，处处可见。",
+  heroLead: "简约锐利的现代 UI 组件库。",
   badgeTheme: "Visible 统一主题",
   badgeMode: "Light / Dark",
   badgeReact: "React 19",

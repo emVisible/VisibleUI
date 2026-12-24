@@ -1,6 +1,6 @@
 # VisibleUI
 
-One theme, two modes; one DTCG token source powering 30 accessible React 19 components — defined once from CSS and TypeScript to React Native, visible everywhere.
+A sharp, minimal modern UI component library.
 
 Visible unified themeLight / DarkReact 19Base UI behavior layerDTCG 2025.10
 
