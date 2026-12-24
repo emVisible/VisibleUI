@@ -1,4 +1,4 @@
-import { ArrowRight } from "@visible-ui/icons";
+import { ArrowRight, ExternalLink } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
 import { Section } from "../../components/PageBlocks";
 import { overviewCopy } from "../../content/overview";
@@ -96,6 +96,28 @@ export function IntroductionPage() {
           ))}
         </div>
       </Section>
+
+      <div className="docs-star">
+        <p className="docs-star__text">
+          <span className="docs-star__mark" aria-hidden="true">
+            ★
+          </span>
+          {copy.starText}
+        </p>
+        <a
+          className="vis-button docs-star__action"
+          data-variant="secondary"
+          data-size="sm"
+          href="https://github.com/emVisible/VisibleUI"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="vis-button__label">{copy.starAction}</span>
+          <span className="vis-button__icon" aria-hidden="true">
+            <ExternalLink size={13} />
+          </span>
+        </a>
+      </div>
     </>
   );
 }

@@ -38,6 +38,10 @@ Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 
 [快速开始环境与安装、样式引入、第一个组件、Light / Dark 模式、按需导入与文案覆写。](/zh/start/quick-start)[组件索引30 个组件按领域分组的入口与摘要。](/zh/start/components)
 
+★喜欢 VisibleUI 或者它帮到了你？欢迎在 GitHub 点一个 Star。
+
+[去 GitHub 点 Star](https://github.com/emVisible/VisibleUI)
+
 ---
 
 [返回文档索引](/zh/llms.txt)

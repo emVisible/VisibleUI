@@ -38,6 +38,10 @@ Follow the steps to install and add your first component, or browse components b
 
 [Quick startEnvironment and installation, styles, first component, Light / Dark modes, on-demand imports and copy overrides.](/start/quick-start)[Component index30 components with entries and summaries grouped by domain.](/start/components)
 
+★Enjoying VisibleUI or finding it useful? A Star on GitHub helps a lot.
+
+[Star on GitHub](https://github.com/emVisible/VisibleUI)
+
 ---
 
 [Back to docs index](/llms.txt)

@@ -1318,6 +1318,38 @@
   --vis-tabs-gap: 22px;
 }
 
+.docs-star {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: 0;
+  background-color: var(--vis-color-bg-surface);
+}
+
+.docs-star__text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--vis-font-size-md);
+  line-height: 1.55;
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-star__mark {
+  flex: none;
+  font-size: var(--vis-font-size-base);
+  color: var(--vis-color-accent-default);
+}
+
+.docs-star__action {
+  flex: none;
+}
+
 .docs-prompt-panel {
   display: flex;
   flex-direction: column;
@@ -2202,6 +2234,11 @@
 
   .docs-stat:nth-last-child(-n + 2) {
     border-bottom: 0;
+  }
+
+  .docs-star {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .docs-mode-grid,

@@ -54,6 +54,8 @@ const en = {
       desc: `${componentCount} components with entries and summaries grouped by domain.`,
     },
   ],
+  starText: "Enjoying VisibleUI or finding it useful? A Star on GitHub helps a lot.",
+  starAction: "Star on GitHub",
 };
 
 const zh: typeof en = {
@@ -110,6 +112,8 @@ const zh: typeof en = {
       desc: `${componentCount} 个组件按领域分组的入口与摘要。`,
     },
   ],
+  starText: "喜欢 VisibleUI 或者它帮到了你？欢迎在 GitHub 点一个 Star。",
+  starAction: "去 GitHub 点 Star",
 };
 
 export const overviewCopy = { en, "zh-CN": zh };
