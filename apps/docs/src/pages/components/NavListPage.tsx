@@ -13,7 +13,7 @@ import {
 
 const code = `<NavList aria-label="文档导航">
   <NavListGroup index="01" label="开始">
-    <NavListLink href="#/overview" current>概览</NavListLink>
+    <NavListLink href="#/overview" current>简介</NavListLink>
   </NavListGroup>
   <NavListGroup index="02" label="组件 · 操作" columns={2}>
     <NavListLink href="#/components/button">Button</NavListLink>
@@ -57,7 +57,7 @@ export function NavListPage() {
           <NavList aria-label="示例导航" className="docs-nav-demo docs-nav-demo--compact">
             <NavListGroup index="01" label="开始">
               <NavListLink href="#overview" current onClick={(event) => event.preventDefault()}>
-                概览
+                简介
               </NavListLink>
             </NavListGroup>
             <NavListGroup index="02" label="组件 · 操作" columns={columns}>
@@ -97,7 +97,7 @@ export function NavListPage() {
                 <NavList aria-label="当前项示例" className="docs-nav-demo">
                   <NavListGroup index="01" label="开始">
                     <NavListLink href="#overview" current onClick={(event) => event.preventDefault()}>
-                      概览
+                      简介
                     </NavListLink>
                     <NavListLink href="#install" onClick={(event) => event.preventDefault()}>
                       安装

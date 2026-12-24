@@ -91,7 +91,7 @@ export function LinkPage() {
           items={[
             {
               label: "default",
-              children: <Link href="#/overview">查看概览</Link>,
+              children: <Link href="#/overview">查看简介</Link>,
             },
             {
               label: "subtle",

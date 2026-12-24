@@ -149,7 +149,7 @@ VisibleUI 组件是**可拆的白盒部件**，不是不可拆黑盒：
 
 - `llms.txt` 索引与每页 Markdown（`/llms/<slug>.md`）由 `apps/docs/scripts/generate-llms.mjs` 从 `apps/docs/src/nav.ts` + docs 实际渲染内容生成；输出到 `apps/docs/public/` 并随 docs 构建复制进 `dist`。
 - 生成物是 docs 源的派生投影，**禁止手改**：修改 docs 页面/导航后执行 `pnpm build && pnpm docs:generate`。
-- `pnpm docs:check`（接入 `pnpm check`）校验：39 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
+- `pnpm docs:check`（接入 `pnpm check`）校验：42 页 + `llms.txt` 与源一致、无缺失/多余/过期文件、站内 `#/slug` 路由与 `/llms/...` 链接无死链；外部 `http(s)` 链接不在离线门禁抓取。
 - 当前不做 MCP server / Agent Skills / registry / eject；触发条件与重评记录在 `docs/adr-v0.5-gate.md`。
 
 ## 8. 验收与门禁

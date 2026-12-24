@@ -9,7 +9,7 @@
 ```
 <NavList aria-label="文档导航">
   <NavListGroup index="01" label="开始">
-    <NavListLink href="#/overview" current>概览</NavListLink>
+    <NavListLink href="#/overview" current>简介</NavListLink>
   </NavListGroup>
   <NavListGroup index="02" label="组件 · 操作" columns={2}>
     <NavListLink href="#/components/button">Button</NavListLink>

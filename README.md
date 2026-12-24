@@ -33,9 +33,9 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **Layout & navigation primitives.** `ScrollArea` keeps native wheel/touch/keyboard scrolling in an inner viewport and draws a token-styled 4px hairline scrollbar (vertical, horizontal or both; drag, rail click, `--vis-scroll-area-*` variables); `NavList` renders indexed, grouped navigation with mono labels, trailing hairlines, 1/2-column grids, current-page accent rules and an optional meta slot. The docs shell uses both for its sidebar and main scroller.
 - **Patterns as first-class docs.** Four task-level patterns run real interactions: Settings task page, Form errors & submission (RHF/TanStack/RSC action), Confirm & undo (alertdialog + toast action), and Table toolbar/filter (`DataTable`). `VisibleUIProvider` overrides built-in copy for Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast while local props still win.
 - **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
-- **Self-built docs.** A Vite + React 19 documentation site built with VisibleUI itself: 39 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer. Docs also publish static `llms.txt` + per-page Markdown under `/llms/<slug>.md` for agent retrieval.
-- **AI-readable by default (v0.5).** `pnpm docs:generate` builds 39 Markdown pages + `llms.txt` from the docs single source; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (111 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 138 unit tests, 141 Playwright tests (routing, interaction, keyboard, scrollbars, axe-core, 47 visual baselines), docs llms stale/link gate.
+- **Self-built docs.** A Vite + React 19 documentation site built with VisibleUI itself: 42 pages, live playgrounds, state matrices, props, accessibility notes, Do / Don't, search, Light/Dark switching, mobile drawer. Docs also publish static `llms.txt` + per-page Markdown under `/llms/<slug>.md` for agent retrieval.
+- **AI-readable by default (v0.5).** `pnpm docs:generate` builds 42 Markdown pages + `llms.txt` from the docs single source; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (122 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
+- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 138 unit tests, 148 Playwright tests (routing, interaction, keyboard, scrollbars, axe-core, 47 visual baselines), docs llms stale/link gate.
 
 ## Packages
 
@@ -125,12 +125,12 @@ Every component page in the docs includes a live demo, states, props, accessibil
 pnpm dev          # http://localhost:4173
 ```
 
-Hash routes: `#/overview`, `#/foundations/{colors,typography,motion,tokens,contracts}`, `#/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,kbd,table,data-table,alert,toast,card,separator,skeleton,popover,menu,accordion,tabs,dialog,drawer,tooltip}`, and patterns `#/patterns/{settings,form-errors,confirm-undo,table-toolbar}`.
+Hash routes: `#/overview`, `#/start/{installation,quick-start,components}`, `#/foundations/{colors,typography,motion,tokens,contracts}`, `#/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,kbd,table,data-table,alert,toast,card,separator,skeleton,popover,menu,accordion,tabs,dialog,drawer,tooltip}`, and patterns `#/patterns/{settings,form-errors,confirm-undo,table-toolbar}`.
 
 - The mode switch only toggles `data-mode` and persists to `localStorage`; the initial mode follows `prefers-color-scheme`.
 - The tokens page filters the full manifest and resolves semantic colors for the current mode; the colors page computes contrast ratios live.
 - On screens ≤ 960px the sidebar becomes a drawer (Escape or backdrop closes it).
-- **AI-readable docs:** after `pnpm build`, `pnpm docs:generate` writes `apps/docs/public/llms.txt` and `apps/docs/public/llms/<slug>.md` (39 pages). `pnpm docs:check` verifies generated files are current and internal links resolve; do not hand-edit generated files. No MCP/Skills yet.
+- **AI-readable docs:** after `pnpm build`, `pnpm docs:generate` writes `apps/docs/public/llms.txt` and `apps/docs/public/llms/<slug>.md` (42 pages). `pnpm docs:check` verifies generated files are current and internal links resolve; do not hand-edit generated files. No MCP/Skills yet.
 
 ## Scripts
 
@@ -142,9 +142,9 @@ Hash routes: `#/overview`, `#/foundations/{colors,typography,motion,tokens,contr
 | `pnpm build` | Build tokens → icons → react → native → RSC/consumer fixtures → docs |
 | `pnpm check:size` | Package size budgets, Button-only tree-shaking, RSC boundary and prerender checks |
 | `pnpm check` | Full gate: tests, contrast, build, size checks, docs llms check and docs E2E |
-| `pnpm docs:generate` | Regenerate `llms.txt` + 39 Markdown docs from the built docs app |
+| `pnpm docs:generate` | Regenerate `llms.txt` + 42 Markdown docs from the built docs app |
 | `pnpm docs:check` | Verify generated docs are not stale and all internal links resolve |
-| `pnpm test:e2e` | Build, then run the 141 docs Playwright tests |
+| `pnpm test:e2e` | Build, then run the 148 docs Playwright tests |
 | `pnpm dev` | Start the docs dev server on port 4173 |
 | `pnpm changeset` | Record a change (the four publishable packages form a fixed group) |
 
@@ -159,9 +159,9 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 | Icon tests | 5 / 5 — 24px grid, `currentColor`, decorative default, `aria-label`, `VisibleMark` geometry (2:1, 2× width from `size`) |
 | React tests | 118 / 118 across 22 files — behavior, white-box contract, i18n copy provider, Field/Fieldset, NumberField, Combobox (async/multiple/keyboard), Toast (live region/undo/promise), Drawer/Sheet, DataTable, React Hook Form + TanStack Form integration, focus trap, portal mode inheritance, CSS layers/component variables and token-only CSS |
 | Native tests | 4 / 4 — manifest parity, numeric scales, inlined build output |
-| Docs E2E | 141 / 141 — all 39 routes; interaction, keyboard and scrollbar flows; 87 axe checks (39 routes × Light/Dark plus 9 open-overlay checks incl. Combobox, Drawer and Toast) with 0 critical or serious findings; 47 screenshot baselines including mobile |
+| Docs E2E | 148 / 148 — all 42 routes; interaction, keyboard and scrollbar flows; 93 axe checks (42 routes × Light/Dark plus 9 open-overlay checks incl. Combobox, Drawer and Toast) with 0 critical or serious findings; 47 screenshot baselines including mobile |
 | Size, RSC & consumer | JS 74.54 kB raw / 16.54 kB gzip ≤ 80 / 17; CSS 63.61 kB raw / 8.25 kB gzip ≤ 70 / 9; 29 component modules keep `"use client"`; Button-only Vite build 237.65 kB JS / 63.84 kB CSS with 0 unused markers; consumer main fixture 518.38 kB JS / 63.84 kB CSS exercising Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea; Next App Router build and prerender markers pass |
-| AI-readable docs | 39 Markdown pages + `llms.txt` generated from docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **111 internal links valid**); 3 local agent retrieval queries answered from generated files only |
+| AI-readable docs | 42 Markdown pages + `llms.txt` generated from docs single source; `pnpm docs:check` PASS (stale/extra/missing files 0; **122 internal links valid**); 3 local agent retrieval queries answered from generated files only |
 | Build | `pnpm build` green: tokens, icons, react (multi-entry `dist` + CSS + d.ts), native, RSC/consumer fixtures, docs (route-level code splitting; `/llms.txt` + `/llms/**` copied to dist) |
 
 See [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4 for v0.5 verification evidence and known gaps (v0.4 evidence in [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4; v0.3 in [docs/roadmap.md](docs/roadmap.md) §9).
@@ -241,9 +241,9 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 - **布局与导航原语。** `ScrollArea` 在内部 viewport 保留原生滚轮、触摸与键盘滚动，由组件绘制 4px 直角发丝滑块（纵向、横向或双向；支持拖动、点击轨道定位与 `--vis-scroll-area-*` 变量）；`NavList` 提供编号分组导航：等宽组标题与引导线、1 / 2 列索引网格、当前页强调条与可选 `meta` 位。文档站自身的侧栏与主滚动区域都由这两个组件构建。
 - **模式（Pattern）文档。** 4 个任务级模式带真实交互：设置页任务页、表单错误与提交（RHF/TanStack/RSC action）、确认与撤销（alertdialog + Toast action）、表格工具栏与筛选（`DataTable`）。`VisibleUIProvider` 可集中覆写 Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast 内置文案，组件局部 props 始终优先。
 - **跨端主题。** `@visible-ui/native` 由同一令牌源生成 React Native 主题（颜色、间距、圆角 0、字体栈、数值化字重 / 行高 / 时长与缓动元组）。
-- **自建文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：39 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。文档同时发布静态 `llms.txt` 与每页 Markdown（`/llms/<slug>.md`）供 agent 检索。
-- **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 39 页 Markdown + `llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 111 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
-- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、138 条单元测试、141 条 Playwright 测试（路由、交互、键盘、滚动条、axe-core、47 张截图基线）、docs llms stale/链接门禁。
+- **自建文档站。** Vite + React 19 文档站，使用 VisibleUI 自身：42 个页面、实时示例、状态矩阵、Props、无障碍与键盘、Do / Don't、搜索、Light / Dark 切换与移动端抽屉。文档同时发布静态 `llms.txt` 与每页 Markdown（`/llms/<slug>.md`）供 agent 检索。
+- **默认 AI 可读（v0.5）。** `pnpm docs:generate` 从 docs 单一源生成 42 页 Markdown + `llms.txt`；`pnpm docs:check` 校验生成物过期/缺失/多余与站内死链（已校验 122 条站内链接），并接入 `pnpm check`。MCP/Agent Skills 在出现真实调用需求前不做。
+- **可验证的质量。** 128 组 WCAG 2.2 对比度门禁、138 条单元测试、148 条 Playwright 测试（路由、交互、键盘、滚动条、axe-core、47 张截图基线）、docs llms stale/链接门禁。
 
 ### 包结构
 
@@ -333,12 +333,12 @@ theme.motion.duration.base;   // 220（ms）
 pnpm dev          # http://localhost:4173
 ```
 
-Hash 路由：`#/overview`、`#/foundations/{colors,typography,motion,tokens,contracts}`、`#/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,kbd,table,data-table,alert,toast,card,separator,skeleton,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及模式页 `#/patterns/{settings,form-errors,confirm-undo,table-toolbar}`。
+Hash 路由：`#/overview`、`#/start/{installation,quick-start,components}`、`#/foundations/{colors,typography,motion,tokens,contracts}`、`#/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,kbd,table,data-table,alert,toast,card,separator,skeleton,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及模式页 `#/patterns/{settings,form-errors,confirm-undo,table-toolbar}`。
 
 - 模式切换只改 `data-mode` 并持久化到 `localStorage`；初始模式跟随 `prefers-color-scheme`。
 - 令牌页可筛选完整清单并按当前模式解析语义色；颜色页实时计算对比度。
 - 屏幕 ≤ 960px 时侧栏收为抽屉，支持 Esc 与遮罩关闭。
-- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` 与 `apps/docs/public/llms/<slug>.md`（39 页）；`pnpm docs:check` 校验生成物与链接；不要手改生成物。暂不做 MCP/Skills。
+- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` 与 `apps/docs/public/llms/<slug>.md`（42 页）；`pnpm docs:check` 校验生成物与链接；不要手改生成物。暂不做 MCP/Skills。
 
 ### 脚本
 
@@ -350,9 +350,9 @@ Hash 路由：`#/overview`、`#/foundations/{colors,typography,motion,tokens,con
 | `pnpm build` | 依次构建 tokens → icons → react → native → RSC/消费夹具 → docs |
 | `pnpm check:size` | 整包体积门禁、Button-only 裁剪、RSC 边界与预渲染检查 |
 | `pnpm check` | 总门禁：单测、对比度、构建、体积检查、docs llms 检查与 docs E2E |
-| `pnpm docs:generate` | 从已构建 docs 重新生成 `llms.txt` + 39 页 Markdown |
+| `pnpm docs:generate` | 从已构建 docs 重新生成 `llms.txt` + 42 页 Markdown |
 | `pnpm docs:check` | 校验生成文档不过期、无死链 |
-| `pnpm test:e2e` | 构建后运行 141 条 docs Playwright 测试 |
+| `pnpm test:e2e` | 构建后运行 148 条 docs Playwright 测试 |
 | `pnpm dev` | 启动文档开发服务器（4173） |
 | `pnpm changeset` | 记录变更（四个可发布包为固定版本组） |
 
@@ -367,9 +367,9 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 | 图标测试 | 5 / 5 —— 24px 网格、`currentColor`、装饰性默认、`aria-label`、`VisibleMark` 几何（2:1、`size` 推导双倍宽度） |
 | React 测试 | 118 / 118（22 个文件）—— 行为、白盒契约、i18n 文案 Provider、Field/Fieldset、NumberField、Combobox（异步/多选/键盘）、Toast（live region/撤销/promise）、Drawer/Sheet、DataTable、React Hook Form + TanStack Form 集成、焦点陷阱、Portal 模式继承、CSS 级联层/组件变量、CSS 仅引用令牌 |
 | Native 测试 | 4 / 4 —— 与 manifest 一致、数值尺度、构建内联 |
-| 文档 E2E | 141 / 141 —— 39 个路由全覆盖；交互、键盘与滚动条流程；87 次 axe（39 路由 × Light/Dark，加 9 个打开态检查，含 Combobox、Drawer、Toast）0 critical/serious；47 张截图基线（含移动端） |
+| 文档 E2E | 148 / 148 —— 42 个路由全覆盖；交互、键盘与滚动条流程；93 次 axe（42 路由 × Light/Dark，加 9 个打开态检查，含 Combobox、Drawer、Toast）0 critical/serious；47 张截图基线（含移动端） |
 | 体积、RSC 与消费夹具 | JS 74.54 kB 原始 / 16.54 kB gzip ≤ 80 / 17；CSS 63.61 kB 原始 / 8.25 kB gzip ≤ 70 / 9；29 个组件模块保留 `"use client"`；Button-only Vite 构建 237.65 kB JS / 63.84 kB CSS、未使用标记 0；消费主夹具 518.38 kB JS / 63.84 kB CSS，覆盖 Field/Combobox/NumberField/Toast/Drawer/DataTable/NavList/ScrollArea；Next App Router 构建与预渲染标记通过 |
-| AI 可读文档 | 从 docs 单一源生成 39 页 Markdown + `llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**111 条站内链接有效**）；3 个本地 agent 检索问题仅凭生成文件答对并与实际 API 一致 |
+| AI 可读文档 | 从 docs 单一源生成 42 页 Markdown + `llms.txt`；`pnpm docs:check` PASS（stale/多余/缺失 0；**122 条站内链接有效**）；3 个本地 agent 检索问题仅凭生成文件答对并与实际 API 一致 |
 | 构建 | `pnpm build` 全绿：tokens、icons、react（多入口 `dist` + CSS + d.ts）、native、RSC/消费夹具、docs（按页面懒加载；`/llms.txt` + `/llms/**` 复制进 dist） |
 
 更细的证据与已知未验证项见 [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4（v0.4 证据见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4；v0.3 见 [docs/roadmap.md](docs/roadmap.md) §9）。

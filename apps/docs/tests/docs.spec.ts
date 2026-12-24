@@ -11,14 +11,32 @@ test.describe("docs shell & routing", () => {
     await expect(page.getByText("一个主题，两种模式。", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
     await expect(page.getByLabel("搜索文档")).toBeVisible();
-    await expect(page.locator(".docs-mode-card[data-mode='light']")).toBeVisible();
-    await expect(page.locator(".docs-mode-card[data-mode='dark']")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "快速开始" })).toBeVisible();
-    await expect(page.locator('.docs-link-card[href="#/components/button"]')).toBeVisible();
+    await expect(page.locator('.docs-link-card[href="#/start/quick-start"]')).toBeVisible();
+    await expect(page.getByRole("heading", { name: "设计约定" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("renders all 39 pages with required sections and updates title/nav", async ({
+  test("getting started split: installation, quick start and component index", async ({
+    page,
+  }) => {
+    await openRoute(page, "start/installation");
+    await expect(page.getByRole("heading", { level: 2, name: "安装包" })).toBeVisible();
+    await expect(page.locator(".docs-code-block").first()).toContainText(
+      "pnpm add @visible-ui/tokens"
+    );
+
+    await openRoute(page, "start/quick-start");
+    await expect(page.locator(".docs-mode-card[data-mode='light']")).toBeVisible();
+    await expect(page.locator(".docs-mode-card[data-mode='dark']")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "第一个组件" })).toBeVisible();
+
+    await openRoute(page, "start/components");
+    await expect(
+      page.locator('.docs-page .docs-link-card[href^="#/components/"]')
+    ).toHaveCount(29);
+  });
+
+  test("renders all 42 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -60,7 +78,7 @@ test.describe("docs shell & routing", () => {
     await page.goto("/#/does-not-exist");
     await expect(page.getByRole("heading", { level: 1, name: "页面不存在" })).toBeVisible();
     await expect(page).toHaveTitle("页面不存在 · VisibleUI");
-    await page.getByRole("link", { name: "回到概览" }).click();
+    await page.getByRole("link", { name: "回到简介" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
     await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
   });
@@ -96,10 +114,6 @@ test.describe("docs shell & routing", () => {
       getComputedStyle(document.documentElement).getPropertyValue("--vis-color-accent-default").trim()
     );
     expect(darkAccent.toLowerCase()).toBe("#a99fc0");
-    await expect(page.locator(".docs-mode-card[data-mode='dark']")).toHaveCSS(
-      "background-color",
-      "rgb(14, 14, 13)"
-    );
 
     await page.reload();
     await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
@@ -116,7 +130,7 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(42);
 
     await search.fill("对话框");
     await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
@@ -132,7 +146,7 @@ test.describe("docs shell & routing", () => {
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(39);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(42);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

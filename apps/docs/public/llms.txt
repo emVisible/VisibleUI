@@ -6,7 +6,10 @@
 
 ## 开始
 
-- [概览](/llms/overview.md): 设计约定、包结构与快速开始。
+- [简介](/llms/overview.md): VisibleUI 是什么、核心数据与设计约定。
+- [安装](/llms/start/installation.md): 环境要求、安装命令、样式引入、包结构与 Next.js / RSC 说明。
+- [快速开始](/llms/start/quick-start.md): 第一个组件、Light / Dark 模式、按需导入、文案覆写与 React Native 主题。
+- [组件索引](/llms/start/components.md): 全部组件按领域分组的入口与职责摘要。
 
 ## Foundations 基础
 

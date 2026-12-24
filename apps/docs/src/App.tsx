@@ -18,7 +18,7 @@ import { findNavItem, navGroups } from "./nav";
 import { ModeContext } from "./mode";
 import type { TokenMode } from "./tokens";
 import { PageHeader } from "./components/PageBlocks";
-import { OverviewPage } from "./pages/Overview";
+import { IntroductionPage } from "./pages/start/IntroductionPage";
 
 const ColorsPage = lazy(() => import("./pages/Colors").then((m) => ({ default: m.ColorsPage })));
 const TypographyPage = lazy(() =>
@@ -110,6 +110,15 @@ const DrawerPage = lazy(() =>
 const DataTablePage = lazy(() =>
   import("./pages/components/DataTablePage").then((m) => ({ default: m.DataTablePage }))
 );
+const InstallationPage = lazy(() =>
+  import("./pages/start/InstallationPage").then((m) => ({ default: m.InstallationPage }))
+);
+const QuickStartPage = lazy(() =>
+  import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage }))
+);
+const ComponentsIndexPage = lazy(() =>
+  import("./pages/start/ComponentsIndexPage").then((m) => ({ default: m.ComponentsIndexPage }))
+);
 const ScrollAreaPage = lazy(() =>
   import("./pages/components/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))
 );
@@ -138,7 +147,10 @@ const TableToolbarPatternPage = lazy(() =>
 );
 
 const PAGES: Record<string, ElementType> = {
-  overview: OverviewPage,
+  overview: IntroductionPage,
+  "start/installation": InstallationPage,
+  "start/quick-start": QuickStartPage,
+  "start/components": ComponentsIndexPage,
   "foundations/colors": ColorsPage,
   "foundations/typography": TypographyPage,
   "foundations/motion": MotionPage,
@@ -197,11 +209,11 @@ function NotFoundPage() {
       <PageHeader
         eyebrow="404"
         title="页面不存在"
-        lead="这个地址没有对应的文档页面。可以从左侧目录重新选择一个页面，或回到概览。"
+        lead="这个地址没有对应的文档页面。可以从左侧目录重新选择一个页面，或回到简介。"
       />
       <p>
         <a className="vis-button" data-variant="primary" data-size="md" href="#/overview">
-          <span className="vis-button__label">回到概览</span>
+          <span className="vis-button__label">回到简介</span>
         </a>
       </p>
     </>

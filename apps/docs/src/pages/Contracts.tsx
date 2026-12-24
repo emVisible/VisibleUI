@@ -225,7 +225,7 @@ export function ContractsPage() {
       >
         <ul className="docs-note-list">
           <li>
-            <a href="/llms.txt">/llms.txt</a>：全部 39 页的标题、摘要、站内链接与分组索引。
+            <a href="/llms.txt">/llms.txt</a>：全部 42 页的标题、摘要、站内链接与分组索引。
           </li>
           <li>
             <code>/llms/&lt;slug&gt;.md</code>：每页 Markdown（标题、说明、示例、Props、无障碍/键盘、Do / Don't 与 Pattern 边界）。

@@ -12,12 +12,32 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-const overview: NavItem = {
-  slug: "overview",
-  label: "概览",
-  keywords: "overview 介绍 安装 快速开始 开始 index",
-  summary: "设计约定、包结构与快速开始。",
-};
+const gettingStarted: NavItem[] = [
+  {
+    slug: "overview",
+    label: "简介",
+    keywords: "introduction intro 简介 概览 介绍 开始 index 特性",
+    summary: "VisibleUI 是什么、核心数据与设计约定。",
+  },
+  {
+    slug: "start/installation",
+    label: "安装",
+    keywords: "installation install 安装 环境 node pnpm react 样式 css 包结构 next rsc 配置",
+    summary: "环境要求、安装命令、样式引入、包结构与 Next.js / RSC 说明。",
+  },
+  {
+    slug: "start/quick-start",
+    label: "快速开始",
+    keywords: "quick start 快速开始 用法 usage 主题 模式 data-mode provider 文案 react native 按需导入",
+    summary: "第一个组件、Light / Dark 模式、按需导入、文案覆写与 React Native 主题。",
+  },
+  {
+    slug: "start/components",
+    label: "组件索引",
+    keywords: "components index 组件索引 列表 目录 全部 components",
+    summary: "全部组件按领域分组的入口与职责摘要。",
+  },
+];
 
 const foundations: NavItem[] = [
   {
@@ -272,7 +292,7 @@ const patterns: NavItem[] = [
 ];
 
 export const navGroups: NavGroup[] = [
-  { title: "开始", items: [overview] },
+  { title: "开始", items: gettingStarted },
   { title: "Foundations 基础", columns: 2, items: foundations },
   { title: "组件 · 操作", columns: 2, items: actions },
   { title: "组件 · 表单", columns: 2, items: forms },

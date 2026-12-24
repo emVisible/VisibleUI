@@ -9,7 +9,10 @@ export interface RouteInfo {
 }
 
 export const ROUTES: RouteInfo[] = [
-  { slug: "overview", heading: "VisibleUI", navLabel: "概览" },
+  { slug: "overview", heading: "VisibleUI", navLabel: "简介" },
+  { slug: "start/installation", heading: "安装", navLabel: "安装" },
+  { slug: "start/quick-start", heading: "快速开始", navLabel: "快速开始" },
+  { slug: "start/components", heading: "组件索引", navLabel: "组件索引" },
   { slug: "foundations/colors", heading: "颜色", navLabel: "颜色" },
   { slug: "foundations/typography", heading: "字体排印", navLabel: "字体排印" },
   { slug: "foundations/motion", heading: "动效", navLabel: "动效" },
