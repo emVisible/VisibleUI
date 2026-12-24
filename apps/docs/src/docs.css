@@ -993,12 +993,112 @@
  * ------------------------------------------------------------------------ */
 
 .docs-hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 4px 0 28px;
-  border-bottom: 1px solid var(--vis-color-border-default);
+  margin: 0 -28px;
+  padding: 28px 28px 30px;
+  overflow: hidden;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-canvas);
+}
+
+.docs-hero > :not(.docs-hero__field) {
+  position: relative;
+  z-index: 1;
+}
+
+.docs-hero__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.docs-hero__field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--vis-motion-duration-slow) var(--vis-motion-ease-out);
+}
+
+.docs-hero__field[data-ready="true"] canvas {
+  opacity: 1;
+}
+
+.docs-hero__motion-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: 0;
+  background-color: var(--vis-color-bg-canvas);
+  color: var(--vis-color-fg-secondary);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
+    color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
+    border-color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard);
+}
+
+.docs-hero__motion-toggle:hover {
+  background-color: var(--vis-color-bg-surface);
+  border-color: var(--vis-color-border-strong);
+  color: var(--vis-color-fg-primary);
+}
+
+.docs-hero__motion-toggle:focus-visible {
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
+}
+
+.docs-hero__motion-icon {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.docs-hero__motion-icon::before,
+.docs-hero__motion-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 10px;
+  background-color: currentColor;
+}
+
+.docs-hero__motion-icon::before {
+  left: 0;
+}
+
+.docs-hero__motion-icon::after {
+  right: 0;
+}
+
+.docs-hero__motion-icon[data-paused="true"]::before {
+  left: 1px;
+  width: 0;
+  height: 0;
   background-color: transparent;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.docs-hero__motion-icon[data-paused="true"]::after {
+  display: none;
 }
 
 .docs-hero__brandline {
@@ -2271,7 +2371,15 @@
   }
 
   .docs-hero {
-    padding: 0 0 20px;
+    margin: 0 -20px;
+    padding: 22px 20px 24px;
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .docs-hero__motion-toggle {
+    top: 10px;
+    right: 10px;
   }
 
   .docs-hero h1 {

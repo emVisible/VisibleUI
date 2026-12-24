@@ -17,6 +17,42 @@ test.describe("docs shell & routing", () => {
     expect(errors).toEqual([]);
   });
 
+  test("overview Visible Field loops and can be paused", async ({ page }) => {
+    await openRoute(page, "overview");
+    const field = page.locator("[data-hero-field]");
+    const status = await field.getAttribute("data-hero-field");
+    expect(["running", "unavailable"]).toContain(status);
+    if (status === "running") {
+      await expect(field).toHaveAttribute("data-ready", "true");
+      const canvas = field.locator("canvas");
+      const first = await canvas.screenshot();
+      await page.waitForTimeout(900);
+      const second = await canvas.screenshot();
+      expect(first.equals(second)).toBe(false);
+
+      await page.getByRole("button", { name: "暂停背景动效" }).click();
+      await expect(field).toHaveAttribute("data-hero-field", "paused");
+      await page.waitForTimeout(150);
+      const paused = await canvas.screenshot();
+      await page.waitForTimeout(450);
+      expect((await canvas.screenshot()).equals(paused)).toBe(true);
+
+      await page.getByRole("button", { name: "播放背景动效" }).click();
+      await expect(field).toHaveAttribute("data-hero-field", "running");
+    }
+  });
+
+  test("overview Visible Field is a still frame under reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openRoute(page, "overview");
+    const field = page.locator("[data-hero-field]");
+    const status = await field.getAttribute("data-hero-field");
+    expect(["static", "unavailable"]).toContain(status);
+    await expect(page.getByRole("button", { name: /背景动效/ })).toHaveCount(0);
+  });
+
   test("quick start includes installation and component index lists every component", async ({
     page,
   }) => {

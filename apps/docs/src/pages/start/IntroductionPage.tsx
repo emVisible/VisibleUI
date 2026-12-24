@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, ExternalLink } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
+import { HeroField } from "../../components/HeroField";
 import { Section } from "../../components/PageBlocks";
 import { overviewCopy } from "../../content/overview";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
@@ -19,6 +20,7 @@ export function IntroductionPage() {
   return (
     <>
       <div className="docs-hero">
+        <HeroField pauseLabel={copy.motionPause} playLabel={copy.motionPlay} />
         <div className="docs-hero__brandline">
           <div>
             <p className="docs-eyebrow">{copy.heroEyebrow}</p>

@@ -54,6 +54,8 @@ const en = {
   ],
   starText: "Enjoying VisibleUI or finding it useful? A Star on GitHub helps a lot.",
   starAction: "Star on GitHub",
+  motionPause: "Pause background motion",
+  motionPlay: "Play background motion",
 };
 
 const zh: typeof en = {
@@ -110,6 +112,8 @@ const zh: typeof en = {
   ],
   starText: "喜欢 VisibleUI 或者它帮到了你？欢迎在 GitHub 点一个 Star。",
   starAction: "去 GitHub 点 Star",
+  motionPause: "暂停背景动效",
+  motionPlay: "播放背景动效",
 };
 
 export const overviewCopy = { en, "zh-CN": zh };

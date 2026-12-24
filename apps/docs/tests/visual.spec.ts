@@ -9,7 +9,12 @@ async function settle(page: Page): Promise<void> {
 
 test.describe("visual baselines", () => {
   test("overview light and dark", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await openRoute(page, "overview");
+    await expect(page.locator("[data-hero-field]")).toHaveAttribute(
+      "data-hero-field",
+      "static"
+    );
     await settle(page);
     await expect(page).toHaveScreenshot("overview-light.png");
 
@@ -272,7 +277,12 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("tooltip-open.png");
   });
   test("English representative pages light and dark", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await openRoute(page, "overview", "en");
+    await expect(page.locator("[data-hero-field]")).toHaveAttribute(
+      "data-hero-field",
+      "static"
+    );
     await settle(page);
     await expect(page).toHaveScreenshot("en-overview-light.png");
     await openRoute(page, "components/button", "en");
@@ -299,7 +309,12 @@ test.describe("mobile visual baselines", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("mobile overview and navigation drawer", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await openRoute(page, "overview");
+    await expect(page.locator("[data-hero-field]")).toHaveAttribute(
+      "data-hero-field",
+      "static"
+    );
     await settle(page);
     await expect(page).toHaveScreenshot("mobile-overview.png");
 
