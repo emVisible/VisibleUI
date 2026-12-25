@@ -235,7 +235,8 @@ VisibleUI/
 - [docs/blueprint-platforms.md](docs/blueprint-platforms.md) — v0.6 multi-platform Blueprint, tasks, deviations and verification record
 - [docs/research/charts-perf/REPORT.md](docs/research/charts-perf/REPORT.md) — chart core benchmark and renderer threshold evidence
 - [docs/research/charts-perf/device-ios.md](docs/research/charts-perf/device-ios.md) — iPhone 12 xctrace App Launch + Activity Monitor observations
-- [docs/shape-v0.7.md](docs/shape-v0.7.md) — shaping draft for the next direction (20/10 route, pending owner decisions)
+- [docs/research/docs-specimen/REPORT.md](docs/research/docs-specimen/REPORT.md) — 2026-12 docs component-visibility research: Reacticx + comparator teardown and the Specimen-first proposal
+- [docs/shape-v0.7.md](docs/shape-v0.7.md) — shaping draft for the next direction (20/10 route, including Docs Specimen §4.4; pending owner decisions)
 - [CHANGELOG.md](CHANGELOG.md) — milestone history, migrations and rollback notes
 - [docs/roadmap.md](docs/roadmap.md) — Shape roadmap blueprint: v0.3 foundation, v0.4 task loop, v0.5 cross-platform/ecosystem
 - [docs/research/roadmap-2026-12/REPORT.md](docs/research/roadmap-2026-12/REPORT.md) — 2026-12 roadmap research: white-box contracts, RSC/performance, v0.3–v0.5 route
