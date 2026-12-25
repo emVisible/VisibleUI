@@ -1,5 +1,5 @@
 ---
-status: draft v0.1
+status: confirmed v1.0
 date: 2026-12-25
 tier: standard
 ---
@@ -7,7 +7,7 @@ tier: standard
 # VisibleUI v0.7 Blueprint — 从精品种子到可采纳的组件库（20/10）
 
 > 依据：[`docs/shape-v0.7.md`](shape-v0.7.md)（Shape confirmed v1.0，含 2026-12-25 九项裁决 1A–9A）、[`docs/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md)、[`docs/research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)、[`docs/architecture.md`](architecture.md)、[`docs/roadmap.md`](roadmap.md)。
-> 状态：**draft v0.1（待主人 `blueprint confirmed`）**。基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
+> 状态：**confirmed v1.0（2026-12-25 主人回复「blueprint confirmed · 进入 Forge」）。**基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
 > 已锁定裁决（2026-12-25 主人「全部按推荐」）：**1A** Docs 样张优先 + 活体图册索引；**2A** 叠层可选 `portalContainer`；**3A** Visible 默认 + 公共品牌覆盖层；**4A** Native/Charts 标 Preview + Android 补证、不追 parity；**5A** DataTable 轻量任务级 + 重型交 TanStack Table；**6A** 只支持 React ≥19；**7A** MIT；**8A** 首发 `0.7.0-beta.1`；**9A** 6 周、2–3 条并行工作流，**P1（DatePicker/Upload）与 Figma Variables 导出延后到 v0.8**。
 
 ## 1. Goals & Non-Goals
@@ -192,4 +192,9 @@ tier: standard
 
 ## 8. Change Log
 
-- **v0.1** 2026-12-25 — 依据 Shape v1.0 与主人九项裁决（1A–9A 全部推荐）写成本 Blueprint 草稿：MIT / `0.7.0-beta.1` 首发、消费者 Quick start 与文档分层、Theme Contract v1（品牌 + 密度 + 形状）、P0 7 组件、DataTable 边界与 3 Recipes、Docs Specimen 全量（含 `portalContainer`）、2 个外部消费者与人工验收、Native/Charts Preview 诚实化；形成 M1–M7 与 V7-T01–V7-T35。待主人 `blueprint confirmed` 后定稿 v1.0 进入 Forge。
+- **v0.1** 2026-12-25 — 依据 Shape v1.0 与主人九项裁决（1A–9A 全部推荐）写成本 Blueprint 草稿：MIT / `0.7.0-beta.1` 首发、消费者 Quick start 与文档分层、Theme Contract v1（品牌 + 密度 + 形状）、P0 7 组件、DataTable 边界与 3 Recipes、Docs Specimen 全量（含 `portalContainer`）、2 个外部消费者与人工验收、Native/Charts Preview 诚实化；形成 M1–M7 与 V7-T01–V7-T35。
+- **v1.0** 2026-12-25 — 主人回复「blueprint confirmed · 进入 Forge」；状态改为 confirmed v1.0，按 V7-T01–V7-T35 执行并记录验证证据。
+
+## 9. Forge 执行与验证记录（2026-12-25，进行中）
+
+> 执行中：完成任务后在此记录真实命令、环境、计数与未验证项，不把未完成写成通过。
