@@ -114,5 +114,5 @@ equivalent alternative once the Xcode project has a signing team.
   handling on device; Android physical device; native per-frame FPS / JS-UI
   thread profiling and Animation Hitches (App Launch lifecycle 145.37 ms and
   1 s Activity Monitor CPU/memory/thread samples were recorded in
-  `docs/research/charts-perf/device-ios.md`). The fixture is excluded from root
-  `pnpm check`; see `docs/blueprint-platforms.md` §9.3.
+  `docs/internal/research/charts-perf/device-ios.md`). The fixture is excluded from root
+  `pnpm check`; see `docs/internal/blueprint-platforms.md` §9.3.

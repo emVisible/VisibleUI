@@ -1,7 +1,7 @@
 # VisibleUI 文档「样张」调研报告：让组件成为第一眼看到的东西（REPORT）
 
 > 日期：2026-12-25 · 类型：recon（vertical：Reacticx；horizontal：文档形态横向对照）· 决策产出
-> 证据账本：[`EVIDENCE.md`](EVIDENCE.md) · 并入计划：[`docs/shape-v0.7.md`](../../shape-v0.7.md) §4.4
+> 证据账本：[`EVIDENCE.md`](EVIDENCE.md) · 并入计划：[`docs/internal/shape-v0.7.md`](../../shape-v0.7.md) §4.4
 > 基线：`main` `79118b2`（v0.6，31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；未发布 npm）；本轮只调研与改计划，**未改文档站源码**。
 
 ## 0. 决策问题卡
@@ -175,7 +175,7 @@ After：
 
 ## 7. 并入 v0.7 的方式（摘要）
 
-详见 [`docs/shape-v0.7.md`](../../shape-v0.7.md) §4.4、§6、§7。要点：
+详见 [`docs/internal/shape-v0.7.md`](../../shape-v0.7.md) §4.4、§6、§7。要点：
 
 - **Slice 1（能装上、能读懂）**：D1 文档样张基元（`SpecimenPlate` + 紧凑页头/平台切换归并）与 4 页 pilot（Button、Badge、TextField、Dialog）；量 pilot 的 top/height 与 axe/视觉/索引性能。
 - **Slice 2（能套进产品、表单闭环）**：D2 叠层 `portalContainer` 契约 spike（若要改库）→ D3 31 页样张按 6 族分批编排 → D4 活体图册索引 → D5 Playground/折叠代码、内容与 84 篇 llms 重生成。

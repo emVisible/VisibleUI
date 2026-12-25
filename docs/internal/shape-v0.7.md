@@ -1,8 +1,8 @@
 # Shape v0.7 — 从精品种子到可采纳的组件库（20/10 路线）
 
-> 状态：**confirmed v1.0**（2026-12-25 主人对九项入口问题回复「全部按推荐」→ 1A–9A 全部确认）；已转 Blueprint 草案：[`docs/blueprint-v0.7.md`](blueprint-v0.7.md)（V7-T01–V7-T35，待 `blueprint confirmed` 后进入 Forge）。
-> 基线：v0.6（`docs/blueprint-platforms.md`，28/30 完成 + MP-T16/T17 部分完成，余项经主人裁决推迟）；包版本 `0.1.0`，**尚未发布 npm**；30 个 React 组件 + 14 个 React Native 组件 + `@visible-ui/charts` 三端 + 双语文档（42 路由 × 2 = 84 静态页）。
-> 2026-12-25 增补：Docs Specimen（文档里组件不够凸显）调研并入 §4.4、§6、§7；证据见 [`docs/research/docs-specimen/`](research/docs-specimen/REPORT.md)。
+> 状态：**confirmed v1.0**（2026-12-25 主人对九项入口问题回复「全部按推荐」→ 1A–9A 全部确认）；已转 Blueprint 草案：[`docs/internal/blueprint-v0.7.md`](blueprint-v0.7.md)（V7-T01–V7-T35，待 `blueprint confirmed` 后进入 Forge）。
+> 基线：v0.6（`docs/internal/blueprint-platforms.md`，28/30 完成 + MP-T16/T17 部分完成，余项经主人裁决推迟）；包版本 `0.1.0`，**尚未发布 npm**；30 个 React 组件 + 14 个 React Native 组件 + `@visible-ui/charts` 三端 + 双语文档（42 路由 × 2 = 84 静态页）。
+> 2026-12-25 增补：Docs Specimen（文档里组件不够凸显）调研并入 §4.4、§6、§7；证据见 [`docs/internal/research/docs-specimen/`](research/docs-specimen/REPORT.md)。
 
 ## 1. 问题：为什么现在不是 20/10
 
@@ -13,7 +13,7 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 3. **套不进别人的产品**：Visible 是强主张的单一品牌系统（0 圆角、无阴影、衬线/等宽、单一主题 Light/Dark），没有品牌换肤、密度、圆角/阴影覆盖的公共契约；原文“不设多主题预设”让企业/存量产品难以采用。DTCG 只在代码侧闭环，设计工具侧没有官方同步产物。
 4. **跨端名不副实**：Web 30 组件 vs Native 14；Native 用 RN 内置 Animated/PanResponder 而非 Reanimated/Gesture Handler；Android 真机、VoiceOver/TalkBack、逐帧性能仍未验；Charts `/native` 与 `/web` 的能力/证据不对称。“跨端设计系统”目前是令牌 + 切片，不是同一套组件库。
 5. **证明闭环在自家院子里**：251 条 E2E 跑的是自建文档站，Native 靠 mock + 单台真机烟雾，外部消费者为 0；README/CHANGELOG 混入 Forge/MP-T 等内部工程口吻。质量很硬，但证明的是“自持”，不是“可被任何团队安全引入”。
-6. **文档里看不见组件**：组件文档信息齐全，但组件本身不是第一眼对象。1440×900 实测 31 个组件页首个预览顶部 y=342–572（中位 450）、高 84–398（中位 212）；12/31 页不足 150px、7 页仅 84px；Dialog/Drawer/Menu/Popover/Tooltip/Toast 等叠层页只能看到闭合触发器；`/start/components` 索引是 31 张纯文字卡片、0 个预览；llms 生成器跳过预览区。读者读完仍说不清组件长什么样（证据：[`docs/research/docs-specimen/`](research/docs-specimen/REPORT.md)）。
+6. **文档里看不见组件**：组件文档信息齐全，但组件本身不是第一眼对象。1440×900 实测 31 个组件页首个预览顶部 y=342–572（中位 450）、高 84–398（中位 212）；12/31 页不足 150px、7 页仅 84px；Dialog/Drawer/Menu/Popover/Tooltip/Toast 等叠层页只能看到闭合触发器；`/start/components` 索引是 31 张纯文字卡片、0 个预览；llms 生成器跳过预览区。读者读完仍说不清组件长什么样（证据：[`docs/internal/research/docs-specimen/`](research/docs-specimen/REPORT.md)）。
 
 ## 2. 20/10 是什么
 
@@ -136,7 +136,7 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 
 > 排序：先定文档呈现（本轮新增）→ 产品与范围 → 发布 → 容量。每项都有推荐项；若全部同意推荐，直接回「全按推荐」或 `1A 2A 3A 4A 5A 6A 7A 8A 9A`，也可逐项改（如「1A 2A 9B」）。
 >
-> **裁决结果（2026-12-25）**：主人回答「**全部按推荐**」→ **1A 2A 3A 4A 5A 6A 7A 8A 9A 全部确认**；据此转为 [`docs/blueprint-v0.7.md`](blueprint-v0.7.md)（V7-T01–V7-T35）。
+> **裁决结果（2026-12-25）**：主人回答「**全部按推荐**」→ **1A 2A 3A 4A 5A 6A 7A 8A 9A 全部确认**；据此转为 [`docs/internal/blueprint-v0.7.md`](blueprint-v0.7.md)（V7-T01–V7-T35）。
 
 **文档呈现**
 
@@ -183,8 +183,8 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 
 ## 8. 与现有记录的关系
 
-- 本 Shape 不推翻 `docs/blueprint-platforms.md` 的 v0.6 验收与 §9.3 未验证项；MP-T16/T17 仍按主人裁决推迟，§4.3 的跨端/可访问性验证属于 v0.7 新范围。
+- 本 Shape 不推翻 `docs/internal/blueprint-platforms.md` 的 v0.6 验收与 §9.3 未验证项；MP-T16/T17 仍按主人裁决推迟，§4.3 的跨端/可访问性验证属于 v0.7 新范围。
 - `docs/roadmap.md` 附录 B 的候选池（RadioGroup/Slider/Progress/Avatar/Breadcrumb/Pagination、DatePicker、Figma 同步、原生/主题等）在 v0.7 被正式提升为可裁决提案；附录 B 其余延后项不变。
-- §4.4 与 §6 第 9 条依据 [`docs/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md) 与 [`EVIDENCE.md`](research/docs-specimen/EVIDENCE.md)（2026-12-25 文档样张调研）；其中的几何阈值与待办是提案，未实现、未验证。
-- 本 Shape 的 9 项裁决已全部确认（1A–9A），已转为 Blueprint 草案 [`docs/blueprint-v0.7.md`](blueprint-v0.7.md)（待 `blueprint confirmed` 后进入 Forge）。
+- §4.4 与 §6 第 9 条依据 [`docs/internal/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md) 与 [`EVIDENCE.md`](research/docs-specimen/EVIDENCE.md)（2026-12-25 文档样张调研）；其中的几何阈值与待办是提案，未实现、未验证。
+- 本 Shape 的 9 项裁决已全部确认（1A–9A），已转为 Blueprint 草案 [`docs/internal/blueprint-v0.7.md`](blueprint-v0.7.md)（待 `blueprint confirmed` 后进入 Forge）。
 - 入口问题已全部确认并转为 Blueprint 草案；待主人 `blueprint confirmed` 后进入 Forge。

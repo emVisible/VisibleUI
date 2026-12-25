@@ -1,6 +1,6 @@
 # VisibleUI 文档站 SEO / GEO 运维说明
 
-> 适用版本：双语文档 + 静态预渲染（`docs/blueprint-i18n.md`）。
+> 适用版本：双语文档 + 静态预渲染（`docs/internal/blueprint-i18n.md`）。
 > 站点构建产物在 `apps/docs/dist/`；本地门禁见文末。
 
 ## 1. 构建与部署前置

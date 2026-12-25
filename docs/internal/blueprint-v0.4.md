@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI v0.4 Blueprint（Forge：任务闭环与 Pattern）
 
-依据：[`docs/roadmap.md`](roadmap.md) v0.4 目标 G7–G12、成功标准 SC10–SC16、里程碑 M4/M5 与进入门 G-v0.4；主人指令「继续 forge」。方向不变：Axis × Stoa 锐利平面系统、单一 DTCG 令牌源、Light / Dark 统一主题、Base UI 行为层、零运行时 CSS-in-JS。
+依据：[`docs/roadmap.md`](../roadmap.md) v0.4 目标 G7–G12、成功标准 SC10–SC16、里程碑 M4/M5 与进入门 G-v0.4；主人指令「继续 forge」。方向不变：Axis × Stoa 锐利平面系统、单一 DTCG 令牌源、Light / Dark 统一主题、Base UI 行为层、零运行时 CSS-in-JS。
 
 ## 1. 进入门 G-v0.4 核对
 

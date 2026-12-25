@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI v0.1 Blueprint（按推荐 Forge）
 
-依据：`docs/research/REPORT.md` §6.3–§6.8（主人已确认：统一单一主题 Visible，Light / Dark 两模式；Web-first，原生独立适配；token 单一源；自建 WebUI 陈列室；开源可维护）。
+依据：`docs/internal/research/REPORT.md` §6.3–§6.8（主人已确认：统一单一主题 Visible，Light / Dark 两模式；Web-first，原生独立适配；token 单一源；自建 WebUI 陈列室；开源可维护）。
 
 ## 1. 目标与判据
 

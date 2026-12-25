@@ -15,7 +15,7 @@ import { chromium } from "@playwright/test";
 
 const base = (process.env.DOCS_URL ?? "http://localhost:4173").replace(/\/+$/, "");
 const here = dirname(fileURLToPath(import.meta.url));
-const outFile = resolve(here, "../../../docs/research/charts-perf/ui-results.json");
+const outFile = resolve(here, "../../../docs/internal/research/charts-perf/ui-results.json");
 const ITERATIONS = Number(process.env.ITERATIONS ?? 60);
 
 const browser = await chromium.launch({ channel: "chrome" });

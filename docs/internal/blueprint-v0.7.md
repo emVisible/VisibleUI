@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI v0.7 Blueprint — 从精品种子到可采纳的组件库（20/10）
 
-> 依据：[`docs/shape-v0.7.md`](shape-v0.7.md)（Shape confirmed v1.0，含 2026-12-25 九项裁决 1A–9A）、[`docs/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md)、[`docs/research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)、[`docs/architecture.md`](architecture.md)、[`docs/roadmap.md`](roadmap.md)。
+> 依据：[`docs/internal/shape-v0.7.md`](shape-v0.7.md)（Shape confirmed v1.0，含 2026-12-25 九项裁决 1A–9A）、[`docs/internal/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md)、[`docs/internal/research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)、[`docs/architecture.md`](../architecture.md)、[`docs/roadmap.md`](../roadmap.md)。
 > 状态：**confirmed v1.0（2026-12-25 主人回复「blueprint confirmed · 进入 Forge」）。**基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
 > 已锁定裁决（2026-12-25 主人「全部按推荐」）：**1A** Docs 样张优先 + 活体图册索引；**2A** 叠层可选 `portalContainer`；**3A** Visible 默认 + 公共品牌覆盖层；**4A** Native/Charts 标 Preview + Android 补证、不追 parity；**5A** DataTable 轻量任务级 + 重型交 TanStack Table；**6A** 只支持 React ≥19；**7A** MIT；**8A** 首发 `0.7.0-beta.1`；**9A** 6 周、2–3 条并行工作流，**P1（DatePicker/Upload）与 Figma Variables 导出延后到 v0.8**。
 
@@ -116,7 +116,7 @@ tier: standard
 - [x] V7-T01 License MIT、版本与 Changesets 收口 | Acceptance: `LICENSE` 为完整 MIT 全文并替换占位；根与 5 个发布包 `license: "MIT"`、版本 `0.7.0-beta.1`；Changesets 首次发布 changeset 与 prerelease 配置完成，`changeset version` 演练产出正确版本与 CHANGELOG；README 许可证/版本段同步；无占位/待定文本 | M1
 - [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1`（**部分完成**：`check:pack` PASS、5 个 tarball 在干净 Vite 项目经 npm 安装构建通过；`npm whoami` → ENEEDAUTH，发布阻塞待账号登录） | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
 - [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`）（**部分完成**：README 与快速开始双语已改消费者口径并从 tarball 验证 Vite 构建；Next 干净项目未跑） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
-- [ ] V7-T04 公开用户文档与内部记录分层 | Acceptance: 新增 `docs/internal/` 收录 Blueprint、Shape、Forge/验证记录、详版 CHANGELOG；公开 README/Quick start/公开 CHANGELOG/文档站页面正文不含 `MP-T`/`V7-T`/`Forge`/`Blueprint` 内部任务叙事；内部记录自 CONTRIBUTING/索引可达；全部相对链接校验通过 | M1
+- [x] V7-T04 公开用户文档与内部记录分层 | Acceptance: 新增 `docs/internal/` 收录 Blueprint、Shape、Forge/验证记录、详版 CHANGELOG；公开 README/Quick start/公开 CHANGELOG/文档站页面正文不含 `MP-T`/`V7-T`/`Forge`/`Blueprint` 内部任务叙事；内部记录自 CONTRIBUTING/索引可达；全部相对链接校验通过 | M1
 - [x] V7-T05 叠层 `portalContainer` 契约（2A） | Acceptance: 先写 ADR（`docs/adr-portal-container.md`：prop 名/类型/默认 body/8 个组件范围/SSR 语义）；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 支持可选容器并保留 `data-mode` 继承；每组件单测证明挂载到指定容器且默认行为不变；类型导出；双语 Props 文档更新；axe/`pnpm check` 通过、体积预算不破 | M1
 - [x] V7-T06 Docs Specimen 基元 + 4 页 pilot（D1） | Acceptance: docs-only `SpecimenPlate`/版号/图注/角线基元（不进入库公共 API）；页头压缩与平台切换条归并先用于 pilot；Button、Badge、TextField、Dialog 四页完成样张（Dialog 打开态经 V7-T05）；1440×900 实测 4 页顶部 ≤280px、舞台 ≥300px、首屏完整可见；Playground 代码默认折叠；Light/Dark、axe 0 critical/serious、几何断言与视觉基线通过；记录 pilot 前后数据 | M1
 
@@ -210,7 +210,7 @@ tier: standard
 
 - **V7-T02 部分完成**：`node scripts/check-pack.mjs` PASS（5 包：tokens 11 files / icons 6 / react 113 / charts 45 / native 64，导出入口、类型、CSS、README、LICENSE 均在 tarball 内，无 src/tests/配置泄漏）；修复了 `@visible-ui/react` 两个 locale 子路径导出指向不存在的 `dist/locales/*.js`（实际为 `dist/locale/*.js`）的真实发布 bug；`pnpm pack` 生成 5 个 tarball 到 `/tmp/vui-packs`（`workspace:*` 已改写为 `0.7.0-beta.1`）；干净 `/tmp/vui-consumer`（Vite 8）经 npm 从 tarball 安装并 `vite build` 成功（CSS 75.15 kB / gzip 10.74 kB，JS 239.19 kB / gzip 75.65 kB，含 react-dom）。**npm 未发布**：`npm whoami` → `ENEEDAUTH`（本机未登录；当前 registry 为 npmmirror）；`pnpm --filter @visible-ui/react publish --dry-run --no-git-checks --tag beta` 仅输出 WARN Skip dry run。需主人 `npm login` / 提供发布环境后执行 `changeset publish --tag beta` 或等价发布并 `npm view` 核对。
 - **V7-T03 部分完成**：README 英文/中文 Quick start 改为消费者路径（`pnpm add @visible-ui/tokens @visible-ui/react` → 引 CSS → 首个组件，仓库开发步骤移至 CONTRIBUTING/脚本说明）；`/start/quick-start` 中英内容更新（移除 icons 安装、0.1.0/workspace-only 文案、修正 requirements、Native 标 Preview、五包口径）；docs tests 的旧断言 `.docs-code-block` 仍通过（`pnpm add @visible-ui/tokens` 前缀保留）。**未完成**：Next App Router 干净项目未实际运行；tarball 消费验证为 Vite 项目，npm 正式安装待发布。
-- **V7-T04 未开始**：公开/内部文档分层（`docs/internal/`、公开 CHANGELOG 精简、README 内部任务叙事清理）留待后续轮次；README 中仍存历史 Forge/Blueprint 章节与旧计数。
+- **V7-T04 完成**：新增 `docs/internal/` 收纳 `blueprint-*.md`（v0.1/v0.2/v0.4/v0.5/i18n/style-prompt/platforms/v0.7）、`shape-v0.7.md`、`research/` 与完整历史 `CHANGELOG-full.md`；新增 `docs/internal/README.md` 索引；根 `CHANGELOG.md` 改为精简公开版（0.7.0-beta.1 进行中 + 0.6 基线，指向内部全文）；README 中英重写为消费者/贡献者双段（无 Forge/Blueprint/MP-T/V7-T 叙事，删除旧计数），Quick start 消费者口径保留；全仓 Markdown 相对链接校验 0 死链（`docs/roadmap.md`、`docs/architecture.md`、`CONTRIBUTING.md`、ADR 与内部记录互链均已修正）；移动端文档 body 中的研究路径改为 `docs/internal/research/...` 并重生成 llms。
 - **M2–M7 未开始**（V7-T07–V7-T35）。
 
 ### 9.3 验证命令与结果（本轮）
@@ -222,8 +222,8 @@ tier: standard
 - Playwright（Chrome 159）：`tests/specimen.spec.ts` **9 passed**；`tests/visual.spec.ts` **21 passed**（基线已含 pilot 4 页与样张 8 张 + 受影响页面刷新）；`tests/a11y.spec.ts + tests/docs.spec.ts + tests/platform.spec.ts` **198 passed**（含 axe 全套）；`tests/interactions.spec.ts + tests/docs.spec.ts + tests/specimen.spec.ts` 除当时 TextField 样张基线外 56 passed，更新基线后单独复跑 `tests/specimen.spec.ts` 9 passed。未在本轮重跑整包 `pnpm check`（M2–M7 未完成，最终 M7 再跑全量并记录）。
 - **未验证/边界**：npm 发布未执行；Next 干净消费项目未跑；Windows/Linux 未涉及；未做手工读屏（M6）。
 
-### 9.4 下一步（M1 余项）
+### 9.4 下一步（M1 余项与后续）
 
 1. V7-T03：用干净的 Next App Router 项目验证 tarball/npm 消费并补记录。
-2. V7-T04：移动内部记录到 `docs/internal/`、精简公开 CHANGELOG/README 内部叙事、更新链接并重生成 llms。
-3. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。
+2. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。
+3. M2–M6：按 M2 主题契约 → M3 P0 组件 → M4 DataTable 边界与 Recipes → M5 Docs Specimen 全量 → M6 外部消费者/人工验收；M7 跑完整 `pnpm check` 并补本记录。

@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI 中英文支持、语言契约与 SEO/GEO 地基 Blueprint（v1.0）
 
-> 依据：[`docs/research/i18n-seo-geo/REPORT.md`](research/i18n-seo-geo/REPORT.md) · [`EVIDENCE.md`](research/i18n-seo-geo/EVIDENCE.md) · [`PLAN-TODO.md`](research/i18n-seo-geo/PLAN-TODO.md)
+> 依据：[`docs/internal/research/i18n-seo-geo/REPORT.md`](research/i18n-seo-geo/REPORT.md) · [`EVIDENCE.md`](research/i18n-seo-geo/EVIDENCE.md) · [`PLAN-TODO.md`](research/i18n-seo-geo/PLAN-TODO.md)
 > 基线：`main` `9de93af`（30 组件 / 39 文档路由 / 144 E2E / 47 视觉基线）；文档路由 30 → 合并后的 39 条不变。
 > 状态：**draft v1.0**，等主人确认后标 confirmed 再进入 Forge。本轮不改代码。
 
@@ -214,5 +214,5 @@ VisibleUI 目前是「英文默认 README + 中文单语 hash SPA 文档 + 仅 1
 
 ## 8. Change Log
 
-- **v1.0** 2026-12-23 — Shape 初稿：依据 `docs/research/i18n-seo-geo/REPORT.md` 与主人「好，shape」；确定「轻量 Provider locale 契约（不做独立语言套件）+ 英文根/中文 `/zh` 路径 + Vite SSR 静态预渲染 + 双语内容门禁 + SEO/GEO 地基」路线；拆分为 M1–M5、24 条任务；待主人确认 `blueprint confirmed` 后进入 Forge。
+- **v1.0** 2026-12-23 — Shape 初稿：依据 `docs/internal/research/i18n-seo-geo/REPORT.md` 与主人「好，shape」；确定「轻量 Provider locale 契约（不做独立语言套件）+ 英文根/中文 `/zh` 路径 + Vite SSR 静态预渲染 + 双语内容门禁 + SEO/GEO 地基」路线；拆分为 M1–M5、24 条任务；待主人确认 `blueprint confirmed` 后进入 Forge。
 - **v1.1** 2026-12-23 — 主人指令「forge」：完成 M1–M5 全部 24 条任务（Provider locale + en-US/zh-CN 语言包、全组件文案覆盖、NumberField 继承、39 路由 × 2 语言 typed 文案、History API 路径路由 + SSR 静态预渲染 78 页、语言切换、双语 llms 78 篇 + 2 索引、meta/canonical/hreflang/JSON-LD/sitemap/robots/404、SEO/i18n 门禁与 226 E2E）；L2 偏差：英文视觉基线 6 张代表页（非全部 17 用例双语截图），SEO 验收任务中的 Lighthouse/Search Console 未执行（原因与交接清单见 §4.1 与 docs/seo.md）；无 push。

@@ -2,7 +2,7 @@
 
 - Status: accepted (2026-12-25, owner decision 2A)
 - Scope: `DialogContent`, `DrawerContent`, `MenuContent`, `PopoverContent`, `Tooltip`, `ToastProvider`, `Select`, `Combobox`
-- Related: `docs/blueprint-v0.7.md` V7-T05, V7-T22
+- Related: `docs/internal/blueprint-v0.7.md` V7-T05, V7-T22
 
 ## Context
 

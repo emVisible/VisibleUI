@@ -1,9 +1,9 @@
 # VisibleUI 移动端升级调研：以 Reacticx 为参考基调（REPORT）
 
 > 日期：2026-12-24 · 类型：recon（vertical + horizontal）· 决策产出
-> 外部证据账本：[`EVIDENCE.md`](EVIDENCE.md) · 相关内部依据：[`docs/adr-v0.5-gate.md`](../../adr-v0.5-gate.md)、[`docs/roadmap.md`](../../roadmap.md)、`packages/native/src/index.ts`
+> 外部证据账本：[`EVIDENCE.md`](EVIDENCE.md) · 相关内部依据：[`docs/adr-v0.5-gate.md`](../../../adr-v0.5-gate.md)、[`docs/roadmap.md`](../../../roadmap.md)、`packages/native/src/index.ts`
 >
-> **2026-12-24 后续拍板修订（优先于下文早期建议）**：移动端按 Package-first 扩展 `@visible-ui/native`（静态原语零动画依赖，本轮用 RN 内置 Modal / Animated / PanResponder 实现浮层）；`react-native-skia@^3` 已按需加入，作为 `@visible-ui/charts/native` 与图形组件的可选 peer（不是旧版 `@shopify/react-native-skia` v2），Expo Go 不包含 v3、需 Development Build；**Blur / 玻璃仍不做**。图表独立为 `@visible-ui/charts`（`/core` `/web` `/native`，两档 API），Web 用 SVG + Canvas 2D、不用 Skia。文档**不新增 Mobile 侧栏分组**，改为同一页面右侧正文 `Web / 移动端` 切换；桌面端由 WebView 壳（Electron 先行）复用 Web 渲染器。正式任务、验收与验证记录见 [`docs/blueprint-platforms.md`](../../blueprint-platforms.md)。
+> **2026-12-24 后续拍板修订（优先于下文早期建议）**：移动端按 Package-first 扩展 `@visible-ui/native`（静态原语零动画依赖，本轮用 RN 内置 Modal / Animated / PanResponder 实现浮层）；`react-native-skia@^3` 已按需加入，作为 `@visible-ui/charts/native` 与图形组件的可选 peer（不是旧版 `@shopify/react-native-skia` v2），Expo Go 不包含 v3、需 Development Build；**Blur / 玻璃仍不做**。图表独立为 `@visible-ui/charts`（`/core` `/web` `/native`，两档 API），Web 用 SVG + Canvas 2D、不用 Skia。文档**不新增 Mobile 侧栏分组**，改为同一页面右侧正文 `Web / 移动端` 切换；桌面端由 WebView 壳（Electron 先行）复用 Web 渲染器。正式任务、验收与验证记录见 [`docs/internal/blueprint-platforms.md`](../../blueprint-platforms.md)。
 
 ## 0. 决策问题卡
 
@@ -159,7 +159,7 @@ Reacticx 的核心启发是 **motion 是组件的一部分**；VisibleUI 的转�
 4. **依赖边界**：接受「静态原语零动画依赖 + 手势/浮层按需 peer Reanimated/Gesture Handler，不进 Skia/Blur」吗？
 5. **视觉坚持**：移动端继续严格 0 圆角、无阴影、发丝线、衬线标题/等宽数据吗？（建议先做一个 2 屏原型真机验证可读性与触控，再锁定。）
 
-> 以上问题已在 2026-12-24 后续讨论中拍板并由 [`docs/blueprint-platforms.md`](../../blueprint-platforms.md) 约束：RN/Expo 组件库 + 图表独立包 + Package-first + Skia v3 可选 peer + Blur 不做 + 不做业务试点应用 + docs 侧栏不动（仅右侧平台切换）+ 桌面 WebView 壳。
+> 以上问题已在 2026-12-24 后续讨论中拍板并由 [`docs/internal/blueprint-platforms.md`](../../blueprint-platforms.md) 约束：RN/Expo 组件库 + 图表独立包 + Package-first + Skia v3 可选 peer + Blur 不做 + 不做业务试点应用 + docs 侧栏不动（仅右侧平台切换）+ 桌面 WebView 壳。
 
 ## 9. 参考与证据
 

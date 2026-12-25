@@ -46,4 +46,4 @@ roadmap 的 G-v0.5 要求满足以下任一触发条件，并先输出需求/替
 ## 影响
 
 - v0.5 Forge 只新增静态 AI 文档产物与门禁；不新增运行时依赖、不改组件 API、不改 token/主题、不引入 RN/universal runtime/Tailwind。
-- G-v0.5 的“未触发分支明确 defer 与重评条件”记录在本文与 `docs/blueprint-v0.5.md`；S6-T1/S7-T1 的验收由本 ADR 与生成文档验证记录承担。
+- G-v0.5 的“未触发分支明确 defer 与重评条件”记录在本文与 `docs/internal/blueprint-v0.5.md`；S6-T1/S7-T1 的验收由本 ADR 与生成文档验证记录承担。

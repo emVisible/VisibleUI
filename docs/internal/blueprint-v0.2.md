@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI v0.2 Blueprint（Forge：浮层与结构切片）
 
-依据：`docs/blueprint-v0.1.md` §4.8（Shape 补足后审计出的缺口：日常页面需要非模态浮层、动作菜单、折叠面板与结构化表格）与主人指令「forge」。方向不变：Axis × Stoa 锐利平面系统、单一 DTCG 令牌源、Light / Dark 统一主题。
+依据：`docs/internal/blueprint-v0.1.md` §4.8（Shape 补足后审计出的缺口：日常页面需要非模态浮层、动作菜单、折叠面板与结构化表格）与主人指令「forge」。方向不变：Axis × Stoa 锐利平面系统、单一 DTCG 令牌源、Light / Dark 统一主题。
 
 ## 1. 目标与判据
 
@@ -41,7 +41,7 @@ tier: standard
 
 ## 4. 验证记录
 
-执行时间：2026-12-22。环境：macOS，Node v24.22.0，pnpm 11.7.0，Chrome 159（Playwright `channel: "chrome"`）。启动门禁 `check-ids.sh docs/blueprint-v0.2.md` → `PASS`（7 个唯一 ID、全部带 Acceptance、§8 存在）。
+执行时间：2026-12-22。环境：macOS，Node v24.22.0，pnpm 11.7.0，Chrome 159（Playwright `channel: "chrome"`）。启动门禁 `check-ids.sh docs/internal/blueprint-v0.2.md` → `PASS`（7 个唯一 ID、全部带 Acceptance、§8 存在）。
 
 ### 4.1 单测
 

@@ -6,7 +6,7 @@ tier: standard
 
 # VisibleUI v0.5 Blueprint（Forge：跨端判定与 AI 可读文档）
 
-依据：[`docs/roadmap.md`](roadmap.md) v0.5 目标 G13–G17、成功标准 SC17–SC21、进入门 G-v0.5，以及 [`docs/adr-v0.5-gate.md`](adr-v0.5-gate.md)；主人指令「继续 forge next」。方向不变：Visible 单一主题（Light / Dark）、Axis × Stoa 锐利平面系统、DTCG 单一令牌源、Base UI 行为层、零运行时 CSS-in-JS。
+依据：[`docs/roadmap.md`](../roadmap.md) v0.5 目标 G13–G17、成功标准 SC17–SC21、进入门 G-v0.5，以及 [`docs/adr-v0.5-gate.md`](../adr-v0.5-gate.md)；主人指令「继续 forge next」。方向不变：Visible 单一主题（Light / Dark）、Axis × Stoa 锐利平面系统、DTCG 单一令牌源、Base UI 行为层、零运行时 CSS-in-JS。
 
 ## 1. 进入门 G-v0.5 判定
 
@@ -16,7 +16,7 @@ tier: standard
 | 多次跨仓深度定制/复制分发需求且版本化包无法满足 | `~/Self` 非 VisibleUI 仓库未发现 `@visible-ui/*` 导入；无外部复制/eject 请求 | 未满足 → eject/registry 等 defer |
 | AI agent 真实频繁消费 docs/组件 API 需要机器可读入口 | v0.3/v0.4 Forge 期间 agent 多轮直接翻 docs TSX 与组件源码核对 Props/messages/变量；当前仅有 TSX 文档页，无机器可读页面与索引 | 最小触发 → 仅实现静态 Markdown + `llms.txt`；MCP/Skills 延后 |
 
-完整决策、替代方案比较与重评触发条件见 [`docs/adr-v0.5-gate.md`](adr-v0.5-gate.md)（D1 RN adapter vs universal runtime；D2 分发；D3 AI 文档）。
+完整决策、替代方案比较与重评触发条件见 [`docs/adr-v0.5-gate.md`](../adr-v0.5-gate.md)（D1 RN adapter vs universal runtime；D2 分发；D3 AI 文档）。
 
 ## 2. 范围
 

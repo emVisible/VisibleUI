@@ -6,7 +6,7 @@ export type ChartRenderer = "auto" | "svg" | "canvas";
 /**
  * Estimated SVG element/point budget. Above this, the Canvas 2D renderer is
  * used to avoid thousands of DOM nodes. The default is validated by the
- * benchmark recorded in docs/research/charts-perf — tune with evidence only.
+ * benchmark recorded in docs/internal/research/charts-perf — tune with evidence only.
  */
 export const SVG_PRIMITIVE_BUDGET = 600;
 

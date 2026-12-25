@@ -3,7 +3,7 @@
 > 状态：已完成（2026-12-22）  
 > 需求修订（2026-12-22）：主人明确**不设三种主题预设，统一为一种主题风格**（Light / Dark 两模式）；REPORT §0/§4.2/§6.1–§6.8/§8 已按单一统一主题 Visible 修订。  
 > 做法：`recon` full（横向全景 + 纵向拆解 + 方向判断），谋定后动。  
-> 产出目录：`~/Self/VisibleUI/docs/research/`
+> 产出目录：`~/Self/VisibleUI/docs/internal/research/`
 
 ## 0. 决策问题卡
 

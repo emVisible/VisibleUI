@@ -6,11 +6,11 @@ tier: standard
 
 # VisibleUI 路线 Blueprint（v0.3 → v0.4 → v0.5）
 
-> 依据：[`research/roadmap-2026-12/REPORT.md`](research/roadmap-2026-12/REPORT.md)、[`research/roadmap-2026-12/EVIDENCE.md`](research/roadmap-2026-12/EVIDENCE.md)、初研 [`research/REPORT.md`](research/REPORT.md) / [`research/EVIDENCE.md`](research/EVIDENCE.md)、[`blueprint-v0.2.md`](blueprint-v0.2.md)。
+> 依据：[`research/roadmap-2026-12/REPORT.md`](internal/research/roadmap-2026-12/REPORT.md)、[`research/roadmap-2026-12/EVIDENCE.md`](internal/research/roadmap-2026-12/EVIDENCE.md)、初研 [`research/REPORT.md`](internal/research/REPORT.md) / [`research/EVIDENCE.md`](internal/research/EVIDENCE.md)、[`blueprint-v0.2.md`](internal/blueprint-v0.2.md)。
 > 本文同时是「完整路线文档」与 v0.3 的 Shape Blueprint：v0.3 写成可执行任务；v0.4 / v0.5 写全目标、范围、技术选择、里程碑、任务与验收，但都带进入门，未过门不启动。
 > 状态：**confirmed v1.0**（2026-12-23 主人指令 `forge`）。给接手 LLM / 合作者：先读本文摘要与附录 A，完整证据链在 `research/` 下两份 EVIDENCE。
 >
-> **2026-12-24 后续：** v0.6 多端扩展（`@visible-ui/native` 组件、`@visible-ui/charts`、桌面 WebView 指南与平台切换文档）已按 [`blueprint-platforms.md`](blueprint-platforms.md) 进入 Forge；其中 RN 切片/图表部分取代本文件 v0.5 的 defer 记录，eject/registry/MCP/Skills 仍延后。
+> **2026-12-24 后续：** v0.6 多端扩展（`@visible-ui/native` 组件、`@visible-ui/charts`、桌面 WebView 指南与平台切换文档）已按 [`blueprint-platforms.md`](internal/blueprint-platforms.md) 进入 Forge；其中 RN 切片/图表部分取代本文件 v0.5 的 defer 记录，eject/registry/MCP/Skills 仍延后。
 
 ## 摘要（给接手者的一页上下文）
 
@@ -303,11 +303,11 @@ tier: standard
 
 ## 8. Change Log
 
-- **v1.0** 2026-12-23 — 基于 `docs/research/roadmap-2026-12/REPORT.md` 方向 A 首次 Shape：v0.3 范围确定为 RSC/构建导出、性能门禁、白盒契约、CSS 层/变量、Field/Fieldset、i18n、文档/消费验收；v0.4/v0.5 只设进入门。状态 draft，等待主人确认。
-- **v1.1** 2026-12-23 — 按主人要求把 v0.4/v0.5 写全并避免“接手 LLM 只看到 v0.3”：补全 v0.4（Combobox/NumberField/Toast/Drawer/Sheet/DataTable/条件型控件/Pattern/人工验收）、v0.5（RN 判定与切片/Markdown+llms.txt/eject 或 registry/发布收口）的目标、成功标准、技术选择、里程碑、任务与验收；增加「给接手者的一页上下文」、竞品取舍、历史/现代依据、候选池与未验证项；文件由 `docs/blueprint-v0.3.md` 更名为 `docs/roadmap.md`。
+- **v1.0** 2026-12-23 — 基于 `docs/internal/research/roadmap-2026-12/REPORT.md` 方向 A 首次 Shape：v0.3 范围确定为 RSC/构建导出、性能门禁、白盒契约、CSS 层/变量、Field/Fieldset、i18n、文档/消费验收；v0.4/v0.5 只设进入门。状态 draft，等待主人确认。
+- **v1.1** 2026-12-23 — 按主人要求把 v0.4/v0.5 写全并避免“接手 LLM 只看到 v0.3”：补全 v0.4（Combobox/NumberField/Toast/Drawer/Sheet/DataTable/条件型控件/Pattern/人工验收）、v0.5（RN 判定与切片/Markdown+llms.txt/eject 或 registry/发布收口）的目标、成功标准、技术选择、里程碑、任务与验收；增加「给接手者的一页上下文」、竞品取舍、历史/现代依据、候选池与未验证项；文件由 `docs/internal/blueprint-v0.3.md` 更名为 `docs/roadmap.md`。
 - **v1.2** 2026-12-23 — Forge v0.3 执行记录：`packages/react` 采用多入口 Vite 构建（根入口、`provider`、22 个组件入口，产物模块保留 `"use client"`）并开启 `minify: true` 以满足 JS 预算；导出 `/styles.css`、`/provider`、`/field` 与 21 个既有组件子路径；新增 `VisibleUIProvider` 轻量 messages（Alert/Dialog/Link 默认英文可覆写）与基于 Base UI 的 Field/Fieldset/FieldLabel/FieldControl/FieldDescription/FieldError；`visible-ui.css` 声明 `@layer vis-tokens, vis-base, vis-components, vis-utils` 并为每个组件族公开 `--vis-<component>-*` 变量；docs 基础 reset 移入 `@layer vis-base` 以避免未分层元素规则压过组件颜色；消费夹具分为完整 Field 表单页与 Button-only 裁剪证明；RSC 夹具含 Server Component Fieldset、Provider 文案与客户端错误态表单。预算数值未变；v0.4/v0.5 未启动；包版本仍为 0.1.0，未发布、未 push。
-- **v1.3** 2026-12-23 — 进入门 G-v0.4 通过并执行 v0.4 Forge（记录见 `docs/blueprint-v0.4.md`）：当前无外部应用依赖 `@visible-ui/react`，选定 docs `patterns/settings` 工作区设置任务页作为真实任务闭环验收对象；行为层确认继续 Base UI 1.10（Combobox/NumberField/Toast/Drawer/Field 原语齐全，不引入 React Aria 或 JS 动画库）；新增 Combobox、NumberField、Toast（Provider/useToast + 默认视口）、Drawer/Sheet（四向 placement）与 DataTable 组合层，全部保留 `"use client"` 与 subpath；新增 4 个 Pattern 页面（settings/form-errors/confirm-undo/table-toolbar）与 5 个组件文档页，docs 路由 28→37；Combobox 对 Base UI 标记为 aria-hidden 的外部区域补充 inert 以满足 axe aria-hidden-focus；`packages/react/test/forms.test.tsx` 接入 React Hook Form 与 TanStack Form 验证集成；体积预算按新增组件实测由 JS ≤45/8.5、CSS ≤48/6.5 调整为 **JS ≤80 kB min / 17 kB gzip、CSS ≤70 kB min / 9 kB gzip**（实测 67.22/14.68 与 58.60/7.29，check-size 门禁保留）；DatePicker/Calendar、OTP/Password、Command Palette 与虚拟滚动记录延后及触发条件，不产生半成品 API；包版本仍为 0.1.0，未发布、未 push。
-- **v1.4** 2026-12-23 — 进入门 G-v0.5 判定并执行 v0.5 Forge（记录见 `docs/adr-v0.5-gate.md` 与 `docs/blueprint-v0.5.md`）：移动端仅有一个真实 Expo/RN 应用（`Ametrine/apps/amy-mobile`）且未引用 VisibleUI，跨仓分发/eject 需求也未出现，因此 RN 组件切片（`@visible-ui/native` 仍只有主题）、universal runtime 与 eject/registry/MCP/Skills 全部按 ADR defer 并记录重评触发条件；AI 可读文档最小触发成立，实现静态 `llms.txt` + 37 页 `/llms/<slug>.md` 生成（`apps/docs/scripts/generate-llms.mjs`，docs 单一源提取），`pnpm docs:check` 做 stale/多余/缺失与站内链接校验（105 条站内链接有效）并接入 `pnpm check`；docs 版本标注 v0.5、Contracts 页补充 AI 文档说明、新增 `CHANGELOG.md` 与迁移/回退说明；不新增运行时依赖、不改组件 API/token/主题；README/CONTRIBUTING/architecture/blueprint 同步；包版本仍为 0.1.0，未发布、未 push（等主人指令）。
+- **v1.3** 2026-12-23 — 进入门 G-v0.4 通过并执行 v0.4 Forge（记录见 `docs/internal/blueprint-v0.4.md`）：当前无外部应用依赖 `@visible-ui/react`，选定 docs `patterns/settings` 工作区设置任务页作为真实任务闭环验收对象；行为层确认继续 Base UI 1.10（Combobox/NumberField/Toast/Drawer/Field 原语齐全，不引入 React Aria 或 JS 动画库）；新增 Combobox、NumberField、Toast（Provider/useToast + 默认视口）、Drawer/Sheet（四向 placement）与 DataTable 组合层，全部保留 `"use client"` 与 subpath；新增 4 个 Pattern 页面（settings/form-errors/confirm-undo/table-toolbar）与 5 个组件文档页，docs 路由 28→37；Combobox 对 Base UI 标记为 aria-hidden 的外部区域补充 inert 以满足 axe aria-hidden-focus；`packages/react/test/forms.test.tsx` 接入 React Hook Form 与 TanStack Form 验证集成；体积预算按新增组件实测由 JS ≤45/8.5、CSS ≤48/6.5 调整为 **JS ≤80 kB min / 17 kB gzip、CSS ≤70 kB min / 9 kB gzip**（实测 67.22/14.68 与 58.60/7.29，check-size 门禁保留）；DatePicker/Calendar、OTP/Password、Command Palette 与虚拟滚动记录延后及触发条件，不产生半成品 API；包版本仍为 0.1.0，未发布、未 push。
+- **v1.4** 2026-12-23 — 进入门 G-v0.5 判定并执行 v0.5 Forge（记录见 `docs/adr-v0.5-gate.md` 与 `docs/internal/blueprint-v0.5.md`）：移动端仅有一个真实 Expo/RN 应用（`Ametrine/apps/amy-mobile`）且未引用 VisibleUI，跨仓分发/eject 需求也未出现，因此 RN 组件切片（`@visible-ui/native` 仍只有主题）、universal runtime 与 eject/registry/MCP/Skills 全部按 ADR defer 并记录重评触发条件；AI 可读文档最小触发成立，实现静态 `llms.txt` + 37 页 `/llms/<slug>.md` 生成（`apps/docs/scripts/generate-llms.mjs`，docs 单一源提取），`pnpm docs:check` 做 stale/多余/缺失与站内链接校验（105 条站内链接有效）并接入 `pnpm check`；docs 版本标注 v0.5、Contracts 页补充 AI 文档说明、新增 `CHANGELOG.md` 与迁移/回退说明；不新增运行时依赖、不改组件 API/token/主题；README/CONTRIBUTING/architecture/blueprint 同步；包版本仍为 0.1.0，未发布、未 push（等主人指令）。
 
 
 ---
@@ -363,7 +363,7 @@ tier: standard
 ### A.3 当前未验证 / 调研缺口（接手不要当成已完成）
 
 - 尚未建立 Next App Router 夹具验证 RSC/`"use client"`；未实测单组件导入真实裁剪；未做真实用户/人工读屏测试；Safari/Firefox 未测；RN 仅 token；未实测 gluestack v5/HeroUI v3/Mantine 9/Ant 6 在当前项目的构建兼容；厂商 benchmark 不能外推；IBM CUA/早期 HIG 原始文档访问有限；llms.txt 非正式标准。
-- 完整出处、日期、版本与限制见 [`research/roadmap-2026-12/EVIDENCE.md`](research/roadmap-2026-12/EVIDENCE.md) 与 [`research/roadmap-2026-12/REPORT.md`](research/roadmap-2026-12/REPORT.md)。
+- 完整出处、日期、版本与限制见 [`research/roadmap-2026-12/EVIDENCE.md`](internal/research/roadmap-2026-12/EVIDENCE.md) 与 [`research/roadmap-2026-12/REPORT.md`](internal/research/roadmap-2026-12/REPORT.md)。
 
 ---
 
@@ -384,8 +384,8 @@ tier: standard
 
 ## v0.6 — 2026-12-24 · 多端扩展（Mobile · Charts · Desktop）
 
-- **Blueprint**：[`docs/blueprint-platforms.md`](blueprint-platforms.md)（confirmed v1.0，任务 MP-T1–MP-T30，验收与验证记录见 §4）。
-- **已进入 Forge**：`@visible-ui/charts`（`/core` `/web` `/native`，两档 API、Skia v3 可选 peer）；`@visible-ui/tokens` 图表语义令牌与 194 组对比度；`@visible-ui/native` `/theme` Provider/hook + 14 个组件子路径；docs 42 路由/84 页/84 llms 页、右侧 `Web / 移动端` 平台切换（16 个 slug）、`Chart` 与 `桌面端` 两个新侧栏条目、桌面支持矩阵；`apps/desktop-smoke`（macOS Electron 冒烟通过）与 `apps/native-smoke`（源码夹具，iOS 真机 iPhone 12 / iOS 27.2.1 Release 构建与触控验收通过，9 张设备截图 + 25.5s 录屏于 `apps/native-smoke/evidence/`）；图表基准报告 `docs/research/charts-perf/REPORT.md`。
+- **Blueprint**：[`docs/internal/blueprint-platforms.md`](internal/blueprint-platforms.md)（confirmed v1.0，任务 MP-T1–MP-T30，验收与验证记录见 §4）。
+- **已进入 Forge**：`@visible-ui/charts`（`/core` `/web` `/native`，两档 API、Skia v3 可选 peer）；`@visible-ui/tokens` 图表语义令牌与 194 组对比度；`@visible-ui/native` `/theme` Provider/hook + 14 个组件子路径；docs 42 路由/84 页/84 llms 页、右侧 `Web / 移动端` 平台切换（16 个 slug）、`Chart` 与 `桌面端` 两个新侧栏条目、桌面支持矩阵；`apps/desktop-smoke`（macOS Electron 冒烟通过）与 `apps/native-smoke`（源码夹具，iOS 真机 iPhone 12 / iOS 27.2.1 Release 构建与触控验收通过，9 张设备截图 + 25.5s 录屏于 `apps/native-smoke/evidence/`）；图表基准报告 `docs/internal/research/charts-perf/REPORT.md`。
 - **取代关系**：v0.5 记录中「RN 切片 defer、`@visible-ui/native` 仅主题」被本轮取代；`eject/registry/CLI`、MCP server、Agent Skills、universal runtime 仍按 ADR 延后。
-- **未验证（详情见 Blueprint §9.3）**：`apps/native-smoke` 的 VoiceOver/TalkBack 实机读屏与操作、AppState 后台/离屏停画、减动效、Android 真机、原生逐帧 FPS/JS-UI 线程剖析（已采 App Launch 生命周期 145.37ms 与 1s 粒度 CPU/内存/线程，见 `docs/research/charts-perf/device-ios.md`）；Web 低端设备图表帧耗时；Electron Windows/Linux；Tauri/WebKitGTK；真实读屏；Safari/Firefox 真实交互。Fixture 的 Jest-expo + RNTL + react-native-skia Jest 环境（CanvasKit）测试已通过（2 suites / 3 tests）。
-- **v0.7 Shape 已确认 + Blueprint 草案**：九项入口问题按推荐裁决（1A–9A：Docs 样张优先 + 活体图册索引；叠层可选 `portalContainer`；Visible 默认 + 品牌覆盖层；Native/Charts Preview + Android 补证；轻量 DataTable + TanStack 配方；React ≥19；MIT；`0.7.0-beta.1`；6 周 2–3 条并行工作流，P1 与 Figma 导出延后 v0.8）。[`docs/shape-v0.7.md`](shape-v0.7.md) 定稿 confirmed v1.0；[`docs/blueprint-v0.7.md`](blueprint-v0.7.md) 草案 v0.1（M1–M7、V7-T01–V7-T35：发布/文档分层、Theme Contract v1、P0 7 组件、DataTable 边界与 3 Recipes、38 页 Docs Specimen 与叠层打开态、2 个外部消费者与人工验收、Native/Charts Preview 诚实化），待主人 `blueprint confirmed` 后进入 Forge。调研见 [`docs/research/docs-specimen/`](research/docs-specimen/REPORT.md)。
+- **未验证（详情见 Blueprint §9.3）**：`apps/native-smoke` 的 VoiceOver/TalkBack 实机读屏与操作、AppState 后台/离屏停画、减动效、Android 真机、原生逐帧 FPS/JS-UI 线程剖析（已采 App Launch 生命周期 145.37ms 与 1s 粒度 CPU/内存/线程，见 `docs/internal/research/charts-perf/device-ios.md`）；Web 低端设备图表帧耗时；Electron Windows/Linux；Tauri/WebKitGTK；真实读屏；Safari/Firefox 真实交互。Fixture 的 Jest-expo + RNTL + react-native-skia Jest 环境（CanvasKit）测试已通过（2 suites / 3 tests）。
+- **v0.7 Shape 已确认 + Blueprint 草案**：九项入口问题按推荐裁决（1A–9A：Docs 样张优先 + 活体图册索引；叠层可选 `portalContainer`；Visible 默认 + 品牌覆盖层；Native/Charts Preview + Android 补证；轻量 DataTable + TanStack 配方；React ≥19；MIT；`0.7.0-beta.1`；6 周 2–3 条并行工作流，P1 与 Figma 导出延后 v0.8）。[`docs/internal/shape-v0.7.md`](internal/shape-v0.7.md) 定稿 confirmed v1.0；[`docs/internal/blueprint-v0.7.md`](internal/blueprint-v0.7.md) 草案 v0.1（M1–M7、V7-T01–V7-T35：发布/文档分层、Theme Contract v1、P0 7 组件、DataTable 边界与 3 Recipes、38 页 Docs Specimen 与叠层打开态、2 个外部消费者与人工验收、Native/Charts Preview 诚实化），待主人 `blueprint confirmed` 后进入 Forge。调研见 [`docs/internal/research/docs-specimen/`](internal/research/docs-specimen/REPORT.md)。

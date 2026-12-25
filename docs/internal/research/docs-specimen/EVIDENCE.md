@@ -32,7 +32,7 @@
 | L4 | llms 生成器显式跳过 `.docs-demo__preview`；例如 `public/llms/components/badge.md` 只有代码、规格/Props/无障碍文本，没有「样张展示哪些形态」的摘要 | `apps/docs/scripts/generate-llms.mjs`（SKIP_SELECTOR）；`apps/docs/public/llms/components/badge.md` | 本地 `79118b2` | L | 高 | 机器可读页面同样缺「组件长什么样」的结构化描述 |
 | L5 | 文档门禁现状：84 个静态页（42 路由 × 2 语言）、84 篇 llms Markdown + 2 索引、254 条站内链接、251 条 E2E、193 次 axe（0 critical/serious）、60 张视觉基线；`generate-llms.mjs` 构建时运行 | `CHANGELOG.md` 对应条目；`pnpm --filter @visible-ui/docs docs:check` | 本地 `79118b2` | L | 高 | 样张改造必须同步测试/基线/llms，不能只改 CSS |
 | L6 | 叠层组件当前用 Base UI Portal 直接挂到 body（`SelectPrimitive.Portal` / `DialogPrimitive.Portal` 等），没有向使用方暴露 portal 容器参数；`DialogContent` 内部写死 `DialogPrimitive.Portal` | `packages/react/src/components/Select.tsx` L135；`Dialog.tsx` L119–158；`Popover.tsx` L127–147 | 本地 `79118b2` | L | 高 | 若要在样张画板内展示真实打开的叠层，需要在库层加一个可选 portal 容器契约（或找到不改库的可靠办法） |
-| L7 | v0.7 shaping 草案（2026-12-25）当前只覆盖发布/消费者/主题契约/P0 组件/DataTable 边界/跨端诚实化，没有文档呈现或组件可见性条目 | `docs/shape-v0.7.md` | 本地 `79118b2` | L | 高 | 本轮调研后并入 §4.4 与 §6/§7 |
+| L7 | v0.7 shaping 草案（2026-12-25）当前只覆盖发布/消费者/主题契约/P0 组件/DataTable 边界/跨端诚实化，没有文档呈现或组件可见性条目 | `docs/internal/shape-v0.7.md` | 本地 `79118b2` | L | 高 | 本轮调研后并入 §4.4 与 §6/§7 |
 
 ## 设计推断与未验证
 
