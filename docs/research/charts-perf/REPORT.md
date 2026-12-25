@@ -53,3 +53,11 @@
 
 - 结果说明：中位数约 33 ms 与浏览器 ~30fps/两帧等待量级一致，三者差异小于 1 ms；这验证了交互层（覆盖层 / tooltip）不会因数据从 6 点增至 1,200 点而明显变慢，SVG 与 Canvas 路径在该页面都稳定完成任务。
 - 局限：包含等待下一帧的时间，不是纯 JS 耗时或 GPU 帧剖析；只测 Chrome 桌面 headless、单机 M4；未测低端设备、真实 GPU 帧时间、长任务与内存。不能把它当成「所有设备 30ms 达标」的承诺。
+
+## 6. Native 真机观测（iPhone 12，2026-12-25）
+
+数据：[`device-ios.md`](device-ios.md)（`xcrun xctrace` App Launch + Activity Monitor，iPhone 12 / iOS 27.2.1，`apps/native-smoke` Release 构建）。摘要：
+
+- App Launch 生命周期：System Interface Initialization → `Initial Frame Rendering` 合计 **145.37 ms**（其中 `Initial Frame Rendering` 3.16 ms，`Foreground – Active` 从 0.630842 s 开始）；这是原生生命周期阶段，不等于 React 内容首绘耗时；单次采样。
+- Activity Monitor（1 s 采样；期间经 Device Hub 发送 3 次滚动拖拽）：首秒 30.9% CPU / 311.87 ms CPU time；稳定后 `Memory` ≈ 67.4 MiB（峰值 72.88 MiB）、`Real Mem` 峰值 103.31 MiB、`Real Private Mem` 约 11–30 MiB 波动、18–19 线程；滚动交互样本 CPU 11.7–14.4%（6 核 A14 总量），空闲后 0.0–0.3%；镜像/编码开销包含在 Activity Monitor 样本中。
+- 仍未测：逐帧 FPS、JS 线程与 UI 线程帧耗时、Animation Hitches、多轮冷启动统计、低端设备与 Android 真机。
