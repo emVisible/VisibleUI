@@ -197,7 +197,7 @@ tier: standard
 
 ## 9. Forge 执行与验证记录（2026-12-25，M1 进行中）
 
-环境：macOS（arm64）· Node v24.22.0 · pnpm 11.7.0 · Chrome 159（Playwright `PW_CHANNEL=chrome`）。`main` 起点 `d4cb62a`，本轮未 push。
+环境：macOS（arm64）· Node v24.22.0 · pnpm 11.7.0 · Chrome 159（Playwright `PW_CHANNEL=chrome`）。`main` 起点 `d4cb62a`；本轮本地提交 `1b81b92`（发布/portalContainer）、`07ff0ec`（Docs Specimen pilot + Quick start + llms）、`bbf6874`（公开/内部文档分层）与本次记录提交，未 push。
 
 ### 9.1 已完成
 
@@ -219,7 +219,7 @@ tier: standard
 - `pnpm --filter @visible-ui/react build`：通过；`pnpm --filter @visible-ui/docs typecheck`：通过。
 - `node scripts/check-pack.mjs`：**PASS**（5 包）。
 - `pnpm --filter @visible-ui/docs build`：**84 页预渲染**（42 路由 × 2）；`pnpm docs:generate`：84 Markdown + 2 索引；`pnpm docs:check`：**PASS**（84 页 + 2 索引、254 条站内链接）；`pnpm check:i18n`：**PASS**。
-- Playwright（Chrome 159）：`tests/specimen.spec.ts` **9 passed**；`tests/visual.spec.ts` **21 passed**（基线已含 pilot 4 页与样张 8 张 + 受影响页面刷新）；`tests/a11y.spec.ts + tests/docs.spec.ts + tests/platform.spec.ts` **198 passed**（含 axe 全套）；`tests/interactions.spec.ts + tests/docs.spec.ts + tests/specimen.spec.ts` 除当时 TextField 样张基线外 56 passed，更新基线后单独复跑 `tests/specimen.spec.ts` 9 passed。未在本轮重跑整包 `pnpm check`（M2–M7 未完成，最终 M7 再跑全量并记录）。
+- Playwright（Chrome 159）：pilot 阶段 `tests/a11y.spec.ts + tests/docs.spec.ts + tests/platform.spec.ts` **198 passed**（含 axe 全套）；T04 后最终复跑 `tests/specimen.spec.ts + tests/docs.spec.ts + tests/platform.spec.ts + tests/interactions.spec.ts` **63 passed**；`tests/visual.spec.ts` **21 passed**（基线含 pilot 4 页、8 张样张与受影响页面刷新；共 60+ 既有基线刷新 + 8 张新增样张基线）。T04 后再次 `pnpm --filter @visible-ui/docs build`、`pnpm docs:generate`（84 Markdown + 2 索引）、`pnpm docs:check` **PASS**、`pnpm check:i18n` **PASS**。未在本轮重跑整包 `pnpm check`（M2–M7 未完成，最终 M7 再跑全量并记录）。
 - **未验证/边界**：npm 发布未执行；Next 干净消费项目未跑；Windows/Linux 未涉及；未做手工读屏（M6）。
 
 ### 9.4 下一步（M1 余项与后续）
