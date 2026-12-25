@@ -88,10 +88,10 @@ theme.motion.duration.base;
 | Group | Components |
 | --- | --- |
 | Actions | `Button`, `IconButton` |
-| Forms | `Field` + `FieldLabel`/`FieldControl`/`FieldDescription`/`FieldError`/`Fieldset`, `TextField`, `TextArea`, `Select`, `Combobox`, `NumberField`, `Checkbox`, `Switch` |
-| Data & typography | `Link`, `Badge`, `CodeBlock`, `Kbd`, `Table`, `DataTable`, `ScrollArea`, `Separator`, `Skeleton`, `Chart` (separate package) |
-| Feedback & layout | `Alert`, `Toast`, `Card`, `Accordion` |
-| Navigation & overlays | `NavList`, `Tabs`, `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
+| Forms | `Field` + `FieldLabel`/`FieldControl`/`FieldDescription`/`FieldError`/`Fieldset`, `TextField`, `TextArea`, `Select`, `Combobox`, `NumberField`, `Checkbox`, `Switch`, `RadioGroup` (+ `RadioGroupItem`, `RadioCard`), `Slider` |
+| Data & typography | `Link`, `Badge`, `Avatar`, `CodeBlock`, `Kbd`, `Table`, `DataTable`, `ScrollArea`, `Separator`, `Skeleton`, `Chart` (separate package) |
+| Feedback & layout | `Alert`, `EmptyState`, `Progress`, `Toast`, `Card`, `Accordion` |
+| Navigation & overlays | `NavList`, `Breadcrumb`, `Tabs`, `Pagination`, `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
 
 Each component page in the docs includes a live demo, states, Props, accessibility & keyboard notes, and Do / Don't.
 
@@ -207,10 +207,10 @@ theme.radius.md;
 | 分组 | 组件 |
 | --- | --- |
 | 操作 | `Button`、`IconButton` |
-| 表单 | `Field`（含 Label/Control/Description/Error/Fieldset）、`TextField`、`TextArea`、`Select`、`Combobox`、`NumberField`、`Checkbox`、`Switch` |
-| 数据与排印 | `Link`、`Badge`、`CodeBlock`、`Kbd`、`Table`、`DataTable`、`ScrollArea`、`Separator`、`Skeleton`、`Chart`（独立包） |
-| 反馈与布局 | `Alert`、`Toast`、`Card`、`Accordion` |
-| 导航与浮层 | `NavList`、`Tabs`、`Dialog`、`Drawer`、`Menu`、`Popover`、`Tooltip` |
+| 表单 | `Field`（含 Label/Control/Description/Error/Fieldset）、`TextField`、`TextArea`、`Select`、`Combobox`、`NumberField`、`Checkbox`、`Switch`、`RadioGroup`（含 `RadioGroupItem`、`RadioCard`）、`Slider` |
+| 数据与排印 | `Link`、`Badge`、`Avatar`、`CodeBlock`、`Kbd`、`Table`、`DataTable`、`ScrollArea`、`Separator`、`Skeleton`、`Chart`（独立包） |
+| 反馈与布局 | `Alert`、`EmptyState`、`Progress`、`Toast`、`Card`、`Accordion` |
+| 导航与浮层 | `NavList`、`Breadcrumb`、`Tabs`、`Pagination`、`Dialog`、`Drawer`、`Menu`、`Popover`、`Tooltip` |
 
 每个组件文档页包含实时示例、状态、Props、无障碍与键盘说明以及 Do / Don't。
 
