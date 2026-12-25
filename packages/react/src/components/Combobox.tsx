@@ -6,6 +6,7 @@ import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronDown, LoaderCircle, X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 export interface ComboboxOption {
@@ -64,6 +65,8 @@ export interface ComboboxProps {
   side?: "top" | "bottom";
   /** @default false */
   autoHighlight?: boolean;
+  /** Optional mount element for the popup portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
   "aria-label"?: string;
   "aria-labelledby"?: string;
 }
@@ -103,6 +106,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     onOpenChange,
     side = "bottom",
     autoHighlight = false,
+    portalContainer,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
   },
@@ -317,7 +321,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           </span>
         </ComboboxPrimitive.InputGroup>
 
-        <ComboboxPrimitive.Portal>
+        <ComboboxPrimitive.Portal container={portalContainer}>
           <ComboboxPrimitive.Positioner
             className="vis-combobox__positioner"
             side={side}

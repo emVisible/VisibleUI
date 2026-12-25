@@ -7,6 +7,7 @@ import type { ToastManager as BaseToastManager } from "@base-ui/react/toast";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { useMessages } from "../provider";
+import type { PortalContainer } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -155,6 +156,8 @@ export interface ToastProviderProps {
   position?: ToastPosition;
   viewportClassName?: string;
   toastClassName?: string;
+  /** Optional mount element for the toast viewport portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /**
@@ -170,12 +173,13 @@ export function ToastProvider({
   position = "bottom-right",
   viewportClassName,
   toastClassName,
+  portalContainer,
 }: ToastProviderProps) {
   const messages = useMessages();
   return (
     <ToastPrimitive.Provider timeout={timeout} limit={limit} toastManager={toastManager}>
       {children}
-      <ToastPrimitive.Portal>
+      <ToastPrimitive.Portal container={portalContainer}>
         <ToastViewport
           className={viewportClassName}
           data-position={position}

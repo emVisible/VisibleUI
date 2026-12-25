@@ -1,9 +1,15 @@
 {
   "name": "@visible-ui/icons",
-  "version": "0.1.0",
+  "version": "0.7.0-beta.1",
   "type": "module",
   "description": "Curated icons on a 24px grid plus the VisibleMark glyph — decorative by default, currentColor, tree-shakeable.",
-  "keywords": ["icons", "svg-icons", "lucide", "react", "design-system"],
+  "keywords": [
+    "icons",
+    "svg-icons",
+    "lucide",
+    "react",
+    "design-system"
+  ],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {
     "url": "https://github.com/emVisible/VisibleUI/issues"
@@ -23,7 +29,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist",
     "test": "vite build && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist && node --test test/*.test.mjs"
@@ -39,5 +47,6 @@
     "react-dom": "^19.3.1",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
-  }
+  },
+  "license": "MIT"
 }

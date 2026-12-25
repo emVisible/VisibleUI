@@ -1,9 +1,17 @@
 {
   "name": "@visible-ui/tokens",
-  "version": "0.1.0",
+  "version": "0.7.0-beta.1",
   "type": "module",
   "description": "VisibleUI design tokens — unified Visible theme (Light / Dark): flat, square-cornered editorial system with a muted slate-violet accent.",
-  "keywords": ["design-tokens", "dtcg", "design-system", "theme", "css-variables", "sharp", "editorial"],
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "design-system",
+    "theme",
+    "css-variables",
+    "sharp",
+    "editorial"
+  ],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {
     "url": "https://github.com/emVisible/VisibleUI/issues"
@@ -14,7 +22,11 @@
     "directory": "packages/tokens"
   },
   "sideEffects": false,
-  "files": ["generated", "tokens", "scripts"],
+  "files": [
+    "generated",
+    "tokens",
+    "scripts"
+  ],
   "exports": {
     ".": "./generated/tokens.ts",
     "./css": "./generated/tokens.css",
@@ -26,5 +38,6 @@
     "build": "node scripts/build.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test": "node --test test/*.test.mjs"
-  }
+  },
+  "license": "MIT"
 }

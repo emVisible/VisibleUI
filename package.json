@@ -1,8 +1,8 @@
 {
   "name": "visible-ui",
   "private": true,
-  "version": "0.1.0",
-  "description": "VisibleUI \u2014 a token-first cross-platform design system with one unified theme (Visible, Light / Dark).",
+  "version": "0.7.0-beta.1",
+  "description": "VisibleUI — a token-first cross-platform design system with one unified theme (Visible, Light / Dark).",
   "packageManager": "pnpm@11.7.0",
   "engines": {
     "node": ">=22"
@@ -22,8 +22,9 @@
     "test": "pnpm build:tokens && pnpm test:tokens && pnpm test:icons && pnpm test:react && pnpm test:charts && pnpm test:native",
     "test:e2e": "pnpm build && pnpm --filter @visible-ui/docs test:e2e",
     "check:contrast": "pnpm --filter @visible-ui/tokens check:contrast",
-    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm typecheck && pnpm check:size && pnpm docs:check && pnpm check:style-prompt && pnpm check:seo && pnpm check:i18n && pnpm --filter @visible-ui/docs test:e2e",
+    "check": "pnpm test && pnpm check:contrast && pnpm build && pnpm typecheck && pnpm check:size && pnpm check:pack && pnpm docs:check && pnpm check:style-prompt && pnpm check:seo && pnpm check:i18n && pnpm --filter @visible-ui/docs test:e2e",
     "check:size": "node scripts/check-size.mjs",
+    "check:pack": "node scripts/check-pack.mjs",
     "docs:generate": "pnpm --filter @visible-ui/docs docs:generate",
     "docs:check": "pnpm --filter @visible-ui/docs docs:check",
     "check:style-prompt": "pnpm --filter @visible-ui/docs check:style-prompt",
@@ -36,5 +37,6 @@
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
     "typescript": "~7.1.2"
-  }
+  },
+  "license": "MIT"
 }

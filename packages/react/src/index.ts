@@ -219,3 +219,5 @@ export type {
   FieldsetLegendProps,
   FieldsetProps,
 } from "./components/Field";
+
+export type { PortalContainer } from "./utils/portalMode";

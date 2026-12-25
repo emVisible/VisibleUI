@@ -6,6 +6,13 @@ import type { Ref, RefObject } from "react";
  * `data-mode` set on an arbitrary subtree. Reading the nearest explicit mode
  * from the trigger lets portaled layers carry the same mode with them.
  */
+/** Where a portaled layer mounts. Defaults to `document.body` when omitted. */
+export type PortalContainer =
+  | HTMLElement
+  | ShadowRoot
+  | RefObject<HTMLElement | ShadowRoot | null>
+  | null;
+
 export function modeFromElement(element: Element | null | undefined): string | undefined {
   return element?.closest("[data-mode]")?.getAttribute("data-mode") ?? undefined;
 }

@@ -6,6 +6,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 export interface SelectOption {
@@ -44,6 +45,8 @@ export interface SelectProps {
   alignItemWithTrigger?: boolean;
   /** Message shown when `options` is empty. @default "No options" */
   emptyMessage?: ReactNode;
+  /** Optional mount element for the listbox portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
@@ -66,6 +69,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     side = "bottom",
     alignItemWithTrigger = false,
     emptyMessage,
+    portalContainer,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
   },
@@ -132,7 +136,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             <ChevronDown size={16} aria-hidden="true" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
-        <SelectPrimitive.Portal>
+        <SelectPrimitive.Portal container={portalContainer}>
           <SelectPrimitive.Positioner
             side={side}
             sideOffset={4}

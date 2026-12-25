@@ -1,6 +1,6 @@
 {
   "name": "@visible-ui/charts",
-  "version": "0.1.0",
+  "version": "0.7.0-beta.1",
   "type": "module",
   "description": "VisibleUI charts — a token-driven, platform-neutral chart core with DOM (SVG/Canvas) and React Native Skia v3 renderers, two composition tiers and measured performance.",
   "keywords": [
@@ -78,5 +78,6 @@
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }

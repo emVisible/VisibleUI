@@ -12,6 +12,7 @@ import type { ComponentProps, ComponentRef, RefObject, ReactNode } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -109,6 +110,8 @@ export interface MenuContentProps
   sideOffset?: number;
   /** @default 0 */
   alignOffset?: number;
+  /** Optional mount element for the portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /** Portal + positioner + raised sharp menu panel. */
@@ -121,6 +124,7 @@ export const MenuContent = forwardRef<
     align = "start",
     sideOffset = 4,
     alignOffset = 0,
+    portalContainer,
     className,
     children,
     ...props
@@ -131,7 +135,7 @@ export const MenuContent = forwardRef<
   const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal container={portalContainer}>
       <MenuPrimitive.Positioner
         side={side}
         align={align}

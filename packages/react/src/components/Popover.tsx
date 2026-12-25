@@ -12,6 +12,7 @@ import type { ComponentProps, ComponentRef, RefObject } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
 
@@ -102,6 +103,8 @@ export interface PopoverContentProps
   sideOffset?: number;
   /** @default 0 */
   alignOffset?: number;
+  /** Optional mount element for the portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /**
@@ -117,6 +120,7 @@ export const PopoverContent = forwardRef<
     align = "center",
     sideOffset = 6,
     alignOffset = 0,
+    portalContainer,
     className,
     children,
     ...props
@@ -127,7 +131,7 @@ export const PopoverContent = forwardRef<
   const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={portalContainer}>
       <PopoverPrimitive.Positioner
         side={side}
         align={align}

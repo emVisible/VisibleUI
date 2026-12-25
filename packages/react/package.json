@@ -1,6 +1,6 @@
 {
   "name": "@visible-ui/react",
-  "version": "0.1.0",
+  "version": "0.7.0-beta.1",
   "type": "module",
   "description": "VisibleUI React components — one sharp editorial Visible theme (Light / Dark), Base UI behavior primitives and own token-only CSS.",
   "keywords": [
@@ -122,11 +122,11 @@
     },
     "./locale/en": {
       "types": "./dist/locales/en-US.d.ts",
-      "import": "./dist/locales/en-US.js"
+      "import": "./dist/locale/en-US.js"
     },
     "./locale/zh-cn": {
       "types": "./dist/locales/zh-CN.d.ts",
-      "import": "./dist/locales/zh-CN.js"
+      "import": "./dist/locale/zh-CN.js"
     },
     "./skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
@@ -198,5 +198,6 @@
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }

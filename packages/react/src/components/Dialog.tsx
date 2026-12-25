@@ -13,6 +13,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
@@ -110,6 +111,8 @@ export interface DialogContentProps
   showClose?: boolean;
   /** Accessible label for the built-in close button. Overrides VisibleUIProvider messages. @default "Close" */
   closeLabel?: string;
+  /** Optional mount element for the portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /**
@@ -124,6 +127,7 @@ export const DialogContent = forwardRef<
     size = "md",
     showClose = true,
     closeLabel,
+    portalContainer,
     className,
     children,
     "aria-modal": ariaModal = "true",
@@ -137,7 +141,7 @@ export const DialogContent = forwardRef<
   const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
   return (
-    <DialogPrimitive.Portal>
+    <DialogPrimitive.Portal container={portalContainer}>
       <DialogPrimitive.Backdrop className="vis-dialog__backdrop" data-mode={portalMode} />
       <DialogPrimitive.Viewport className="vis-dialog__viewport" data-mode={portalMode}>
         <DialogPrimitive.Popup

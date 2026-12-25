@@ -21,6 +21,7 @@ import type {
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
 import { assignRef, usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
@@ -122,6 +123,8 @@ export interface DrawerContentProps extends Styled<DrawerPopupProps> {
   showClose?: boolean;
   /** Accessible label for the built-in close button. Overrides VisibleUIProvider messages. @default "Close" */
   closeLabel?: string;
+  /** Optional mount element for the portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /**
@@ -136,6 +139,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
       size = "md",
       showClose = true,
       closeLabel,
+      portalContainer,
       className,
       children,
       "aria-modal": ariaModal = "true",
@@ -149,7 +153,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
 
     return (
-      <DrawerPrimitive.Portal>
+      <DrawerPrimitive.Portal container={portalContainer}>
         <DrawerPrimitive.Backdrop
           className="vis-drawer__backdrop"
           data-mode={portalMode}

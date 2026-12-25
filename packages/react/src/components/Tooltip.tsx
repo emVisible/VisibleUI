@@ -5,6 +5,7 @@ import type { ReactElement, ReactNode } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { ComponentProps } from "react";
 import { usePortalMode } from "../utils/portalMode";
+import type { PortalContainer } from "../utils/portalMode";
 
 export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>;
 
@@ -28,6 +29,8 @@ export interface TooltipProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Optional mount element for the portal. Defaults to `document.body`. */
+  portalContainer?: PortalContainer;
 }
 
 /**
@@ -47,6 +50,7 @@ export function Tooltip({
   open,
   defaultOpen,
   onOpenChange,
+  portalContainer,
 }: TooltipProps) {
   const tooltipId = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
@@ -86,7 +90,7 @@ export function Tooltip({
         render={trigger}
         aria-describedby={describedBy}
       />
-      <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Portal container={portalContainer}>
         <TooltipPrimitive.Positioner
           side={side}
           align={align}
