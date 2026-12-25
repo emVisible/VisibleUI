@@ -12,6 +12,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(
   readFileSync(resolve(here, "../generated/manifest.json"), "utf8")
 );
+const brandFixtures = [
+  JSON.parse(readFileSync(resolve(here, "../test/fixtures/ledger-brand.json"), "utf8")),
+];
 
 function parseColor(input) {
   const s = input.trim();
@@ -71,7 +74,8 @@ function ratio(fgStr, bgStr) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-function sem(mode, path) {
+function sem(mode, path, overrides) {
+  if (overrides && Object.prototype.hasOwnProperty.call(overrides, path)) return overrides[path];
   const leaf = manifest.find(
     (t) => t.mode === mode && t.path === `color.semantic.${mode}.${path}`
   );
@@ -120,28 +124,32 @@ const NON_TEXT_PAIRS = [
 
 let failures = 0;
 let checks = 0;
-for (const mode of ["light", "dark"]) {
-  console.log(`\nVisibleUI contrast gate · ${mode}`);
-  const run = (label, pairs, threshold) => {
-    for (const [fgPath, bgPaths] of pairs) {
-      for (const bgPath of bgPaths) {
-        checks++;
-        const r = ratio(sem(mode, fgPath), sem(mode, bgPath));
-        const ok = r >= threshold;
-        if (!ok) failures++;
-        console.log(
-          `${ok ? "  ✓" : "  ✗"} ${label} ${fgPath} on ${bgPath}: ${r.toFixed(2)}:1 (≥${threshold})`
-        );
+const profiles = [{ name: "Visible", overrides: null }, ...brandFixtures.map((fixture) => ({ name: `${fixture.name} brand`, overrides: fixture }))];
+for (const profile of profiles) {
+  for (const mode of ["light", "dark"]) {
+    console.log(`\nVisibleUI contrast gate · ${profile.name} · ${mode}`);
+    const overrides = profile.overrides ? profile.overrides[mode] : null;
+    const run = (label, pairs, threshold) => {
+      for (const [fgPath, bgPaths] of pairs) {
+        for (const bgPath of bgPaths) {
+          checks++;
+          const r = ratio(sem(mode, fgPath, overrides), sem(mode, bgPath, overrides));
+          const ok = r >= threshold;
+          if (!ok) failures++;
+          console.log(
+            `${ok ? "  ✓" : "  ✗"} ${label} ${fgPath} on ${bgPath}: ${r.toFixed(2)}:1 (≥${threshold})`
+          );
+        }
       }
-    }
-  };
-  run("text", TEXT_PAIRS, 4.5);
-  run("inverse", INVERSE_PAIRS, 4.5);
-  run("non-text", NON_TEXT_PAIRS, 3);
+    };
+    run("text", TEXT_PAIRS, 4.5);
+    run("inverse", INVERSE_PAIRS, 4.5);
+    run("non-text", NON_TEXT_PAIRS, 3);
+  }
 }
 
 if (failures > 0) {
   console.error(`\nContrast gate failed: ${failures}/${checks} pairs below threshold.`);
   process.exit(1);
 }
-console.log(`\nContrast gate passed: ${checks} pairs.`);
+console.log(`\nContrast gate passed: ${checks} pairs (Visible + ${brandFixtures.length} brand fixture).`);

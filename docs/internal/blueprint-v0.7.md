@@ -122,10 +122,10 @@ tier: standard
 
 ### M2 · 主题契约
 
-- [ ] V7-T07 Theme Contract v1 规范与公开变量目录 | Acceptance: `docs/theme-contract.md` 列出公开语义变量（色/字体/字号/间距/动效/圆角/阴影/焦点）、优先级（组件变量 > 语义变量 > 令牌默认）与 semver 弃用策略；变量名可追溯到 DTCG manifest（测试核对）；不引入第二份色表/预设 | M2
-- [ ] V7-T08 `data-density` 契约与组件对齐 | Acceptance: `data-density="comfortable"`（默认=现状）与 `"compact"` 在约定组件（Button、IconButton、TextField、TextArea、Select、Combobox、NumberField、Checkbox、Switch、Tabs、DataTable）上生效；尺寸/内边距经共享变量派生；DataTable 既有 `density` prop 兼容且显式 prop 优先；默认视觉零变化；两种密度 Light/Dark 测试与基线通过 | M2
-- [ ] V7-T09 品牌覆盖、`data-shape`、shadow opt-in 与对比度门禁 | Acceptance: 1 个非 Visible 数据后台品牌示例只用公开变量（accent/focus/chart 等，Light/Dark 分作用域）工作；`data-shape="soft"` 经 radius 变量 opt-in（默认 sharp=0 视觉不变）；shadow 变量 opt-in 仅作用于文档化清单；`check:contrast` 纳入品牌样例配对（文本 ≥4.5:1、图形 ≥3:1）并向 docs 报告；不改组件 CSS、无裸色 | M2
-- [ ] V7-T10 主题文档页 `/foundations/theming` 与示例 | Acceptance: 新双语 Foundations 页（侧栏 `主题`）含 live 品牌/密度/形状示例、可复制 CSS、覆盖边界与可访问性责任；链接自 Quick start/Tokens/Contracts/README；SEO/i18n/llms/axe 0 critical/serious/视觉基线通过；记录新路由（预期 50 路由/100 页） | M2
+- [x] V7-T07 Theme Contract v1 规范与公开变量目录 | Acceptance: `docs/theme-contract.md` 列出公开语义变量（色/字体/字号/间距/动效/圆角/阴影/焦点）、优先级（组件变量 > 语义变量 > 令牌默认）与 semver 弃用策略；变量名可追溯到 DTCG manifest（测试核对）；不引入第二份色表/预设 | M2
+- [x] V7-T08 `data-density` 契约与组件对齐 | Acceptance: `data-density="comfortable"`（默认=现状）与 `"compact"` 在约定组件（Button、IconButton、TextField、TextArea、Select、Combobox、NumberField、Checkbox、Switch、Tabs、DataTable）上生效；尺寸/内边距经共享变量派生；DataTable 既有 `density` prop 兼容且显式 prop 优先；默认视觉零变化；两种密度 Light/Dark 测试与基线通过 | M2
+- [x] V7-T09 品牌覆盖、`data-shape`、shadow opt-in 与对比度门禁 | Acceptance: 1 个非 Visible 数据后台品牌示例只用公开变量（accent/focus/chart 等，Light/Dark 分作用域）工作；`data-shape="soft"` 经 radius 变量 opt-in（默认 sharp=0 视觉不变）；shadow 变量 opt-in 仅作用于文档化清单；`check:contrast` 纳入品牌样例配对（文本 ≥4.5:1、图形 ≥3:1）并向 docs 报告；不改组件 CSS、无裸色 | M2
+- [x] V7-T10 主题文档页 `/foundations/theming` 与示例 | Acceptance: 新双语 Foundations 页（侧栏 `主题`）含 live 品牌/密度/形状示例、可复制 CSS、覆盖边界与可访问性责任；链接自 Quick start/Tokens/Contracts/README；SEO/i18n/llms/axe 0 critical/serious/视觉基线通过；记录新路由（预期 50 路由/100 页） | M2
 
 ### M3 · P0 组件
 
@@ -211,7 +211,8 @@ tier: standard
 - **V7-T02 部分完成**：`node scripts/check-pack.mjs` PASS（5 包：tokens 11 files / icons 6 / react 113 / charts 45 / native 64，导出入口、类型、CSS、README、LICENSE 均在 tarball 内，无 src/tests/配置泄漏）；修复了 `@visible-ui/react` 两个 locale 子路径导出指向不存在的 `dist/locales/*.js`（实际为 `dist/locale/*.js`）的真实发布 bug；`pnpm pack` 生成 5 个 tarball 到 `/tmp/vui-packs`（`workspace:*` 已改写为 `0.7.0-beta.1`）；干净 `/tmp/vui-consumer`（Vite 8）经 npm 从 tarball 安装并 `vite build` 成功（CSS 75.15 kB / gzip 10.74 kB，JS 239.19 kB / gzip 75.65 kB，含 react-dom）。**npm 未发布**：`npm whoami` → `ENEEDAUTH`（本机未登录；当前 registry 为 npmmirror）；`pnpm --filter @visible-ui/react publish --dry-run --no-git-checks --tag beta` 仅输出 WARN Skip dry run。需主人 `npm login` / 提供发布环境后执行 `changeset publish --tag beta` 或等价发布并 `npm view` 核对。
 - **V7-T03 部分完成**：README 英文/中文 Quick start 改为消费者路径（`pnpm add @visible-ui/tokens @visible-ui/react` → 引 CSS → 首个组件，仓库开发步骤移至 CONTRIBUTING/脚本说明）；`/start/quick-start` 中英内容更新（移除 icons 安装、0.1.0/workspace-only 文案、修正 requirements、Native 标 Preview、五包口径）；docs tests 的旧断言 `.docs-code-block` 仍通过（`pnpm add @visible-ui/tokens` 前缀保留）。**未完成**：Next App Router 干净项目未实际运行；tarball 消费验证为 Vite 项目，npm 正式安装待发布。
 - **V7-T04 完成**：新增 `docs/internal/` 收纳 `blueprint-*.md`（v0.1/v0.2/v0.4/v0.5/i18n/style-prompt/platforms/v0.7）、`shape-v0.7.md`、`research/` 与完整历史 `CHANGELOG-full.md`；新增 `docs/internal/README.md` 索引；根 `CHANGELOG.md` 改为精简公开版（0.7.0-beta.1 进行中 + 0.6 基线，指向内部全文）；README 中英重写为消费者/贡献者双段（无 Forge/Blueprint/MP-T/V7-T 叙事，删除旧计数），Quick start 消费者口径保留；全仓 Markdown 相对链接校验 0 死链（`docs/roadmap.md`、`docs/architecture.md`、`CONTRIBUTING.md`、ADR 与内部记录互链均已修正）；移动端文档 body 中的研究路径改为 `docs/internal/research/...` 并重生成 llms。
-- **M2–M7 未开始**（V7-T07–V7-T35）。
+- **V7-T07–T10（M2 主题契约）完成**：新增 `docs/theme-contract.md`（公开变量目录、优先级、semver 稳定承诺、边界）与 `docs/architecture.md` §10；`visible-ui.css` 追加 Theme Contract v1 层——`data-density="compact"`（Button/IconButton、TextField/TextArea、FieldControl、Select、Combobox、NumberField、Checkbox、Switch、Tabs、Table、DataTable；默认 comfortable 像素不变）；DataTable `density` 默认改为省略（无 `data-density` 属性 → 继承祖先，显式 prop 优先）；`data-shape="soft"` 映射 radius 令牌为 2/4/6/8/10px（默认 sharp 0px，full 9999px）；`--vis-shadow-raised` / `--vis-shadow-overlay` 默认 `var(--vis-shadow-none)`，Card 与 8 个浮层可 opt-in；对比度门禁加入 Ledger 品牌样例（`packages/tokens/test/fixtures/ledger-brand.json`），Visible 194 + Ledger 194 = **388 组**；新增双语 `/foundations/theming`（live Ledger 品牌 + compact + soft + shadow 示例、密度/形状对照、可复制 CSS），侧栏 Foundations 新增「主题/Theming」，路由 42 → **43**（86 静态页 / 86 llms 页 / 264 条站内链接）；新增 `apps/docs/tests/theming.spec.ts`（3 条）与 theming 明暗视觉基线；React 单测 146 → **148**（styles 契约断言 + DataTable density 语义）。
+- **M3–M7 未开始**（V7-T11–V7-T35）。
 
 ### 9.3 验证命令与结果（本轮）
 
@@ -226,4 +227,14 @@ tier: standard
 
 1. V7-T03：用干净的 Next App Router 项目验证 tarball/npm 消费并补记录。
 2. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。
-3. M2–M6：按 M2 主题契约 → M3 P0 组件 → M4 DataTable 边界与 Recipes → M5 Docs Specimen 全量 → M6 外部消费者/人工验收；M7 跑完整 `pnpm check` 并补本记录。
+3. M3–M6：M3 P0 7 组件（RadioGroup / Slider / Progress / Avatar / EmptyState / Breadcrumb / Pagination，含样张与文档）→ M4 DataTable 边界 ADR + TanStack 配方 + 3 个任务 Recipes → M5 Docs Specimen 全量（38 页/图册/门禁）→ M6 外部消费者/人工验收/Preview 诚实化；M7 跑完整 `pnpm check` 并补本记录。
+
+### 9.5 M2 验证（2026-12-25）
+
+- `pnpm test:tokens`：6 tests passed（含 `check-contrast`：**388 pairs = Visible 194 + Ledger 品牌 fixture 194**，`packages/tokens/test/fixtures/ledger-brand.json`）。
+- `pnpm --filter @visible-ui/react test`：**26 files / 148 tests passed**（styles.test 新增 Theme Contract 断言、DataTable density 语义测试）。
+- `pnpm check:size`：**PASS**（React JS 85.66/90 kB raw · 20.17/21 gzip；CSS 70.70/75 kB raw · 9.24/10 gzip；RSC 边界 30 模块；Charts/Native 预算不回归）。
+- `pnpm --filter @visible-ui/docs build`：**86 页**（43 路由 × 2）；`pnpm docs:generate`：86 Markdown + 2 索引；`pnpm docs:check`：**PASS**（264 条站内链接）；`pnpm check:seo`：**PASS**（86 页/86 sitemap URL）；`pnpm check:i18n`：**PASS**（43 路由 × 2 locale）。
+- Playwright（Chrome 159，全套）：**268 passed（4.2m）**——含 `tests/theming.spec.ts` 3 条（品牌 Light/Dark computed 色、compact 高度 32 vs 36、TextField 32 vs 28、Card sharp 0px/soft 8px、Ledger 阴影 opt-in、Visible 默认 Card 零阴影、DataTable 祖先 compact 继承 + 显式 prop 优先、axe Light/Dark 0 critical/serious）；`tests/visual.spec.ts` 22 测试（含新增 `theming-light.png` / `theming-dark.png`；其余基线因侧栏新增「主题」与 docs CSS 变动已刷新）。
+- 文档链接：`/foundations/theming` 自侧栏、Quick start「接下来」、Tokens 页、Contracts 页与 README 链接；`docs/theme-contract.md` 为权威契约；`docs/architecture.md` §10 摘要。
+- 说明：M2 完成后尚未重跑整包 `pnpm check`（M3–M7 未完成；最终 M7 一次性全量验证）；全量 E2E 为独立 Playwright 全量（未加 `CI=1` 的跳过像素比较）。

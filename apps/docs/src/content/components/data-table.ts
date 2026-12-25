@@ -112,7 +112,7 @@ const en = {
   propsSelectionLabelsDesc:
     "Accessible names for checkboxes; the row label is generated per row (for example \"Select Ada Lovelace\").",
   propsDensityDesc:
-    "Cell padding and font-size density; writes data-density and exposes --vis-data-table-* variables.",
+    "Cell padding density: compact or comfortable; writes data-density. Omit it to inherit an ancestor data-density; an explicit value overrides the ancestor. Also exposes --vis-data-table-* variables.",
   propsActionsDesc:
     "Action area on the right of the toolbar; can hold buttons, badges or custom filter actions.",
   propsPaginationCopyDesc: "Localization props for pagination copy; defaults are English.",
@@ -253,7 +253,7 @@ const zh: typeof en = {
   propsSelectionLabelsDesc:
     "复选框可访问名称；行标签按行生成（例如「选择 Ada Lovelace」）。",
   propsDensityDesc:
-    "单元格内边距与字号密度；写入 data-density 并公开 --vis-data-table-* 变量。",
+    "单元格内边距密度：compact 或 comfortable，写入 data-density；省略时继承祖先 data-density，显式值优先。并公开 --vis-data-table-* 变量。",
   propsActionsDesc: "工具栏右侧操作区；可为按钮、徽标或自定义筛选操作。",
   propsPaginationCopyDesc: "分页文案本地化属性，默认英文。",
   propsClassNamesDesc: "分别合并到 .vis-data-table 与 .vis-data-table__toolbar。",

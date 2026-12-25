@@ -3311,3 +3311,146 @@
     width: 100%;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Foundations · Theming (Theme Contract v1)
+ * ------------------------------------------------------------------------ */
+
+.docs-theme-layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.docs-theme-layer {
+  padding: 14px 16px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-surface);
+}
+
+.docs-theme-layer h3 {
+  margin: 0 0 6px;
+  font-size: var(--vis-font-size-md);
+}
+
+.docs-theme-layer p {
+  margin: 0;
+  font-size: var(--vis-font-size-sm);
+  line-height: var(--vis-font-leading-normal);
+  color: var(--vis-color-fg-secondary);
+}
+
+.docs-theme-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-canvas);
+}
+
+.docs-theme-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.docs-theme-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.docs-theme-demo__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.docs-theme-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.docs-theme-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--vis-color-border-default);
+  background-color: var(--vis-color-bg-canvas);
+}
+
+.docs-theme-sample__label {
+  margin: 0;
+  font-family: var(--vis-font-family-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vis-color-fg-tertiary);
+}
+
+.docs-theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--vis-font-size-md);
+  line-height: var(--vis-font-leading-normal);
+  color: var(--vis-color-fg-secondary);
+}
+
+/* Ledger brand fixture (same values as packages/tokens/test/fixtures/ledger-brand.json). */
+[data-mode="light"] .docs-theme-demo--ledger,
+.docs-theme-demo--ledger[data-mode="light"] {
+  --vis-color-accent-default: #2457C5;
+  --vis-color-accent-hover: #1D49A8;
+  --vis-color-accent-active: #163B89;
+  --vis-color-accent-soft: #EAF0FB;
+  --vis-color-accent-soft-hover: #DCE7F8;
+  --vis-color-accent-border: #A9C0EA;
+  --vis-color-accent-fg: #1A459F;
+  --vis-color-accent-on: #FFFFFF;
+  --vis-color-focus-ring: #2457C5;
+  --vis-color-chart-series-1: #2457C5;
+  --vis-color-chart-series-2: #0F766E;
+  --vis-color-chart-series-3: #9A5B13;
+  --vis-color-chart-series-4: #B42318;
+  --vis-color-chart-series-5: #475467;
+  --vis-shadow-raised: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --vis-shadow-overlay: 0 16px 40px rgba(15, 23, 42, 0.18);
+}
+
+[data-mode="dark"] .docs-theme-demo--ledger,
+.docs-theme-demo--ledger[data-mode="dark"] {
+  --vis-color-accent-default: #7CA2FF;
+  --vis-color-accent-hover: #99B7FF;
+  --vis-color-accent-active: #B5CBFF;
+  --vis-color-accent-soft: #16213A;
+  --vis-color-accent-soft-hover: #1E2C4B;
+  --vis-color-accent-border: #3D5A9A;
+  --vis-color-accent-fg: #B9CDFF;
+  --vis-color-accent-on: #071127;
+  --vis-color-focus-ring: #8FB0FF;
+  --vis-color-chart-series-1: #7EA6FF;
+  --vis-color-chart-series-2: #4FD1C5;
+  --vis-color-chart-series-3: #E3B341;
+  --vis-color-chart-series-4: #F97066;
+  --vis-color-chart-series-5: #A7B4C8;
+  --vis-shadow-raised: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --vis-shadow-overlay: 0 16px 44px rgba(0, 0, 0, 0.60);
+}
+
+@media (max-width: 760px) {
+  .docs-theme-layers,
+  .docs-theme-demo__grid,
+  .docs-theme-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

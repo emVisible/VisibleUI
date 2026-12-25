@@ -1,0 +1,36 @@
+{
+  "name": "Ledger",
+  "description": "Non-Visible brand fixture for Theme Contract v1: cobalt accent, cooler surfaces unchanged, cool chart series.",
+  "light": {
+    "accent.default": "#2457C5",
+    "accent.hover": "#1D49A8",
+    "accent.active": "#163B89",
+    "accent.soft": "#EAF0FB",
+    "accent.softHover": "#DCE7F8",
+    "accent.border": "#A9C0EA",
+    "accent.fg": "#1A459F",
+    "accent.on": "#FFFFFF",
+    "focus.ring": "#2457C5",
+    "chart.series.1": "#2457C5",
+    "chart.series.2": "#0F766E",
+    "chart.series.3": "#9A5B13",
+    "chart.series.4": "#B42318",
+    "chart.series.5": "#475467"
+  },
+  "dark": {
+    "accent.default": "#7CA2FF",
+    "accent.hover": "#99B7FF",
+    "accent.active": "#B5CBFF",
+    "accent.soft": "#16213A",
+    "accent.softHover": "#1E2C4B",
+    "accent.border": "#3D5A9A",
+    "accent.fg": "#B9CDFF",
+    "accent.on": "#071127",
+    "focus.ring": "#8FB0FF",
+    "chart.series.1": "#7EA6FF",
+    "chart.series.2": "#4FD1C5",
+    "chart.series.3": "#E3B341",
+    "chart.series.4": "#F97066",
+    "chart.series.5": "#A7B4C8"
+  }
+}

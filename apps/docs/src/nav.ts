@@ -77,6 +77,12 @@ const foundations: NavItem[] = [
     keywords: "contracts architecture layer slots 契约 白盒 组合 变量 文案 i18n rsc 导出",
     summary: "白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。",
   },
+  {
+    slug: "foundations/theming",
+    label: "主题",
+    keywords: "theming theme brand density data-density data-shape shadow accent 品牌 密度 圆角 阴影 主题 换肤",
+    summary: "Theme Contract v1：Visible 默认、品牌覆盖变量、compact 密度、soft 形状与可选阴影。",
+  },
 ];
 
 const actions: NavItem[] = [

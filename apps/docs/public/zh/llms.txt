@@ -21,6 +21,7 @@ Base URL: http://localhost:4173/
 - [动效](/zh/llms/foundations/motion.md): 时长、缓动曲线与减少动效原则。
 - [令牌](/zh/llms/foundations/tokens.md): DTCG 单一令牌源、生成管线与完整令牌目录。
 - [契约](/zh/llms/foundations/contracts.md): 白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。
+- [主题](/zh/llms/foundations/theming.md): Theme Contract v1：Visible 默认、品牌覆盖变量、compact 密度、soft 形状与可选阴影。
 
 ## 操作
 

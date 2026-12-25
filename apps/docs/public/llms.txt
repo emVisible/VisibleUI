@@ -21,6 +21,7 @@ Base URL: http://localhost:4173/
 - [Motion](/llms/foundations/motion.md): 140–320ms durations, three easing curves and reduced-motion support.
 - [Tokens](/llms/foundations/tokens.md): A single DTCG source projected to CSS, TypeScript, React Native and a manifest.
 - [Contracts](/llms/foundations/contracts.md): White-box composition, CSS layers and variables, copy overrides, imports and RSC boundaries.
+- [Theming](/llms/foundations/theming.md): Theme Contract v1: Visible defaults, brand override variables, compact density, soft shape and opt-in shadow.
 
 ## Actions
 

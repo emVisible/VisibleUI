@@ -65,6 +65,8 @@ export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
     import("./pages/Tokens").then((m) => ({ default: m.TokensPage })),
   "foundations/contracts": () =>
     import("./pages/Contracts").then((m) => ({ default: m.ContractsPage })),
+  "foundations/theming": () =>
+    import("./pages/Theming").then((m) => ({ default: m.ThemingPage })),
   "components/chart": () =>
     import("./pages/components/ChartPage").then((m) => ({ default: m.ChartPage })),
   "components/field": () =>

@@ -62,6 +62,10 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
     label: "Contracts",
     summary: "White-box composition, CSS layers and variables, copy overrides, imports and RSC boundaries.",
   },
+  "foundations/theming": {
+    label: "Theming",
+    summary: "Theme Contract v1: Visible defaults, brand override variables, compact density, soft shape and opt-in shadow.",
+  },
   "components/button": {
     label: "Button",
     summary: "Actions with four variants, three sizes and loading/disabled states.",

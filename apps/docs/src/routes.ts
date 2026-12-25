@@ -43,6 +43,7 @@ export const ROUTE_SLUGS: string[] = [
   "foundations/motion",
   "foundations/tokens",
   "foundations/contracts",
+  "foundations/theming",
   "components/button",
   "components/icon-button",
   "components/checkbox",

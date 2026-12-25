@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "@visible-ui/icons";
-import { ScrollArea, TextField } from "@visible-ui/react";
+import { Link, ScrollArea, TextField } from "@visible-ui/react";
 import { CodeBlock, PageHeader, Section } from "../components/PageBlocks";
 import { tokensCopy } from "../content/foundations/tokens";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
 import { useMode } from "../mode";
+import { routePath } from "../routes";
 import { tokenManifest, valueInMode } from "../tokens";
 
 export function TokensPage() {
   const mode = useMode();
-  const copy = pickCopy(useDocsLocale(), tokensCopy);
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, tokensCopy);
   const [query, setQuery] = useState("");
 
   const available = useMemo(
@@ -148,6 +150,14 @@ export function TokensPage() {
           </ScrollArea>
         )}
       </Section>
+
+      <p className="docs-caption">
+        <Link href={routePath(locale, "foundations/theming")}>
+          {locale === "zh-CN"
+            ? "主题契约 v1：品牌覆盖、密度、形状与可选阴影 →"
+            : "Theme Contract v1: brand overrides, density, shape and opt-in shadow →"}
+        </Link>
+      </p>
     </>
   );
 }

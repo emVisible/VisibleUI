@@ -3,6 +3,7 @@ import { Alert, Button, Link, ScrollArea, VisibleUIProvider } from "@visible-ui/
 import { CodeBlock, PageHeader, Section } from "../components/PageBlocks";
 import { contractsCopy } from "../content/foundations/contracts";
 import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
+import { routePath } from "../routes";
 
 const VARIABLES = [
   ["Button", "--vis-button-height · padding-x · gap"],
@@ -35,7 +36,8 @@ const VARIABLES = [
 ];
 
 export function ContractsPage() {
-  const copy = pickCopy(useDocsLocale(), contractsCopy);
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, contractsCopy);
 
   return (
     <>
@@ -112,6 +114,13 @@ export function ContractsPage() {
           </table>
         </ScrollArea>
         <p className="docs-note">{copy.variablesNoteBefore}<code>docs/architecture.md</code>{copy.variablesNoteAfter}</p>
+        <p className="docs-caption">
+          <Link href={routePath(locale, "foundations/theming")}>
+            {locale === "zh-CN"
+              ? "Theme Contract v1：品牌覆盖、密度、形状与可选阴影 →"
+              : "Theme Contract v1: brand overrides, density, shape and opt-in shadow →"}
+          </Link>
+        </p>
       </Section>
 
       <Section

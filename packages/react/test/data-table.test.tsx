@@ -195,4 +195,42 @@ describe("DataTable", () => {
     expect(screen.queryByText("No members found")).not.toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
+
+  it("omits data-density by default so ancestor density can be inherited and accepts explicit values", () => {
+    const { container, rerender } = render(
+      <DataTable
+        label="Members"
+        columns={COLUMNS}
+        rows={MEMBERS}
+        rowKey={(row) => row.id}
+        defaultPageSize={3}
+      />,
+    );
+    const table = container.querySelector(".vis-data-table");
+    expect(table).not.toHaveAttribute("data-density");
+
+    rerender(
+      <DataTable
+        label="Members"
+        columns={COLUMNS}
+        rows={MEMBERS}
+        rowKey={(row) => row.id}
+        defaultPageSize={3}
+        density="comfortable"
+      />,
+    );
+    expect(container.querySelector(".vis-data-table")).toHaveAttribute("data-density", "comfortable");
+
+    rerender(
+      <DataTable
+        label="Members"
+        columns={COLUMNS}
+        rows={MEMBERS}
+        rowKey={(row) => row.id}
+        defaultPageSize={3}
+        density="compact"
+      />,
+    );
+    expect(container.querySelector(".vis-data-table")).toHaveAttribute("data-density", "compact");
+  });
 });

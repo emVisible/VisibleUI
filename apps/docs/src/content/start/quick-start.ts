@@ -141,6 +141,11 @@ theme.motion.duration.base;   // 220 (ms)`,
       title: "Contracts",
       desc: "White-box slots, CSS layers and component variables, copy overrides, on-demand imports and RSC boundaries.",
     },
+    {
+      slug: "foundations/theming",
+      title: "Theming",
+      desc: "Theme Contract v1: brand overrides, compact density, soft shape and opt-in shadow on top of Visible defaults.",
+    },
   ],
 };
 
@@ -285,6 +290,11 @@ theme.motion.duration.base;   // 220（ms）`,
       slug: "foundations/contracts",
       title: "契约",
       desc: "白盒槽位、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界。",
+    },
+    {
+      slug: "foundations/theming",
+      title: "主题",
+      desc: "Theme Contract v1：在 Visible 默认之上启用品牌覆盖、compact 密度、soft 形状与可选阴影。",
     },
   ],
 };

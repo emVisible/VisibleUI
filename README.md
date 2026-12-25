@@ -25,7 +25,7 @@ Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publi
 | `@visible-ui/react` | 30 Web components with root and per-component subpath exports, `styles.css`, TypeScript declarations |
 | `@visible-ui/native` | React Native **Preview**: DTCG-generated theme, optional `NativeThemeProvider`, 14 subpath components |
 | `@visible-ui/charts` | Platform-neutral chart core (`/core`), Web SVG + Canvas 2D renderer (`/web`), RN Skia v3 renderer (`/native`) |
-| `apps/docs` (private) | Bilingual Vite docs site (42 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
+| `apps/docs` (private) | Bilingual Vite docs site (43 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
 
 Desktop apps reuse `@visible-ui/react` + `@visible-ui/charts/web` inside Electron or Tauri WebView shells — there is no separate desktop component set.
 
@@ -99,14 +99,15 @@ Each component page in the docs includes a live demo, states, Props, accessibili
 
 ```bash
 pnpm dev          # docs dev server on http://localhost:4173
-pnpm build        # build all packages + docs (42 routes × 2 locales pre-rendered)
+pnpm build        # build all packages + docs (43 routes × 2 locales pre-rendered)
 pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, docs/llms/SEO/i18n and E2E
 ```
 
-- Docs routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,desktop,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts}`, `/components/<name>`, `/patterns`; Chinese mirrors under `/zh/...`.
+- Docs routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,desktop,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts,theming}`, `/components/<name>`, `/patterns`; Chinese mirrors under `/zh/...`.
 - **Bilingual + static:** every page is pre-rendered with localized metadata, canonical/hreflang alternates, JSON-LD, sitemap and robots files.
 - **AI-readable:** `pnpm docs:generate` writes `/llms.txt`, `/zh/llms.txt` and per-page Markdown mirrors; `pnpm docs:check` fails on stale files or dead internal links.
 - **Platform switch:** supported component pages and Quick start include a right-hand `Web / 移动端` switch (`?platform=mobile`) that swaps only the content pane.
+- **Theme Contract v1:** `/foundations/theming` documents brand overrides (Ledger example, 194 extra contrast pairs), `data-density="compact"`, `data-shape="soft"` and opt-in shadow variables while Visible stays the default.
 - **Docs Specimen:** component pages open with a numbered, live specimen plate above the fold (pilot live on Button, Badge, TextField and Dialog); Playground code is collapsed behind an accessible toggle.
 
 ## Contributing, verification and boundaries
@@ -146,7 +147,7 @@ VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲
 | `@visible-ui/react` | 30 个 Web 组件，根入口 + 单组件子路径 + `styles.css` + 类型声明 |
 | `@visible-ui/native` | React Native **Preview**：同一源的 RN 主题、可选 Provider + 14 个组件子路径 |
 | `@visible-ui/charts` | 平台无关图表核心（`/core`）、Web SVG + Canvas 2D（`/web`）、RN Skia v3（`/native`） |
-| `apps/docs`（私有） | 双语文档站（42 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
+| `apps/docs`（私有） | 双语文档站（43 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
 
 桌面端复用 `@visible-ui/react` + `@visible-ui/charts/web`，放进 Electron 或 Tauri WebView 壳中，没有独立的桌面组件集。
 
@@ -217,14 +218,15 @@ theme.radius.md;
 
 ```bash
 pnpm dev          # 文档开发服务器 http://localhost:4173
-pnpm build        # 构建全部包与文档（42 路由 × 2 语言预渲染）
+pnpm build        # 构建全部包与文档（43 路由 × 2 语言预渲染）
 pnpm check        # 单测、对比度、构建、类型检查、体积、打包门禁、文档/llms/SEO/i18n 与 E2E
 ```
 
-- 文档路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts}`、`/components/<name>`、`/patterns`，中文位于 `/zh/...`。
+- 文档路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts,theming}`、`/components/<name>`、`/patterns`，中文位于 `/zh/...`。
 - **静态双语**：每页带本地化 metadata、canonical/hreflang、JSON-LD、sitemap 与 robots。
 - **AI 可读**：`pnpm docs:generate` 生成 `/llms.txt`、`/zh/llms.txt` 与逐页 Markdown；`pnpm docs:check` 校验过期与站内死链。
 - **平台切换**：支持的组件页与快速开始在右侧正文提供 `Web / 移动端`（`?platform=mobile`），只切换正文。
+- **Theme Contract v1**：`/foundations/theming` 说明品牌覆盖（Ledger 示例，额外 194 组对比度）、`data-density="compact"`、`data-shape="soft"` 与可选阴影变量；Visible 仍是默认主题。
 - **Docs Specimen**：组件页首屏即编号样张（Button、Badge、TextField、Dialog 已上线 pilot）；Playground 代码默认折叠并可通过可访问开关展开。
 
 ### 贡献、验证与边界

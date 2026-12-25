@@ -227,6 +227,8 @@ theme.motion.duration.base;     // 220（ms）
 | layout.sidebarWidth | --vis-layout-sidebar-width | 240px | dimension |
 | layout.headerHeight | --vis-layout-header-height | 56px | dimension |
 
+[主题契约 v1：品牌覆盖、密度、形状与可选阴影 →](/zh/foundations/theming)
+
 ---
 
 [返回文档索引](/zh/llms.txt)

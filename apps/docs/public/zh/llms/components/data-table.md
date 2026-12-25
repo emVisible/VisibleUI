@@ -55,7 +55,7 @@
 | emptyMessage / clearFiltersLabel | ReactNode / string | "No results." / "Clear filters" | 无匹配行时显示空态；有搜索/筛选时提供清除按钮。 |
 | selectable / selectedKeys / defaultSelectedKeys / onSelectionChange | boolean / string[] / string[] / (keys) => void | — | 行选择支持受控与非受控；表头复选框全选当前页，部分选中呈不确定态。 |
 | selectAllLabel / selectRowLabel | string / (row) => string | — | 复选框可访问名称；行标签按行生成（例如「选择 Ada Lovelace」）。 |
-| density | "comfortable" \| "compact" | "comfortable" | 单元格内边距与字号密度；写入 data-density 并公开 --vis-data-table-* 变量。 |
+| density | "comfortable" \| "compact" | "comfortable" | 单元格内边距密度：compact 或 comfortable，写入 data-density；省略时继承祖先 data-density，显式值优先。并公开 --vis-data-table-* 变量。 |
 | actions | ReactNode | — | 工具栏右侧操作区；可为按钮、徽标或自定义筛选操作。 |
 | previousPageLabel / nextPageLabel / pageSizeLabel | string | — | 分页文案本地化属性，默认英文。 |
 | className / toolbarClassName | string | — | 分别合并到.vis-data-table 与.vis-data-table__toolbar。 |

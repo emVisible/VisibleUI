@@ -1400,7 +1400,7 @@
     min-height: var(--vis-accordion-trigger-min-height);
     padding: var(--vis-accordion-trigger-padding-y) 2px;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--vis-radius-sm);
     background-color: transparent;
     font-family: inherit;
     font-size: var(--vis-font-size-base);
@@ -1574,7 +1574,7 @@
     text-decoration-thickness: 1px;
     text-underline-offset: var(--vis-link-underline-offset);
     text-decoration-color: var(--vis-color-border-strong);
-    border-radius: 0;
+    border-radius: var(--vis-radius-xs);
     cursor: pointer;
     transition:
       color var(--vis-motion-duration-fast) var(--vis-motion-ease-standard),
@@ -1641,7 +1641,7 @@
     flex: none;
     margin: 0;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--vis-radius-xs);
     background-color: var(--vis-color-border-default);
   }
 
@@ -3224,4 +3224,168 @@
     white-space: nowrap;
     border: 0;
   }
+}
+
+/* --------------------------------------------------------------------------
+ * Theme Contract v1 — opt-in density, shape and shadow layers (v0.7)
+ * Fixed DTCG tokens remain the defaults; these selectors derive opt-in
+ * states from shared component variables only.
+ * ------------------------------------------------------------------------ */
+
+@layer vis-components {
+  :root {
+    --vis-shadow-raised: var(--vis-shadow-none);
+    --vis-shadow-overlay: var(--vis-shadow-none);
+  }
+
+  /* Density: comfortable is the default and identical to the original layout. */
+  [data-density="compact"] .vis-button {
+    --vis-button-height: 32px;
+    --vis-button-padding-x: 12px;
+    --vis-button-gap: 4px;
+  }
+
+  [data-density="compact"] .vis-button[data-size="sm"] {
+    --vis-button-height: 28px;
+    --vis-button-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-button[data-size="lg"] {
+    --vis-button-height: 36px;
+    --vis-button-padding-x: 14px;
+  }
+
+  [data-density="compact"] .vis-field__control {
+    --vis-field-control-height: 32px;
+    --vis-field-control-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-input-wrap {
+    --vis-text-field-height: 32px;
+    --vis-text-field-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-input-wrap[data-size="sm"] {
+    --vis-text-field-height: 28px;
+    --vis-text-field-padding-x: 6px;
+  }
+
+  [data-density="compact"] .vis-textarea-wrap {
+    --vis-text-area-padding-y: 6px;
+    --vis-text-area-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-textarea {
+    --vis-text-area-min-height: 56px;
+  }
+
+  [data-density="compact"] .vis-select-trigger {
+    --vis-select-height: 32px;
+    --vis-select-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-select-trigger[data-size="sm"] {
+    --vis-select-height: 28px;
+    --vis-select-padding-x: 6px;
+  }
+
+  [data-density="compact"] .vis-select-item {
+    --vis-select-item-min-height: 28px;
+    --vis-select-item-padding-y: 5px;
+    --vis-select-item-padding-x: 8px;
+  }
+
+  [data-density="compact"] .vis-combobox__control {
+    --vis-combobox-height: 32px;
+    --vis-combobox-padding-x: 8px;
+    --vis-combobox-button-size: 24px;
+  }
+
+  [data-density="compact"] .vis-combobox__control[data-size="sm"] {
+    --vis-combobox-height: 28px;
+    --vis-combobox-padding-x: 6px;
+    --vis-combobox-button-size: 22px;
+  }
+
+  [data-density="compact"] .vis-combobox__popup {
+    --vis-combobox-item-min-height: 28px;
+    --vis-combobox-item-padding-y: 4px;
+  }
+
+  [data-density="compact"] .vis-number-field {
+    --vis-number-field-height: 32px;
+    --vis-number-field-padding-x: 8px;
+    --vis-number-field-step-width: 28px;
+  }
+
+  [data-density="compact"] .vis-number-field[data-size="sm"] {
+    --vis-number-field-height: 28px;
+    --vis-number-field-padding-x: 6px;
+    --vis-number-field-step-width: 24px;
+  }
+
+  [data-density="compact"] .vis-checkbox {
+    --vis-checkbox-size: 14px;
+  }
+
+  [data-density="compact"] .vis-switch {
+    --vis-switch-width: 32px;
+    --vis-switch-height: 18px;
+    --vis-switch-thumb-size: 12px;
+    --vis-switch-travel: 14px;
+  }
+
+  [data-density="compact"] .vis-tabs__tab {
+    --vis-tabs-tab-height: 32px;
+    --vis-tabs-tab-padding-x: 10px;
+  }
+
+  [data-density="compact"] .vis-table__th,
+  [data-density="compact"] .vis-table__td {
+    --vis-table-cell-padding-y: 8px;
+    --vis-table-cell-padding-x: 10px;
+  }
+
+  [data-density="compact"] .vis-table__head .vis-table__th {
+    padding: 7px 10px;
+  }
+
+  /* DataTable: an explicit density prop wins over an ancestor's compact density. */
+  [data-density="compact"] .vis-data-table:not([data-density]) {
+    --vis-data-table-cell-padding-y: 6px;
+    --vis-data-table-cell-padding-x: 10px;
+  }
+
+  /* Shadow opt-in tokens: default `none` (flat Visible); configurable per brand. */
+  .vis-card {
+    box-shadow: var(--vis-shadow-raised);
+  }
+
+  .vis-dialog__popup,
+  .vis-drawer__panel,
+  .vis-menu,
+  .vis-popover,
+  .vis-tooltip__popup,
+  .vis-select-popup,
+  .vis-combobox__popup,
+  .vis-toast {
+    box-shadow: var(--vis-shadow-overlay);
+  }
+}
+
+/* Shape opt-in: unlayered so it can override the token :root defaults. */
+[data-shape="soft"] {
+  --vis-radius-xs: 2px;
+  --vis-radius-sm: 4px;
+  --vis-radius-md: 6px;
+  --vis-radius-lg: 8px;
+  --vis-radius-xl: 10px;
+}
+
+[data-shape="sharp"] {
+  --vis-radius-xs: 0px;
+  --vis-radius-sm: 0px;
+  --vis-radius-md: 0px;
+  --vis-radius-lg: 0px;
+  --vis-radius-xl: 0px;
 }

@@ -56,6 +56,8 @@
 
 完整变量清单与合并规则见 `docs/architecture.md`；每个变量均有默认值，并由样式单测覆盖。
 
+[Theme Contract v1：品牌覆盖、密度、形状与可选阴影 →](/zh/foundations/theming)
+
 ## 白盒组合与 props 合并
 
 组件由语义子部件组成，槽位使用稳定.vis-* 类与导出子部件；状态通过 data-* 暴露，不泄漏 Base UI 内部命名空间。

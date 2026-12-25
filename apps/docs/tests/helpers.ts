@@ -20,6 +20,7 @@ export const ROUTES: RouteInfo[] = [
   { slug: "foundations/motion", heading: "动效", navLabel: "动效" },
   { slug: "foundations/tokens", heading: "令牌", navLabel: "令牌" },
   { slug: "foundations/contracts", heading: "契约", navLabel: "契约" },
+  { slug: "foundations/theming", heading: "主题", navLabel: "主题" },
   {
     slug: "components/field",
     heading: "Field",

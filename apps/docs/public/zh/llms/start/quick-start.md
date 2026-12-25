@@ -175,7 +175,7 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 ## 继续阅读
 
-[组件索引按领域查看全部组件及其职责摘要。](/zh/start/components)[契约白盒槽位、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界。](/zh/foundations/contracts)
+[组件索引按领域查看全部组件及其职责摘要。](/zh/start/components)[契约白盒槽位、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界。](/zh/foundations/contracts)[主题Theme Contract v1：在 Visible 默认之上启用品牌覆盖、compact 密度、soft 形状与可选阴影。](/zh/foundations/theming)
 
 ## 移动端（React Native）
 

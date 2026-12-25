@@ -56,6 +56,8 @@ Set --vis-<component>-* on a component class or ancestor for local overrides; th
 
 See `docs/architecture.md` for the full variable list and merge rules; every variable has a default and is covered by style unit tests.
 
+[Theme Contract v1: brand overrides, density, shape and opt-in shadow →](/foundations/theming)
+
 ## White-box composition and prop merging
 
 Components are composed of semantic subparts; slots use stable.vis-* classes and exported subparts, and state is exposed via data-* without leaking Base UI's internal namespace.

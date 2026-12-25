@@ -175,7 +175,7 @@ React Native theme generated from the same token source, with no second color ta
 
 ## Read next
 
-[Component indexBrowse all components and their responsibility summaries by domain.](/start/components)[ContractsWhite-box slots, CSS layers and component variables, copy overrides, on-demand imports and RSC boundaries.](/foundations/contracts)
+[Component indexBrowse all components and their responsibility summaries by domain.](/start/components)[ContractsWhite-box slots, CSS layers and component variables, copy overrides, on-demand imports and RSC boundaries.](/foundations/contracts)[ThemingTheme Contract v1: brand overrides, compact density, soft shape and opt-in shadow on top of Visible defaults.](/foundations/theming)
 
 ## Mobile (React Native)
 

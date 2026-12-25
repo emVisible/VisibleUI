@@ -84,6 +84,29 @@ describe("VisibleUI stylesheet", () => {
     }
   });
 
+  it("declares Theme Contract v1 opt-ins without changing defaults", () => {
+    expect(css).toMatch(/--vis-shadow-raised:\s*var\(--vis-shadow-none\)/);
+    expect(css).toMatch(/--vis-shadow-overlay:\s*var\(--vis-shadow-none\)/);
+    expect(css).toMatch(/\[data-shape="soft"\]\s*\{[\s\S]*--vis-radius-sm:\s*4px/);
+    for (const selector of [
+      '[data-density="compact"] .vis-button',
+      '[data-density="compact"] .vis-input-wrap',
+      '[data-density="compact"] .vis-textarea',
+      '[data-density="compact"] .vis-select-trigger',
+      '[data-density="compact"] .vis-combobox__control',
+      '[data-density="compact"] .vis-number-field',
+      '[data-density="compact"] .vis-checkbox',
+      '[data-density="compact"] .vis-switch',
+      '[data-density="compact"] .vis-tabs__tab',
+      '[data-density="compact"] .vis-table__th',
+      '[data-density="compact"] .vis-data-table:not([data-density])',
+    ]) {
+      expect(css).toContain(selector);
+    }
+    expect(css).toMatch(/\.vis-card\s*\{[^}]*box-shadow:\s*var\(--vis-shadow-raised\)/);
+    expect(css).toMatch(/\.vis-dialog__popup,[\s\S]*?\.vis-toast\s*\{\s*box-shadow:\s*var\(--vis-shadow-overlay\)/);
+  });
+
   it("ships styles for every component and honours reduced motion", () => {
     for (const selector of [
       ".vis-button",

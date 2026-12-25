@@ -113,7 +113,7 @@ export function DataTable<Row>({
   filters,
   pageSizeOptions = [5, 10, 20],
   defaultPageSize,
-  density = "comfortable",
+  density,
   loading = false,
   loadingLabel,
   error,

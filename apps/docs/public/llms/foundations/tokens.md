@@ -227,6 +227,8 @@ Shows the current mode's semantic colors plus all primitive / scale tokens by de
 | layout.sidebarWidth | --vis-layout-sidebar-width | 240px | dimension |
 | layout.headerHeight | --vis-layout-header-height | 56px | dimension |
 
+[Theme Contract v1: brand overrides, density, shape and opt-in shadow →](/foundations/theming)
+
 ---
 
 [Back to docs index](/llms.txt)
