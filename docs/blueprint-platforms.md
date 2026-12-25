@@ -221,7 +221,7 @@ tier: standard
 - 桌面端：`apps/desktop-smoke` 在 macOS 上以 Electron 45.0.0 运行冒烟通过（`ELECTRON_BIN=… pnpm smoke`）：`smoke-result.json` 检查全 true（ready、securePreload：`contextIsolation/sandbox` 且无 Node access、3 个 `.vis-button`、Card、2 个 `.vis-chart`、渲染器 `svg`、宽度 998、`consoleErrors=[]`），截图 `screenshots/desktop-smoke.png`；渲染工作区包的已构建 dist（单一 React 实例 alias 修复重复 hook 报错后通过）。
 - 原生端：`packages/charts` 的 native 测试用 jsdom + mock `react-native` / `react-native-skia` 验证基础预设、高级组合、无障碍 `adjustable` 动作/aria-valuetext（mock 映射）、Skia 元素翻译；`packages/native` 用 jsdom + mock RN 验证主题 Provider、14 个组件、按钮 loading/busy、Field 错误关联、Checkbox mixed、Tabs、Dialog/Sheet 关闭、Toast 队列/计时/操作、触控尺寸 token（minTouchTarget 44 / hairline 1 / 0 圆角）。真实设备与 Skia 渲染未验证（见 §9.3）。
 
-- 根门禁：`pnpm check` 的非 E2E 阶段全部通过（单测 226、对比度 194、构建/预渲染 84、typecheck、check:size、docs:check、check:style-prompt、check:seo、check:i18n）；首次合并运行中 E2E 250/251 通过，1 条既有 dialog 读屏测试在 `waitForTimeout` 处遇到浏览器上下文意外关闭（单独重跑通过），随后独立完整重跑 E2E **251 / 251 passed**（4.9m）。末尾清理 charts 未使用的可选 peer（仅保留 `react` / `react-native` / `react-native-skia` 为可选 peer，移除未使用的 `@visible-ui/native`、`@visible-ui/tokens`、Reanimated/GH peer 声明）后重新执行 `pnpm install`、`pnpm typecheck`、`pnpm test`（226 通过）、`pnpm check:size`、`pnpm docs:check` 全部通过。
+- 根门禁：`pnpm check` 的非 E2E 阶段全部通过（单测 226、对比度 194、构建/预渲染 84、typecheck、check:size、docs:check、check:style-prompt、check:seo、check:i18n）；首次合并运行中 E2E 250/251 通过，1 条既有 dialog 读屏测试在 `waitForTimeout` 处遇到浏览器上下文意外关闭（单独重跑通过），随后独立完整重跑 E2E **251 / 251 passed**（4.9m）。在最终清理后的工作区再次完整运行 `pnpm check`：**exit 0 全绿**（`pnpm check` 内 E2E 251 passed，5.0m）。末尾清理 charts 未使用的可选 peer（仅保留 `react` / `react-native` / `react-native-skia` 为可选 peer，移除未使用的 `@visible-ui/native`、`@visible-ui/tokens`、Reanimated/GH peer 声明）后重新执行 `pnpm install`、`pnpm typecheck`、`pnpm test`（226 通过）、`pnpm check:size`、`pnpm docs:check` 全部通过。
 ### 9.2 任务完成状态
 
 - **已完成（[x]）**：MP-T1、T2、T3、T5、T6、T7、T8、T9、T10、T11、T12、T13、T14、T19、T20、T21、T22、T23、T24、T25、T27、T28、T29、T30。
@@ -238,3 +238,4 @@ tier: standard
 7. **沿用未验证项**：Safari / Firefox 真实指针交互与读屏（VoiceOver/NVDA/JAWS/TalkBack）、真实设备上的 Touch 手势/软键盘、npm 发布（包仍 0.1.0、未发版）、git push（保持本地提交，等主人明确指令）。
 8. **样式细节/文案**：本轮无 Blur/Skia Web WASM；Chart 属于独立 charts 包，`check:style-prompt` 的 30 组件清单仍指 `@visible-ui/react`；`apps/docs/src/content/start/style-prompt.ts` 未把 charts 包写入提示词（后续若需要单独补充）。
 - **v1.1** 2026-12-24 — Forge 执行：M1–M7 实现并验证；新增 charts（core/web/native + 基准）、native 14 组件 + theme Provider、docs 平台切换/Chart/Desktop/移动档/llms、两个独立夹具与 Electron 冒烟；226 单测、194 对比度、251 E2E、60 视觉基线；部分任务（设备/Expo/原生性能/录屏）保持未勾选并在 §9.3 列出；未 push。
+- **v1.2** 2026-12-24 — 最终清理 charts 未使用可选 peer 后复跑 `pnpm check` exit 0 全绿（251 E2E）；Blueprint 验证记录补全，工作区本地提交（未 push）。
