@@ -50,7 +50,7 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 
 ### 4.1 Slice 1 — 发布链路与文档分层（必须有）
 
-- **License 决策 + npm 首发**：选 MIT 或 Apache-2.0；`@visible-ui/{tokens,icons,react,charts,native}` 首次公开发布（建议 `0.2.0-beta.1` 或直接 `0.7.0-beta.1`，见 §7 待裁决）；Changesets 真正产出 CHANGELOG/版本；npm provenance/README 完整。
+- **License 决策 + npm 首发**：选 MIT 或 Apache-2.0（§7 问题 7）；`@visible-ui/{tokens,icons,react,charts,native}` 首次公开发布（首发版本见 §7 问题 8，推荐 `0.7.0-beta.1`）；Changesets 真正产出 CHANGELOG/版本；npm provenance/README 完整。
 - **消费者 Quick start**：新建 Vite SPA 与 Next App Router 两个干净仓库，只做 `pnpm add @visible-ui/react @visible-ui/tokens`（或等价）→ 引 CSS → 渲染 Button/Field/Toast，10 分钟内跑通；不再要求 clone VisibleUI 构建。
 - **文档分层**：公开站/README/CHANGELOG 只保留安装、用法、组件矩阵、主题、升级、Recipes、支持矩阵；Blueprint/MP-T/验证日志移入 `docs/internal/`（或公开站 `贡献者/内部记录` 折叠区），历史可追溯但不挡新用户。
 - **发布检查**：`npm pack` 内容检查、exports/types/CSS 完整、peer 声明审计；`pnpm check` 保持绿并去掉明显内部噪音。
@@ -93,7 +93,7 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 - **页头压缩**：平台切换条并入紧凑页头/样张顶栏（当前把 16 个页面的标题从 y=92 推到 y=199）。
 - **Specimen Plate**：页头后、任何章节前的全宽活体样张。左上版号（`PLATE 07`，按导航顺序派生，单一源）+ 类别；右上 `WEB · REACT 19`；`bg-surface` 卡纸 + 内嵌 `bg-canvas` 画心 + 1px 发丝边框与四角角线（0 圆角、无阴影、只用现有令牌）；舞台高 ≥300px；底部图注说明「展示了什么」（中英双语，后续进 llms）。
 - **逐页编排**：一次看全变体 × 尺寸 × 状态（如 Button 的 4×3 矩阵；表单的真实字段片段；DataTable 的 3–5 行真实数据；Tabs 的真实标签；Toast/Alert 的完整表面）。拒绝「通用边框 + 原 demo 放大」；评审用「只看截图能否认出组件」。
-- **叠层打开态**：Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 在画心内展示真实打开态表面。当前这些组件的 Portal 直挂 `body`（EVIDENCE L6）：若主人批准（§7 问题 10），给叠层加可选的 `portalContainer`（默认仍挂 body）供样张挂载，同时成为嵌入/iframe/Shadow DOM/测试的公共能力；不批准则走「打开态缩略真实表面」降级方案，验收如实标部分完成。
+- **叠层打开态**：Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 在画心内展示真实打开态表面。当前这些组件的 Portal 直挂 `body`（EVIDENCE L6）：若主人批准（§7 问题 2），给叠层加可选的 `portalContainer`（默认仍挂 body）供样张挂载，同时成为嵌入/iframe/Shadow DOM/测试的公共能力；不批准则走「打开态缩略真实表面」降级方案，验收如实标部分完成。
 - **Playground 退居其次**：原 `Live demo` 改为 `Playground / 实时示例`——保留行为演示与控件，代码块默认折叠（「查看代码」展开）；简单组件可直接让样张可交互，不重复放两张相同预览。
 - **活体图册索引**：`/start/components` 改为按类别分组的 31 张活体迷你样张卡片（编号 + 惰性预览 + 名称 + 一行摘要），整卡是一个链接；预览 `aria-hidden` + `inert`，不新增 tab 停靠；首屏见首行卡片。pilot 实测索引路由 JS/TBT，不达标则减少重组件活体数量（不引图片/视频）。
 
@@ -132,18 +132,52 @@ v0.6 已经证明“能造出工艺过硬的组件系统”：单一 DTCG 令牌
 8. **分数复核**：§2 七项达到目标；`pnpm check` + CI（Linux）全绿，预览服务器 clean URL 与 llms 检查作为门禁保持通过。
 9. **文档样张（组件可见性）**：1440×900 下 **31/31** 组件页首个样张顶部 ≤280px、舞台高 ≥300px 且首屏完整可见；**8/8** 叠层/弹出页有打开态或完整表面样张；`/start/components` **31/31** 活体迷你样张（首屏见首行）；无视频/新运行时依赖；axe 0 critical/serious、无重复 tab 停靠、Light/Dark、移动宽与减动效通过；llms 84 篇重生成含样张图注，`docs:check` 绿；内部 5 人盲看辨识 ≥4/5（软指标）。
 
-## 7. 需要主人裁决的入口问题
+## 7. 需要主人裁决的入口问题（重新梳理：9 项）
 
-1. **License**：MIT（最低门槛）还是 Apache-2.0（专利与贡献条款更正式）？
-2. **首发版本号**：`0.2.0-beta.1`（相对 0.1.0 的清晰 semver）还是 `0.7.0-beta.1`（跟文档里的 v0.7 里程碑对齐）？建议后者用于对外叙事、包版本仍走 semver 也可，需定一个。
-3. **产品立场**：**Visible 默认 + 可品牌覆盖**（推荐，保住锋利）还是转向中性多主题底座？（本 Shape 假设前者。）
-4. **Native/Charts 跨端**：§4.3 A（Preview 定位 + Android 补证，推荐）还是 B（投资 parity，砍其他范围）？
-5. **DataTable**：接受“轻量任务级 + 重型委托 TanStack Table 配方”（推荐）还是继续自研高级网格？
-6. **React 版本**：继续只支持 React ≥19（推荐，等价于 2026 主流）还是为 React 18 做兼容回填？
-7. **设计工具**：Figma Variables 导出脚本纳入 v0.7（Slice 2）还是推到 v0.8？（受样张工作流挤占，推荐默认 v0.8，除非 3 人余量。）
-8. **6 周胃口是否成立**：需要 2–3 人并行（组件 + 文档/发布/样张 + 外部验证）；单人执行建议砍到 3 个月并只保留 Slice 1 + P0 + 一个外部消费者。
-9. **文档样张方向**：A **样张优先 + 活体图册索引**（§4.4，推荐）；B Reacticx 式半屏粘性预览（追加 1–2 周并重开布局评估）；C 只加首屏样张、不改索引（超时降级）；D 迁 Storybook（不推荐）。
-10. **叠层样张的容器契约**：是否为 Dialog/Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 增可选 `portalContainer`（默认仍 body），让样张展示真实打开态并兼作嵌入/iframe/Shadow DOM 能力（推荐，需 ADR 级记录）；还是不动库 API，叠层样张走降级、验收标部分完成？
+> 排序：先定文档呈现（本轮新增）→ 产品与范围 → 发布 → 容量。每项都有推荐项；若全部同意推荐，直接回「全按推荐」或 `1A 2A 3A 4A 5A 6A 7A 8A 9A`，也可逐项改（如「1A 2A 9B」）。
+
+**文档呈现**
+
+1. **Docs 样张方向**：
+   - **A（推荐）· 样张优先 + 活体图册索引**（§4.4）：每页首屏全宽实时样张 + 31 张活体迷你样张的组件索引；Playground 与代码退居其次。
+   - B · Reacticx 式半屏粘性预览：追加 1–2 周并重开文档布局评估（会压窄内容列）。
+   - C · 只加首屏样张、不改索引：超时降级，逛索引仍看不到组件外观。
+   - D · 迁 Storybook：重做双语/预渲染/llms/版式，不推荐。
+   - 另一项后果：样张化占 1 条 1 人并行工作流（约 3–4 周，见 §3）。
+2. **叠层样张的容器契约**（对 Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 共 8 个页面）：
+   - **A（推荐）**：给叠层组件加可选 `portalContainer`（默认仍挂 body），让样张画心内展示真实打开态，并兼作嵌入/iframe/Shadow DOM/测试能力；需 ADR 级记录、类型、单测、文档。
+   - B：不动库 API；叠层样张只能按需打开或走降级，验收如实标部分完成。
+
+**产品与范围**
+
+3. **产品立场**：
+   - **A（推荐）**：Visible 默认 + 公共品牌覆盖层（accent/密度/圆角/阴影变量与 token 覆盖），保住锋利辨识度。
+   - B：转中性多主题底座（多套主题预设），更容易套进存量产品，但容易变成「安全但平庸」且工作量更大。
+4. **Native / Charts 跨端**：
+   - **A（推荐）**：§4.3 A — 明确 Native（14 组件）与 Charts/native 为 Preview；补 Android 真机 + TalkBack 至少 1 轮；不追 parity。
+   - B：投资 parity（P0 也上 RN、逐帧性能等），会挤掉样张与外部消费者，6 周内不可行（除非加人或延期）。
+5. **DataTable 边界**：
+   - **A（推荐）**：保留轻量任务级 DataTable（搜索/筛选/排序/分页/选择/密度/空载错），重型网格（虚拟化、固定列、列宽拖拽、树形、分组、导出、列设置）交给 TanStack Table 配方。
+   - B：继续自研高级网格，长期维护黑洞，拖累核心成熟度。
+6. **React 版本**：
+   - **A（推荐）**：只支持 React ≥19（2026 主流；与 Base UI / RN 0.88 基线一致）。
+   - B：回填 React 18 兼容（多一套 CI/兼容/测试面，收益递减）。
+
+**发布**
+
+7. **License**：
+   - **A（推荐）**：MIT（组件库最常用、采用门槛最低、条款最简）。
+   - B：Apache-2.0（显式专利授权与贡献条款，更正式但更重）。
+8. **首发版本号**（npm 从未发布，无历史包袱）：
+   - **A（推荐）**：`0.7.0-beta.1`（与路线/文档里的 v0.7 里程碑对齐）。
+   - B：`0.2.0-beta.1`（从 0.1.0 递增更传统，但与 v0.7 叙事错位）。
+
+**容量**
+
+9. **6 周执行套餐**（含 P1 与 Figma Variables 导出的去向）：
+   - **A（推荐）· 6 周 · 2–3 条并行工作流**（你 + agents 也算）：发布链路 + 主题契约 + P0 7 件 + 31 页样张与图册 + 2 个外部消费者；**P1（DatePicker/Upload）与 Figma Variables 导出默认推迟到 v0.8**。
+   - B · 单人/单线：只做 Slice 1（发布 + 文档分层 + 样张基元与 4 页 pilot）+ P0 + 1 个外部消费者；全量 31 页样张/图册顺延，周期可拉到 2–3 个月。
+   - C · 全都要（含 P1 + Figma）：需 3 条以上并行或延到 8–10 周，6 周 2–3 条并行的风险高。
 
 ## 8. 与现有记录的关系
 

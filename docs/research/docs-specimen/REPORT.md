@@ -137,7 +137,7 @@ After：
 
 - **问题**：Dialog/Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 的内容当前通过 Base UI `<Primitive.Portal>` 直接挂到 `document.body`（见 EVIDENCE L6），样张画板里截不到、也定位不进画心，所以页面只能显示触发器。
 - **建议**：给这些叠层组件加一个可选的 **`portalContainer`（或等价 `container`/`portalProps.container`）** 入口，把 Portal 挂点暴露出来；样张把打开态挂到画板内的画心容器，并只在样张里做定位收敛。这同时是正当的公共能力（iframe、Shadow DOM、嵌入缩略视口、测试挂点）。
-- **边界**：只加容器入口，不改默认行为（默认仍是 body）；补类型、单测、文档与体积检查；属于库 API 增量，需主人确认（shape §7 问题 10）。
+- **边界**：只加容器入口，不改默认行为（默认仍是 body）；补类型、单测、文档与体积检查；属于库 API 增量，需主人确认（shape §7 问题 2）。
 - **降级路线**（不获批时）：叠层页的样张给「屏幕画心 + 打开态缩略视觉（用真实组件静态渲染的真实表面，仍不伪造 DOM）」或仅给标注清楚的触发器 + 打开说明；在验收里如实标为部分完成，不谎称打开态样张已实现。此路线需另做实现 spike，不在本轮承诺。
 
 ### 5.5 借 / 不借 Reacticx 对照
