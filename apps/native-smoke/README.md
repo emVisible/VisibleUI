@@ -111,6 +111,8 @@ equivalent alternative once the Xcode project has a signing team.
     dismiss, charts).
 - **Not verified**: VoiceOver/TalkBack spoken interaction and real screen-reader
   gestures; AppState background/offscreen stop-drawing behaviour; reduced-motion
-  handling on device; Android physical device; native first-paint/frame-time/
-  memory measurements. The fixture is excluded from root `pnpm check`; see
-  `docs/blueprint-platforms.md` §9.3.
+  handling on device; Android physical device; native per-frame FPS / JS-UI
+  thread profiling and Animation Hitches (App Launch lifecycle 145.37 ms and
+  1 s Activity Monitor CPU/memory/thread samples were recorded in
+  `docs/research/charts-perf/device-ios.md`). The fixture is excluded from root
+  `pnpm check`; see `docs/blueprint-platforms.md` §9.3.
