@@ -1435,10 +1435,10 @@ export const mobileDocCopy: Record<DocsLocale, Record<string, MobileDocCopy>> = 
 export const mobileStatusText: Record<DocsLocale, { title: string; body: string }> = {
   en: {
     title: "Verification status",
-    body: "Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.",
+    body: "Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. iOS device rendering, component screenshots and a screen recording were captured on a physical iPhone 12 (iOS 27.2.1) and are stored in apps/native-smoke/evidence; Android device rendering, VoiceOver/TalkBack spoken interaction, native performance sampling and screen-reader recordings remain unverified in the verification record.",
   },
   "zh-CN": {
     title: "验证状态",
-    body: "令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。",
+    body: "令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。iOS 真机（iPhone 12，iOS 27.2.1）渲染、组件截图与录屏已采集于 apps/native-smoke/evidence；Android 真机渲染、VoiceOver/TalkBack 读屏交互、原生性能采样与读屏录屏仍标注为未验证。",
   },
 };

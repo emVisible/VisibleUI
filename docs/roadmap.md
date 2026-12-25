@@ -385,6 +385,6 @@ tier: standard
 ## v0.6 — 2026-12-24 · 多端扩展（Mobile · Charts · Desktop）
 
 - **Blueprint**：[`docs/blueprint-platforms.md`](blueprint-platforms.md)（confirmed v1.0，任务 MP-T1–MP-T30，验收与验证记录见 §4）。
-- **已进入 Forge**：`@visible-ui/charts`（`/core` `/web` `/native`，两档 API、Skia v3 可选 peer）；`@visible-ui/tokens` 图表语义令牌与 194 组对比度；`@visible-ui/native` `/theme` Provider/hook + 14 个组件子路径；docs 42 路由/84 页/84 llms 页、右侧 `Web / 移动端` 平台切换（16 个 slug）、`Chart` 与 `桌面端` 两个新侧栏条目、桌面支持矩阵；`apps/desktop-smoke`（macOS Electron 冒烟通过）与 `apps/native-smoke`（源码夹具，Expo 构建/真机未验证）；图表基准报告 `docs/research/charts-perf/REPORT.md`。
+- **已进入 Forge**：`@visible-ui/charts`（`/core` `/web` `/native`，两档 API、Skia v3 可选 peer）；`@visible-ui/tokens` 图表语义令牌与 194 组对比度；`@visible-ui/native` `/theme` Provider/hook + 14 个组件子路径；docs 42 路由/84 页/84 llms 页、右侧 `Web / 移动端` 平台切换（16 个 slug）、`Chart` 与 `桌面端` 两个新侧栏条目、桌面支持矩阵；`apps/desktop-smoke`（macOS Electron 冒烟通过）与 `apps/native-smoke`（源码夹具，iOS 真机 iPhone 12 / iOS 27.2.1 Release 构建与触控验收通过，9 张设备截图 + 25.5s 录屏于 `apps/native-smoke/evidence/`）；图表基准报告 `docs/research/charts-perf/REPORT.md`。
 - **取代关系**：v0.5 记录中「RN 切片 defer、`@visible-ui/native` 仅主题」被本轮取代；`eject/registry/CLI`、MCP server、Agent Skills、universal runtime 仍按 ADR 延后。
-- **未验证（详情见 Blueprint §4）**：`apps/native-smoke` 的 `expo export` 与 iOS/Android 模拟器/真机渲染与录屏、原生 Skia 图表设备帧耗时；Web 图表帧耗时；Electron Windows/Linux；Tauri/WebKitGTK；真实读屏；Safari/Firefox 真实交互。
+- **未验证（详情见 Blueprint §9.3）**：`apps/native-smoke` 的 VoiceOver/TalkBack 实机读屏与操作、AppState 后台/离屏停画、减动效、Android 真机、fixture 内 RNTL/Jest + Skia Jest 测试、原生 Skia 首绘/帧耗时/内存采样；Web 低端设备图表帧耗时；Electron Windows/Linux；Tauri/WebKitGTK；真实读屏；Safari/Firefox 真实交互。

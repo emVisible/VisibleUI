@@ -21,14 +21,40 @@ pnpm --filter @visible-ui/native build
 pnpm --filter @visible-ui/charts build
 
 cd apps/native-smoke
-pnpm install                 # standalone Expo fixture (excluded from the root workspace)
-pnpm start                   # Expo dev server for a Development Build
-npx expo run:ios             # or: npx expo run:android
-pnpm build                   # expo export --platform ios --platform android
+pnpm install --ignore-workspace   # standalone Expo fixture (excluded from the root workspace)
+pnpm exec tsc --noEmit
+pnpm build                        # expo export --platform ios --platform android
 ```
 
-The fixture is intentionally excluded from the root pnpm workspace so its
-Metro/Expo dependency tree does not affect the library's test and build gates.
+`metro.config.js` pins resolution to the fixture's pnpm store
+(`node_modules/.pnpm/node_modules`) with `disableHierarchicalLookup = true`, and
+`babel-preset-expo` is a direct devDependency: without both, the Xcode bundle
+phase / `expo export` resolved two copies of `react-native` (two `AppRegistry`
+instances) and the app crashed at launch with
+`Invariant Violation: "main" has not been registered`.
+
+### Physical iOS device
+
+Requires a paired iPhone with Developer Mode enabled and an Apple Development
+signing identity/team (the build below used team `7NZP53ZJ4D`; replace it and
+the bundle identifier with your own values).
+
+```bash
+cd apps/native-smoke
+npx expo prebuild --platform ios
+(cd ios && pod install)
+xcodebuild -workspace ios/VisibleUINativeSmoke.xcworkspace \
+  -scheme VisibleUINativeSmoke -configuration Release \
+  -destination 'id=<device-udid>' \
+  -allowProvisioningUpdates DEVELOPMENT_TEAM=<team-id> CODE_SIGN_STYLE=Automatic build
+xcrun devicectl device install app --device <device-udid> \
+  "$HOME/Library/Developer/Xcode/DerivedData/VisibleUINativeSmoke-*/Build/Products/Release-iphoneos/VisibleUINativeSmoke.app"
+xcrun devicectl device process launch --device <device-udid> dev.visibleui.nativesmoke
+```
+
+The generated `ios/` directory is ignored and can be removed after building.
+`expo run:ios --device <udid> --configuration Release --no-bundler` is an
+equivalent alternative once the Xcode project has a signing team.
 
 ## What it covers
 
@@ -40,21 +66,39 @@ Metro/Expo dependency tree does not affect the library's test and build gates.
 - Charts (Skia v3): LineChart, BarChart, DonutChart and the advanced
   Chart/ChartPlot/LineMark composition.
 
-## Verification status
+## Verification status (2026-12-25)
 
 - `pnpm exec tsc --noEmit` → passes.
 - `pnpm build` (`expo export --platform ios --platform android`) → passes:
-  iOS bundle 1,725 modules / 3.5 MB `.hbc`, Android bundle 1,721 modules / 3.5 MB `.hbc`
-  (Expo 58.1.5, RN 0.88.2, React 19.3.0, react-native-skia 3.15.1; `@visible-ui/*`
-  linked from the built workspace packages).
-- Native iOS simulator build was attempted twice on the booted iPhone 15 Pro
-  (Xcode 27.2): prebuild + CocoaPods install succeeded on the second attempt, but
-  `xcodebuild` compiling the Release app consumed disk down to ~1.2 GB free
-  (system started at 7.7 GB, Pods + DerivedData took ~6.5 GB). It was aborted for
-  disk safety and the generated `ios/` + `DerivedData/VisibleUINativeSmoke-*`
-  directories were removed (disk restored to ~5.8 GB). No simulator screenshot or
-  screen recording has been captured yet; real rendering, VoiceOver and device
-  performance remain unverified (see `docs/blueprint-platforms.md` §9.3).
-- The library packages are covered by `pnpm --filter @visible-ui/native test` and
-  `pnpm --filter @visible-ui/charts test` (jsdom + mocked RN/Skia primitives) and
-  their shared Node tests.
+  iOS bundle 873 modules / 2.1 MB `.hbc`, Android bundle 871 modules / 2.1 MB
+  `.hbc` (Expo 58.1.5, RN 0.88.2, React 19.3.0, react-native-skia 3.15.1,
+  babel-preset-expo 58.0.32; `@visible-ui/*` linked from the built workspace
+  packages). The earlier 1,725 / 1,721-module bundles came from the duplicate
+  React Native resolution fixed above.
+- **Real iOS device (iPhone 12 / iPhone13,2, iOS 27.2.1, Xcode 27.2)**: Release
+  `xcodebuild` succeeded with 0 errors / 2 warnings, installed via
+  `xcrun devicectl device install app`, launched and rendered the gallery.
+  Device Hub screen mirroring + synthetic pointer events exercised the app on
+  the physical phone:
+  - verified: scroll through the full gallery; Tabs switch (Overview → Activity);
+    Dialog open + Cancel; Sheet open + drag-handle dismiss; Toast trigger/display;
+    touch/drag on Line/Bar/Donut charts moves the crosshair and shows tooltips;
+    system Light → Dark appearance updates the app live; Skia v3 charts render
+    via Canvas on device; status bar switches content style.
+  - captured in `evidence/`:
+    `ios-gallery-light.png`, `ios-gallery-dark.png` (top gallery),
+    `ios-charts-light.png` (bar / donut / advanced Chart composition),
+    `ios-charts-dark.png` (line + stacked bar, dark),
+    `ios-chart-tooltips-dark.png`, `ios-charts-tooltips-dark.png` (crosshair /
+    tooltips after touch on device),
+    `ios-dialog-light.png`, `ios-sheet-light.png`, `ios-toast-light.png`,
+    `ios-interactions.mp4` (25.5 s, 808×1600 H.264 screen recording of the
+    physical device via Device Hub: scroll, Tabs/Charts, Dialog, Sheet, drag
+    dismiss, charts).
+- **Not verified**: VoiceOver/TalkBack spoken interaction and real screen-reader
+  gestures; AppState background/offscreen stop-drawing behaviour; reduced-motion
+  handling on device; Android physical device; native first-paint/frame-time/
+  memory measurements; and the fixture still has no in-fixture RNTL/Jest +
+  Skia Jest environment test suite (shared logic is covered by
+  `packages/native` and `packages/charts` mock/Node tests). The fixture is
+  excluded from root `pnpm check`; see `docs/blueprint-platforms.md` §9.3.
