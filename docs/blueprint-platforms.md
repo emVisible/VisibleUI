@@ -1,5 +1,5 @@
 ---
-status: draft v0.1
+status: confirmed v1.0
 date: 2026-12-24
 tier: standard
 ---
@@ -8,7 +8,7 @@ tier: standard
 
 > 依据：2026-12-24 多轮讨论与确认、[`docs/research/mobile-reacticx/REPORT.md`](research/mobile-reacticx/REPORT.md)（Skia v3、图表、桌面端决策以本 Blueprint 为准，旧调研里的 Skia v2 / `@shopify/react-native-skia` 口径在 MP-T1 修正）、[`docs/architecture.md`](architecture.md)、[`docs/roadmap.md`](roadmap.md)。
 > 定位：**一个源，两套渲染器，三种载体**——VisibleUI 从 Web 组件库扩展为可支撑一系列产品的多端设计系统；Web 现有 30 个组件的 API 与视觉不回归。
-> 状态：**draft v0.1，等待主人确认；确认后改为 confirmed v1.0 才进入 Forge。**
+> 状态：**confirmed v1.0（2026-12-24 主人「都OK」并指令「forge，高质量撰写源码」）。**
 
 ## 1. Goals & Non-Goals
 
@@ -204,3 +204,4 @@ tier: standard
 ## 8. Change Log
 
 - **v0.1** 2026-12-24 — Shape 初稿（draft）：汇总多轮决策（Package-first、Skia v3 可选 peer、Blur 不做、charts 独立包 `/core /web /native` 两档 API + 首批图表、Native 首批组件切片、桌面 Electron 先行、文档平台切换与侧栏边界），形成 M1–M7 与 MP-T1–MP-T30 任务/验收/V&V 计划；等待主人 `blueprint confirmed` 后定稿为 v1.0 进入 Forge。
+- **v1.0** 2026-12-24 — 主人确认 Blueprint 并指令进入 Forge；状态改为 confirmed v1.0，按 MP-T1–MP-T30 执行。
