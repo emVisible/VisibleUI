@@ -90,7 +90,7 @@ import { Badge } from "@visible-ui/native/badge";
 
 ## 验证状态
 
-令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。iOS 真机（iPhone 12，iOS 27.2.1）渲染、组件截图、录屏、App Launch 生命周期与 1s CPU/内存采样已采集于 apps/native-smoke/evidence 与 docs/research/charts-perf/device-ios.md；Android 真机渲染、VoiceOver/TalkBack 读屏交互、原生逐帧性能剖析与读屏录屏仍标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)
