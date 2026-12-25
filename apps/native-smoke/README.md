@@ -23,6 +23,7 @@ pnpm --filter @visible-ui/charts build
 cd apps/native-smoke
 pnpm install --ignore-workspace   # standalone Expo fixture (excluded from the root workspace)
 pnpm exec tsc --noEmit
+pnpm test                         # Jest-expo + RNTL + react-native-skia Jest env
 pnpm build                        # expo export --platform ios --platform android
 ```
 
@@ -32,6 +33,13 @@ pnpm build                        # expo export --platform ios --platform androi
 phase / `expo export` resolved two copies of `react-native` (two `AppRegistry`
 instances) and the app crashed at launch with
 `Invariant Violation: "main" has not been registered`.
+
+`jest.config.js` uses `jest-expo` + `@testing-library/react-native` and
+`jest.env.js` (which extends `jest-expo`'s native environment to load CanvasKit
+and applies `react-native-skia/jestSetup.js`). It maps linked `@visible-ui/*`
+ESM dist entries and pins React / React Native / Skia to the fixture so only
+one instance is loaded. `pnpm-workspace.yaml` only records the approved
+`@parcel/watcher` build script for pnpm 11.
 
 ### Physical iOS device
 
@@ -69,6 +77,12 @@ equivalent alternative once the Xcode project has a signing team.
 ## Verification status (2026-12-25)
 
 - `pnpm exec tsc --noEmit` → passes.
+- `pnpm test` (Jest 30.5.2 / jest-expo 58.0.18 / @testing-library/react-native
+  14.1.1 / test-renderer 1.3.0 / react-native-skia Jest env + CanvasKit) →
+  **2 suites, 3 tests pass**: the gallery renders and triggers Toast from
+  Preview; Dialog opens and closes via its close button; LineChart, BarChart and
+  DonutChart render as adjustable accessible summaries (accessible labels and
+  value text present).
 - `pnpm build` (`expo export --platform ios --platform android`) → passes:
   iOS bundle 873 modules / 2.1 MB `.hbc`, Android bundle 871 modules / 2.1 MB
   `.hbc` (Expo 58.1.5, RN 0.88.2, React 19.3.0, react-native-skia 3.15.1,
@@ -98,7 +112,5 @@ equivalent alternative once the Xcode project has a signing team.
 - **Not verified**: VoiceOver/TalkBack spoken interaction and real screen-reader
   gestures; AppState background/offscreen stop-drawing behaviour; reduced-motion
   handling on device; Android physical device; native first-paint/frame-time/
-  memory measurements; and the fixture still has no in-fixture RNTL/Jest +
-  Skia Jest environment test suite (shared logic is covered by
-  `packages/native` and `packages/charts` mock/Node tests). The fixture is
-  excluded from root `pnpm check`; see `docs/blueprint-platforms.md` §9.3.
+  memory measurements. The fixture is excluded from root `pnpm check`; see
+  `docs/blueprint-platforms.md` §9.3.
