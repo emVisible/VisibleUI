@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Badge, Button, DataTable, Select, Switch } from "@visible-ui/react";
+import { Badge, Button, DataTable, Link, Select, Switch } from "@visible-ui/react";
 import type { DataTableColumn, DataTableFilter } from "@visible-ui/react";
 import {
   A11y,
@@ -16,10 +16,12 @@ import {
   type WorkspaceMember,
 } from "../../demos/workspaceData";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { routePath } from "../../routes";
 import { dataTableCopy } from "../../content/components/data-table";
 
 export function DataTablePage() {
-  const copy = pickCopy(useDocsLocale(), dataTableCopy);
+  const locale = useDocsLocale();
+  const copy = pickCopy(locale, dataTableCopy);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [density, setDensity] = useState<"comfortable" | "compact">("comfortable");
@@ -341,7 +343,7 @@ export function DataTablePage() {
             {
               name: "density",
               type: '"comfortable" | "compact"',
-              default: '"comfortable"',
+              default: "inherited (comfortable)",
               description: copy.propsDensityDesc,
             },
             {
@@ -361,6 +363,21 @@ export function DataTablePage() {
             },
           ]}
         />
+      </Section>
+
+      <Section
+        title={locale === "zh-CN" ? "边界：轻量表格 vs 重型网格" : "Boundary: light table vs heavy grid"}
+        description={
+          locale === "zh-CN"
+            ? "DataTable 只覆盖任务级轻量表格；列宽拖拽、固定列、列显隐、分组/树形、虚拟滚动与导出交给 @tanstack/react-table 配方。"
+            : "DataTable covers lightweight task tables only; column resizing/pinning/visibility, grouping/tree rows, virtualization and export are delegated to the @tanstack/react-table recipe."
+        }
+      >
+        <p className="docs-caption">
+          <Link href={routePath(locale, "patterns")}>
+            {locale === "zh-CN" ? "在 Patterns 中打开 TanStack 网格配方（TanStack 网格 tab）→" : "Open the TanStack grid recipe in Patterns (TanStack grid tab) →"}
+          </Link>
+        </p>
       </Section>
 
       <Section title={copy.a11yTitle}>

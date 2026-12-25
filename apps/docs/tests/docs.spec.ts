@@ -64,7 +64,7 @@ test.describe("docs shell & routing", () => {
   test("patterns page switches four task pages with tabs", async ({ page }) => {
     await openRoute(page, "patterns");
     const tabs = page.getByRole("tablist", { name: "模式示例" });
-    await expect(tabs.getByRole("tab")).toHaveCount(4);
+    await expect(tabs.getByRole("tab")).toHaveCount(8);
     await expect(page.getByRole("tab", { name: "设置页" })).toHaveAttribute(
       "aria-selected",
       "true"

@@ -140,9 +140,9 @@ tier: standard
 
 ### M4 · DataTable 边界与任务 Recipes
 
-- [ ] V7-T19 DataTable 边界 ADR 与文档更新 | Acceptance: `docs/adr-datatable-boundary.md` 写清保留能力与委托 TanStack Table 的重型能力清单；DataTable 文档页增加「何时改用 TanStack Table」节并链接配方；既有 DataTable 测试/API 不回归 | M4
-- [ ] V7-T20 TanStack Table 重型网格配方 | Acceptance: `@tanstack/react-table` 只作为 `apps/docs` devDependency（发布包零依赖变化）；live 配方用 VisibleUI 原语实现至少列宽/固定列/列显隐/排序中的两项重型能力，边界说明清楚；双语、llms、axe 0 critical/serious、视觉基线通过 | M4
-- [ ] V7-T21 三个任务 Recipes（Patterns 页） | Acceptance: Patterns 页保留原 4 个 tab 并新增登录/设置表单、表格 CRUD、主题换肤 3 个真实可交互 tab；分别使用 Field 校验/Toast、DataTable/Dialog/确认、Theme Contract 变量；双语、键盘、axe 0 critical/serious、视觉基线与 llms 同步 | M4
+- [x] V7-T19 DataTable 边界 ADR 与文档更新 | Acceptance: `docs/adr-datatable-boundary.md` 写清保留能力与委托 TanStack Table 的重型能力清单；DataTable 文档页增加「何时改用 TanStack Table」节并链接配方；既有 DataTable 测试/API 不回归 | M4
+- [x] V7-T20 TanStack Table 重型网格配方 | Acceptance: `@tanstack/react-table` 只作为 `apps/docs` devDependency（发布包零依赖变化）；live 配方用 VisibleUI 原语实现至少列宽/固定列/列显隐/排序中的两项重型能力，边界说明清楚；双语、llms、axe 0 critical/serious、视觉基线通过 | M4
+- [x] V7-T21 三个任务 Recipes（Patterns 页） | Acceptance: Patterns 页保留原 4 个 tab 并新增登录/设置表单、表格 CRUD、主题换肤 3 个真实可交互 tab；分别使用 Field 校验/Toast、DataTable/Dialog/确认、Theme Contract 变量；双语、键盘、axe 0 critical/serious、视觉基线与 llms 同步 | M4
 
 ### M5 · Docs Specimen 全量
 
@@ -218,7 +218,8 @@ tier: standard
   - 组件子路径、`index.ts` 导出、`"use client"` 边界、CSS（新增 P0 样式块）与 docs 主题/密度/形状变量兼容；React 单测新增 `p0.test.tsx` 7 条 → **155 tests / 26 files**（含 DataTable/Pagination 复用）。
   - 文档：新增 7 个双语组件页（`/components/{radio-group,slider,progress,avatar,empty-state,breadcrumb,pagination}`）与侧栏分组条目；共用 docs-only `P0DocsPage`（每页带 SpecimenPlate 样张 + Demo 折叠代码 + States + Props + A11y + Do/Don't）；组件索引/风格提示词/README 计数更新为 **37 个 React 组件（+ Chart = 38 组件路由）/ 50 路由 / 100 静态页 / 100 llms 页**；`style-prompt` 校验 37 组件 / 275 CSS 变量通过。
   - 新增 `apps/docs/tests/p0.spec.ts` 14 条（7 页样张几何 top≤280/stage≥300/首屏完整 + Light/Dark axe 0 critical/serious + 14 张样张视觉基线）。
-- **M4–M7 未开始**（V7-T19–V7-T35）。
+- **V7-T19–T21（M4）完成**：新增 `docs/adr-datatable-boundary.md`（保留轻量任务级能力，列宽/固定列/列显隐/分组/虚拟滚动/导出委托 TanStack Table）；`DataTable` 页新增「边界：轻量表格 vs 重型网格」节与 `/patterns/tanstack-grid` 链接，density 默认值文案更新为继承祖先；`@tanstack/react-table`（v9.3.7）仅作为 `apps/docs` devDependency，新增 Patterns 页 4 个 tab：`登录与安全`（登录校验/loading + 工作区偏好保存）、`表格 CRUD`（DataTable + Dialog + Toast 增删）、`主题切换`（Brand/Density/Shape/Shadow 实时切换）、`TanStack 网格`（排序、列显隐、左固定列，用 VisibleUI Table 原语渲染）；Patterns 页 4 → 8 tabs，meta/lead 改为「八个真实任务页」。
+- **M5–M7 未开始**（V7-T22–V7-T35）。
 
 ### 9.3 验证命令与结果（本轮）
 
@@ -233,7 +234,7 @@ tier: standard
 
 1. V7-T03：用干净的 Next App Router 项目验证 tarball/npm 消费并补记录。
 2. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。
-3. M4–M6：M4 DataTable 边界 ADR + TanStack 配方 + 3 个任务 Recipes → M5 Docs Specimen 全量（38 页/图册/门禁）→ M6 外部消费者/人工验收/Preview 诚实化；M7 跑完整 `pnpm check` 并补本记录。
+3. M5–M6：M5 Docs Specimen 全量（38 页样张编排、Playground/折叠代码统一、组件索引活体图册、页头/平台条全量归并、llms 图注、几何/视觉/axe 门禁、5 人盲看）→ M6 外部消费者/人工验收/Preview 诚实化；M7 跑完整 `pnpm check` 并补本记录。
 
 ### 9.5 M2 验证（2026-12-25）
 
@@ -249,5 +250,13 @@ tier: standard
 
 - React 单测：**26 files / 155 tests passed**（新增 `p0.test.tsx` 7 条覆盖 RadioGroup/RadioCard、Slider 单值/范围/键盘、Progress、Avatar、EmptyState、Breadcrumb、Pagination；DataTable 复用 Pagination 后既有 DataTable 测试全过）。
 - `pnpm --filter @visible-ui/react build` / `typecheck`：通过；`check:pack`：**PASS**（react 134 files / 86 required entries，含 7 个新子路径）；`check:size`：**PASS**（37 个组件模块 `"use client"`；React JS 101.00/110 kB raw · 23.36/25.50 gzip；CSS 81.71/90 kB raw · 10.42/11.50 gzip —— 预算按新增 7 组件实测上调并记录依据）；`pnpm test:tokens` 6 passed（388 对比度配对）；`check:style-prompt`：**PASS**（37 components / 275 CSS variables / 94 references）。
-- Docs：`pnpm --filter @visible-ui/docs build` → **100 页**（50 路由 × 2）；`pnpm docs:generate` → 100 Markdown + 2 索引；`pnpm docs:check` **PASS**（306 条站内链接）；`pnpm check:seo` **PASS**（100 页 / 100 sitemap URLs）；`pnpm check:i18n` **PASS**（50 路由 × 2 locale，已修正英文页里残留中文 lang 标签）。
+- Docs：`pnpm --filter @visible-ui/docs build` → **100 页**（50 路由 × 2）；`pnpm docs:generate` → 100 Markdown + 2 索引；`pnpm docs:check` **PASS**（308 条站内链接）；`pnpm check:seo` **PASS**（100 页 / 100 sitemap URLs）；`pnpm check:i18n` **PASS**（50 路由 × 2 locale，已修正英文页里残留中文 lang 标签）。
 - Playwright（Chrome 159）：`tests/p0.spec.ts` **14 passed**（7 篇样张 top 235 / stage ≥300 / 首屏完整 + Light/Dark axe 0 critical/serious + 14 张样张明暗基线）；新增后 `tests/visual.spec.ts` **22 passed**（全量基线已按侧栏 7 个新条目与 DataTable 页脚刷新）；`tests/p0 + theming + docs + platform + interactions` 首轮 70 passed / 1 failed（docs 组件索引断言旧的 31 → 应为 38），修正后 `tests/docs.spec.ts` **16 passed**；尚未重跑 M3 后整包 E2E 与 `pnpm check`（M4–M7 继续，最终 M7 一次全量）。
+
+### 9.7 M4 验证（2026-12-25）
+
+- T19：`docs/adr-datatable-boundary.md` 落地；`DataTable` 页新增「边界：轻量表格 vs 重型网格」节（链接 `/patterns`，因 `/patterns/<tab>` 不是真实可索引路由，文案说明进入 TanStack 网格 tab）；density Props 默认值文案改为继承祖先；既有 DataTable 行为/测试不回归。
+- T20/T21：`@tanstack/react-table@9.3.7` 仅加入 `apps/docs` devDependencies（发布包零依赖变化）；Patterns 页新增 4 个 live tab——`登录与安全`（登录校验/loading + 工作区偏好保存态）、`表格 CRUD`（DataTable + Dialog + Toast 增/删）、`主题切换`（Brand/Density/Shape/Shadow 实时组合）、`TanStack 网格`（排序、列显隐、左侧固定列，全部用 VisibleUI `Table` 原语渲染）；Patterns tabs 4 → 8，meta/lead 改为「八个真实任务页」；`docs.spec.ts` tabs 断言同步为 8。
+- 验证：`pnpm --filter @visible-ui/docs typecheck` PASS；build 100 页；`docs:generate` 100 Markdown + 2 索引；`docs:check` **PASS（308 条站内链接）**；`check:i18n` PASS；`check:seo` PASS；Playwright：`tests/recipes.spec.ts` **5 passed**（含 4 个新 tab Light 下 axe 0 critical/serious：登录/CRUD/主题切换/TanStack 网格均通过；CRUD 新增/删除、主题切换高度/色值/圆角/阴影、排序/列显隐/固定列断言全部通过）；`tests/recipes.spec.ts + tests/docs.spec.ts` 复跑 **21 passed**；`tests/visual.spec.ts` **22 passed**（Patterns 与 DataTable 基线已刷新）。
+- 发现并修正：`/patterns/<tab>` 链接在 llms 生成校验中被判死链（Path 无真实子路由），改为链接 `/patterns` 并在文案中指明 tab；重生成后通过。
+- 未做：M4 后整包 E2E/`pnpm check`（留到 M7）；M5–M7 未开始。

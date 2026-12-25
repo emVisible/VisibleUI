@@ -1,6 +1,6 @@
 # Patterns
 
-Four real task pages show how to compose complete interaction and state loops with VisibleUI.
+Eight real task pages show how to compose complete interaction and state loops with VisibleUI.
 
 ## Live demo
 
@@ -435,6 +435,100 @@ DataTable is a composition layer rather than a new table primitive; the base Tab
 - Client-side filter/sort/pagination is computed with useMemo on each state change; enough for 8 to hundreds of rows, with no extra network layer on docs and settings pages.
 - Above roughly 1000 rows or when server-side search/pagination is needed, use `loading`, external rows and controlled `selectedKeys` with the server returning the current page; virtual scrolling stays out of core—when needed, reuse a mature headless solution and record bundle size/license.
 - No JS animation library or runtime style injection; filter and pagination controls use the component library CSS and tokens.
+
+### Sign in to Acme
+
+Use your work email. Validation runs on submit; the button shows its loading state.
+
+Work email *Password *Sign in
+
+Demo runs locally; no network request is made.
+
+### Workspace preferences
+
+Update the workspace name and notification defaults; changes are local to this demo.
+
+Display name
+
+Shown on comments, audit entries and invitations.
+
+Weekly digestSummary of activity every Monday.
+
+Require two-factor authenticationApplies to all admins on the next sign-in.
+
+Save preferences
+
+Add member
+
+| Name | Email | Role |  |
+| --- | --- | --- | --- |
+| Ada Lovelace | ada@acme.test | Admin | EditDelete |
+| Grace Hopper | grace@acme.test | Editor | EditDelete |
+| Alan Turing | alan@acme.test | Viewer | EditDelete |
+
+1–3 / 3
+
+1
+
+Rows per page
+
+5
+
+Rows live in component state; swap in your API while keeping the same Table/Dialog/Toast states.
+
+Brand
+
+VisibleLedger
+
+Density
+
+ComfortableCompact
+
+Shape
+
+SharpSoft
+
+Opt-in shadow
+
+### Quarterly ledger
+
+Toggle brand, density, shape and shadow to preview the same components under a different theme contract.
+
+Display name
+
+Shown on comments, audit entries and invitations.
+
+Weekly digest
+
+Require two-factor authentication
+
+Save changesPreview
+
+The Ledger palette is the same fixture checked by the contrast gate (Visible 194 + Ledger 194 pairs).
+
+Heavy grid capabilities — sorting, column visibility and pinned columns — composed with @tanstack/react-table headless plus VisibleUI Table primitives.
+
+Columns
+
+Member
+
+Role
+
+Seats
+
+Status
+
+Reset view
+
+| MemberPin | RolePin | StatusPin |
+| --- | --- | --- |
+| Ada Lovelace | Admin | Active |
+| Grace Hopper | Editor | Active |
+| Alan Turing | Editor | Invited |
+| Margaret Hamilton | Viewer | Suspended |
+| Katherine Johnson | Viewer | Active |
+
+Use this recipe when you need column pinning/visibility/sorting; keep DataTable for lightweight task-level tables.
 
 ---
 

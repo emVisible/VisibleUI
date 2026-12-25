@@ -6,12 +6,20 @@ import { ConfirmUndoPatternContent } from "./ConfirmUndoPatternPage";
 import { FormErrorsPatternContent } from "./FormErrorsPatternPage";
 import { SettingsPatternContent } from "./SettingsPatternPage";
 import { TableToolbarPatternContent } from "./TableToolbarPatternPage";
+import { AuthRecipe } from "./AuthRecipe";
+import { TableCrudRecipe } from "./TableCrudRecipe";
+import { ThemeSwitchRecipe } from "./ThemeSwitchRecipe";
+import { TanStackGridRecipe } from "./TanStackGridRecipe";
 
 const PATTERNS = [
   { value: "settings", tab: "settings", content: <SettingsPatternContent /> },
   { value: "form-errors", tab: "formErrors", content: <FormErrorsPatternContent /> },
   { value: "confirm-undo", tab: "confirmUndo", content: <ConfirmUndoPatternContent /> },
   { value: "table-toolbar", tab: "tableToolbar", content: <TableToolbarPatternContent /> },
+  { value: "auth", tab: "auth", content: <AuthRecipe /> },
+  { value: "table-crud", tab: "tableCrud", content: <TableCrudRecipe /> },
+  { value: "theme-switch", tab: "themeSwitch", content: <ThemeSwitchRecipe /> },
+  { value: "tanstack-grid", tab: "tanstackGrid", content: <TanStackGridRecipe /> },
 ] as const;
 
 function initialPattern(): string {

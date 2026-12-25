@@ -55,10 +55,16 @@ Empty, loading and error states all keep the toolbar and accessible feedback; lo
 | emptyMessage / clearFiltersLabel | ReactNode / string | "No results." / "Clear filters" | Shows the empty state when no rows match; a clear button appears when search or filters are active. |
 | selectable / selectedKeys / defaultSelectedKeys / onSelectionChange | boolean / string[] / string[] / (keys) => void | — | Row selection supports controlled and uncontrolled modes; the header checkbox selects the current page and shows an indeterminate state when partially selected. |
 | selectAllLabel / selectRowLabel | string / (row) => string | — | Accessible names for checkboxes; the row label is generated per row (for example "Select Ada Lovelace"). |
-| density | "comfortable" \| "compact" | "comfortable" | Cell padding density: compact or comfortable; writes data-density. Omit it to inherit an ancestor data-density; an explicit value overrides the ancestor. Also exposes --vis-data-table-* variables. |
+| density | "comfortable" \| "compact" | inherited (comfortable) | Cell padding density: compact or comfortable; writes data-density. Omit it to inherit an ancestor data-density; an explicit value overrides the ancestor. Also exposes --vis-data-table-* variables. |
 | actions | ReactNode | — | Action area on the right of the toolbar; can hold buttons, badges or custom filter actions. |
 | previousPageLabel / nextPageLabel / pageSizeLabel | string | — | Localization props for pagination copy; defaults are English. |
 | className / toolbarClassName | string | — | Merged into.vis-data-table and.vis-data-table__toolbar respectively. |
+
+## Boundary: light table vs heavy grid
+
+DataTable covers lightweight task tables only; column resizing/pinning/visibility, grouping/tree rows, virtualization and export are delegated to the @tanstack/react-table recipe.
+
+[Open the TanStack grid recipe in Patterns (TanStack grid tab) →](/patterns)
 
 ## Accessibility and keyboard
 

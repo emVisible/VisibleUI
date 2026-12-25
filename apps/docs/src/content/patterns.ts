@@ -1,16 +1,20 @@
 const en = {
   metaTitle: "Patterns",
   metaDescription:
-    "Four real task pages show how to compose complete interaction and state loops with VisibleUI.",
+    "Eight real task pages show how to compose complete interaction and state loops with VisibleUI.",
   eyebrow: "PATTERNS",
   title: "Patterns",
-  lead: "Four real task pages show how to compose complete interaction and state loops with VisibleUI.",
+  lead: "Eight real task pages show how to compose complete interaction and state loops with VisibleUI.",
   tabsLabel: "Pattern examples",
   tabs: {
     settings: "Settings",
     formErrors: "Form errors & submit",
     confirmUndo: "Confirm & undo",
     tableToolbar: "Table toolbar & filters",
+    auth: "Sign in & security",
+    tableCrud: "Table CRUD",
+    themeSwitch: "Theme switch",
+    tanstackGrid: "TanStack grid",
   },
   workspace: {
     roleLabels: {
@@ -786,16 +790,20 @@ toast.add({ title: "Revoked", type: "danger", timeout: 0,
 
 const zh: typeof en = {
   metaTitle: "模式",
-  metaDescription: "四个真实任务页，展示如何用 VisibleUI 组合出完整的交互与状态闭环。",
+  metaDescription: "八个真实任务页，展示如何用 VisibleUI 组合出完整的交互与状态闭环。",
   eyebrow: "PATTERNS",
   title: "模式",
-  lead: "四个真实任务页，展示如何用 VisibleUI 组合出完整的交互与状态闭环。",
+  lead: "八个真实任务页，展示如何用 VisibleUI 组合出完整的交互与状态闭环。",
   tabsLabel: "模式示例",
   tabs: {
     settings: "设置页",
     formErrors: "表单错误与提交",
     confirmUndo: "确认与撤销",
     tableToolbar: "表格工具栏与筛选",
+    auth: "登录与安全",
+    tableCrud: "表格 CRUD",
+    themeSwitch: "主题切换",
+    tanstackGrid: "TanStack 网格",
   },
   workspace: {
     roleLabels: {
