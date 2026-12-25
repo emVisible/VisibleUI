@@ -40,3 +40,16 @@
 ## 4. 趋势门禁
 
 `packages/charts/bench/baseline.json` 记录首轮基线；之后运行 `pnpm --filter @visible-ui/charts bench` 会对同名用例做 2.5× 容忍度的趋势对比（`UPDATE_BENCH_BASELINE=1` 才重写基线）。该命令属于开发/性能检查，不接入主 `pnpm check`，避免把机器噪声变成阻断门禁；结论以记录的数字为准。
+
+## 5. 浏览器交互更新耗时（Web UI，2026-12-25 补充）
+
+数据：[`ui-results.json`](ui-results.json)；脚本：`apps/docs/scripts/bench-charts-ui.mjs`（`pnpm --filter @visible-ui/docs bench:charts-ui`，需 docs 服务运行）。环境：Chrome 159.0.8154.113 / 1280×900 / headless Playwright；每用例 60 次，从 `keydown`（Home/End 交替切换首尾数据点）→ tooltip 与 live region 文本更新 → 一个 `requestAnimationFrame` 完成。
+
+| 用例 | 渲染器 | 中位数 | p95 | min–max |
+| --- | --- | ---: | ---: | --- |
+| 6 点双序列折线 | SVG | 33.4 ms | 36.1 ms | 29.6–36.7 |
+| 6 类双序列堆叠柱 | SVG | 33.3 ms | 35.0 ms | 17.5–36.5 |
+| 1,200 点折线（自动 Canvas） | Canvas 2D | 33.4 ms | 36.5 ms | 24.1–66.3 |
+
+- 结果说明：中位数约 33 ms 与浏览器 ~30fps/两帧等待量级一致，三者差异小于 1 ms；这验证了交互层（覆盖层 / tooltip）不会因数据从 6 点增至 1,200 点而明显变慢，SVG 与 Canvas 路径在该页面都稳定完成任务。
+- 局限：包含等待下一帧的时间，不是纯 JS 耗时或 GPU 帧剖析；只测 Chrome 桌面 headless、单机 M4；未测低端设备、真实 GPU 帧时间、长任务与内存。不能把它当成「所有设备 30ms 达标」的承诺。

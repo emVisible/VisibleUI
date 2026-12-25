@@ -1,0 +1,37 @@
+{
+  "measuredAt": "2026-12-25T05:45:49.272Z",
+  "browser": "Chrome 159.0.8154.113",
+  "viewport": "1280x900",
+  "page": "/zh/components/chart",
+  "method": "keydown event → tooltip DOM/live-region update (MutationObserver-free microtask poll) → one requestAnimationFrame; includes layout effect repaint of SVG/Canvas overlay and waits for next paint. Not a GPU frame-time profiler or a low-end device measurement.",
+  "iterations": 60,
+  "results": [
+    {
+      "label": "line-6-points-two-series",
+      "renderer": "svg",
+      "iterations": 60,
+      "medianMs": 33.4,
+      "p95Ms": 36.1,
+      "minMs": 29.6,
+      "maxMs": 36.7
+    },
+    {
+      "label": "bar-6-categories-two-series-stacked",
+      "renderer": "svg",
+      "iterations": 60,
+      "medianMs": 33.3,
+      "p95Ms": 35,
+      "minMs": 17.5,
+      "maxMs": 36.5
+    },
+    {
+      "label": "line-1200-points-single-series",
+      "renderer": "canvas",
+      "iterations": 60,
+      "medianMs": 33.4,
+      "p95Ms": 36.5,
+      "minMs": 24.1,
+      "maxMs": 66.3
+    }
+  ]
+}

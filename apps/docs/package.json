@@ -14,7 +14,9 @@
     "docs:check": "node scripts/generate-llms.mjs --check",
     "check:style-prompt": "node scripts/check-style-prompt.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:cross-browser": "node scripts/check-cross-browser.mjs",
+    "bench:charts-ui": "node scripts/bench-charts-ui.mjs"
   },
   "dependencies": {
     "@visible-ui/icons": "workspace:*",
