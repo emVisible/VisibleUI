@@ -3591,3 +3591,120 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Specimen overlay containment inside plates and index cards */
+.docs-overlay-frame {
+  width: 100%;
+  max-width: 560px;
+  height: 260px;
+  padding: 0;
+}
+
+.docs-overlay-frame > * {
+  margin: 14px;
+}
+
+.docs-overlay-frame .vis-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.docs-overlay-frame .vis-drawer__viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.docs-overlay-frame .vis-drawer__panel {
+  --vis-drawer-width: min(260px, 72%);
+  --vis-drawer-padding: 16px;
+  width: min(260px, 72%);
+  max-width: 72%;
+  max-height: 100%;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.docs-overlay-frame .vis-menu-positioner,
+.docs-overlay-frame .vis-popover-positioner {
+  position: absolute !important;
+  top: 52px !important;
+  left: 14px !important;
+  transform: none !important;
+}
+
+.docs-overlay-frame .vis-menu {
+  max-height: 190px;
+}
+
+.docs-overlay-frame .vis-popover {
+  max-width: 300px;
+}
+
+.docs-overlay-frame .vis-tooltip__positioner {
+  position: absolute !important;
+  top: 52px !important;
+  left: 36px !important;
+  transform: none !important;
+}
+
+.docs-overlay-frame .vis-select-positioner,
+.docs-overlay-frame .vis-combobox__positioner {
+  position: absolute !important;
+  top: 62px !important;
+  left: 24px !important;
+  transform: none !important;
+}
+
+.docs-overlay-frame .vis-select-popup,
+.docs-overlay-frame .vis-combobox__popup {
+  width: 240px;
+  max-height: 170px;
+}
+
+.docs-overlay-frame .vis-toast__viewport {
+  position: absolute !important;
+  inset: auto 12px 12px 12px !important;
+  width: auto !important;
+  max-width: none;
+}
+
+.docs-overlay-frame .vis-toast {
+  --vis-toast-max-width: none;
+  max-width: none;
+}
+
+/* Component index: live contact sheet cards */
+.docs-link-card--specimen {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.docs-link-card__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 136px;
+  max-height: 136px;
+  padding: 14px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--vis-color-border-subtle);
+  background-color: var(--vis-color-bg-canvas);
+  pointer-events: none;
+}
+
+.docs-link-card__preview > * {
+  max-width: 100%;
+}
+
+.docs-link-card--specimen .docs-link-card__title {
+  padding: 12px 14px 0;
+}
+
+.docs-link-card--specimen .docs-link-card__desc {
+  padding: 0 14px 14px;
+}

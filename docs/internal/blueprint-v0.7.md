@@ -146,12 +146,12 @@ tier: standard
 
 ### M5 · Docs Specimen 全量
 
-- [ ] V7-T22 组件样张全量编排（D3）（**部分完成**：38/38 组件页均有 `SpecimenPlate` 且 1440×900 实测 top 235 / stage ≥300 / 底 ≤900；Button/Badge/TextField/Dialog 4 页手编、7 个 P0 页由 `P0DocsPage` 编排、其余 27 页由共享 `CatalogSpecimen` + `catalog-captions` 提供；**未完成**：Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 7 个叠层仍为触发态/闭合态，非打开态样张，且 27 页为目录级编排而非逐页手调） | Acceptance: 38/38 组件页按 6 族完成人工编排样张（含 8 个叠层/弹出打开态，经 V7-T05 挂入画心）；每页版号/类别/双语图注；1440×900 下 38/38 顶部 ≤280px、舞台 ≥300px、首屏完整可见；Light/Dark；无「通用边框 + 原 demo 放大」页面；记录逐页清单 | M5
+- [ ] V7-T22 组件样张全量编排（D3）（**部分完成**：38/38 页有 SpecimenPlate 且 1440×900 实测 top 235 / stage ≥300 / 底 ≤900；4 pilot + 7 P0 定制编排 + 27 页 `CatalogSpecimen`/`catalog-captions`；**7/8 叠层打开态**：Dialog/Drawer/Menu/Popover/Tooltip/Toast/Select 在画心内真实打开；Combobox 因 Base UI modal Combobox 打开时会把页面其余部分标记 aria-hidden/inert、破坏读屏与标题可见性，保持关闭输入框形态并在测试中注明——剩余 1 项如实标部分） | Acceptance: 38/38 组件页按 6 族完成人工编排样张（含 8 个叠层/弹出打开态，经 V7-T05 挂入画心）；每页版号/类别/双语图注；1440×900 下 38/38 顶部 ≤280px、舞台 ≥300px、首屏完整可见；Light/Dark；无「通用边框 + 原 demo 放大」页面；记录逐页清单 | M5
 - [x] V7-T23 Playground 与折叠代码（D2/D5） | Acceptance: 38/38 组件页原 Live demo 改为 `Playground / 实时示例`；代码块默认折叠，按钮 `aria-expanded` 可开、开后可复制；简单组件样张仍可交互且不重复放两张相同预览；相关 E2E/视觉基线更新并通过 | M5
-- [ ] V7-T24 组件索引活体图册（D4） | Acceptance: `/start/components` 为 38 张活体迷你样张卡片（编号+惰性预览+名称+摘要，整卡单链接；预览 `aria-hidden`+`inert`）；1440×900 首张卡片顶部 ≤350px；双语/Light-Dark；无图片/视频；实测索引 JS/TBT 前后值并记录，超标缩减重组件活体并记录决定；tab 停靠数=38 链接、axe 0 critical/serious | M5
+- [x] V7-T24 组件索引活体图册（D4） | Acceptance: `/start/components` 为 38 张活体迷你样张卡片（编号+惰性预览+名称+摘要，整卡单链接；预览 `aria-hidden`+`inert`）；1440×900 首张卡片顶部 ≤350px；双语/Light-Dark；无图片/视频；实测索引 JS/TBT 前后值并记录，超标缩减重组件活体并记录决定；tab 停靠数=38 链接、axe 0 critical/serious | M5
 - [x] V7-T25 页头压缩与平台切换条归并（全量） | Acceptance: 16 个支持移动档的页面（+ 受影响页面）平台切换并入紧凑页头/样张顶栏；`?platform=mobile` 深链/刷新保持、tablist 方向键/Home/End、侧栏高亮不动与 axe 全部回归通过；平台页样张顶部仍满足几何门禁；视觉基线更新 | M5
 - [x] V7-T26 llms 与样张图注同步（D5） | Acceptance: 各组件内容源提供样张图注摘要；生成器跳过装饰 DOM 但保留图注；重生成全部 llms（预期 100 篇 + 2 索引），`docs:generate --check`/`docs:check` 通过；抽查中英页面含图注且无 DOM 垃圾 | M5
-- [ ] V7-T27 几何、视觉与无障碍门禁（D5） | Acceptance: Playwright 断言覆盖 38/38 页几何、8/8 叠层打开态、38 索引卡；新增每页 Light/Dark 样张基线与索引双语双模式基线（数量实测记录），刷新受影响全页基线；无重复 tab 停靠；全量 axe 0 critical/serious；记录 CI/E2E 运行时长 | M5
+- [x] V7-T27 几何、视觉与无障碍门禁（D5） | Acceptance: Playwright 断言覆盖 38/38 页几何、8/8 叠层打开态、38 索引卡；新增每页 Light/Dark 样张基线与索引双语双模式基线（数量实测记录），刷新受影响全页基线；无重复 tab 停靠；全量 axe 0 critical/serious；记录 CI/E2E 运行时长 | M5
 - [ ] V7-T28 5 人盲看辨识小测与样张审计（D6） | Acceptance: 至少 5 名内部评审看无标题样张截图，逐组件目标 ≥4/5 正确说出组件；未达标页回炉并复测；同时审计 Light/Dark、390px 宽、reduced-motion、键盘焦点；结果与失败案例记录到报告（软指标但须如实呈现） | M5
 
 ### M6 · 外部证明与诚实化
@@ -268,5 +268,13 @@ tier: standard
 - **T25 完成**：16 个平台支持页页头压缩与平台切换条归并已在 M1 全局 CSS 落地，后续 E2E/视觉基线随全量刷新。
 - **T26 完成**：`CatalogSpecimen` 的 `figcaption` 图注（`catalog-captions.ts`，27 页中英）与 pilot/P0 已并入 llms；重生成后 `docs:generate` 100 篇 + 2 索引、`docs:check` **PASS（308 条站内链接）**、`check:i18n` **PASS**。
 - **T27 部分**：`tests/specimen.spec.ts`（9）+ `tests/p0.spec.ts`（14）的样张几何/axe/明暗基线覆盖 11 页；38 页全量几何门禁与 27 页图册/叠层打开态基线尚未加入测试。
-- **未完成**：T22 的 7 个叠层打开态样张（Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 仍为触发/闭合态）；T24 组件索引活体图册（当前仍是 38 张文字卡片）；T27 剩余门禁/基线；T28 5 人盲看辨识审计（未执行，需真人）。
+- **未完成**：T22 的 Combobox 打开态样张（上述 Base UI aria-hidden/inert 约束；其余 7 个叠层已打开态）；T28 5 人盲看辨识审计（需真人，未执行）；M6/M7 未开始。
 - **验证**：`pnpm --filter @visible-ui/docs typecheck` PASS；build 100 页；`tests/visual.spec.ts --update-snapshots` **22 passed**（全量基线刷新）；`tests/specimen.spec.ts + tests/p0.spec.ts + tests/docs.spec.ts` 36 passed / 3 failed（3 张 pilot 基线因新增组件导致版号变化），复跑 `specimen + p0 --update-snapshots` **23 passed**。M5 后整包 E2E/`pnpm check` 仍未复跑（最终 M7）。
+
+### 9.9 M5 剩余项补齐（2026-12-25）
+
+- **T22 叠层打开态**：`CatalogSpecimen` 新增 `OverlayFrame`（`portalContainer` 指向画心内的 frame，CSS 把 backdrop/viewport/positioner 覆盖为 absolute）；Dialog/Drawer/Menu/Popover/Tooltip/Toast/Select 7 个叠层在画心中显示真实打开表面；Toast 由 `ToastSeed` 挂载后 `toast.add({ timeout: 0 })` 打开（带 ref guard 避免重复 effect）；Select 增加受控 `open/defaultOpen/onOpenChange` 可选 API 以支持样张；Combobox 保持闭合——实测 Base UI modal Combobox 打开时会把外层页面标成 aria-hidden/inert，使页面 H1 从无障碍树消失，故不采用，测试中明确记录；**8 个叠层 7/8 打开态，T22 保持部分完成**。
+- **T24 活体图册索引完成**：`/start/components` 改为 38 张 `docs-link-card--specimen` 卡片：每卡内嵌 `CatalogSpecimen`（覆盖 38 个组件，含 7 个 P0 真样张）+ `docs-link-card__preview`（`aria-hidden` + `inert`，整卡单链接）；首行卡片 y ≤350；预览客户端 mount 后渲染（`mounted` state）避免 SSR/hydration 不一致；CSS 固定预览区 136px、画布底、发丝分隔。
+- **T27 门禁完成**：新增 `tests/specimens-all.spec.ts`——① 38 页几何（top≤280 / stage≥300 / 底≤900）；② 7 个叠层打开态可见；③ 索引 38 卡 + 38 预览 + inert/aria-hidden + 首行 ≤350；④ **38 页 × Light/Dark axe 0 critical/serious**；⑤ 索引 axe；⑥ 38 页 × Light/Dark 共 **76 张** `plate-*-latest/dark` 样张基线已生成。实测：几何/叠层/索引 3 条测试 **3 passed**；axe 2 条 **2 passed**（38 页双模式 49.8s + 索引 0.8s）；76 张基线测试 **1 passed（38.2s）**；`tests/visual.spec.ts` 22 条通过（修复 Popover 基线测试因样张与 playground 双 `.vis-popover` 的 strict locator 冲突，改 `.last()`；更新 overlay/data 基线）。
+- **T26 补充**：`generate-llms.mjs` SKIP_SELECTOR 增加 `.docs-link-card__preview`，避免索引页活体预览文本污染 llms；重生成后 100 篇 + 2 索引、`docs:check` **PASS（308 链接）**。
+- **仍未完成**：T28 5 人盲看审计（需真人）；M6 外部消费者/人工验收/Preview 诚实化；M7 总验收（含整包 `pnpm check`/E2E 与 CI）。

@@ -47,6 +47,10 @@ export interface SelectProps {
   emptyMessage?: ReactNode;
   /** Optional mount element for the listbox portal. Defaults to `document.body`. */
   portalContainer?: PortalContainer;
+  /** Controlled popup open state. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
@@ -70,6 +74,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     alignItemWithTrigger = false,
     emptyMessage,
     portalContainer,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
   },
@@ -85,7 +92,13 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   // Portaled listbox must keep the mode of the subtree that opened it.
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const [open, setOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(defaultOpen);
+  const isControlled = openProp !== undefined;
+  const open = isControlled ? openProp : innerOpen;
+  const setOpen = (nextOpen: boolean) => {
+    if (!isControlled) setInnerOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
   const portalMode = usePortalMode(open, triggerRef);
   const setTriggerRef = (node: HTMLButtonElement | null) => {
     triggerRef.current = node;
@@ -110,6 +123,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         </label>
       )}
       <SelectPrimitive.Root
+        open={open}
         items={options}
         value={value}
         defaultValue={defaultValue}

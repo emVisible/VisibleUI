@@ -53,6 +53,7 @@ const extractPage = () => {
     ".docs-demo__controls",
     ".docs-demo__preview",
     ".docs-specimen__stage",
+    ".docs-link-card__preview",
     ".docs-visually-hidden",
     ".docs-sim-controls",
     ".docs-task-page",

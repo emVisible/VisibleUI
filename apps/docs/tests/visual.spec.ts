@@ -179,7 +179,7 @@ test.describe("visual baselines", () => {
   test("overlay and data slice: Popover, Menu, Accordion and Table", async ({ page }) => {
     await openRoute(page, "components/popover");
     await page.locator(".docs-demo").first().getByRole("button", { name: "筛选" }).click();
-    await expect(page.locator(".vis-popover")).toBeVisible();
+    await expect(page.locator(".vis-popover").last()).toBeVisible();
     await settle(page);
     await expect(page).toHaveScreenshot("popover-open.png");
     await page.keyboard.press("Escape");

@@ -1,6 +1,20 @@
+import { useEffect, useRef } from "react";
+import type { ReactNode, RefObject } from "react";
 import {
   Accordion,
   AccordionHeader,
+  Avatar,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  EmptyState,
+  Pagination,
+  Progress,
+  RadioCard,
+  RadioGroup,
+  RadioGroupItem,
+  Slider,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
@@ -61,11 +75,13 @@ import {
   TableHeader,
   TableRow,
   Tabs,
+  ToastProvider,
   TabsContent,
   TabsList,
   TabsTrigger,
   TextArea,
   Tooltip,
+  useToast,
 } from "@visible-ui/react";
 import type { DataTableColumn } from "@visible-ui/react";
 import { LineChart } from "@visible-ui/charts/web";
@@ -95,6 +111,22 @@ const miniColumns: DataTableColumn<MiniRow>[] = [
   { id: "role", header: "Role", cell: (row) => row.role, value: (row) => row.role },
 ];
 
+function OverlayFrame({ children }: { children: (container: RefObject<HTMLDivElement | null>) => ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  return <div className="docs-specimen__frame docs-overlay-frame" ref={ref}>{children(ref)}</div>;
+}
+
+function ToastSeed() {
+  const toast = useToast();
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (seeded.current) return;
+    seeded.current = true;
+    toast.add({ title: "Changes saved", description: "Workspace preferences updated.", type: "success", timeout: 0 });
+  }, [toast]);
+  return null;
+}
+
 /** Compact live specimens for every component route (plates + contact sheet). */
 export function CatalogSpecimen({ slug }: { slug: string }) {
   switch (slug) {
@@ -114,10 +146,6 @@ export function CatalogSpecimen({ slug }: { slug: string }) {
       return <div className="docs-recipe-form"><TextArea label="Release notes" description="Markdown supported." defaultValue="Adds segmented controls, pagination and a theme contract." /></div>;
     case "components/number-field":
       return <div className="docs-recipe-form"><NumberField label="Seats" defaultValue={8} min={1} max={50} /></div>;
-    case "components/select":
-      return <div className="docs-recipe-form"><Select label="Role" defaultValue="editor" options={[{ value: "admin", label: "Admin" }, { value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]} /></div>;
-    case "components/combobox":
-      return <div className="docs-recipe-form"><Combobox label="Fruit" defaultValue="apple" options={[{ value: "apple", label: "Apple" }, { value: "pear", label: "Pear" }, { value: "plum", label: "Plum" }]} /></div>;
     case "components/field":
       return <div className="docs-recipe-form"><Field><FieldLabel required>Work email</FieldLabel><FieldControl type="email" defaultValue="ada@acme.test" /><FieldDescription>Used for sign-in and notifications.</FieldDescription></Field></div>;
     case "components/chart":
@@ -149,31 +177,102 @@ export function CatalogSpecimen({ slug }: { slug: string }) {
     case "components/tabs":
       return <Tabs defaultValue="overview"><TabsList aria-label="Specimen tabs"><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="activity">Activity</TabsTrigger><TabsTrigger value="settings">Settings</TabsTrigger></TabsList><TabsContent value="overview"><p className="docs-caption">Balances and approvals.</p></TabsContent><TabsContent value="activity"><p className="docs-caption">Recent changes.</p></TabsContent><TabsContent value="settings"><p className="docs-caption">Workspace preferences.</p></TabsContent></Tabs>;
     case "components/dialog":
-      return <Dialog open modal={false} onOpenChange={() => {}}><DialogContent size="sm" showClose={false} aria-modal="false" portalContainer={null}><DialogHeader><DialogTitle>Rename workspace</DialogTitle><DialogDescription>All members see the new name.</DialogDescription></DialogHeader><DialogFooter><Button size="sm" variant="ghost">Cancel</Button><Button size="sm">Save</Button></DialogFooter></DialogContent></Dialog>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Dialog open modal={false} onOpenChange={() => {}}>
+              <DialogContent size="sm" showClose={false} aria-modal="false" portalContainer={container}>
+                <DialogHeader><DialogTitle>Rename workspace</DialogTitle><DialogDescription>All members see the new name.</DialogDescription></DialogHeader>
+                <DialogFooter><Button size="sm" variant="ghost">Cancel</Button><Button size="sm">Save</Button></DialogFooter>
+              </DialogContent>
+            </Dialog>
+          )}
+        </OverlayFrame>
+      );
     case "components/drawer":
-      return <Drawer><DrawerTrigger render={<Button variant="secondary" />}>Open drawer</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Workspace details</DrawerTitle><DrawerDescription>Edge panel for secondary tasks.</DrawerDescription></DrawerHeader></DrawerContent></Drawer>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Drawer open modal={false} onOpenChange={() => {}}>
+              <DrawerContent showClose={false} placement="right" portalContainer={container} aria-modal="false">
+                <DrawerHeader><DrawerTitle>Workspace details</DrawerTitle><DrawerDescription>Edge panel for secondary tasks.</DrawerDescription></DrawerHeader>
+                <Button size="sm" variant="secondary">Invite member</Button>
+              </DrawerContent>
+            </Drawer>
+          )}
+        </OverlayFrame>
+      );
     case "components/menu":
-      return <Menu><MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger><MenuContent><MenuItem>Duplicate</MenuItem><MenuItem>Rename</MenuItem><MenuItem tone="danger">Delete</MenuItem></MenuContent></Menu>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Menu open onOpenChange={() => {}}>
+              <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
+              <MenuContent portalContainer={container}>
+                <MenuItem>Duplicate</MenuItem><MenuItem>Rename</MenuItem><MenuItem tone="danger">Delete</MenuItem>
+              </MenuContent>
+            </Menu>
+          )}
+        </OverlayFrame>
+      );
     case "components/popover":
-      return <Popover><PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger><PopoverContent><PopoverTitle>Filters</PopoverTitle><PopoverDescription>Narrow the member list.</PopoverDescription></PopoverContent></Popover>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Popover open onOpenChange={() => {}}>
+              <PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
+              <PopoverContent portalContainer={container}>
+                <PopoverTitle>Filters</PopoverTitle>
+                <PopoverDescription>Narrow the member list by role and status.</PopoverDescription>
+              </PopoverContent>
+            </Popover>
+          )}
+        </OverlayFrame>
+      );
     case "components/tooltip":
-      return <Tooltip content="Copy link" delay={0}><IconButton icon={<Copy size={16} />} label="Copy link" variant="secondary" /></Tooltip>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Tooltip content="Copy link" delay={0} open onOpenChange={() => {}} portalContainer={container}>
+              <IconButton icon={<Copy size={16} />} label="Copy link" variant="secondary" />
+            </Tooltip>
+          )}
+        </OverlayFrame>
+      );
+    case "components/select":
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <Select label="Role" defaultValue="editor" open onOpenChange={() => {}} portalContainer={container} options={[{ value: "admin", label: "Admin" }, { value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]} />
+          )}
+        </OverlayFrame>
+      );
+    case "components/combobox":
+      return <div className="docs-recipe-form"><Combobox label="Fruit" defaultValue="apple" options={[{ value: "apple", label: "Apple" }, { value: "pear", label: "Pear" }, { value: "plum", label: "Plum" }]} /></div>;
     case "components/toast":
-      return <div className="docs-specimen__row"><Button variant="secondary" iconStart={<Plus size={14} />}>Show toast</Button><span className="docs-caption">Queued feedback with undo action</span></div>;
+      return (
+        <OverlayFrame>
+          {(container) => (
+            <ToastProvider portalContainer={container} timeout={0} limit={1}>
+              <ToastSeed />
+            </ToastProvider>
+          )}
+        </OverlayFrame>
+      );
     case "components/radio-group":
-      return <div className="docs-specimen__row"><Badge>RadioGroup</Badge></div>;
+      return <div className="docs-specimen__matrix"><RadioGroup aria-label="Plan" defaultValue="team" orientation="horizontal"><RadioGroupItem value="free" label="Free" /><RadioGroupItem value="team" label="Team" /><RadioGroupItem value="enterprise" label="Enterprise" /></RadioGroup><div className="docs-specimen__row"><RadioCard value="monthly" label="Monthly" description="Flexible, cancel anytime" /><RadioCard value="yearly" label="Yearly" description="Save 20%" /></div></div>;
     case "components/slider":
-      return <div className="docs-specimen__row"><Badge>Slider</Badge></div>;
+      return <div className="docs-slider-demo"><Slider aria-label="Opacity" defaultValue={40} showValue /><Slider aria-label="Budget" range defaultValue={[20, 80]} showValue /></div>;
     case "components/progress":
-      return <div className="docs-specimen__row"><Badge>Progress</Badge></div>;
+      return <div className="docs-progress-demo"><Progress value={45} label="Uploading assets" /><Progress value={82} label="Import complete" tone="success" /></div>;
     case "components/avatar":
-      return <div className="docs-specimen__row"><Badge>Avatar</Badge></div>;
+      return <div className="docs-avatar-demo"><Avatar name="Ada Lovelace" size="lg" /><Avatar name="Grace Hopper" size="lg" /><Avatar name="Alan Turing" /><Avatar name="Katherine Johnson" size="sm" /></div>;
     case "components/empty-state":
-      return <div className="docs-specimen__row"><Badge>EmptyState</Badge></div>;
+      return <div className="docs-empty-demo"><EmptyState headingLevel={3} icon={<Search size={18} />} title="No invoices yet" description="Create your first invoice to get started." action={<Button size="sm">New invoice</Button>} /></div>;
     case "components/breadcrumb":
-      return <div className="docs-specimen__row"><Badge>Breadcrumb</Badge></div>;
+      return <Breadcrumb><BreadcrumbItem><BreadcrumbLink href="/zh">Home</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink href="/zh/start/components">Workspace</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink current>Invoice settings</BreadcrumbLink></BreadcrumbItem></Breadcrumb>;
     case "components/pagination":
-      return <div className="docs-specimen__row"><Badge>Pagination</Badge></div>;
+      return <div className="docs-pagination-demo"><Pagination totalPages={12} page={5} /></div>;
     default:
       return null;
   }
