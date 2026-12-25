@@ -70,3 +70,5 @@ export function matchFont(input: { fontFamily?: string; fontSize?: number; fontW
 export function rect(x: number, y: number, width: number, height: number) {
   return { x, y, width, height };
 }
+
+export const Skia = { gpu: { isAvailable: true } };

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { preview } from "vite";
 import { localizedNavGroups } from "../src/i18n/nav.ts";
 import { DOCS_LOCALES, routePath } from "../src/routes.ts";
+import { supportsMobile } from "../src/platform.ts";
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(docsRoot, "public");
@@ -55,6 +56,7 @@ const extractPage = () => {
     ".docs-sim-controls",
     ".docs-task-page",
     ".docs-contract-demo",
+    ".docs-platform-bar",
   ].join(", ");
 
   const isSkipped = (node) =>
@@ -328,12 +330,34 @@ async function generate() {
           const h1Index = lines.findIndex((line) => line.startsWith("# "));
           const title = h1Index >= 0 ? lines[h1Index] : `# ${item.label}`;
           const rest = h1Index >= 0 ? lines.slice(h1Index + 1) : lines;
+          let mobileSuffix = "";
+          if (supportsMobile(item.slug)) {
+            await page.goto(`${baseUrl}${path}?platform=mobile&llms=${index}`, {
+              waitUntil: "networkidle",
+            });
+            await page
+              .locator('#docs-main .docs-page[data-docs-platform="mobile"]')
+              .waitFor({ timeout: 15_000 });
+            const mobileBody = normalizeMarkdown(await page.evaluate(extractPage));
+            const mobileLines = mobileBody.split("\n");
+            const mobileH1 = mobileLines.findIndex((line) => line.startsWith("# "));
+            const mobileRest = (mobileH1 >= 0 ? mobileLines.slice(mobileH1 + 1) : mobileLines)
+              .join("\n")
+              .trim();
+            const heading =
+              locale.code === "zh-CN" ? "## 移动端（React Native）" : "## Mobile (React Native)";
+            mobileSuffix = `\n\n${heading}\n\n${mobileRest}`;
+          }
           const dir = localeDir(locale);
           const indexHref = dir ? `/${dir}/llms.txt` : "/llms.txt";
           const backLabel = locale.code === "zh-CN" ? "返回文档索引" : "Back to docs index";
-          const markdown = normalizeMarkdown(
-            `${title}\n\n${rest.join("\n")}\n---\n\n[${backLabel}](${indexHref})\n`,
-          );
+          const markdown = mobileSuffix
+            ? normalizeMarkdown(
+                `${title}\n\n${rest.join("\n").trim()}${mobileSuffix}\n---\n\n[${backLabel}](${indexHref})\n`,
+              )
+            : normalizeMarkdown(
+                `${title}\n\n${rest.join("\n")}\n---\n\n[${backLabel}](${indexHref})\n`,
+              );
           const file = dir ? `${dir}/llms/${item.slug}.md` : `llms/${item.slug}.md`;
           generatedFiles.set(file, markdown);
           markdownCount += 1;
@@ -343,9 +367,9 @@ async function generate() {
       }
 
       const summaryEn =
-        "VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 30 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS.";
+        "VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 31 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.";
       const summaryZh =
-        "VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、30 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS。";
+        "VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、31 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。";
       const indexLines = [
         "# VisibleUI",
         "",

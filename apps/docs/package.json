@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "VisibleUI documentation site — built with Vite + React using VisibleUI itself.",
+  "description": "VisibleUI documentation site \u2014 built with Vite + React using VisibleUI itself.",
   "scripts": {
     "dev": "vite --port 4173 --strictPort",
-    "build": "pnpm --filter @visible-ui/tokens build && pnpm --filter @visible-ui/icons build && pnpm --filter @visible-ui/react build && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
+    "build": "pnpm --filter @visible-ui/tokens build && pnpm --filter @visible-ui/icons build && pnpm --filter @visible-ui/react build && pnpm --filter @visible-ui/charts build && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
@@ -21,7 +21,8 @@
     "@visible-ui/react": "workspace:*",
     "@visible-ui/tokens": "workspace:*",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@visible-ui/charts": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

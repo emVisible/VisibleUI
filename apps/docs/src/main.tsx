@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "@visible-ui/tokens/css";
 import "@visible-ui/react/styles.css";
+import "@visible-ui/charts/styles.css";
 import "./docs.css";
 import { App } from "./App";
 

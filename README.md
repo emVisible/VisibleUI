@@ -8,10 +8,10 @@ English · [简体中文](#简体中文)
 | --- | --- |
 | ![VisibleUI docs in Light mode](docs/assets/overview-light.png) | ![VisibleUI docs in Dark mode](docs/assets/overview-dark.png) |
 
-One source of truth for design tokens, 30 accessible React 19 components, a generated React Native theme, and a documentation site built with VisibleUI itself.
+One source of truth for design tokens, 30 accessible React 19 Web components, 14 React Native components, a two-tier charts package for Web and React Native Skia v3, and a documentation site built with VisibleUI itself.
 Visual style: square corners, 1px hairline borders, flat surfaces without shadows, warm paper and warm black, a muted slate-violet accent, serif 500 display, sans UI, mono micro labels.
 
-> **Status:** v0.5 · AI-readable docs (`llms.txt` + per-page Markdown) generated from the docs single source and gated for stale/link checks; v0.4 task-loop components/patterns, RSC boundaries and performance gates remain; RN slice, eject/registry and MCP/Skills are deferred with ADR triggers in [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md); package versions remain 0.1.0 and are not yet published to npm · license is pending (see [LICENSE](LICENSE)).
+> **Status:** v0.6 multi-platform Forge · 30 Web components + `@visible-ui/native` (theme provider + 14 subpath components) + `@visible-ui/charts` (`/core`, `/web`, `/native` Skia v3) + docs `Web / 移动端` platform switch + desktop WebView guide. Task IDs, deviations and the verification record live in [docs/blueprint-platforms.md](docs/blueprint-platforms.md); v0.5 ADR deferrals are superseded for the native/charts slice while eject/registry/MCP/Skills remain deferred. Package versions remain 0.1.0 and are not yet published to npm · license is pending (see [LICENSE](LICENSE)).
 
 ## Visual system
 
@@ -34,12 +34,12 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 - **CodeBlock with syntax highlighting.** `CodeBlock` tokenizes TSX/TS, CSS, bash, JSON and HTML (auto-detected or explicit), renders an accessible focusable pre with token colors, and ships a copy button with visible Copied/Failed feedback, a polite live region and `codeCopy` / `codeCopied` / `codeCopyFailed` provider messages; `onCopy` receives the raw source.
 - **Locale contract without an i18n runtime.** `VisibleUIProvider` accepts an explicit BCP 47 `locale` (default `en-US`) with built-in `en-US` / `zh-CN` packs (`@visible-ui/react/locale/en`, `/locale/zh-cn`), partial `messages` overrides and local props on top. All component-owned copy — including DataTable, Select, Combobox, CodeBlock, NumberField and Toast — resolves through one chain; `useLocale()` feeds `NumberField` formatting. Explicit locale on the server keeps SSR markup stable; no runtime dependency, no RTL claim yet.
 - **Patterns as first-class docs.** Four task-level patterns run real interactions: Settings task page, Form errors & submission (RHF/TanStack/RSC action), Confirm & undo (alertdialog + toast action), and Table toolbar/filter (`DataTable`). `VisibleUIProvider` overrides built-in copy for Alert/Dialog/Drawer/Link/NumberField/Combobox/Toast while local props still win.
-- **Cross-platform theme.** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values.
+- **Multi-platform foundation (v0.6).** `@visible-ui/native` ships the same semantic colors, spacing, radii (0), typography and motion as React Native-ready values plus `NativeThemeProvider` / `useNativeTheme` (`@visible-ui/native/theme`) and 14 component subpaths (Button, IconButton, Badge, Card, Field, TextField, TextArea, Checkbox, Switch, Tabs, Dialog, Sheet, Toast) with 44pt / 48dp touch targets, Dynamic Type-friendly token sizes, accessibility roles/state and reduced-motion aware overlays. `@visible-ui/charts` adds a platform-neutral core (scales, layout, LTTB downsampling, Scene, summaries + hit testing), a Web renderer (SVG under 600 primitives, Canvas 2D above it, DPR ≤ 2) and a React Native Skia v3 renderer, with two API tiers — presets (Sparkline, Line, Area, Bar, Donut) and composable primitives (Chart, ChartPlot, marks, CustomMark, Legend, ChartTooltip, hooks). Desktop reuses the Web renderer inside an Electron/Tauri WebView shell; `apps/desktop-smoke` verifies Electron on macOS.
 - **Copyable style prompt for AI.** The \`风格提示词 / Style prompt\` page (\`/start/style-prompt\`, \`/zh/start/style-prompt\`) ships a full and a compact prompt for AI coding tools: visual grammar, token/CSS contracts, component state and accessibility rules, patterns and copy tone, the repository merge map and a self-check. Prompt facts (semantic values, type/space/motion scales, the 30-component inventory and subpaths) come from the live token manifest and navigation, and \`pnpm check:style-prompt\` validates referenced tokens, paths, exports and commands plus CJK-free English and prompt length.
 - **Visible Field hero loop.** The introduction hero frames a dependency-free WebGL layer: four VisibleMark-inspired ink ribbons drift and breathe over a seamless 24s loop, traced by 1px contour lines, with a pointer-reactive aperture, a slow light sweep, token-derived Light/Dark colors, grain/dither, off-screen/hidden pausing, a static frame under reduced motion and silent fallback without WebGL.
-- **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 40 routes in English (`/`) and Simplified Chinese (`/zh`), with path-based routing, per-page static HTML prerendered during build, language switching that keeps the current page, live playgrounds, search, Light/Dark switching and a mobile drawer. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
-- **AI-readable by default (v0.5).** `pnpm docs:generate` builds 80 Markdown pages (40 per language) + `/llms.txt` and `/zh/llms.txt` from the docs single source (including the style prompt page); `pnpm docs:check` fails on stale/missing/extra files or dead internal links (244 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
-- **Verifiable quality.** 128-pair WCAG 2.2 contrast gate, 152 unit tests, 235 Playwright tests (bilingual routing, interaction, keyboard, scrollbars, code blocks, style prompt copy, Visible Field loop/reduced-motion, axe-core, 56 visual baselines), docs llms/SEO/i18n/style-prompt gates.
+- **Bilingual, prerendered docs.** A Vite + React 19 documentation site built with VisibleUI itself: 42 routes in English (`/`) and Simplified Chinese (`/zh`) — 84 prerendered pages — with path-based routing, live playgrounds, search, Light/Dark switching and a mobile drawer. Shared component pages, Quick start and the Chart page carry a right-hand `Web / Mobile` platform switch (`?platform=mobile`) with `tablist` semantics, arrow/Home/End keys and deep-link/reload persistence; the sidebar is unchanged apart from adding `Chart` and `Desktop`. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time. Every page carries title/description/canonical/OG, bidirectional `hreflang` + `x-default`, Markdown alternate/describedby links and truthful JSON-LD; `sitemap.xml` and `robots.txt` are generated at build time (set `SITE_URL` for production URLs).
+- **AI-readable by default.** `pnpm docs:generate` builds 84 Markdown pages (42 per language, including the style prompt page, Chart, Desktop and a `## Mobile (React Native)` section on every mobile-supported page) + `/llms.txt` and `/zh/llms.txt`; `pnpm docs:check` fails on stale/missing/extra files or dead internal links (254 links validated) and runs inside `pnpm check`. No MCP server or Agent Skills are built until a real call pattern is observed.
+- **Verifiable quality.** 194-pair WCAG 2.2 contrast gate (including `color.chart.*`), 152 React/icon/token tests + 55 chart tests + 19 native component tests + 4 native theme tests, Playwright E2E (bilingual routing, platform switch, mobile docs axe, desktop guide, interaction, keyboard, scrollbars, code blocks, style prompt copy, Visible Field loop/reduced-motion, axe-core, 60 visual baselines), docs llms/SEO/i18n/style-prompt gates, chart benchmarks and an Electron desktop smoke fixture.
 
 ## Packages
 
@@ -48,8 +48,10 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 | `@visible-ui/tokens` | `packages/tokens` | DTCG source, zero-dependency build script, contrast gate; outputs `tokens.css`, `tokens.ts`, `native.ts`, `native.json`, `manifest.json` |
 | `@visible-ui/icons` | `packages/icons` | Curated icons on a 24px grid + the `VisibleMark` glyph; bundled, `currentColor`, decorative by default |
 | `@visible-ui/react` | `packages/react` | 30 React components, root + per-component subpath exports (`dist/components/*` with `"use client"`), `dist/visible-ui.css`, type declarations |
-| `@visible-ui/native` | `packages/native` | React Native theme generated from the same token source (theme only in v0.1) |
-| `@visible-ui/docs` (private) | `apps/docs` | Documentation site, generated `/llms.txt` + `/llms/**/*.md` agent docs, Playwright / axe / visual tests |
+| `@visible-ui/native` | `packages/native` | DTCG-generated RN theme (root entry pure data), `@visible-ui/native/theme` provider/hook, 14 component subpaths (Button, IconButton, Badge, Card, Field, TextField, TextArea, Checkbox, Switch, Tabs, Dialog, Sheet, Toast); peer `react` + `react-native` only |
+| `@visible-ui/charts` | `packages/charts` | Chart core (`/core`, pure TS), Web renderer (`/web`, SVG + Canvas 2D), Native Skia v3 renderer (`/native`, optional peer `react-native-skia@^3`), two API tiers, benchmark + baseline |
+| `@visible-ui/docs` (private) | `apps/docs` | Documentation site (42 routes × 2 languages, platform switch), generated `/llms.txt` + `/llms/**/*.md`, Playwright / axe / visual tests |
+| `apps/native-smoke` / `apps/desktop-smoke` (standalone fixtures, excluded from root workspace) | `apps/*` | Expo gallery for native components + charts; Electron smoke app for Web components + charts with `smoke-result.json` + screenshot |
 
 ## Quick start
 
@@ -175,6 +177,21 @@ Playwright uses the locally installed Google Chrome by default (`channel: "chrom
 
 See [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4 for v0.5 verification evidence and known gaps (v0.4 evidence in [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4; v0.3 in [docs/roadmap.md](docs/roadmap.md) §9).
 
+### Multi-platform verification (v0.6 Forge, 2026-12-24)
+
+| Gate | Result |
+| --- | --- |
+| Unit tests | **226** — tokens 6, icons 5, react 137 (25 files), charts 55 (core 29, web 18, native 8), native components 19 + native theme 4 (Node) |
+| Contrast | **194 / 194** pairs (added `color.chart.*` series/axis/chart text and non-text pairs) |
+| Docs | 42 routes × 2 languages = **84 prerendered pages**; `docs:generate` 84 Markdown pages + 2 indexes; `docs:check` 84 pages + 2 indexes, **254 internal links**; SEO/i18n/style-prompt gates pass (style prompt stays 30 React components; Chart is in `@visible-ui/charts`) |
+| Chart package | `/core` 36.96/40 kB raw · 10.55/12 kB gzip; `/web` 82.83/90 · 21.82/24; `/native` 78.18/85 · 21.17/23; CSS 3.30/4 · 0.95/1.2; `/core` React-free, `/web` RN-free, `/native` DOM-free |
+| Native package | Total JS 52.67/60 · 11.61/13; largest subpath Sheet 15.88/18 · 4.70/5.5; 15 subpath outputs (theme + 14 components); root pure data; no Skia/Reanimated/GH imports in static primitives |
+| Docs E2E | **251 passed** on the repo dev server: 42 routes bilingual, platform switch (URL/reload/sidebar unchanged/keyboard/language), desktop guide, mobile guides; **193 axe checks** (168 routes+modes + 8 open overlay + 17 mobile guides) 0 critical/serious; **60 visual baselines** (all refreshed + 4 new) |
+| Chart benchmark (Apple M4) | line-100 0.152 ms, line-1000 1.219 ms, line-10000 (LTTB → 1,160 points) 13.73 ms vs raw 16.95 ms; 20/100 bars 0.044/0.152 ms; donut 0.011 ms; 100 points → SVG (158 primitives), 1,000+ points → Canvas (budget 600) — see [docs/research/charts-perf/REPORT.md](docs/research/charts-perf/REPORT.md) |
+| Desktop smoke | `apps/desktop-smoke` on macOS (Electron 45.0.0 reused via `ELECTRON_BIN`): secure preload, 3 `.vis-button`, Card, 2 charts, zero console errors, screenshot in `apps/desktop-smoke/screenshots/desktop-smoke.png` |
+
+Full execution record, deviations and unverified items: [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9.
+
 ## Project structure
 
 ```
@@ -182,20 +199,23 @@ VisibleUI/
 ├─ packages/
 │  ├─ tokens/          DTCG JSON → CSS / TS / RN / manifest + contrast gate
 │  ├─ icons/           curated icons + VisibleMark
-│  ├─ react/           Base UI primitives + own sharp CSS
-│  └─ native/          generated React Native theme
+│  ├─ react/           Base UI primitives + own sharp CSS (30 components)
+│  ├─ native/          RN theme + /theme provider/hook + 14 component subpaths
+│  └─ charts/          core / web (SVG+Canvas) / native (Skia v3) + benchmarks
 ├─ apps/docs/          Vite + React docs site and Playwright tests
-├─ docs/               research record, blueprint, README assets
-├─ .changeset/         Changesets fixed group for the four packages
+├─ apps/native-smoke/  standalone Expo gallery fixture (not a product app)
+├─ apps/desktop-smoke/ standalone Electron smoke fixture + captured evidence
+├─ docs/               research, blueprints (v0.1–v0.6), README assets
+├─ .changeset/         Changesets fixed group for the five publishable packages
 └─ CONTRIBUTING.md     workflow, ground rules, baseline updates
 ```
 
 ## Boundaries and not yet verified
 
-- v0.5 boundary: **deferred by ADR (not implemented)** — RN component slice (`@visible-ui/native` stays theme-only; only one real Expo/RN app exists and it does not import VisibleUI), universal runtime/Tailwind/NativeWind, eject/registry/CLI, MCP server and Agent Skills. Re-evaluation triggers live in [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md). Still out of scope: DatePicker/Calendar, OTP/Password, Command Palette, DataGrid virtualization/column resizing, theme presets, self-owned form-state library; form state stays in React Hook Form / TanStack Form / app code.
+- v0.6 boundary: RN component slice, charts and desktop guide are now implemented per [docs/blueprint-platforms.md](docs/blueprint-platforms.md) (superseding the v0.5 deferral for that slice). Still deferred: universal runtime/Tailwind/NativeWind, eject/registry/CLI, MCP server, Agent Skills; not planned: native desktop toolkits, RN Windows/Linux, Blur/glass, theme presets, self-owned form-state library; form state stays in React Hook Form / TanStack Form / app code. Tauri is documented but deferred until per-WebView validation.
 - v0.5 AI docs generation and `docs:check` need the built docs `dist` plus local Chrome (same as existing E2E); external `http(s)` links are not fetched, only internal links are validated. Real external agent telemetry does not exist; local 3-query retrieval acceptance is recorded in [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4.2.
 - `pnpm check` ran on macOS with Node 24 / pnpm 11 and Chrome 159. Safari pointer interaction, Firefox pointer interaction (DOM-click smoke only) and real screen readers (VoiceOver/NVDA/JAWS/TalkBack) are not yet verified as automated gates; v0.4 manual checklist and smoke record are in [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4.
-- The React Native theme is verified as data, types and build output only; it has not been rendered on an Expo / RN device yet.
+- Native components and charts are verified by unit tests with mocked RN / Skia primitives; `apps/native-smoke` (Expo fixture) and real iOS/Android rendering, VoiceOver/TalkBack, Development Build/Skia v3 behaviour, and device performance recordings are **not yet executed**. Electron smoke is verified on macOS only; Windows/Linux Electron and Tauri are unverified. See [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9.3.
 - Visual baselines were captured on macOS + Chrome 159. Regenerate them on other platforms as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Packages remain at 0.1.0 and are not published to npm. The license is not decided; `LICENSE` is a placeholder.
 
@@ -210,6 +230,8 @@ VisibleUI/
 - [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) — v0.4 task-loop blueprint, pilot page, conditional-control decisions and verification evidence
 - [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md) — v0.5 gate decision: RN slice/distribution deferred, AI-readable docs implemented
 - [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) — v0.5 Forge blueprint, generation rules and retrieval/verification evidence
+- [docs/blueprint-platforms.md](docs/blueprint-platforms.md) — v0.6 multi-platform Blueprint, tasks, deviations and verification record
+- [docs/research/charts-perf/REPORT.md](docs/research/charts-perf/REPORT.md) — chart core benchmark and renderer threshold evidence
 - [CHANGELOG.md](CHANGELOG.md) — milestone history, migrations and rollback notes
 - [docs/roadmap.md](docs/roadmap.md) — Shape roadmap blueprint: v0.3 foundation, v0.4 task loop, v0.5 cross-platform/ecosystem
 - [docs/research/roadmap-2026-12/REPORT.md](docs/research/roadmap-2026-12/REPORT.md) — 2026-12 roadmap research: white-box contracts, RSC/performance, v0.3–v0.5 route
@@ -228,7 +250,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 
 一个主题，两种模式。直角、发丝线、无阴影的平面系统：暖纸与暖黑、克制的灰紫强调、衬线 500 标题、无衬线界面与等宽微标签。
 
-> **状态：** v0.5 · 从 docs 单一源生成 AI 可读文档（`llms.txt` + 每页 Markdown）并接入 stale/站内链接门禁；v0.4 任务闭环组件与模式、RSC 边界与性能门禁保持；RN 切片、eject/registry 与 MCP/Skills 按 [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md) 延后并记录重评触发条件；包版本仍为 0.1.0、尚未发布到 npm · 许可证待定（见 [LICENSE](LICENSE)）。
+> **状态：** v0.6 多端扩展 Forge · 30 个 Web 组件 + `@visible-ui/native`（主题 Provider + 14 个子路径组件）+ `@visible-ui/charts`（`/core`、`/web`、Skia v3 `/native`）+ 文档右侧 `Web / 移动端` 切换 + 桌面 WebView 指南；任务 ID、偏差与验证记录见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md)；eject/registry/MCP/Skills 仍延后；包版本仍为 0.1.0、尚未发布到 npm · 许可证待定（见 [LICENSE](LICENSE)）。
 
 ### 视觉系统
 
@@ -345,29 +367,31 @@ theme.motion.duration.base;   // 220（ms）
 pnpm dev          # http://localhost:4173
 ```
 
-路径路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts}`、`/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及用 Tabs 切换四类任务的单一模式页 `/patterns`。中文页面使用 `/zh/...` 镜像同一路径；旧 `#/slug` 链接会跳转到路径 URL。
+路径路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts}`、`/components/{button,field,combobox,number-field,icon-button,link,text-field,text-area,select,checkbox,switch,badge,chart,code-block,kbd,table,data-table,alert,toast,card,separator,skeleton,scroll-area,nav-list,popover,menu,accordion,tabs,dialog,drawer,tooltip}`，以及用 Tabs 切换四类任务的单一模式页 `/patterns`；共享组件页、快速开始与 Chart 页右侧提供 `Web / 移动端` 平台切换（`?platform=mobile`）。中文页面使用 `/zh/...` 镜像同一路径；旧 `#/slug` 链接会跳转到路径 URL。
 
 - 模式切换只改 `data-mode` 并持久化到 `localStorage`；初始模式跟随 `prefers-color-scheme`。
 - 令牌页可筛选完整清单并按当前模式解析语义色；颜色页实时计算对比度。
 - 屏幕 ≤ 960px 时侧栏收为抽屉，支持 Esc 与遮罩关闭。
-- **双语静态预渲染文档：** `pnpm build` 为全部 40 条路由预渲染英文与中文 HTML（`dist/**/index.html`），并生成 `404.html`、`zh/404.html`、`sitemap.xml`、`robots.txt`。`SITE_URL` 提供 canonical/hreflang/sitemap 绝对 URL（本地默认 `http://localhost:4173`）。`pnpm check:seo` 校验元数据/JSON-LD/语言交替，`pnpm check:i18n` 校验英文页面无中文残留与中文文案存在。
-- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md`（英文 40 页）与 `zh/llms.txt` + `zh/llms/<slug>.md`（中文 40 页）；`pnpm docs:check` 校验生成物与站内链接（244 条）；不要手改生成物。暂不做 MCP/Skills。
+- **双语静态预渲染文档：** `pnpm build` 为全部 42 条路由预渲染英文与中文 HTML（84 页，`dist/**/index.html`），并生成 `404.html`、`zh/404.html`、`sitemap.xml`、`robots.txt`。`SITE_URL` 提供 canonical/hreflang/sitemap 绝对 URL（本地默认 `http://localhost:4173`）。`pnpm check:seo` 校验元数据/JSON-LD/语言交替，`pnpm check:i18n` 校验英文页面无中文残留与中文文案存在。
+- **AI 可读文档：** 先 `pnpm build`，再 `pnpm docs:generate` 写入 `apps/docs/public/llms.txt` + `apps/docs/public/llms/<slug>.md`（英文 42 页）与 `zh/llms.txt` + `zh/llms/<slug>.md`（中文 42 页；支持移动端的页面附带 `## 移动端（React Native）` 章节）；`pnpm docs:check` 校验生成物与站内链接（254 条）；不要手改生成物。暂不做 MCP/Skills。
 
 ### 脚本
 
 | 命令 | 说明 |
 | --- | --- |
 | `pnpm build:tokens` | 由 DTCG JSON 生成 CSS / TS / RN / manifest |
-| `pnpm check:contrast` | WCAG 2.2 对比度门禁（128 组） |
-| `pnpm test` | 单元测试：tokens 6、icons 5、react 137、native 4（共 152） |
-| `pnpm build` | 依次构建 tokens → icons → react → native → RSC/消费夹具 → docs |
-| `pnpm typecheck` | 类型检查 React 源码 + 测试与 docs 源码/测试 |
+| `pnpm check:contrast` | WCAG 2.2 对比度门禁（194 组，含 `color.chart.*`） |
+| `pnpm test` | 单元测试：tokens、icons、react、charts（55）、native（19 + theme 4） |
+| `pnpm build` | 依次构建 tokens → icons → react → native → charts → RSC/消费夹具 → docs |
+| `pnpm typecheck` | 类型检查 React、charts、native 与 docs 源码/测试 |
 | `pnpm check:size` | 整包体积门禁、Button-only 裁剪、RSC 边界与预渲染检查 |
 | `pnpm check` | 总门禁（与 CI 相同）：单测、对比度、构建、类型检查、体积检查、docs llms/风格提示词/SEO/i18n 校验与 E2E |
-| `pnpm docs:generate` | 从已构建 docs 重新生成两种语言的 `llms.txt` 与 80 页 Markdown |
+| `pnpm docs:generate` | 从已构建 docs 重新生成两种语言的 `llms.txt` 与 84 页 Markdown |
 | `pnpm docs:check` | 校验生成文档不过期、无死链 |
 | `pnpm check:style-prompt` | 校验风格提示词的令牌/路径/导出/命令引用、章节、长度与英文无 CJK |
-| `pnpm test:e2e` | 构建后运行 235 条 Playwright 测试 |
+| `pnpm --filter @visible-ui/charts bench` | 图表 Core 基准（写入 `bench/latest.json` 并按基线做 2.5× 趋势比较） |
+| `ELECTRON_BIN=… pnpm --dir apps/desktop-smoke smoke` | Electron 桌面冒烟（生成 `smoke-result.json` 与截图；需先 `build:renderer`） |
+| `pnpm test:e2e` | 构建后运行 Playwright 测试（42 路由 × 双语 + 平台切换/移动档 axe/桌面指南 + 视觉基线） |
 | `pnpm dev` | 启动文档开发服务器（4173） |
 | `pnpm changeset` | 记录变更（四个可发布包为固定版本组） |
 
@@ -390,12 +414,27 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 
 更细的证据与已知未验证项见 [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4（v0.4 证据见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4；v0.3 见 [docs/roadmap.md](docs/roadmap.md) §9）。
 
+### 多端扩展验证（v0.6 Forge，2026-12-24）
+
+| 门禁 | 结果 |
+| --- | --- |
+| 单元测试 | **226** —— tokens 6、icons 5、react 137（25 文件）、charts 55（core 29 / web 18 / native 8）、native 组件 19 + native theme 4（Node） |
+| 对比度 | **194 / 194** 组（新增 `color.chart.*` 系列 / 轴 / 文字 / 图形配对） |
+| 文档 | 42 路由 × 2 语言 = **84 静态页**；`docs:generate` 84 篇 Markdown + 2 索引；`docs:check` 84 页 + 2 索引、**254 条站内链接**；SEO / i18n / 风格提示词门禁通过（提示词清单仍为 30 个 React 组件，Chart 属于独立 charts 包） |
+| 图表包 | `/core` 36.96/40 kB raw · 10.55/12 kB gzip；`/web` 82.83/90 · 21.82/24；`/native` 78.18/85 · 21.17/23；CSS 3.30/4 · 0.95/1.2；`/core` 无 React、`/web` 无 RN、`/native` 无 DOM |
+| Native 包 | JS 合计 52.67/60 · 11.61/13；最大子路径 Sheet 15.88/18 · 4.70/5.5；15 个子路径输出（theme + 14 组件）；根入口纯数据；静态原语不引入 Skia/Reanimated/GH |
+| 文档 E2E | 仓库 dev server 上 **251 passed**：42 路由双语、平台切换（URL / 刷新 / 侧栏不变 / 键盘 / 语言切换）、桌面指南、移动档；**193 次 axe**（168 路由×模式 + 8 打开浮层 + 17 移动档页面）0 critical/serious；**60 张视觉基线**（全部刷新 + 4 张新增） |
+| 图表基准（Apple M4） | line-100 0.152 ms、line-1000 1.219 ms、line-10000（LTTB → 1,160 点）13.73 ms vs raw 16.95 ms；20/100 柱 0.044/0.152 ms；donut 0.011 ms；100 点 → SVG（158 图元），1,000+ 点 → Canvas（预算 600）；详见 [docs/research/charts-perf/REPORT.md](docs/research/charts-perf/REPORT.md) |
+| 桌面冒烟 | `apps/desktop-smoke` macOS（经 `ELECTRON_BIN` 复用 Electron 45.0.0）：安全 preload、3 个 `.vis-button`、Card、2 个图表、0 控制台错误，截图见 `apps/desktop-smoke/screenshots/desktop-smoke.png` |
+
+完整执行记录、偏差与未验证项见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9。
+
 ### 边界与未验证项
 
-- v0.5 边界：**按 ADR 延后（未实现）**——RN 组件切片（`@visible-ui/native` 仍仅主题数据；当前仅一个 Expo/RN 应用且未引用 VisibleUI）、universal runtime/Tailwind/NativeWind、eject/registry/CLI、MCP server 与 Agent Skills；重评触发条件见 [docs/adr-v0.5-gate.md](docs/adr-v0.5-gate.md)。仍不做：DatePicker/Calendar、OTP/Password、Command Palette、DataGrid 虚拟滚动/列宽拖拽、多主题预设、自建表单状态库；表单状态仍由 React Hook Form / TanStack Form / 应用管理。
+- v0.6 边界：RN 组件切片、图表与桌面指南已按 [docs/blueprint-platforms.md](docs/blueprint-platforms.md) 实现（取代 v0.5 在该切片上的延后记录）；仍延后：universal runtime/Tailwind/NativeWind、eject/registry/CLI、MCP server、Agent Skills；不做：原生桌面工具包、RN Windows/Linux、Blur/玻璃、多主题预设、自建表单状态库（表单状态仍由 React Hook Form / TanStack Form / 应用管理）；Tauri 只写说明，逐 WebView 验证前延后。
 - v0.5 文档生成与 `docs:check` 需要已构建的 docs `dist` 与本机 Chrome（与现有 E2E 相同）；外部 `http(s)` 链接不做网络抓取，只校验站内链接；无真实外部 agent 遥测，仅记录 [docs/blueprint-v0.5.md](docs/blueprint-v0.5.md) §4.2 的本地 3 问检索验收。
 - `pnpm check` 在本机 macOS（Node 24 / pnpm 11）与 Chrome 159 上运行；Safari/Firefox 真实指针交互（仅 DOM-click smoke）与真实读屏（VoiceOver/NVDA/JAWS/TalkBack）未作为自动门禁；v0.4 人工清单与 smoke 记录见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4。
-- Native 仅验证主题数据、类型与构建产物，尚未在 Expo / RN 真机或模拟器上渲染。
+- Native 组件与图表已由 mock RN/Skia 的单元测试验证；`apps/native-smoke`（Expo 夹具）安装运行、真实 iOS/Android 渲染、VoiceOver/TalkBack、Development Build 与 Skia v3 行为、真机性能录屏**尚未执行**。Electron 冒烟仅在 macOS 验证；Windows/Linux Electron 与 Tauri 未验证。详见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9.3。
 - 截图基线在本机 macOS + Chrome 159 上生成；其他系统需按 [CONTRIBUTING.md](CONTRIBUTING.md) 重新生成。
 - 包版本仍为 0.1.0、尚未发布到 npm；许可证未定，[LICENSE](LICENSE) 为占位说明。
 
@@ -414,4 +453,6 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 - [docs/roadmap.md](docs/roadmap.md) —— Shape 路线 Blueprint：v0.3 基础契约、v0.4 任务闭环、v0.5 跨端与生态
 - [docs/research/roadmap-2026-12/REPORT.md](docs/research/roadmap-2026-12/REPORT.md) —— 2026-12 路线调研：白盒契约、RSC/性能、v0.3–v0.5 主线
 - [docs/research/roadmap-2026-12/EVIDENCE.md](docs/research/roadmap-2026-12/EVIDENCE.md) —— 路线调研证据账本
+- [docs/blueprint-platforms.md](docs/blueprint-platforms.md) —— v0.6 多端扩展 Blueprint、任务与验证记录
+- [docs/research/charts-perf/REPORT.md](docs/research/charts-perf/REPORT.md) —— 图表 Core 基准与渲染器阈值证据
 - [CONTRIBUTING.md](CONTRIBUTING.md) —— 本地开发、组件新增流程与截图基线更新

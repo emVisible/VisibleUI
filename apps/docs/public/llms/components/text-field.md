@@ -69,6 +69,46 @@ Type a value, or toggle field size, error and disabled states.
 - Don't rely on a red border alone for errors; always provide error text and aria-invalid.
 - Don't stack conflicting error messages beside a field; show only the most important issue at a time.
 
+## Mobile (React Native)
+
+Single-line input with token border, focus color, label/description/error shell and optional affixes. Use standalone or inside Field.
+
+## Usage
+
+**Workspace.tsx**
+
+```
+import { TextField } from "@visible-ui/native/text-field";
+
+<TextField
+  label="Workspace"
+  description="Lowercase letters only"
+  value={name}
+  onChangeText={setName}
+  required
+  autoCapitalize="none"
+/>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label / description / error | ReactNode | — | Shell copy; when nested in Field, Field's values are used instead. |
+| size | "sm" \| "md" | "md" | Height 44/48 minimum + 4 for md? sm = touch target, md = touch target + 4. |
+| leading / trailing | ReactNode | — | Decorative affixes inside the control, hidden from assistive technology. |
+| disabled | boolean | false | Sets editable=false, accessibilityState.disabled and dims the shell. |
+| onChangeText / value / placeholder | TextInputProps | — | All remaining native TextInput props are forwarded (keyboardType, autoCapitalize, onSubmitEditing…). |
+
+## Touch and accessibility
+
+- Accessible name comes from label; error / description are passed as accessibilityHint; invalid sets aria-invalid.
+- Focus switches the hairline border to accent.default; error uses status.dangerFg.
+- Height is derived from the platform touch target and font sizes come from token typography.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

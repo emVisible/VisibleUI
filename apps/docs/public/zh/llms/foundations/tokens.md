@@ -49,7 +49,7 @@ theme.motion.duration.base;     // 220（ms）
 
 默认展示当前模式的语义色与全部 primitive / 尺度令牌。输入关键词可筛选路径、CSS 变量、值或说明。
 
-160 / 160 条 · 当前模式 light
+173 / 173 条 · 当前模式 light
 
 | Token 路径 | CSS 变量 | 当前值 | 类型 |
 | --- | --- | --- | --- |
@@ -145,6 +145,19 @@ theme.motion.duration.base;     // 220（ms）
 | color.semantic.light.status.infoFg | --vis-color-status-info-fg | #58516A | color |
 | color.semantic.light.status.infoSoft | --vis-color-status-info-soft | #F2F0F6 | color |
 | color.semantic.light.status.infoBorder | --vis-color-status-info-border | #BDB4D0 | color |
+| color.semantic.light.chart.series.1 | --vis-color-chart-series-1 | #696179 | color |
+| color.semantic.light.chart.series.2 | --vis-color-chart-series-2 | #476341 | color |
+| color.semantic.light.chart.series.3 | --vis-color-chart-series-3 | #6E4F28 | color |
+| color.semantic.light.chart.series.4 | --vis-color-chart-series-4 | #833630 | color |
+| color.semantic.light.chart.series.5 | --vis-color-chart-series-5 | #5C5852 | color |
+| color.semantic.light.chart.grid | --vis-color-chart-grid | #DCD9D2 | color |
+| color.semantic.light.chart.axis | --vis-color-chart-axis | #878178 | color |
+| color.semantic.light.chart.label | --vis-color-chart-label | #5C5852 | color |
+| color.semantic.light.chart.labelMuted | --vis-color-chart-label-muted | #6B665D | color |
+| color.semantic.light.chart.crosshair | --vis-color-chart-crosshair | #6B665D | color |
+| color.semantic.light.chart.selection | --vis-color-chart-selection | #E9E6F1 | color |
+| color.semantic.light.chart.surface | --vis-color-chart-surface | #FFFFFF | color |
+| color.semantic.light.chart.border | --vis-color-chart-border | #878178 | color |
 | font.family.sans | --vis-font-family-sans | "Source Sans 3", "PingFang SC", ui-sans-serif, system-ui, sans-serif | fontFamily |
 | font.family.serif | --vis-font-family-serif | "Noto Serif SC", "Songti SC", "STSong", serif | fontFamily |
 | font.family.mono | --vis-font-family-mono | "JetBrains Mono", "SF Mono", ui-monospace, "Menlo", monospace | fontFamily |

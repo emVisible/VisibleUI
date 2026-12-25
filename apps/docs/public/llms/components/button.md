@@ -79,6 +79,42 @@ Variant × state matrix plus three sizes. Hover and press are driven by CSS pseu
 - Don't use disabled instead of validation hints; tell users why they can't continue and what to change.
 - Don't put meaningless icons in buttons; icons should match the action's meaning.
 
+## Mobile (React Native)
+
+Native action button with four variants, platform touch targets, loading state and hairline borders.
+
+## Usage
+
+**SaveBar.tsx**
+
+```
+import { Button } from "@visible-ui/native/button";
+
+<Button variant="primary" onPress={save} loading={saving}>
+  Save changes
+</Button>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| variant | "primary" \| "secondary" \| "ghost" \| "danger" | "primary" | Color weight from the shared token palette. |
+| size | "sm" \| "md" \| "lg" | "md" | sm/md use the platform touch target (44pt iOS / 48dp Android); lg adds 8. |
+| loading | boolean | false | Shows ActivityIndicator, disables press and sets accessibilityState.busy. |
+| iconStart / iconEnd | ReactNode | — | Decorative nodes hidden from assistive technology; iconEnd hides while loading. |
+| fullWidth | boolean | false | Stretch to the container width. |
+| disabled | boolean | false | Disables interaction and sets accessibilityState.disabled. |
+
+## Touch and accessibility
+
+- Renders a Pressable with role="button"; the label defaults to the text child, or pass accessibilityLabel for icon-rich content.
+- Minimum hit area is 44×44pt on iOS and 48×48dp on Android; 0 radius; hairline border from the theme.
+- Loading exposes busy and disabled states; pressed colors come from the Pressable pressed state.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

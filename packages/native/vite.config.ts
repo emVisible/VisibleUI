@@ -1,15 +1,31 @@
+import { readdirSync } from "node:fs";
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// The generated theme is inlined into dist so the package has no runtime
-// dependency beyond the generated values themselves.
+const componentEntries = Object.fromEntries(
+  readdirSync(new URL("./src/components", import.meta.url))
+    .filter((file) => file.endsWith(".tsx") && !file.startsWith("_"))
+    .sort()
+    .map((file) => [file.replace(/\.tsx$/, ""), `src/components/${file}`])
+);
+
 export default defineConfig({
+  plugins: [react()],
   build: {
     lib: {
-      entry: "src/index.ts",
+      entry: { index: "src/index.ts", theme: "src/theme.tsx", ...componentEntries },
       formats: ["es"],
-      fileName: "index",
+      fileName: (_format, entryName) =>
+        entryName === "index"
+          ? "index.js"
+          : entryName === "theme"
+            ? "theme.js"
+            : `components/${entryName}.js`,
+    },
+    rollupOptions: {
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^react-native($|\/)/],
     },
     sourcemap: true,
-    minify: false,
+    minify: true,
   },
 });

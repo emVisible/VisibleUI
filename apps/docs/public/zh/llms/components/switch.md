@@ -65,6 +65,41 @@
 - 不要用 Switch 触发不可撤销的危险动作（如删除数据）。
 - 不要在没有即时反馈的情况下声称已保存；切换后应立刻生效或显示加载反馈。
 
+## 移动端（React Native）
+
+二元设置开关；整行都是 switch，因此小尺寸原生开关也能满足触控目标。
+
+## 用法
+
+**AutoSave.tsx**
+
+```
+import { Switch } from "@visible-ui/native/switch";
+
+<Switch
+  label="自动保存"
+  description="编辑令牌后立即写入本地草稿。"
+  checked={autoSave}
+  onCheckedChange={setAutoSave}
+/>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| checked / defaultChecked / onCheckedChange | boolean / boolean / (checked: boolean) => void | — | 受控或非受控状态。 |
+| label / description | ReactNode | — | label 是可访问名称；description 作为 accessibilityHint。 |
+| disabled | boolean | false | 禁止切换并淡化整行。 |
+
+## 触控与无障碍
+
+- 整行是 role="switch" 的 Pressable；原生 Switch 仅作视觉（accessible=false），避免重复播报。
+- 轨道颜色：border.control / accent.default；滑块：bg.raised / accent.on。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

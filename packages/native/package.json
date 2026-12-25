@@ -2,8 +2,15 @@
   "name": "@visible-ui/native",
   "version": "0.1.0",
   "type": "module",
-  "description": "VisibleUI React Native theme — generated from the same tokens as Web (Light / Dark, numeric scales, no second color table).",
-  "keywords": ["react-native", "expo", "theme", "design-tokens", "design-system"],
+  "description": "VisibleUI React Native components and DTCG theme — sharp editorial primitives with native touch targets, accessibility and optional overlays.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "design-system",
+    "design-tokens",
+    "components",
+    "accessible"
+  ],
   "homepage": "https://github.com/emVisible/VisibleUI#readme",
   "bugs": {
     "url": "https://github.com/emVisible/VisibleUI/issues"
@@ -14,6 +21,9 @@
     "directory": "packages/native"
   },
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -21,18 +31,91 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/IconButton.d.ts",
+      "import": "./dist/components/IconButton.js"
+    },
+    "./badge": {
+      "types": "./dist/components/Badge.d.ts",
+      "import": "./dist/components/Badge.js"
+    },
+    "./card": {
+      "types": "./dist/components/Card.d.ts",
+      "import": "./dist/components/Card.js"
+    },
+    "./separator": {
+      "types": "./dist/components/Separator.d.ts",
+      "import": "./dist/components/Separator.js"
+    },
+    "./field": {
+      "types": "./dist/components/Field.d.ts",
+      "import": "./dist/components/Field.js"
+    },
+    "./text-field": {
+      "types": "./dist/components/TextField.d.ts",
+      "import": "./dist/components/TextField.js"
+    },
+    "./text-area": {
+      "types": "./dist/components/TextArea.d.ts",
+      "import": "./dist/components/TextArea.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/Checkbox.d.ts",
+      "import": "./dist/components/Checkbox.js"
+    },
+    "./switch": {
+      "types": "./dist/components/Switch.d.ts",
+      "import": "./dist/components/Switch.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/Tabs.d.ts",
+      "import": "./dist/components/Tabs.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/Dialog.d.ts",
+      "import": "./dist/components/Dialog.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/Sheet.d.ts",
+      "import": "./dist/components/Sheet.js"
+    },
+    "./toast": {
+      "types": "./dist/components/Toast.d.ts",
+      "import": "./dist/components/Toast.js"
     }
   },
-  "files": ["dist"],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist",
-    "test": "vite build && node --test test/*.test.mjs"
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "test": "pnpm build && vitest run && node --test test/native.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@visible-ui/tokens": "workspace:*"
   },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-native": ">=0.79.0"
+  },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native": "0.89.1",
     "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

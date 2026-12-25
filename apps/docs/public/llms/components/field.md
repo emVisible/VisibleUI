@@ -123,6 +123,40 @@ Server errors: pass an external `invalid` to `Field` and render the error messag
 - Don't treat Field as a form state library; complex form state still belongs to React Hook Form, TanStack Form or your app.
 - Don't express errors by border color alone, and don't omit error text or hide errors behind color only.
 
+## Mobile (React Native)
+
+Form field shell: renders label, control, description or error and shares state with a nested TextField / TextArea.
+
+## Usage
+
+**EmailField.tsx**
+
+```
+import { Field } from "@visible-ui/native/field";
+import { TextField } from "@visible-ui/native/text-field";
+
+<Field label="Email" description="Work address" error={error} required>
+  <TextField value={email} onChangeText={setEmail} keyboardType="email-address" />
+</Field>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label | ReactNode | — | Visible label and accessible name for a nested control. |
+| description | ReactNode | — | Helper text shown when there is no error. |
+| error / invalid | ReactNode / boolean | — | Error replaces the description, marks the control invalid and renders role="alert". |
+| required / disabled | boolean | false | Shows the required marker and dims + disables the nested control. |
+
+## Touch and accessibility
+
+- FieldContext forwards label, hint, disabled and invalid state into TextField / TextArea, so the input announces the error via accessibilityHint and aria-invalid.
+- Error text uses accessibilityRole="alert" + accessibilityLiveRegion="polite".
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

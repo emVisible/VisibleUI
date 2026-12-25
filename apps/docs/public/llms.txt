@@ -1,6 +1,6 @@
 # VisibleUI
 
-> VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 30 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS.
+> VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 31 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.
 >
 > Generated from the `apps/docs` single source: this index lists English pages; each Markdown page lives at `/llms/<slug>.md`. Do not edit by hand. Use `/zh/llms.txt` for the Chinese index.
 
@@ -10,6 +10,7 @@ Base URL: http://localhost:4173/
 
 - [Introduction](/llms/overview.md): What VisibleUI is, key numbers and design conventions.
 - [Quick start](/llms/start/quick-start.md): Environment, installation, styles, first component, modes, imports and copy.
+- [Desktop](/llms/start/desktop.md): Ship Web components inside Electron / Tauri shells: setup, security baseline and a verified platform matrix.
 - [Style prompt](/llms/start/style-prompt.md): Copyable full and compact prompts that hand VisibleUI's visual grammar, contracts and merge map to AI.
 - [Component index](/llms/start/components.md): All components grouped by domain.
 
@@ -40,6 +41,7 @@ Base URL: http://localhost:4173/
 ## Data
 
 - [Badge](/llms/components/badge.md): Monospace label for metadata, counts and status.
+- [Chart](/llms/components/chart.md): Two chart tiers — presets and composable primitives — on Web SVG/Canvas and React Native Skia v3.
 - [CodeBlock](/llms/components/code-block.md): Code block with syntax highlighting, copy button and copy feedback.
 - [DataTable](/llms/components/data-table.md): Table composition layer: search, filters, sorting, pagination, selection and density.
 - [Kbd](/llms/components/kbd.md): Keycap style for shortcuts and key sequences.

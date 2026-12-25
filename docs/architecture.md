@@ -1,16 +1,17 @@
 # VisibleUI 架构与白盒契约
 
-> v0.5 · 2026-12-23
+> v0.6 · 2026-12-24（多端扩展 Forge 完成；验证与未验证项见 Blueprint §9）
 > 适用：`@visible-ui/react`、`@visible-ui/tokens`、`@visible-ui/icons`、`apps/docs` 与后续组件。
-> 本文是公共契约的单一说明；路线与验收见 [`roadmap.md`](roadmap.md)，v0.4 证据见 [`blueprint-v0.4.md`](blueprint-v0.4.md)，v0.5 判定/证据见 [`adr-v0.5-gate.md`](adr-v0.5-gate.md) 与 [`blueprint-v0.5.md`](blueprint-v0.5.md)。
+> 本文是公共契约的单一说明；路线与验收见 [`roadmap.md`](roadmap.md)，v0.4 证据见 [`blueprint-v0.4.md`](blueprint-v0.4.md)，v0.5 判定/证据见 [`adr-v0.5-gate.md`](adr-v0.5-gate.md) 与 [`blueprint-v0.5.md`](blueprint-v0.5.md)，多端扩展任务/验收/验证见 [`blueprint-platforms.md`](blueprint-platforms.md)。
 
 ## 1. 包与交付边界
 
 - `@visible-ui/tokens`：DTCG 单一源 → CSS 变量、TS、RN 主题、manifest。组件 CSS 不写裸色。
 - `@visible-ui/icons`：Lucide 封装 + VisibleUI 标记；`sideEffects: false`。
-- `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**。
-- `@visible-ui/native`：同令牌源生成的 RN 主题；当前仍只交付主题，不含 RN 组件（RN 切片按 ADR v0.5 延后，见 `docs/adr-v0.5-gate.md`）。
-- `apps/docs`：双语文档站与验收夹具（`src/routes.ts` 单一路由/locale 清单，英文 `/`、中文 `/zh`；`src/content/**` 为 typed locale 文案；构建时 Vite SSR 预渲染 80 页静态 HTML + sitemap/robots）；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；静态 AI 可读文档（`/llms.txt`、`/zh/llms.txt` + 每语言每页 `/llms/<slug>.md`、`/zh/llms/<slug>.md`）由 docs 单一源生成。
+- `@visible-ui/react`：Base UI 行为原语 + 自有 token-only CSS；**零运行时 CSS-in-JS**；30 个 Web 组件与根/子路径导出保持不变。
+- `@visible-ui/native`：同令牌源生成的 RN 主题（根入口保持纯数据）+ `./theme` 可选 Provider/hook + 14 个组件子路径（Button / IconButton / Badge / Card / Field / TextField / TextArea / Checkbox / Switch / Tabs / Dialog / Sheet / Toast）。静态原语零动画/Skia 依赖；本轮浮层用 RN 内置 Modal / Animated / PanResponder；RN 侧无独立文档侧栏，文档通过右侧 `Web / 移动端` 切换呈现（见 [`blueprint-platforms.md`](blueprint-platforms.md)）。
+- `@visible-ui/charts`：独立图表包，`./core`（纯 TS：比例尺、布局、LTTB 降采样、Scene、无障碍摘要、命中测试；零运行时依赖）、`./web`（DOM 渲染器：小图 SVG / 大图 Canvas 2D，600 图元预算）、`./native`（Skia v3 `react-native-skia@^3` Graphite，可选 peer）。两档 API：基础预设（Sparkline / Line / Area / Bar / Donut）与高级组合原语（Chart / RadialChart / ChartPlot / marks / Legend / ChartTooltip / hooks / CustomMark）。
+- `apps/docs`：双语文档站与验收夹具（`src/routes.ts` 单一路由/locale 清单，英文 `/`、中文 `/zh`，42 条 slug；`src/content/**` 为 typed locale 文案；构建时 Vite SSR 预渲染 84 页静态 HTML + sitemap/robots）；新增 `05 数据展示 → Chart` 与 `01 开始 → 桌面端` 两个侧栏条目；共享组件页/快速开始/Chart 右侧正文顶部提供 `Web / 移动端` 平台切换（`?platform=mobile`，侧栏与路由不变，移动档内容由 `src/mobile/content.ts` 提供，含无障碍/触控/验证状态）；`apps/consumer-smoke` 验证按需导入/零配置；`apps/rsc-smoke` 验证 Next App Router/RSC 消费；`apps/native-smoke`（独立 Expo 夹具，排除出根 workspace）与 `apps/desktop-smoke`（独立 Electron 夹具，含冒烟脚本/截图）用于移动端与桌面宿主验证；静态 AI 可读文档（`/llms.txt`、`/zh/llms.txt` + 每语言每页 `/llms/<slug>.md` + 移动端章节）由 docs 单一源生成。
 
 ### 导入方式
 
@@ -26,6 +27,7 @@
 - 体积门禁（`pnpm check:size`，由 `pnpm check` 执行；v0.4 根据新增 5 个组件的实测在 roadmap §8 调整）：
   - 整包 JS 汇总 ≤ **90 kB** min / **21 kB** gzip（v0.4 起 80/17，i18n 语言包后调整为 90/21）；
   - 整包 CSS ≤ **75 kB** min / **10 kB** gzip（v0.4 起 70/9，i18n 后调整为 75/10）；
+  - **多端包预算（`check:size` 扩展）**：Charts `/core` ≤ 40 kB raw / 12 kB gzip、`/web` ≤ 90 kB / 24 kB、`/native` ≤ 85 kB / 23 kB、`charts.css` ≤ 4 kB / 1.2 kB；`/core` 不得引入 React，`/web` 不得引入 react-native，`/native` 不得引入 DOM/React DOM；Native 全部 JS ≤ 60 kB / 13 kB、最大子路径（Sheet）≤ 18 kB / 5.5 kB，14 个组件子路径输出齐全，根入口保持纯数据（不 import react-native），且不得引入 react-native-skia/reanimated/gesture-handler；
   - 只导入 `@visible-ui/react/button` 的 consumer 构建不得包含未用组件代码（含新增 5 个组件标记）；
   - consumer 主夹具需包含 Field/Combobox/NumberField/Toast/Drawer/DataTable 打包产物标记；RSC 夹具预渲染需含 Field、NumberField、Provider 文案；
   - 超出预算或新增依赖必须在 PR/Change Log 写明理由与影响；不能通过删无障碍/语义换体积。
@@ -139,11 +141,11 @@ import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="z
 
 ## 7. 双语文档、静态预渲染与 AI 可读文档
 
-- **Locale/路由**：`apps/docs/src/routes.ts` 是唯一清单：`en`（无前缀，`/`）/`zh-CN`（`/zh`）、40 条 slug、canonical path、旧 `#/slug` 与 `patterns/*`/`start/installation` 别名；默认英文，中文镜像 `/zh/...`；不按浏览器语言自动跳转。
+- **Locale/路由**：`apps/docs/src/routes.ts` 是唯一清单：`en`（无前缀，`/`）/`zh-CN`（`/zh`）、42 条 slug（含 `start/desktop`、`components/chart`）、canonical path、旧 `#/slug` 与 `patterns/*`/`start/installation` 别名；默认英文，中文镜像 `/zh/...`；不按浏览器语言自动跳转。`apps/docs/src/platform.ts` 维护 16 个支持移动档的 slug；`?platform=mobile` 只切右侧正文（`PlatformSwitch`：tablist/`aria-selected`/方向键/Home/End），不改变侧栏、路由与 SEO canonical；移动档切换会保留在支持该平台的站内导航与语言切换中。
 - **内容**：`apps/docs/src/content/{pages}` 每页导出 `{ en, "zh-CN" }` typed copy（`const zh: typeof en` 保证键一致，含 `metaTitle`/`metaDescription` 与演示/代码/aria 文案）；`src/content/chrome.ts` 与 `src/i18n/nav.ts` 提供 chrome/导航双语；页面组件只消费 `pickCopy(useDocsLocale(), …)`，交互逻辑只写一份；`zh-CN` 保留中文原文，`en` 不得残留 CJK。
-- **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 80 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。
+- **预渲染/运行时**：`apps/docs/src/entry-server.tsx` + `apps/docs/scripts/prerender.mjs` 在 `pnpm build` 时以 Vite SSR + Node 生成 84 个路由 HTML、`404.html`/`zh/404.html`、`sitemap.xml`、`robots.txt`（无浏览器依赖）；客户端 `hydrateRoot` 后通过 History API 拦截站内链接并保留懒加载/预取/过渡，旧 hash 链接客户端 `replaceState` 跳转。平台切换在 hydration 之后通过 URL 查询同步，服务端首屏始终输出 Web 档，避免 SSR 文本不匹配。
 - **SEO/GEO**：`src/seo.ts` 由同一路由/文案清单生成每页 title/description/canonical/OG/Twitter、`rel="alternate" hreflang="en|zh-CN|x-default"`、`rel="alternate" type="text/markdown"`、`rel="describedby"`、`WebSite`/`SoftwareApplication`/`TechArticle`/`BreadcrumbList` JSON-LD；`SITE_URL` 提供生产绝对 URL（默认 `http://localhost:4173`）；Google Search 忽略 llms.txt，该层服务于 AI agents。
-- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 40 页与 `/zh/llms.txt` + 中文 40 页；`pnpm docs:check` 校验 80 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（244 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。`/llms.txt`、`/zh/llms.txt` 与 `.md` 页面返回 UTF-8 `Content-Type`（`apps/docs/vite.config.ts` 覆盖 dev/preview，`apps/docs/vercel.json` 覆盖 Vercel），浏览器直接打开不乱码。
+- **llms/Markdown**：`apps/docs/scripts/generate-llms.mjs` 从双语渲染页生成 `/llms.txt` + 英文 42 页与 `/zh/llms.txt` + 中文 42 页；每个支持移动端的页面在 Web 正文后追加 `## Mobile (React Native)` / `## 移动端（React Native）` 章节（通过 `?platform=mobile` 读取移动档并跳过平台切换条）；`pnpm docs:check` 校验 84 页 + 2 个索引与源一致、无缺失/多余/过期、链接无死链（254 条）；生成物禁止手改，修改 docs 后执行 `pnpm build && pnpm docs:generate`。`/llms.txt`、`/zh/llms.txt` 与 `.md` 页面返回 UTF-8 `Content-Type`（`apps/docs/vite.config.ts` 覆盖 dev/preview，`apps/docs/vercel.json` 覆盖 Vercel），浏览器直接打开不乱码。
 - **风格提示词（Style prompt）**：`/start/style-prompt` 与 `/zh/start/style-prompt` 提供完整版 + 精简版可复制提示词（`apps/docs/src/content/start/style-prompt.ts`；`apps/docs/src/pages/start/StylePromptPage.tsx`）。内容事实（关键语义色、字号/间距/圆角/动效/焦点刻度、30 个组件清单）由 `apps/docs/src/stylePromptFacts.ts` 从令牌 manifest 与导航派生，供页面与 `apps/docs/scripts/check-style-prompt.mjs` 共用；提示词是给 AI 的入口，权威仍是令牌源、契约与组件文档。`check:style-prompt` 校验 token/路径/子路径导出/命令引用、7 节结构与关键规则、长度区间及英文无 CJK，并接入 `pnpm check`；提示词正文同时进入 `/llms/start/style-prompt.md` 与中文镜像。
 - **首页 Visible Field**：`apps/docs/src/components/HeroField.tsx` 以单文件 WebGL1 fragment shader 渲染 VisibleMark 四带母题的 24s 无缝循环（sin/cos 整数相位谐波、24 阶颗粒抖动、像素级发丝轮廓、指针光圈与光扫）；颜色从 `--vis-color-bg-canvas` / `--vis-color-fg-primary` / `--vis-color-accent-default` 运行时读取并随 `data-mode` 刷新；DPR 上限 2、离屏/隐藏暂停、`prefers-reduced-motion` 静态帧、上下文丢失重建、WebGL 不可用静默降级；按产品决定不提供可见暂停按钮（`data-hero-field` 状态为 `running` / `static` / `unavailable`；WCAG 2.2.2 的显式暂停机制随之移除，仅保留 reduced-motion 静态帧，记录在研究报告中）；canvas `aria-hidden`。研究见 `docs/research/hero-loop/REPORT.md`，视觉基线在 reduced-motion 下取静态帧。
 - **滚动区域对齐**：docs 的表格/令牌目录/提示词区统一由 `ScrollArea` 承载（不再使用原生 `overflow: auto` 的 `docs-table-wrap` / `docs-prompt`）；`ScrollArea` 默认 `autoHide` 静态 1.2s 后淡出滑块（`autoHideDelay` 可调、`autoHide={false}` 常显），淡出用 `data-scrollbar-visible` + opacity 过渡；组件内部的原生滚动面（CodeBlock pre、Select/Combobox 弹层、Menu、Dialog/Drawer 面板、Table wrap、Tabs 列表与 TextArea）统一使用 `--vis-color-border-strong` / accent 的 4px 直角 token 滚动条，与 `ScrollArea` 语言一致。
@@ -152,10 +154,20 @@ import { zhCN } from "@visible-ui/react/locale/zh-cn"; // 或直接传 locale="z
 
 ## 8. 验收与门禁
 
-- 单测：`pnpm test`（tokens、icons、react、native）；react 覆盖契约、i18n、Field、NumberField、Combobox、Toast、Drawer、DataTable、表单库集成与既有行为。
+- 单测：`pnpm test`（tokens、icons、react、charts、native）；charts 覆盖 Core 比例尺/模型/降采样/Scene/摘要/径向/命中、Web 基础与高级组合 + Canvas painter + renderer 选择、Native 基础与高级组合（jsdom + mock RN/Skia）；native 覆盖主题 Provider、14 个组件与 4 个测试（theme 数据由 Node 校验）；react 覆盖契约、i18n、Field、NumberField、Combobox、Toast、Drawer、DataTable、表单库集成与既有行为。
 - 类型检查：`pnpm typecheck`（React 源码 + 测试文件、docs 源码/测试）；`pnpm check` 已包含。
 - CI：GitHub Actions `.github/workflows/check.yml` 在 push/PR 运行 `pnpm check`（Node 24 + Playwright bundled Chromium；Linux 上跳过 macOS 截图基线的像素对比，其余视觉流程/交互/axe 照常执行）。
 - 消费验证：`pnpm --filter @visible-ui/consumer-smoke build`、`pnpm --filter @visible-ui/rsc-smoke build`。
 - 体积/裁剪/RSC 指令：`pnpm check:size`。
-- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`；对比度：`pnpm check:contrast`；AI 文档：`pnpm docs:check`；风格提示词：`pnpm check:style-prompt`；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；总门禁：`pnpm check`（含 React/docs typecheck、docs:check、check:style-prompt、check:seo、check:i18n；CI 同款命令）。
+- 文档/E2E/axe/视觉：`pnpm --filter @visible-ui/docs test:e2e`（42 路由 × 2 语言 + 平台切换/移动档 axe + 桌面端指南）；对比度：`pnpm check:contrast`（194 组，含 `color.chart.*`）；AI 文档：`pnpm docs:check`（84 页 + 2 索引）；风格提示词：`pnpm check:style-prompt`（30 个 React 组件，Chart 属于独立 charts 包不计入）；SEO/i18n：`pnpm check:seo` / `pnpm check:i18n`；图表基准：`pnpm --filter @visible-ui/charts bench`；桌面冒烟：`ELECTRON_BIN=… node apps/desktop-smoke/scripts/smoke.mjs`；总门禁：`pnpm check`（含 React/charts/native/docs typecheck、docs:check、check:style-prompt、check:seo、check:i18n；CI 同款命令）。
 - 基线环境：Chrome 159/macOS；Safari/Firefox 与真实读屏人工清单按 `blueprint-v0.4.md` §4 记录，不把未验证项写成已通过。
+
+## 9. 多端扩展与图表（v0.6 Forge）
+
+> 任务、验收、文件清单、偏差与未验证项见 [`blueprint-platforms.md`](blueprint-platforms.md)；调研见 [`research/mobile-reacticx/REPORT.md`](research/mobile-reacticx/REPORT.md)（顶部修订说明优先）；性能实测见 [`research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)。
+
+- **定位**：一个源（DTCG `tokens` + 共享契约/Scene/文案键）→ 两套渲染器（DOM 与 React Native）→ 三种载体（浏览器、移动端、桌面 WebView 壳）。桌面端不新建组件库，直接复用 `@visible-ui/react` + `@visible-ui/charts/web`；Electron 先行验证，Tauri 延后；不做原生桌面工具包或 RN Windows/Linux。
+- **图表数据流**：`data → @visible-ui/charts/core（归一化 → 比例尺/刻度 → 布局/堆叠 → LTTB 降采样 → Scene）→ 渲染器`。Web 用 `SceneSurface`（≤600 图元 SVG，超出/密集用 Canvas 2D，DPR ≤2，基础层与覆盖层分离）；Native 在 `Chart`/`ChartPlot` 外层求值标记声明后把同一 Scene 翻译为 Skia v3 图元（单 Canvas，`react-native-skia@^3`，Expo Go 不支持，Android minSdk 26 + Vulkan 1.1 / iOS 15.1+）。两档 API 共用同一模型：`Sparkline / LineChart / AreaChart / BarChart / DonutChart` 预设 + `Chart / RadialChart / ChartPlot / CartesianGrid / XAxis / YAxis / LineMark / AreaMark / BarMark / ArcMark / CustomMark / Legend / ChartTooltip` 与 `useChart / useScales / useNearestPoint` hooks。
+- **Native 包边界**：根入口 `@visible-ui/native` 保持 DTCG 主题纯数据；`@visible-ui/native/theme` 提供 `NativeThemeProvider` / `useNativeTheme` / `NATIVE_FONT_FAMILIES`（默认跟随 `useColorScheme`）；14 个组件各有子路径；所有静态组件最小命中区 iOS 44pt / Android 48dp（`useNativeTheme().minTouchTarget`）、发丝线使用 `StyleSheet.hairlineWidth`、0 圆角、令牌色；浮层使用 RN 内置 Modal/Animated/PanResponder 与减弱动效监听；本轮未引入 Reanimated/Gesture Handler 运行时依赖（可选 peer 留待后续真实手势性能需求，Blueprint 中已记录偏差）。
+- **依赖与体积**：Charts 不引入任何图表第三方库或 Skia Web WASM；`/core` 不依赖 React；`/web` 不依赖 RN；`/native` 不依赖 DOM；`@visible-ui/charts` 构建时将 token 语义值内联（构建期单一源，发布物无需运行时导入 tokens TS）；`@visible-ui/native` 同样内联生成主题，组件仅 peer `react` / `react-native`。
+- **验证现状（详见 Blueprint §9 验证记录）**：单测 226（tokens 6、icons 5、react 137、charts 55、native 组件 19 + native theme 4）；docs 42 路由 / 84 静态页 / 84 llms 页；平台切换与 16 个移动档页面 axe 0 critical/serious；docs E2E 全量（含 60 张视觉基线：56 + 4 新增）；Charts Core 基准（Apple M4）已记录；Electron macOS 冒烟通过（复用 Electron 45.0.0，Electron 45.8.2 下载超时未安装）；未验证：真实 iOS/Android 模拟器或真机渲染与录屏（`apps/native-smoke` 未安装运行）、Electron Windows/Linux、Tauri、Safari/Firefox/真实读屏（沿用）、图表 Web 帧耗时/原生设备性能。

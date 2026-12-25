@@ -66,6 +66,43 @@ Four rows by default with vertical drag resize; toggle error and disabled states
 - Don't set rows too small, which clips content without a scroll hint.
 - Don't rewrite user input inside the textarea (such as auto-capitalizing the first letter).
 
+## Mobile (React Native)
+
+Multiline input sharing TextField's label/description/error shell and validation semantics.
+
+## Usage
+
+**Notes.tsx**
+
+```
+import { TextArea } from "@visible-ui/native/text-area";
+
+<TextArea
+  label="Notes"
+  description="Visible to your team"
+  value={notes}
+  onChangeText={setNotes}
+  numberOfLines={5}
+/>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label / description / error | ReactNode | — | Standalone shell copy or inherited from a parent Field. |
+| numberOfLines | number | 4 | Initial visible rows; the control has a token-derived 96px minimum height. |
+| disabled | boolean | false | Disables editing and announces the state. |
+| multiline props | TextInputProps | — | Other multiline TextInput properties are forwarded. |
+
+## Touch and accessibility
+
+- textAlignVertical="top" keeps Android text aligned to the top; label / hint / invalid wiring matches TextField.
+- Errors render with role="alert" and are announced politely.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

@@ -167,7 +167,7 @@ Lucide-based 24px icon set and the VisibleMark logo; inlined, using currentColor
 
 ### `@visible-ui/react`
 
-30 React 19 components: Base UI behavior primitives + custom square-corner styling; includes the Field foundation, Combobox, NumberField, Toast, Drawer, DataTable, NavList, ScrollArea and CodeBlock.
+31 React 19 components: Base UI behavior primitives + custom square-corner styling; includes the Field foundation, Combobox, NumberField, Toast, Drawer, DataTable, NavList, ScrollArea and CodeBlock.
 
 ### `@visible-ui/native`
 
@@ -177,6 +177,97 @@ React Native theme generated from the same token source, with no second color ta
 
 [Component indexBrowse all components and their responsibility summaries by domain.](/start/components)[ContractsWhite-box slots, CSS layers and component variables, copy overrides, on-demand imports and RSC boundaries.](/foundations/contracts)
 
+## Mobile (React Native)
+
+Install @visible-ui/native alongside the token package, wrap with an optional theme provider and import components from their subpaths.
+
+## Requirements
+
+- React 19 and React Native ≥ 0.79 (New Architecture assumed for charts; static primitives use plain RN views).
+- Expo SDK 58 / RN 0.88 is the verified candidate pair in this repository; Expo Go supports the static primitives only.
+- Charts need react-native-skia@^3 and a Development Build; Android also needs minSdk 26 + Vulkan 1.1.
+
+## Install
+
+Static primitives have no animation or Skia dependency. Add Skia only when you import @visible-ui/charts/native.
+
+**terminal**
+
+```
+pnpm add @visible-ui/tokens @visible-ui/native
+# charts (Development Build)
+pnpm add @visible-ui/charts react-native-skia@^3
+```
+
+## Follow the system theme
+
+No provider is required: components follow useColorScheme(). Wrap in NativeThemeProvider to force light or dark per surface.
+
+**App.tsx**
+
+```
+import { NativeThemeProvider } from "@visible-ui/native/theme";
+
+export function Root() {
+  return (
+    <NativeThemeProvider mode="system">
+      <App />
+    </NativeThemeProvider>
+  );
+}
+```
+
+## First component
+
+**SaveBar.tsx**
+
+```
+import { Button } from "@visible-ui/native/button";
+
+export function SaveBar({ saving, onSave }: { saving: boolean; onSave: () => void }) {
+  return (
+    <Button variant="primary" loading={saving} onPress={onSave}>
+      Save changes
+    </Button>
+  );
+}
+```
+
+## Subpath imports
+
+**imports**
+
+```
+import { useNativeTheme } from "@visible-ui/native/theme";
+import { Field } from "@visible-ui/native/field";
+import { TextField } from "@visible-ui/native/text-field";
+import { Sheet, SheetContent } from "@visible-ui/native/sheet";
+import { ToastProvider, useToast } from "@visible-ui/native/toast";
+import { Chart, ChartPlot, LineMark } from "@visible-ui/charts/native";
+```
+
+## Charts and Skia v3
+
+Charts share the same core Scene engine as Web but render with Skia v3 Graphite. Expo Go does not include Skia v3 — use a Development Build.
+
+**Traffic.tsx**
+
+```
+import { LineChart } from "@visible-ui/charts/native";
+
+const traffic = [{ month: "Jan", desktop: 120, mobile: 64 }];
+
+<LineChart
+  data={traffic}
+  xKey="month"
+  series={[{ key: "desktop", label: "Desktop" }]}
+  height={240}
+/>;
+```
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

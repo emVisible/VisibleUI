@@ -167,5 +167,153 @@ if (!existsSync(rscBuild)) {
   }
 }
 
+
+/* -------------------------------------------------------------------------- */
+/* Multi-platform packages: charts (/core /web /native) + native components   */
+/* -------------------------------------------------------------------------- */
+
+function entryClosure(distDir, entry) {
+  const seen = new Set();
+  const normalize = (fromRel, spec) => {
+    const parts = fromRel.split("/").slice(0, -1);
+    for (const piece of spec.split("/")) {
+      if (piece === "." || piece === "") continue;
+      if (piece === "..") parts.pop();
+      else parts.push(piece);
+    }
+    return parts.join("/");
+  };
+  const visit = (relPath) => {
+    if (seen.has(relPath)) return;
+    const full = join(distDir, relPath);
+    if (!existsSync(full)) return;
+    seen.add(relPath);
+    const text = readFileSync(full, "utf8");
+    for (const match of text.matchAll(/["'](\.{1,2}\/[^"']+\.js)["']/g)) {
+      visit(normalize(relPath, match[1]));
+    }
+  };
+  visit(entry);
+  return [...seen].sort();
+}
+
+function bundleMetrics(distDir, files) {
+  const raw = Buffer.concat(files.map((file) => readFileSync(join(distDir, file))));
+  return { raw: raw.length, gzip: gzipSync(raw, { level: 9 }).length, files };
+}
+
+function checkMultiBudget(label, metrics, budget) {
+  const rawOk = metrics.raw <= budget.raw;
+  const gzipOk = metrics.gzip <= budget.gzip;
+  if (!rawOk || !gzipOk) {
+    console.error(
+      `FAIL: ${label} ${(metrics.raw / KB).toFixed(2)}/${(budget.raw / KB).toFixed(1)} kB raw · ${(metrics.gzip / KB).toFixed(2)}/${(budget.gzip / KB).toFixed(1)} kB gzip (${metrics.files.join(", ")})`
+    );
+    failed = true;
+  } else {
+    console.log(
+      `${label}: ${(metrics.raw / KB).toFixed(2)}/${(budget.raw / KB).toFixed(1)} kB raw · ${(metrics.gzip / KB).toFixed(2)}/${(budget.gzip / KB).toFixed(1)} kB gzip [${metrics.files.length} file(s)]`
+    );
+  }
+}
+
+function bareImports(distDir, files) {
+  const out = new Set();
+  for (const file of files) {
+    const text = readFileSync(join(distDir, file), "utf8");
+    for (const match of text.matchAll(/(?:from\s*|import\s*)["']([^"']+)["']/g)) {
+      if (!match[1].startsWith(".") && !match[1].startsWith("/")) out.add(match[1]);
+    }
+  }
+  return [...out];
+}
+
+const chartsDist = join(root, "packages/charts/dist");
+const nativeDist = join(root, "packages/native/dist");
+
+if (existsSync(chartsDist)) {
+  const core = bundleMetrics(chartsDist, entryClosure(chartsDist, "core.js"));
+  const web = bundleMetrics(chartsDist, entryClosure(chartsDist, "web.js"));
+  const nativeCharts = bundleMetrics(chartsDist, entryClosure(chartsDist, "native.js"));
+  checkMultiBudget("Charts /core entry", core, { raw: 40 * KB, gzip: 12 * KB });
+  checkMultiBudget("Charts /web entry", web, { raw: 90 * KB, gzip: 24 * KB });
+  checkMultiBudget("Charts /native entry", nativeCharts, { raw: 85 * KB, gzip: 23 * KB });
+  for (const [name, metrics, forbidden] of [
+    ["Charts /core", core, [/^react($|\/)/, /^react-native($|\/)/, /^@visible-ui\//]],
+    ["Charts /web", web, [/^react-native($|\/)/]],
+    ["Charts /native", nativeCharts, [/^react-dom($|\/)/, /^@visible-ui\/react($|\/)/]],
+  ]) {
+    const leaks = bareImports(chartsDist, metrics.files).filter((id) =>
+      forbidden.some((pattern) => pattern.test(id))
+    );
+    if (leaks.length > 0) {
+      console.error(`FAIL: ${name} imports forbidden runtime: ${leaks.join(", ")}`);
+      failed = true;
+    }
+  }
+  const cssPath = join(chartsDist, "visible-ui-charts.css");
+  if (existsSync(cssPath)) {
+    const css = readFileSync(cssPath);
+    checkMultiBudget(
+      "Charts styles.css",
+      { raw: css.length, gzip: gzipSync(css, { level: 9 }).length, files: ["visible-ui-charts.css"] },
+      { raw: 4 * KB, gzip: 1.2 * KB }
+    );
+  } else {
+    console.error("FAIL: Charts styles.css missing");
+    failed = true;
+  }
+  console.log("PASS: charts entry closures keep /core React-free, /web RN-free and /native DOM-free");
+} else {
+  console.error("FAIL: packages/charts/dist missing — run pnpm --filter @visible-ui/charts build first");
+  failed = true;
+}
+
+if (existsSync(nativeDist)) {
+  const nativePkg = JSON.parse(readFileSync(join(root, "packages/native/package.json"), "utf8"));
+  const exportEntries = Object.entries(nativePkg.exports ?? {})
+    .filter(([key]) => key !== ".")
+    .map(([key, value]) => [key, value.import.replace(/^\.\/dist\//, "")]);
+  const missing = exportEntries.filter(([, file]) => !existsSync(join(nativeDist, file)));
+  if (missing.length > 0) {
+    console.error(`FAIL: native subpath outputs missing: ${missing.map(([key]) => key).join(", ")}`);
+    failed = true;
+  }
+  const allFiles = walk(nativeDist).filter((file) => file.endsWith(".js"));
+  const forbiddenNative = allFiles.filter((file) => {
+    const text = readFileSync(file, "utf8");
+    return /from\s*["']react-native-(skia|reanimated|gesture-handler)["']/.test(text);
+  });
+  if (forbiddenNative.length > 0) {
+    console.error(
+      `FAIL: native static primitives pull optional animation peers: ${forbiddenNative.map((f) => relative(root, f)).join(", ")}`
+    );
+    failed = true;
+  }
+  const rootImports = bareImports(nativeDist, entryClosure(nativeDist, "index.js"));
+  if (rootImports.includes("react-native")) {
+    console.error("FAIL: native root theme entry imports react-native (should stay pure data)");
+    failed = true;
+  }
+  const totalNative = bundleMetrics(nativeDist, allFiles.map((file) => relative(nativeDist, file)));
+  checkMultiBudget("Native package total JS", totalNative, { raw: 60 * KB, gzip: 13 * KB });
+  let largest = { key: "", raw: 0, gzip: 0 };
+  for (const [key, file] of exportEntries) {
+    const metrics = bundleMetrics(nativeDist, entryClosure(nativeDist, file));
+    if (metrics.raw > largest.raw) largest = { key, raw: metrics.raw, gzip: metrics.gzip };
+  }
+  checkMultiBudget(
+    `Native largest subpath (${largest.key})`,
+    { ...largest, files: [] },
+    { raw: 18 * KB, gzip: 5.5 * KB }
+  );
+  console.log(
+    `PASS: native subpath outputs present (${exportEntries.length}), root stays theme-only, no optional animation peers pulled`
+  );
+} else {
+  console.error("FAIL: packages/native/dist missing — run pnpm --filter @visible-ui/native build first");
+  failed = true;
+}
+
 if (failed) process.exit(1);
 console.log("PASS: size budgets and consumer tree-shaking checks");

@@ -53,6 +53,36 @@ Switch orientation to compare a horizontal content rule with a vertical toolbar 
 - Don't add extra rules where headings and whitespace already group content clearly.
 - Don't rely on a line as the only way to communicate critical information; it only supports structure.
 
+## Mobile (React Native)
+
+Physical device hairline for dividing content or toolbar groups, horizontal or vertical.
+
+## Usage
+
+**Divider.tsx**
+
+```
+import { Separator } from "@visible-ui/native/separator";
+
+<Separator />
+<Separator orientation="vertical" />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| orientation | "horizontal" \| "vertical" | "horizontal" | Stretches across or along the flex container. |
+| decorative | boolean | false | Removes the rule from the accessibility tree. |
+
+## Touch and accessibility
+
+- Uses StyleSheet.hairlineWidth (one device pixel) and borderSubtle, matching the Web 1px rule.
+- Decorative separators are hidden from assistive technology; structural rules expose a separator label.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

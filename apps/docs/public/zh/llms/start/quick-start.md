@@ -167,7 +167,7 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 ### `@visible-ui/react`
 
-30 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer、DataTable、NavList、ScrollArea 与 CodeBlock。
+31 个 React 19 组件：Base UI 行为原语 + 自有直角样式；含 Field 表单底座、Combobox、NumberField、Toast、Drawer、DataTable、NavList、ScrollArea 与 CodeBlock。
 
 ### `@visible-ui/native`
 
@@ -177,6 +177,97 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 [组件索引按领域查看全部组件及其职责摘要。](/zh/start/components)[契约白盒槽位、CSS 级联层与组件变量、文案覆写、按需导入与 RSC 边界。](/zh/foundations/contracts)
 
+## 移动端（React Native）
+
+安装 @visible-ui/native 与令牌包，可选地套上主题 Provider，再从子路径按需导入组件。
+
+## 环境要求
+
+- React 19 与 React Native ≥ 0.79（图表按新架构设计；静态原语只使用 RN 原生视图）。
+- 本仓库验证的候选环境是 Expo SDK 58 / RN 0.88；Expo Go 只支持静态原语。
+- 图表需要 react-native-skia@^3 与 Development Build；Android 还需要 minSdk 26 + Vulkan 1.1。
+
+## 安装
+
+静态原语不依赖动画库或 Skia；只有导入 @visible-ui/charts/native 时才需要 Skia。
+
+**终端**
+
+```
+pnpm add @visible-ui/tokens @visible-ui/native
+# 图表（需要 Development Build）
+pnpm add @visible-ui/charts react-native-skia@^3
+```
+
+## 跟随系统主题
+
+不包 Provider 也可以：组件跟随 useColorScheme()。需要局部锁定 Light / Dark 时再用 NativeThemeProvider。
+
+**App.tsx**
+
+```
+import { NativeThemeProvider } from "@visible-ui/native/theme";
+
+export function Root() {
+  return (
+    <NativeThemeProvider mode="system">
+      <App />
+    </NativeThemeProvider>
+  );
+}
+```
+
+## 第一个组件
+
+**SaveBar.tsx**
+
+```
+import { Button } from "@visible-ui/native/button";
+
+export function SaveBar({ saving, onSave }: { saving: boolean; onSave: () => void }) {
+  return (
+    <Button variant="primary" loading={saving} onPress={onSave}>
+      保存更改
+    </Button>
+  );
+}
+```
+
+## 子路径导入
+
+**imports**
+
+```
+import { useNativeTheme } from "@visible-ui/native/theme";
+import { Field } from "@visible-ui/native/field";
+import { TextField } from "@visible-ui/native/text-field";
+import { Sheet, SheetContent } from "@visible-ui/native/sheet";
+import { ToastProvider, useToast } from "@visible-ui/native/toast";
+import { Chart, ChartPlot, LineMark } from "@visible-ui/charts/native";
+```
+
+## 图表与 Skia v3
+
+图表与 Web 共用同一套 Scene 引擎，但移动端用 Skia v3 Graphite 渲染；Expo Go 不包含 Skia v3，需要 Development Build。
+
+**Traffic.tsx**
+
+```
+import { LineChart } from "@visible-ui/charts/native";
+
+const traffic = [{ month: "Jan", desktop: 120, mobile: 64 }];
+
+<LineChart
+  data={traffic}
+  xKey="month"
+  series={[{ key: "desktop", label: "Desktop" }]}
+  height={240}
+/>;
+```
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

@@ -65,6 +65,45 @@ Switch padding levels; card titles use 17px serif and the action area is right-a
 - Don't nest cards too deeply; prefer separators or spacing when grouping content.
 - Don't use a card to hold an entire page; express page structure with layouts and Section.
 
+## Mobile (React Native)
+
+Flat surface with a hairline border and zero radius. Compose header, title, description, body and footer.
+
+## Usage
+
+**Brief.tsx**
+
+```
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@visible-ui/native/card";
+import { Button } from "@visible-ui/native/button";
+
+<Card padding="md">
+  <CardHeader>
+    <CardTitle>Project brief</CardTitle>
+    <CardDescription>Editorial by default</CardDescription>
+  </CardHeader>
+  <CardContent>Body copy</CardContent>
+  <CardFooter>
+    <Button>Open</Button>
+  </CardFooter>
+</Card>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| padding | "none" \| "sm" \| "md" \| "lg" | "md" | Maps to spacing tokens 0 / 12 / 16 / 24. |
+| CardTitle heading / level | boolean / 2 \| 3 \| 4 | true / 3 | Sets accessibilityRole="header" by default. |
+
+## Touch and accessibility
+
+- Cards are non-interactive containers; don't attach onPress to the card itself — use a Button or Link inside for a ≥44pt target.
+- Elevation uses surface step + hairline border; no shadows, no radius.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

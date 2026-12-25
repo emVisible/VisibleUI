@@ -8,9 +8,9 @@ Visible 统一主题Light / DarkReact 19Base UI 行为层DTCG 2025.10
 
 REACT COMPONENT LIBRARY · V0.5
 
-197令牌叶子
+223令牌叶子
 
-30核心组件
+31核心组件
 
 128对比度校验
 
@@ -38,7 +38,7 @@ REACT COMPONENT LIBRARY · V0.5
 
 按顺序完成安装与第一个组件，或直接按领域查找组件。
 
-[快速开始环境与安装、样式引入、第一个组件、Light / Dark 模式、按需导入与文案覆写。](/zh/start/quick-start)[组件索引30 个组件按领域分组的入口与摘要。](/zh/start/components)
+[快速开始环境与安装、样式引入、第一个组件、Light / Dark 模式、按需导入与文案覆写。](/zh/start/quick-start)[组件索引31 个组件按领域分组的入口与摘要。](/zh/start/components)
 
 ★喜欢 VisibleUI 或者它帮到了你？欢迎在 GitHub 点一个 Star。
 

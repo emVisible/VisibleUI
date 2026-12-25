@@ -2894,3 +2894,111 @@
     transition: none;
   }
 }
+
+/* Platform switch (Web / Mobile) — right-hand content only, sidebar untouched. */
+.docs-platform-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vis-space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--vis-space-5);
+  padding-bottom: var(--vis-space-3);
+  border-bottom: 1px solid var(--vis-color-border-subtle);
+}
+
+.docs-platform-switch {
+  display: inline-flex;
+  border: 1px solid var(--vis-color-border-default);
+  border-radius: var(--vis-radius-none);
+}
+
+.docs-platform-switch__tab {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 var(--vis-space-3);
+  border: 0;
+  border-right: 1px solid var(--vis-color-border-default);
+  border-radius: 0;
+  background: transparent;
+  color: var(--vis-color-fg-secondary);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-md);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.docs-platform-switch__tab:last-child {
+  border-right: 0;
+}
+
+.docs-platform-switch__tab[aria-selected="true"] {
+  background: var(--vis-color-accent-default);
+  color: var(--vis-color-accent-on);
+}
+
+.docs-platform-switch__tab:focus-visible {
+  outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+  outline-offset: var(--vis-focus-offset);
+  position: relative;
+  z-index: 1;
+}
+
+.docs-platform-bar__hint {
+  color: var(--vis-color-fg-tertiary);
+  font-family: var(--vis-font-family-mono);
+  font-size: var(--vis-font-size-xs);
+  letter-spacing: 0.02em;
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vis-space-2);
+  margin: 0;
+  padding-left: var(--vis-space-5);
+}
+
+.docs-list li::marker {
+  color: var(--vis-color-accent-default);
+}
+
+.docs-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vis-space-5);
+  margin-bottom: var(--vis-space-5);
+}
+
+.docs-chart-card {
+  min-width: 0;
+}
+
+.docs-chart-card > h3 {
+  margin: 0 0 var(--vis-space-1);
+  font-family: var(--vis-font-family-serif);
+  font-size: var(--vis-font-size-xl);
+  font-weight: 500;
+  line-height: var(--vis-font-leading-snug);
+}
+
+.docs-chart-card > p {
+  margin: 0 0 var(--vis-space-3);
+  color: var(--vis-color-fg-secondary);
+  font-size: var(--vis-font-size-md);
+}
+
+.docs-chart-card .docs-demo {
+  margin-top: var(--vis-space-3);
+}
+
+.docs-mobile-doc .docs-table-wrap {
+  margin-top: var(--vis-space-2);
+}
+
+@media (max-width: 900px) {
+  .docs-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

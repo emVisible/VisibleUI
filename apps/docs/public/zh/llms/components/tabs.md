@@ -69,6 +69,44 @@
 - 不要同时放超过 7 个标签；更多分组请拆成侧栏或 Select。
 - 不要隐藏当前激活状态；背景与文字的对比变化必须清晰可见。
 
+## 移动端（React Native）
+
+下划线页签：可横向滚动的页签列表，支持受控 / 非受控状态与页签无障碍语义。
+
+## 用法
+
+**Sections.tsx**
+
+```
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@visible-ui/native/tabs";
+
+<Tabs defaultValue="overview" onValueChange={setTab}>
+  <TabsList accessibilityLabel="页面分区">
+    <TabsTrigger value="overview">概览</TabsTrigger>
+    <TabsTrigger value="activity">活动</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="activity">…</TabsContent>
+</Tabs>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| value / defaultValue / onValueChange | string / string / (value: string) => void | — | 受控或非受控的当前页签。 |
+| TabsList accessibilityLabel | string | — | 为页签列表命名。 |
+| TabsTrigger value / disabled | string / boolean | — | 页签标识与禁用状态；最小高度为平台触控目标。 |
+| TabsContent value | string | — | 只在与当前页签匹配时渲染。 |
+
+## 触控与无障碍
+
+- TabsList 位于横向 ScrollView 内、角色为 tablist；触发器角色为 tab，带 aria-selected 与 aria-disabled。
+- 选中下划线为 2px accent.default；未选中透明占位，切换时不跳动。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

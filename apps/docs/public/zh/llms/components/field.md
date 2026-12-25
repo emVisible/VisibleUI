@@ -123,6 +123,40 @@ VisibleUI 不自建表单状态库。Base UI Field 负责字段语义、原生�
 - 不要把 Field 当成表单状态库——复杂表单状态仍由 React Hook Form / TanStack Form / 应用管理。
 - 不要只改边框颜色表达错误，也不要省略错误文字或把错误藏起来只留颜色。
 
+## 移动端（React Native）
+
+表单字段外壳：渲染标签、控件、说明或错误，并把状态传给嵌套的 TextField / TextArea。
+
+## 用法
+
+**EmailField.tsx**
+
+```
+import { Field } from "@visible-ui/native/field";
+import { TextField } from "@visible-ui/native/text-field";
+
+<Field label="邮箱" description="工作邮箱" error={error} required>
+  <TextField value={email} onChangeText={setEmail} keyboardType="email-address" />
+</Field>
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| label | ReactNode | — | 可见标签，同时作为嵌套控件的可访问名称。 |
+| description | ReactNode | — | 没有错误时显示的辅助说明。 |
+| error / invalid | ReactNode / boolean | — | 错误会替换说明、标记控件无效，并以 role="alert" 渲染。 |
+| required / disabled | boolean | false | 显示必填星号，并让嵌套控件变暗、禁用。 |
+
+## 触控与无障碍
+
+- FieldContext 会把标签、提示、禁用与无效状态传给 TextField / TextArea，输入框通过 accessibilityHint 与 aria-invalid 播报错误。
+- 错误文字使用 accessibilityRole="alert" 与 accessibilityLiveRegion="polite"。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

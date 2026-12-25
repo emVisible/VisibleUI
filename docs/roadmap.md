@@ -9,6 +9,8 @@ tier: standard
 > 依据：[`research/roadmap-2026-12/REPORT.md`](research/roadmap-2026-12/REPORT.md)、[`research/roadmap-2026-12/EVIDENCE.md`](research/roadmap-2026-12/EVIDENCE.md)、初研 [`research/REPORT.md`](research/REPORT.md) / [`research/EVIDENCE.md`](research/EVIDENCE.md)、[`blueprint-v0.2.md`](blueprint-v0.2.md)。
 > 本文同时是「完整路线文档」与 v0.3 的 Shape Blueprint：v0.3 写成可执行任务；v0.4 / v0.5 写全目标、范围、技术选择、里程碑、任务与验收，但都带进入门，未过门不启动。
 > 状态：**confirmed v1.0**（2026-12-23 主人指令 `forge`）。给接手 LLM / 合作者：先读本文摘要与附录 A，完整证据链在 `research/` 下两份 EVIDENCE。
+>
+> **2026-12-24 后续：** v0.6 多端扩展（`@visible-ui/native` 组件、`@visible-ui/charts`、桌面 WebView 指南与平台切换文档）已按 [`blueprint-platforms.md`](blueprint-platforms.md) 进入 Forge；其中 RN 切片/图表部分取代本文件 v0.5 的 defer 记录，eject/registry/MCP/Skills 仍延后。
 
 ## 摘要（给接手者的一页上下文）
 
@@ -379,3 +381,10 @@ tier: standard
 | 主题/国际化 | 多语言包、高对比主题、密度模式、RTL 全量验证 | 多语言只做轻量 messages 入口；多主题不设；高对比/密度需真实用户需求与另立 Shape；RTL 随高级控件逐步验证 |
 | 分发/生态 | copy-to-own CLI、Registry、MCP Server、Agent Skills、Figma/DSM 同步、npm 自动发布 | v0.5 按真实需求决策；不先造平台；Figma 同步/自动发布未排期 |
 | 文档/AI | Markdown 全站、llms.txt、API JSON schema、组件 playground | v0.5 从 docs 单一源生成 Markdown/llms.txt；MCP/Skills 仅有真实调用后再做 |
+
+## v0.6 — 2026-12-24 · 多端扩展（Mobile · Charts · Desktop）
+
+- **Blueprint**：[`docs/blueprint-platforms.md`](blueprint-platforms.md)（confirmed v1.0，任务 MP-T1–MP-T30，验收与验证记录见 §4）。
+- **已进入 Forge**：`@visible-ui/charts`（`/core` `/web` `/native`，两档 API、Skia v3 可选 peer）；`@visible-ui/tokens` 图表语义令牌与 194 组对比度；`@visible-ui/native` `/theme` Provider/hook + 14 个组件子路径；docs 42 路由/84 页/84 llms 页、右侧 `Web / 移动端` 平台切换（16 个 slug）、`Chart` 与 `桌面端` 两个新侧栏条目、桌面支持矩阵；`apps/desktop-smoke`（macOS Electron 冒烟通过）与 `apps/native-smoke`（源码夹具，Expo 构建/真机未验证）；图表基准报告 `docs/research/charts-perf/REPORT.md`。
+- **取代关系**：v0.5 记录中「RN 切片 defer、`@visible-ui/native` 仅主题」被本轮取代；`eject/registry/CLI`、MCP server、Agent Skills、universal runtime 仍按 ADR 延后。
+- **未验证（详情见 Blueprint §4）**：`apps/native-smoke` 的 `expo export` 与 iOS/Android 模拟器/真机渲染与录屏、原生 Skia 图表设备帧耗时；Web 图表帧耗时；Electron Windows/Linux；Tauri/WebKitGTK；真实读屏；Safari/Firefox 真实交互。

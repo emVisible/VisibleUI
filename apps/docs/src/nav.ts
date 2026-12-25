@@ -26,6 +26,12 @@ const gettingStarted: NavItem[] = [
     summary: "环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。",
   },
   {
+    slug: "start/desktop",
+    label: "桌面端",
+    keywords: "desktop electron tauri windows linux macos 桌面 webview 壳 平台矩阵 平台支持",
+    summary: "用 Electron / Tauri 壳承载 Web 组件：接入步骤、安全基线、平台支持矩阵与验证状态。",
+  },
+  {
     slug: "start/style-prompt",
     label: "风格提示词",
     keywords:
@@ -145,6 +151,12 @@ const dataDisplay: NavItem[] = [
     label: "Badge",
     keywords: "徽标 标签 badge 状态 色调 方点 等宽",
     summary: "等宽标签，六种语义色调与方点/图标位。",
+  },
+  {
+    slug: "components/chart",
+    label: "Chart",
+    keywords: "chart charts 图表 折线 面积 柱状 环形 sparkline line area bar donut skia 性能 可视化",
+    summary: "两级图表 API：基础预设与可组合高级原语；Web SVG/Canvas 与 React Native Skia v3。",
   },
   {
     slug: "components/code-block",

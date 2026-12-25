@@ -73,6 +73,38 @@ Square 32 / 36 / 40px, with the same four variants and all states as Button.
 - Don't pack multiple IconButtons into a container without spacing; keep at least 4px between them for touch targets.
 - Don't make an icon-only button the page's only primary submit action; pairing with text is clearer.
 
+## Mobile (React Native)
+
+Square icon-only action for toolbars and headers. An explicit accessible label is required.
+
+## Usage
+
+**Header.tsx**
+
+```
+import { IconButton } from "@visible-ui/native/icon-button";
+
+<IconButton label="Close panel" icon={<CloseGlyph />} onPress={close} variant="ghost" />;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label | string | — | Required accessible name; icon-only buttons have no visible text. |
+| icon | ReactNode | — | Glyph or icon node, hidden from assistive technology. |
+| variant | "primary" \| "secondary" \| "ghost" \| "danger" | "secondary" | Same palette map as Button. |
+| size | "sm" \| "md" \| "lg" | "md" | sm/md are the platform touch target; lg adds 8. |
+| loading / disabled | boolean | false | Shows a spinner or disables the Pressable. |
+
+## Touch and accessibility
+
+- Always announce the label via accessibilityLabel; the icon subtree is removed from the accessibility tree.
+- Visual square and hit area stay at least 44×44pt / 48×48dp.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

@@ -237,7 +237,7 @@ export function Chart(props: ChartProps) {
       role="group"
       aria-label={props.ariaLabel ?? summary.label}
       data-chart-kind="chart"
-      data-mode={frame.mode}
+      data-chart-mode={frame.mode}
     >
       <ChartContextProvider value={staticValue}>
         <ChartInteractionProvider value={interaction}>
@@ -353,7 +353,7 @@ export function RadialChart(props: RadialChartProps) {
       role="group"
       aria-label={props.ariaLabel ?? summary.label}
       data-chart-kind="radial"
-      data-mode={frame.mode}
+      data-chart-mode={frame.mode}
     >
       <ChartContextProvider value={staticValue}>
         <ChartInteractionProvider value={interaction}>

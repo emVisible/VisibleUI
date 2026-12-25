@@ -6,7 +6,6 @@ import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
 } from "react-native";
-import { Canvas } from "react-native-skia";
 import {
   buildAreaMarkScene,
   buildBarMarkScene,
@@ -52,7 +51,7 @@ import {
   TOOLTIP_WIDTH,
 } from "./ui";
 import { useNativeChartFrame } from "./frame";
-import { SceneSkia } from "./scene";
+import { ChartCanvas } from "./canvas";
 import type {
   NativeAreaChartProps,
   NativeBarChartProps,
@@ -398,10 +397,15 @@ function NativeCartesianChart({ kind, props }: { kind: CartesianKind; props: Car
         }}
         style={{ width, height, position: "relative" }}
       >
-        <Canvas pointerEvents="none" style={{ width, height }}>
-          <SceneSkia nodes={scene} fonts={fonts} />
-          {overlay && overlay.length > 0 ? <SceneSkia nodes={overlay} fonts={fonts} /> : null}
-        </Canvas>
+        <ChartCanvas
+          width={width}
+          height={height}
+          base={scene}
+          overlay={overlay}
+          fonts={fonts}
+          palette={palette}
+          locale={locale}
+        />
         {showTooltip && tip && tipPosition ? (
           <NativeTooltip
             info={tip}
@@ -485,9 +489,14 @@ export function NativeSparkline(props: NativeSparklineProps) {
       accessibilityHint={props.description ?? summary.description}
       style={[{ width: props.width ?? width, height }, props.style]}
     >
-      <Canvas pointerEvents="none" style={{ width, height }}>
-        <SceneSkia nodes={result.scene} fonts={fonts} />
-      </Canvas>
+      <ChartCanvas
+        width={width}
+        height={height}
+        base={result.scene}
+        fonts={fonts}
+        palette={palette}
+        locale={locale}
+      />
     </View>
   );
 }
@@ -632,10 +641,15 @@ export function NativeDonutChart(props: NativeDonutChartProps) {
         }}
         style={{ width, height, position: "relative" }}
       >
-        <Canvas pointerEvents="none" style={{ width, height }}>
-          <SceneSkia nodes={baseScene} fonts={fonts} />
-          {overlay && overlay.length > 0 ? <SceneSkia nodes={overlay} fonts={fonts} /> : null}
-        </Canvas>
+        <ChartCanvas
+          width={width}
+          height={height}
+          base={baseScene}
+          overlay={overlay}
+          fonts={fonts}
+          palette={palette}
+          locale={locale}
+        />
         {showTooltip && tip && tipPosition ? (
           <NativeTooltip
             info={tip}

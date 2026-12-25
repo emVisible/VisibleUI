@@ -1,6 +1,6 @@
 # Component index
 
-Browse all 30 components grouped by domain.
+Browse all 31 components grouped by domain.
 
 ## Actions
 
@@ -16,9 +16,9 @@ Browse all 30 components grouped by domain.
 
 ## Data
 
-5 components
+6 components
 
-[BadgeMonospace label for metadata, counts and status.](/components/badge)[CodeBlockCode block with syntax highlighting, copy button and copy feedback.](/components/code-block)[DataTableTable composition layer: search, filters, sorting, pagination, selection and density.](/components/data-table)[KbdKeycap style for shortcuts and key sequences.](/components/kbd)[TableSemantic data table with hairline grid and monospaced numeric columns.](/components/table)
+[BadgeMonospace label for metadata, counts and status.](/components/badge)[ChartTwo chart tiers — presets and composable primitives — on Web SVG/Canvas and React Native Skia v3.](/components/chart)[CodeBlockCode block with syntax highlighting, copy button and copy feedback.](/components/code-block)[DataTableTable composition layer: search, filters, sorting, pagination, selection and density.](/components/data-table)[KbdKeycap style for shortcuts and key sequences.](/components/kbd)[TableSemantic data table with hairline grid and monospaced numeric columns.](/components/table)
 
 ## Feedback
 

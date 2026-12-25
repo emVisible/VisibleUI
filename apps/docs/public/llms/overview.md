@@ -8,9 +8,9 @@ Visible unified themeLight / DarkReact 19Base UI behavior layerDTCG 2025.10
 
 REACT COMPONENT LIBRARY · V0.5
 
-197Token leaves
+223Token leaves
 
-30Core components
+31Core components
 
 128Contrast checks
 
@@ -38,7 +38,7 @@ Focus, keyboard and ARIA behavior come from Base UI primitives; releases pass co
 
 Follow the steps to install and add your first component, or browse components by domain.
 
-[Quick startEnvironment and installation, styles, first component, Light / Dark modes, on-demand imports and copy overrides.](/start/quick-start)[Component index30 components with entries and summaries grouped by domain.](/start/components)
+[Quick startEnvironment and installation, styles, first component, Light / Dark modes, on-demand imports and copy overrides.](/start/quick-start)[Component index31 components with entries and summaries grouped by domain.](/start/components)
 
 ★Enjoying VisibleUI or finding it useful? A Star on GitHub helps a lot.
 

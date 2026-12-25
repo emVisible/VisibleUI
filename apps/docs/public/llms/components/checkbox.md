@@ -70,6 +70,42 @@ The parent "All notifications" checkbox demonstrates indeterminate: aria-checked
 - Don't use indeterminate to mean "disabled" or "loading".
 - Don't make the label depend on the description to be understood; the label must make sense on its own.
 
+## Mobile (React Native)
+
+Square checkbox with checked, unchecked and indeterminate states. The whole row is the touch target.
+
+## Usage
+
+**Digest.tsx**
+
+```
+import { Checkbox } from "@visible-ui/native/checkbox";
+
+<Checkbox
+  label="Email digest"
+  description="Sent every Monday"
+  defaultChecked
+  onCheckedChange={setDigest}
+/>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| checked / defaultChecked / onCheckedChange | boolean / boolean / (checked: boolean) => void | — | Controlled or uncontrolled state. |
+| indeterminate | boolean | false | Visual dash and accessibilityState.checked="mixed"; pressing selects. |
+| label / description | ReactNode | — | Text rows; label becomes the accessible name. |
+| disabled | boolean | false | Disables toggling and announces the state. |
+
+## Touch and accessibility
+
+- Pressable role="checkbox" with aria-checked true / false / mixed and aria-disabled when disabled.
+- The row is at least 44pt (iOS) / 48dp (Android); the 20px square box is visual only and hidden from assistive technology.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

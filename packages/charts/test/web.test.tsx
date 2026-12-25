@@ -55,7 +55,7 @@ describe("basic web charts", () => {
     render(<LineChart data={rows} xKey="month" series={series} width={520} height={260} ariaLabel="Traffic" />);
     const figure = screen.getByRole("group", { name: "Traffic" });
     expect(figure).toHaveAttribute("data-chart-kind", "line");
-    expect(figure).toHaveAttribute("data-mode", "light");
+    expect(figure).toHaveAttribute("data-chart-mode", "light");
     expect(within(figure).getAllByText("Desktop").length).toBeGreaterThanOrEqual(1);
     expect(within(figure).getAllByText("Mobile").length).toBeGreaterThanOrEqual(1);
     expect(figure.querySelectorAll("polyline")).toHaveLength(2);
@@ -70,7 +70,7 @@ describe("basic web charts", () => {
   it("supports dark mode palette through the mode prop", () => {
     render(<LineChart data={rows} xKey="month" series={series} width={400} height={220} mode="dark" />);
     const figure = document.querySelector(".vis-chart") as HTMLElement;
-    expect(figure).toHaveAttribute("data-mode", "dark");
+    expect(figure).toHaveAttribute("data-chart-mode", "dark");
     const polyline = figure.querySelector("polyline") as SVGElement;
     expect(polyline.getAttribute("stroke")).toBe(paletteFromMode("dark").series[0]);
   });

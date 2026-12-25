@@ -1,0 +1,25 @@
+{
+  "name": "visible-ui-native-smoke",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "build": "expo export --platform ios --platform android"
+  },
+  "dependencies": {
+    "@visible-ui/charts": "file:../../packages/charts",
+    "@visible-ui/native": "file:../../packages/native",
+    "@visible-ui/tokens": "file:../../packages/tokens",
+    "expo": "~58.1.4",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-skia": "^3.15.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.4",
+    "typescript": "~7.1.2"
+  }
+}

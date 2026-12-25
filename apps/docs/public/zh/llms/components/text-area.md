@@ -66,6 +66,43 @@
 - 不要把 rows 设得过小导致内容被截断且没有滚动提示。
 - 不要在文本域里自动改写用户输入（如自动首字母大写）。
 
+## 移动端（React Native）
+
+多行输入，沿用 TextField 的标签 / 说明 / 错误外壳与校验语义。
+
+## 用法
+
+**Notes.tsx**
+
+```
+import { TextArea } from "@visible-ui/native/text-area";
+
+<TextArea
+  label="备注"
+  description="团队成员可见"
+  value={notes}
+  onChangeText={setNotes}
+  numberOfLines={5}
+/>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| label / description / error | ReactNode | — | 独立使用时渲染外壳；位于 Field 中时继承 Field 的配置。 |
+| numberOfLines | number | 4 | 初始可见行数；控件有基于令牌的 96px 最小高度。 |
+| disabled | boolean | false | 禁用编辑并播报禁用状态。 |
+| multiline props | TextInputProps | — | 其余多行 TextInput 属性透传。 |
+
+## 触控与无障碍
+
+- textAlignVertical="top" 让 Android 文本顶对齐；label / hint / invalid 接线与 TextField 一致。
+- 错误以 role="alert" 渲染并礼貌播报。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

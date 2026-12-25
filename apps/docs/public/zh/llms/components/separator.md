@@ -53,6 +53,36 @@
 - 不要在已经用标题与留白清晰分组的区域再加多余分隔线。
 - 不要依赖分隔线表达唯一的关键信息；它只辅助结构。
 
+## 移动端（React Native）
+
+物理设备发丝线，用于分隔内容或工具组，支持水平与垂直方向。
+
+## 用法
+
+**Divider.tsx**
+
+```
+import { Separator } from "@visible-ui/native/separator";
+
+<Separator />
+<Separator orientation="vertical" />
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| orientation | "horizontal" \| "vertical" | "horizontal" | 横向撑满或沿纵向拉伸。 |
+| decorative | boolean | false | 从无障碍树移除这条线。 |
+
+## 触控与无障碍
+
+- 使用 StyleSheet.hairlineWidth（一个物理像素）与 borderSubtle，对应 Web 的 1px 规则。
+- 装饰性分隔线对读屏隐藏；结构性分隔提供 separator 标签。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

@@ -69,6 +69,44 @@ Click a tab, or focus it and use ← → to switch. The active state is a 2px mu
 - Don't place more than 7 tabs at once; split larger groups into a sidebar or Select.
 - Don't hide the current active state; background and text contrast changes must be clearly visible.
 
+## Mobile (React Native)
+
+Underline tabs with a scrollable tab list, controlled or uncontrolled state and accessible tab semantics.
+
+## Usage
+
+**Sections.tsx**
+
+```
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@visible-ui/native/tabs";
+
+<Tabs defaultValue="overview" onValueChange={setTab}>
+  <TabsList accessibilityLabel="Sections">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="activity">…</TabsContent>
+</Tabs>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| value / defaultValue / onValueChange | string / string / (value: string) => void | — | Controlled or uncontrolled selected tab. |
+| TabsList accessibilityLabel | string | — | Names the tab list region. |
+| TabsTrigger value / disabled | string / boolean | — | Tab identity and disabled state; minimum height is the platform touch target. |
+| TabsContent value | string | — | Renders only when it matches the active tab. |
+
+## Touch and accessibility
+
+- TabsList is role="tablist" inside a horizontal ScrollView; triggers are role="tab" with aria-selected and aria-disabled.
+- Active underline is 2px accent.default; inactive underline is transparent so layout does not shift.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

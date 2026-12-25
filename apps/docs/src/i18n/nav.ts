@@ -31,6 +31,11 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
     label: "Quick start",
     summary: "Environment, installation, styles, first component, modes, imports and copy.",
   },
+  "start/desktop": {
+    label: "Desktop",
+    summary:
+      "Ship Web components inside Electron / Tauri shells: setup, security baseline and a verified platform matrix.",
+  },
   "start/style-prompt": {
     label: "Style prompt",
     summary:
@@ -95,6 +100,11 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
     summary: "Single-line input keeping label, description, error and affixes in one shell.",
   },
   "components/badge": { label: "Badge", summary: "Monospace label for metadata, counts and status." },
+  "components/chart": {
+    label: "Chart",
+    summary:
+      "Two chart tiers — presets and composable primitives — on Web SVG/Canvas and React Native Skia v3.",
+  },
   "components/code-block": {
     label: "CodeBlock",
     summary: "Code block with syntax highlighting, copy button and copy feedback.",

@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "VisibleUI Native Smoke",
+    "slug": "visible-ui-native-smoke",
+    "scheme": "visibleui-native-smoke",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.visibleui.nativesmoke"
+    },
+    "android": {
+      "package": "dev.visibleui.nativesmoke",
+      "minSdkVersion": 26
+    }
+  }
+}

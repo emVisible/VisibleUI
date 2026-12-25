@@ -428,12 +428,13 @@ function CartesianBasicChart({ kind, props }: { kind: CartesianKind; props: Cart
       aria-label={props.ariaLabel ?? summary.label}
       data-chart-kind={kind}
       data-layout={layout}
-      data-mode={frame.mode}
+      data-chart-mode={frame.mode}
     >
       <div
         className="vis-chart__plot"
         style={{ width: model.width, height }}
         tabIndex={0}
+        role="img"
         aria-label={props.description ?? summary.description}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -542,7 +543,7 @@ export function Sparkline(props: SparklineProps) {
       role="group"
       aria-label={props.ariaLabel ?? summary.label}
       data-chart-kind="sparkline"
-      data-mode={frame.mode}
+      data-chart-mode={frame.mode}
     >
       <SceneSurface
         scene={result.scene}
@@ -743,12 +744,13 @@ export function DonutChart(props: DonutChartProps) {
       role="group"
       aria-label={props.ariaLabel ?? summary.label}
       data-chart-kind="donut"
-      data-mode={frame.mode}
+      data-chart-mode={frame.mode}
     >
       <div
         className="vis-chart__plot"
         style={{ width: model.width, height }}
         tabIndex={0}
+        role="img"
         aria-label={props.description ?? summary.description}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setActive(null)}

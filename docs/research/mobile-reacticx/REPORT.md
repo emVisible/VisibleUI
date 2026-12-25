@@ -2,6 +2,8 @@
 
 > 日期：2026-12-24 · 类型：recon（vertical + horizontal）· 决策产出
 > 外部证据账本：[`EVIDENCE.md`](EVIDENCE.md) · 相关内部依据：[`docs/adr-v0.5-gate.md`](../../adr-v0.5-gate.md)、[`docs/roadmap.md`](../../roadmap.md)、`packages/native/src/index.ts`
+>
+> **2026-12-24 后续拍板修订（优先于下文早期建议）**：移动端按 Package-first 扩展 `@visible-ui/native`（静态原语零动画依赖，本轮用 RN 内置 Modal / Animated / PanResponder 实现浮层）；`react-native-skia@^3` 已按需加入，作为 `@visible-ui/charts/native` 与图形组件的可选 peer（不是旧版 `@shopify/react-native-skia` v2），Expo Go 不包含 v3、需 Development Build；**Blur / 玻璃仍不做**。图表独立为 `@visible-ui/charts`（`/core` `/web` `/native`，两档 API），Web 用 SVG + Canvas 2D、不用 Skia。文档**不新增 Mobile 侧栏分组**，改为同一页面右侧正文 `Web / 移动端` 切换；桌面端由 WebView 壳（Electron 先行）复用 Web 渲染器。正式任务、验收与验证记录见 [`docs/blueprint-platforms.md`](../../blueprint-platforms.md)。
 
 ## 0. 决策问题卡
 
@@ -20,7 +22,7 @@
 1. **Reacticx 值得作为「移动端体验基调」参考，但不适合照搬为 VisibleUI 的骨架**：它最强的是「**动效/手势是核心，不是装饰**」、复合组件 API、可读的白盒源码、真机录制文档与真实触控反馈；但它的视觉语言（shader、玻璃、liquid metal、gooey、3D carousel、squircle 等）与 VisibleUI 的 0 圆角/发丝线/暖纸暖黑/无阴影编辑风**直接冲突**。
 2. **VisibleUI Mobile 的定位应是「Sharp Editorial Native」**：手机上的 VisibleUI 仍然像 VisibleUI——直角、发丝线、平面层级、衬线标题 + 无衬线正文 + 等宽数据；动效遵守功能主义（反馈、连续性、可中断），不追求炫技和常驻循环。
 3. **形态上推荐「Package-first + 白盒契约」而不是 Reacticx 的 Copy-in Registry**：Reacticx 自己也承认 copy-in 的代价——「没有免费升级，复制后你拥有它」；这会与 VisibleUI 现有单一 DTCG 源、128 组对比度门禁、组件契约与无障碍测试的承诺冲突。保留 `@visible-ui/native` 作为唯一事实源（未来扩展为 RN 组件子路径），仅在真实出现「跨仓深度定制/eject」需求时再评估总裁决 D2 的 CLI/registry。
-4. **动效依赖分层**：静态视觉原语（Button/Badge/Field 等）用 React Native 原生 `Pressable`/`StyleSheet`/tokens 即可，不强制引入动画库；需要手势/共享值/弹簧的组件（Sheet、Swipe、Toast、Dialog 过渡、可拖拽控件）才按需 peer 依赖 `react-native-reanimated` + `react-native-gesture-handler`。Skia / expo-blur / 3D 库不进入核心依赖；Haptics 只作为可选增强并遵循系统开关。
+4. **动效依赖分层**（已由后续拍板补充）：静态视觉原语（Button/Badge/Field 等）用 React Native 原生 `Pressable`/`StyleSheet`/tokens 即可，不强制引入动画库；本轮 Sheet / Dialog / Toast 用 RN 内置 `Modal`、`Animated`、`PanResponder` 实现，不强制 Reanimated/GH。**后续拍板：`react-native-skia@^3` 作为 `@visible-ui/charts/native` 与图形组件的可选 peer 加入（静态原语仍不依赖它）；Blur / 玻璃 / 3D 装饰仍不做**；Haptics 只作为可选增强并遵循系统开关。
 5. **先补地基再铺组件**：在 RN 组件开工前，先定 RN 的触控尺寸/发丝线/Dynamic Type/减弱动效/对比度与测试夹具；Phase 1 只做 8–10 个核心原语 + 2 个任务 Pattern 的真实设备验收，再决定是否放量。ADRe v0.5 的 RN 触发条件仍适用；候选应用是 `Ametrine/apps/amy-mobile`（已有 Expo/RN 0.88/Reanimated 4.7.1/RN SVG，但尚无 Skia/Gesture Handler，也未接 VisibleUI）。
 
 ## 2. Reacticx 拆解（2026-12-24 读取）
@@ -35,7 +37,7 @@
 
 - **不是 npm 运行时包，而是源码复制**：`npx reacticx init` 写 `component.config.json`；`reacticx add <component>` 从 `reacticx-codebase` R2 桶拉取文件、校验 sha256、按你的 tsconfig alias 重写 import，自动带上依赖组件/共享 hooks/helpers/类型/示例；`--overwrite` 才会覆盖，`diff` 对比本地修改，`list/info/remove/config/create` 组成完整生命周期；支持自有 registry mirror。
 - **没有 ThemeProvider 要接管**：作者明确说「No theme provider to adopt, no context to wire」；源码中的 `presets.ts` 就是主题表，直接改文件；返回的代码即文档。
-- **依赖集合**：`react-native-reanimated`（必需）、`react-native-worklets`（Reanimated 4 拆分，40 个组件需要）、`react-native-gesture-handler`、`react-native-svg`、`@shopify/react-native-skia`、`expo-haptics`、`expo-blur`、`expo-symbols`、`@expo/vector-icons`；需要 Babel 插件 + `GestureHandlerRootView`；Skia 等原生模块需 Development Build，Expo Go 不覆盖全部组件。
+- **依赖集合**：`react-native-reanimated`（必需）、`react-native-worklets`（Reanimated 4 拆分，40 个组件需要）、`react-native-gesture-handler`、`react-native-svg`、Skia（研究抓取时是旧名 `@shopify/react-native-skia` v2；**VisibleUI 后续拍板使用 v3 包名 `react-native-skia@^3`**）、`expo-haptics`、`expo-blur`、`expo-symbols`、`@expo/vector-icons`；需要 Babel 插件 + `GestureHandlerRootView`；Skia 等原生模块需 Development Build，Expo Go 不覆盖全部组件。
 - **面向 Agent**：`@reacticx/mcp` 暴露 registry，配套 `using-reacticx` skill；官网每个组件可 `npx reacticx add <name>` 或复制源码。
 - **自承代价**：没有自动升级、你拥有副本；组件无障碍只提供「明确意图下的合理 role/label」，文案、对比度、VoiceOver/TalkBack 验证由应用负责；文档给出 reduced-motion（Reanimated `useReducedMotion` / `AccessibilityInfo`）、44×44pt / 48×48dp 触控、hitSlop、对比度和 color-not-only-signal 指南。
 
@@ -48,7 +50,7 @@
 | **Source copy-in CLI / registry / diff / MCP** | 用户拥有源码、无运行时包、无需改主题系统 | **暂不采用**：与单一令牌源、版本化包、契约门禁冲突；仅记录为未来「真实跨仓复制/eject 需求」的备选（ADRe D2 触发） |
 | **主题表直接在源码里改（presets.ts）** | 无 provider 负担 | **部分采用**：移动端默认导出 light/dark theme，hook/Provider 可选；不强制包裹，但不复制两套色彩表（继续由 DTCG 生成） |
 | **动效类型学**（press/ springs/ swipe/ 过渡编排） | 让产品「像原生 app 而不是网页」 | **采用方法论、拒绝视觉风格**：只保留功能反馈和连续性，拒绝 gooey/液体/发光/常驻 loop |
-| **Shader/Skia/Blur/Glass 组件** | 高视觉冲击、可做高端装饰 | **拒绝进核心**：与 0 圆角/发丝线/无阴影/暖纸暖黑冲突；且引入原生构建/性能/Expo Go 约束 |
+| **Shader/Skia/Blur/Glass 组件** | 高视觉冲击、可做高端装饰 | **后续拍板**：`react-native-skia@^3` 按需用于图表/图形件（可选 peer，需 Development Build）；Blur/Glass/Shader 装饰仍拒绝进核心，与 0 圆角/发丝线/无阴影冲突 |
 | **156+ 组件大目录**（3D carousel、粉丝菜单、squircle…） | 覆盖面广、展示力强 | **拒绝**：延续 VisibleUI「任务驱动、少而准、白盒、每个模式有验收」的路线，不为了数量铺组件 |
 | **真机录制文档 + 逐组件安装** | 用户看到真实手感；文档即陈列室 | **采用形式**：移动端文档以真机/模拟器录屏和真实组件状态为主，而非 Web storybook |
 | **Haptics（expo-haptics）** | 轻微触觉强化确认/错误 | **可选、稀疏、可关闭**：不进入基础依赖；只在确认/错误/撤销等明确时刻 |
@@ -109,9 +111,9 @@ Reacticx 的核心启发是 **motion 是组件的一部分**；VisibleUI 的转�
   - 基础层：`react`、`react-native`、`@visible-ui/tokens`（及共享 icons/messages 的 RN 版本策略）。
   - 静态/表单原语：优先 RN `Pressable` + `StyleSheet` + tokens，**不需要 Reanimated**。
   - 手势/动画组件层：`react-native-reanimated`（+ Worklets）、`react-native-gesture-handler` 作为可选 peer；具体组件文档明确依赖；未安装时只影响对应组件（或静态降级）。
-  - 不进入核心：Skia、expo-blur、expo-symbols/vector-icons 强制绑定、Three/3D、Tailwind/NativeWind、universal runtime。字体（expo-font）和触觉（expo-haptics）为可选 peer。
+  - 后续拍板：`react-native-skia@^3` 作为 `@visible-ui/charts/native` 与图形组件的可选 peer（不进入静态原语、Web 端不用 Skia/CanvasKit）；仍不进入核心：expo-blur、expo-symbols/vector-icons 强制绑定、Three/3D、Tailwind/NativeWind、universal runtime。字体（expo-font）和触觉（expo-haptics）为可选 peer。另有独立 `@visible-ui/charts`（`/core` `/web` `/native`）承载 Web SVG/Canvas 与移动 Skia v3 图表。
 - **文案/i18n**：沿用 Provider `locale/messages` 契约的移动版本；优先把 en-US/zh-CN 文案字典抽到共享包（或生成），避免 Web/RN 两套键分叉；RN 组件无内置字符串 fallback 遗漏。
-- **文档/AI**：docs 新增移动端分区，每组件含真机/模拟器录屏、状态矩阵、Props、无障碍/键盘/读屏、Do/Don't、性能/依赖说明；同步进 llms 索引；版本/迁移记录随包发布。
+- **文档/AI（后续拍板修订）**：**不新增 Mobile 侧栏分组**；在同一 slug 的右侧正文顶部提供 `Web / 移动端` 切换（`?platform=mobile`，可深链），移动档展示安装、Props、触控/读屏/减动效/性能与验证状态；仅在 `05 数据展示` 增加 `Chart` 条目、在 `01 开始` 增加桌面端指南与平台矩阵；同步进 llms 索引；版本/迁移记录随包发布。
 
 ### 5.4 组件切片与优先级（触发后建议）
 
@@ -149,13 +151,15 @@ Reacticx 的核心启发是 **motion 是组件的一部分**；VisibleUI 的转�
 - **架构风险**：package-first 需要承担 RN 构建/测试/发布管线成本；若不慎引入 Reacticx 式全量组件/Skia 样式，会偏离 VisibleUI 的「少而准」；shared messages/icons 的跨端包边界需在 Shape 时定清。
 - **未验证**：候选应用 `amy-mobile` 未实际接入或运行 VisibleUI；本报告未修改任何代码；任何移动端性能、包体、触控、读屏、跨平台差异与无障碍合规都待原型/真机验证。
 
-## 8. 开放决策（待主人确认）
+## 8. 早期开放决策（2026-12-24 后续拍板已覆盖）
 
 1. **目标形态**：以 RN/Expo 组件库（`@visible-ui/native` 扩展）为主，还是主要指文档站的移动 Web 体验？（本报告按 RN/Expo 设计；文档站移动 Web 已有响应式布局，可另做一次触控小屏审计。）
 2. **首选试点应用**：是否选 `Ametrine/apps/amy-mobile` 作为第一个真实移动端试点？（需要主人确认是否允许在该应用接入/实验；触发 ADR 复核）
 3. **分发模型**：接受 **Package-first**（推荐），还是有意愿采用 Reacticx 式 Copy-in CLI/Registry（需单独权衡/Shape）？
 4. **依赖边界**：接受「静态原语零动画依赖 + 手势/浮层按需 peer Reanimated/Gesture Handler，不进 Skia/Blur」吗？
 5. **视觉坚持**：移动端继续严格 0 圆角、无阴影、发丝线、衬线标题/等宽数据吗？（建议先做一个 2 屏原型真机验证可读性与触控，再锁定。）
+
+> 以上问题已在 2026-12-24 后续讨论中拍板并由 [`docs/blueprint-platforms.md`](../../blueprint-platforms.md) 约束：RN/Expo 组件库 + 图表独立包 + Package-first + Skia v3 可选 peer + Blur 不做 + 不做业务试点应用 + docs 侧栏不动（仅右侧平台切换）+ 桌面 WebView 壳。
 
 ## 9. 参考与证据
 

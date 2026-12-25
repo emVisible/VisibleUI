@@ -84,6 +84,50 @@
 - 不要在抽屉内再打开同方向抽屉（嵌套需要单独设计 snap point 与返回路径）。
 - 不要依赖 autofocus 与滚动锁由自己处理——Base UI 已代为管理，自行加锁容易导致背景滚动或焦点丢失。
 
+## 移动端（React Native）
+
+原生 Sheet 是 Web Drawer 的移动端对应：底部 / 顶部 Sheet 或左右抽屉，基于 React Native Modal、Animated 与 PanResponder。
+
+## 用法
+
+**FiltersSheet.tsx**
+
+```
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetBody, SheetFooter, SheetClose } from "@visible-ui/native/sheet";
+
+<Sheet>
+  <SheetTrigger>打开筛选</SheetTrigger>
+  <SheetContent placement="bottom" insets={{ bottom: 16 }} closeLabel="关闭面板">
+    <SheetHeader>
+      <SheetTitle>筛选</SheetTitle>
+    </SheetHeader>
+    <SheetBody>…</SheetBody>
+    <SheetFooter>
+      <SheetClose>完成</SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| placement | "bottom" \| "top" \| "left" \| "right" | "bottom" | 底部 / 顶部 Sheet 或左右抽屉，按方向添加发丝边框。 |
+| insets | { top?: number; bottom?: number } | 0 | 由宿主传入的安全区，叠加在令牌内边距上。 |
+| keyboardAvoiding | boolean | true | 用 KeyboardAvoidingView 包裹（iOS padding，Android height）。 |
+| closeLabel / showClose | string / boolean | "Close" / true | 关闭按钮名称与可见性。 |
+| animationType | "none" \| "fade" \| "slide" | "fade" | 遵循减弱动效；底部 Sheet 还可通过把手下拉关闭。 |
+
+## 触控与无障碍
+
+- 底部 Sheet 带 44px 宽拖拽把手；下拉超过 72px 或快速滑动会关闭，否则回弹（减弱动效时不做回弹动画）。
+- 面板带 role="dialog" + aria-modal + accessibilityViewIsModal；点击遮罩与 Android 返回键可关闭。
+- 安全区与键盘避让分别通过 insets / keyboardAvoiding 开启；Sheet 不加阴影、不加圆角。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

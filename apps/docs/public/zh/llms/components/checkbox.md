@@ -70,6 +70,42 @@
 - 不要用 indeterminate 表示「禁用」或「加载中」。
 - 不要让标签依赖描述文字才能理解；label 本身必须能独立表意。
 
+## 移动端（React Native）
+
+方形复选框，支持未选、选中与不确定态；整行都是可点击区域。
+
+## 用法
+
+**Digest.tsx**
+
+```
+import { Checkbox } from "@visible-ui/native/checkbox";
+
+<Checkbox
+  label="邮件摘要"
+  description="每周一发送"
+  defaultChecked
+  onCheckedChange={setDigest}
+/>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| checked / defaultChecked / onCheckedChange | boolean / boolean / (checked: boolean) => void | — | 受控或非受控状态。 |
+| indeterminate | boolean | false | 显示横杠并设置 accessibilityState.checked="mixed"；点击后选中。 |
+| label / description | ReactNode | — | 文本行；label 作为可访问名称。 |
+| disabled | boolean | false | 禁止切换并播报禁用状态。 |
+
+## 触控与无障碍
+
+- Pressable 角色为 checkbox，aria-checked 为 true / false / mixed，禁用时带 aria-disabled。
+- 整行最小 44pt（iOS）/ 48dp（Android）；20px 方框仅作视觉，读屏忽略。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

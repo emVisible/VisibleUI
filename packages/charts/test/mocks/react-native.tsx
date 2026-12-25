@@ -1,67 +1,59 @@
-import type { ReactNode } from "react";
+/* Test shim for React Native primitives in jsdom. Mirrors the props our components rely on. */
+import type { HTMLAttributes, ReactNode } from "react";
 
 type AnyProps = Record<string, unknown>;
+type DivProps = HTMLAttributes<HTMLElement> & Record<string, unknown>;
 
-const STYLE_KEYS = new Set([
-  "width",
-  "height",
-  "minWidth",
-  "minHeight",
-  "maxWidth",
-  "position",
-  "left",
-  "top",
-  "opacity",
-  "backgroundColor",
-  "borderColor",
-  "borderWidth",
-  "padding",
-  "paddingHorizontal",
-  "paddingVertical",
-  "marginTop",
-  "flexDirection",
-  "flexWrap",
-  "alignItems",
-  "justifyContent",
-  "zIndex",
-]);
-
-export function flattenStyle(style: unknown): Record<string, unknown> {
-  if (Array.isArray(style)) {
-    return Object.assign({}, ...style.map(flattenStyle));
-  }
+function flattenStyle(style: unknown): Record<string, unknown> {
+  if (Array.isArray(style)) return Object.assign({}, ...style.map(flattenStyle));
   return style && typeof style === "object" ? (style as Record<string, unknown>) : {};
 }
+
+const STYLE_KEYS = new Set([
+  "width", "height", "minWidth", "minHeight", "maxWidth", "maxHeight", "position",
+  "left", "top", "right", "bottom", "opacity", "backgroundColor", "borderColor",
+  "borderWidth", "minWidth", "minHeight", "maxWidth", "maxHeight", "padding", "paddingHorizontal", "paddingVertical", "paddingTop",
+  "paddingBottom", "marginTop", "flexDirection", "flexWrap", "flexGrow", "flexShrink",
+  "alignItems", "justifyContent", "alignSelf", "gap", "zIndex",
+]);
 
 function toDomStyle(style: unknown): Record<string, unknown> {
   const flat = flattenStyle(style);
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(flat)) {
-    if (key === "backgroundColor" || key === "borderColor") out[key] = value;
+    if (key === "backgroundColor" || key === "borderColor" || key === "color") out[key] = value;
     else if (STYLE_KEYS.has(key) && typeof value === "number") out[key] = value;
   }
   return out;
 }
 
-function mapRole(role: unknown): string | undefined {
+function roleOf(props: AnyProps): string | undefined {
+  if (typeof props.role === "string") return props.role;
+  const role = props.accessibilityRole;
   if (role === "adjustable") return "slider";
   if (role === "image") return "img";
-  if (role === "none") return undefined;
+  if (role === "none" || role === "text") return undefined;
+  if (role === "header") return "heading";
   return typeof role === "string" ? role : undefined;
 }
 
-function accessibilityProps(props: AnyProps) {
+function a11y(props: AnyProps): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   if (props.accessibilityLabel != null) out["aria-label"] = props.accessibilityLabel;
   if (props.accessibilityHint != null) out.title = String(props.accessibilityHint);
   const value = props.accessibilityValue as { text?: string } | undefined;
   if (value?.text != null) out["aria-valuetext"] = value.text;
+  if (props.accessibilityLiveRegion != null) out["aria-live"] = props.accessibilityLiveRegion;
+  if (props.accessibilityViewIsModal) out["aria-modal"] = "true";
+  if (props["aria-modal"] != null) out["aria-modal"] = props["aria-modal"] === true ? "true" : props["aria-modal"];
+  if (props["aria-invalid"] != null) out["aria-invalid"] = props["aria-invalid"];
   const state = props.accessibilityState as Record<string, unknown> | undefined;
   if (state) {
-    if (state.checked != null) out["aria-checked"] = state.checked;
+    if (state.checked != null) out["aria-checked"] = state.checked === "mixed" ? "mixed" : Boolean(state.checked);
     if (state.selected != null) out["aria-selected"] = state.selected;
     if (state.disabled != null) out["aria-disabled"] = state.disabled;
     if (state.expanded != null) out["aria-expanded"] = state.expanded;
+    if (state.busy != null) out["aria-busy"] = state.busy;
   }
   return out;
 }
@@ -70,85 +62,82 @@ function accessibilityKeyDown(props: AnyProps) {
   const handler = props.onAccessibilityAction as ((event: { nativeEvent: { actionName: string } }) => void) | undefined;
   if (!handler) return undefined;
   return (event: { key: string; preventDefault?: () => void }) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault?.();
-      handler({ nativeEvent: { actionName: "increment" } });
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault?.();
-      handler({ nativeEvent: { actionName: "decrement" } });
-    } else if (event.key === "Enter") {
-      event.preventDefault?.();
-      handler({ nativeEvent: { actionName: "activate" } });
-    }
+    const map: Record<string, string> = {
+      ArrowRight: "increment", ArrowDown: "increment",
+      ArrowLeft: "decrement", ArrowUp: "decrement", Enter: "activate",
+    };
+    const actionName = map[event.key];
+    if (!actionName) return;
+    event.preventDefault?.();
+    handler({ nativeEvent: { actionName } });
   };
 }
 
 export function View(props: AnyProps & { children?: ReactNode }) {
   const { children, style, testID, pointerEvents: _pointerEvents, ...rest } = props;
-  const dom: Record<string, unknown> = {
-    ...accessibilityProps(rest),
+  const dom: DivProps = {
+    ...(a11y(rest) as DivProps),
     "data-view": "true",
-    style: toDomStyle(style),
+    style: toDomStyle(style) as DivProps["style"],
   };
-  if (rest.testID) dom["data-testid"] = rest.testID;
-  else if (testID) dom["data-testid"] = testID;
-  const role = mapRole(rest.accessibilityRole);
+  if (testID) dom["data-testid"] = testID;
+  const role = roleOf(rest);
   if (role) dom.role = role;
   const onKeyDown = accessibilityKeyDown(rest);
-  return (
-    <div
-      {...dom}
-      onKeyDown={onKeyDown as never}
-      onClick={() => (rest.onPress as (() => void) | undefined)?.()}
-    >
-      {children}
-    </div>
-  );
+  if (onKeyDown) dom.onKeyDown = onKeyDown as DivProps["onKeyDown"];
+  return <div {...dom}>{children}</div>;
 }
 
 export function Text(props: AnyProps & { children?: ReactNode }) {
-  const { children, style, ...rest } = props;
-  const dom: Record<string, unknown> = {
-    ...accessibilityProps(rest),
+  const { children, style, numberOfLines: _n, testID, ...rest } = props;
+  const dom: DivProps = {
+    ...(a11y(rest) as DivProps),
     "data-text": "true",
-    style: toDomStyle(style),
+    style: toDomStyle(style) as DivProps["style"],
   };
-  return <span {...(dom as never)}>{children}</span>;
+  if (testID) dom["data-testid"] = testID;
+  const role = roleOf(rest);
+  if (role) dom.role = role;
+  return <span {...dom}>{children}</span>;
 }
 
 export function TextInput(props: AnyProps) {
-  const { style, value, placeholder, onChangeText, editable, ...rest } = props;
-  const dom = {
-    ...accessibilityProps(rest),
-    "data-input": "true",
-    style: toDomStyle(style),
-    value: (value as string) ?? "",
-    placeholder: placeholder as string | undefined,
-    disabled: editable === false,
-    onChange: (event: { target: { value: string } }) =>
-      (onChangeText as ((text: string) => void) | undefined)?.(event.target.value),
-  };
-  if (rest.testID) (dom as Record<string, unknown>)["data-testid"] = rest.testID;
-  if (rest.accessibilityLabel) (dom as Record<string, unknown>)["aria-label"] = rest.accessibilityLabel;
-  return <input {...(dom as never)} />;
+  const { style, value, defaultValue, placeholder, onChangeText, editable, onFocus, onBlur, testID, ...rest } = props;
+  return (
+    <input
+      {...(a11y(rest) as Record<string, never>)}
+      data-input="true"
+      data-testid={testID as string | undefined}
+      style={toDomStyle(style) as React.CSSProperties}
+      value={((value ?? defaultValue) as string) ?? ""}
+      placeholder={placeholder as string | undefined}
+      readOnly={editable === false}
+      onChange={(event) => (onChangeText as ((text: string) => void) | undefined)?.(event.target.value)}
+      onFocus={() => (onFocus as ((event: unknown) => void) | undefined)?.({ nativeEvent: {} })}
+      onBlur={() => (onBlur as ((event: unknown) => void) | undefined)?.({ nativeEvent: {} })}
+    />
+  );
 }
 
-export function Pressable(props: AnyProps & { children?: ReactNode | ((state: { pressed: boolean }) => ReactNode) }) {
-  const { children, style, disabled, onPress, onPressIn: _in, onPressOut: _out, ...rest } = props;
-  const resolvedStyle = typeof style === "function" ? style({ pressed: false }) : style;
-  const dom: Record<string, unknown> = {
-    ...accessibilityProps(rest),
-    role: mapRole(rest.accessibilityRole) ?? "button",
-    style: toDomStyle(resolvedStyle),
-    "aria-disabled": disabled ? true : (rest as Record<string, unknown>)["aria-disabled"],
+export function Pressable(
+  props: AnyProps & { children?: ReactNode | ((state: { pressed: boolean }) => ReactNode) }
+) {
+  const { children, style, disabled, onPress, onPressIn: _in, onPressOut: _out, accessible, testID, ...rest } = props;
+  const resolved = typeof style === "function" ? style({ pressed: false }) : style;
+  const dom: DivProps = {
+    ...(a11y(rest) as DivProps),
+    style: toDomStyle(resolved) as DivProps["style"],
+    "aria-disabled": (disabled ? true : (rest as AnyProps)["aria-disabled"]) as boolean | undefined,
   };
-  if (rest.testID) dom["data-testid"] = rest.testID;
-  if (rest.accessibilityState) dom["aria-disabled"] = (rest.accessibilityState as { disabled?: boolean }).disabled ? true : dom["aria-disabled"];
+  if (testID) dom["data-testid"] = testID;
+  if (accessible !== false) dom.role = roleOf(rest) ?? "button";
+  const onKeyDown = accessibilityKeyDown(rest);
+  if (onKeyDown) dom.onKeyDown = onKeyDown as DivProps["onKeyDown"];
   return (
     <div
       {...dom}
-      onClick={() => {
-        if (!disabled) (onPress as (() => void) | undefined)?.();
+      onClick={(event) => {
+        if (!disabled) (onPress as ((event: unknown) => void) | undefined)?.(event);
       }}
     >
       {typeof children === "function" ? children({ pressed: false }) : children}
@@ -157,9 +146,18 @@ export function Pressable(props: AnyProps & { children?: ReactNode | ((state: { 
 }
 
 export function ScrollView(props: AnyProps & { children?: ReactNode }) {
-  const { children, style, contentContainerStyle: _ccs, ...rest } = props;
+  const { children, style, contentContainerStyle: _c, ...rest } = props;
   return (
-    <div {...(accessibilityProps(rest) as never)} data-scrollview="true" style={toDomStyle(style)}>
+    <div {...(a11y(rest) as DivProps)} data-scrollview="true" style={toDomStyle(style) as DivProps["style"]}>
+      {children}
+    </div>
+  );
+}
+
+export function KeyboardAvoidingView(props: AnyProps & { children?: ReactNode }) {
+  const { children, style, behavior: _b, ...rest } = props;
+  return (
+    <div {...(a11y(rest) as DivProps)} data-keyboard-avoiding="true" style={toDomStyle(style) as DivProps["style"]}>
       {children}
     </div>
   );
@@ -169,12 +167,12 @@ export function Switch(props: AnyProps) {
   const { value, onValueChange, disabled, ...rest } = props;
   return (
     <input
+      {...(a11y(rest) as Record<string, never>)}
       type="checkbox"
       role="switch"
       checked={Boolean(value)}
       disabled={Boolean(disabled)}
       onChange={(event) => (onValueChange as ((next: boolean) => void) | undefined)?.(event.target.checked)}
-      {...(accessibilityProps(rest) as never)}
     />
   );
 }
@@ -193,7 +191,7 @@ export function ActivityIndicator(props: AnyProps) {
 }
 
 export const Animated = {
-  View: View,
+  View,
   Value: class {
     constructor(public value: number) {}
     setValue(next: number) {
@@ -205,13 +203,7 @@ export const Animated = {
 };
 
 export const PanResponder = {
-  create: (config: Record<string, unknown>) => ({
-    panHandlers: {
-      onStartShouldSetResponder: () => false,
-      onMoveShouldSetResponder: () => false,
-      ...config,
-    },
-  }),
+  create: (config: Record<string, unknown>) => ({ panHandlers: config }),
 };
 
 export const Platform = {
@@ -223,17 +215,22 @@ export function useColorScheme(): "light" | "dark" {
   return "light";
 }
 
+const absoluteFillObject = { position: "absolute", left: 0, right: 0, top: 0, bottom: 0 };
+
 export const StyleSheet = {
   create: <T extends Record<string, unknown>>(styles: T): T => styles,
   flatten: flattenStyle,
   hairlineWidth: 1,
+  absoluteFillObject,
+  absoluteFill: absoluteFillObject,
+};
+
+export const AppState = {
+  currentState: "active",
+  addEventListener: (_event: string, _handler: (state: string) => void) => ({ remove: () => {} }),
 };
 
 export const AccessibilityInfo = {
   isReduceMotionEnabled: async () => false,
   addEventListener: (_event: string, _handler: (value: boolean) => void) => ({ remove: () => {} }),
-};
-
-export const Linking = {
-  openURL: async () => true,
 };

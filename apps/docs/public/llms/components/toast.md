@@ -100,6 +100,61 @@ import { ToastProvider } from "@visible-ui/react/toast";
 - Don't flood screen readers with Toasts in a short window (the default limit is 3, and older items are hidden beyond it).
 - Don't use JS animation libraries or runtime style injection; keep CSS transitions and reduced-motion support only.
 
+## Mobile (React Native)
+
+Global toast queue for React Native with tones, auto-dismiss, action buttons, safe-area insets and live-region announcements.
+
+## Usage
+
+**SaveToast.tsx**
+
+```
+import { ToastProvider, useToast } from "@visible-ui/native/toast";
+import { Button } from "@visible-ui/native/button";
+
+function SaveButton() {
+  const toast = useToast();
+  return (
+    <Button
+      onPress={() =>
+        toast.show({
+          title: "Draft saved",
+          tone: "success",
+          duration: 3000,
+          action: { label: "Undo", onPress: undo },
+        })
+      }
+    >
+      Save
+    </Button>
+  );
+}
+
+<ToastProvider position="bottom" insets={{ bottom: 16 }}>
+  <SaveButton />
+</ToastProvider>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| ToastProvider position | "top" \| "bottom" | "bottom" | Which edge the queue sits against. |
+| ToastProvider insets | { top?: number; bottom?: number } | — | Safe-area insets added to the region padding. |
+| ToastProvider maxToasts | number | 3 | Oldest visible toasts are hidden beyond this count. |
+| ToastProvider labels | { dismiss?: string; region?: string } | — | Localizable dismiss button and region labels. |
+| show({ title, description?, tone?, action?, duration? }) | ToastOptions \| string | — | Enqueue a toast; returns its id. duration 0 keeps it until dismissed (default 4000ms). |
+| dismiss(id) | string | — | Remove a toast immediately and clear its timer. |
+
+## Touch and accessibility
+
+- Region uses accessibilityLiveRegion="polite"; danger toasts switch to accessibilityRole="alert".
+- Action and dismiss controls are at least 44pt / 48dp; each toast label combines title and description.
+- Timers are cleared on dismiss and unmount; action presses run the callback then dismiss the toast.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

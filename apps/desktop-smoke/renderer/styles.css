@@ -1,0 +1,52 @@
+:root {
+  font-family: var(--vis-font-family-sans);
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--vis-color-bg-canvas);
+  color: var(--vis-color-fg-primary);
+}
+.desktop-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--vis-space-8) var(--vis-space-6) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vis-space-5);
+}
+.desktop-shell__eyebrow {
+  margin: 0 0 8px;
+  color: var(--vis-color-fg-tertiary);
+  font-family: var(--vis-font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.desktop-shell__head h1 {
+  margin: 0 0 8px;
+  font-family: var(--vis-font-family-serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+}
+.desktop-shell__head p {
+  margin: 0;
+  color: var(--vis-color-fg-secondary);
+}
+.desktop-shell__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.desktop-shell__row--charts {
+  align-items: stretch;
+}
+.desktop-shell__row > .vis-field {
+  min-width: 260px;
+  flex: 1;
+}
+.desktop-shell .vis-chart {
+  margin-top: 8px;
+}

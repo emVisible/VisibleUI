@@ -9,3 +9,5 @@ coverage/
 .next/
 
 .ssr/
+
+/packages/charts/bench/latest.json

@@ -59,6 +59,38 @@
 - 不要用颜色暗示不存在的严重性，例如把普通分类标成 danger。
 - 不要在一行里堆叠三种以上色调的 Badge，视觉噪音会盖过内容。
 
+## 移动端（React Native）
+
+等宽方形元信息标签：六种语义色调、可选方点与图标位。
+
+## 用法
+
+**Status.tsx**
+
+```
+import { Badge } from "@visible-ui/native/badge";
+
+<Badge tone="success" dot>启用</Badge>
+<Badge tone="warning" size="md">已逾期</Badge>
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| tone | "neutral" \| "accent" \| "success" \| "warning" \| "danger" \| "info" | "neutral" | 与 Web Badge 一一对应，使用软背景 / 边框 / 文字令牌。 |
+| size | "sm" \| "md" | "sm" | 最小高度 20 / 24，内边距与等宽字号来自令牌。 |
+| dot | boolean | false | 当前文字颜色的 6px 方点；读屏忽略。 |
+| icon | ReactNode | — | 装饰性前置节点。 |
+
+## 触控与无障碍
+
+- Badge 不是交互控件；可访问名称默认取文本子节点。
+- 状态永远同时有文字与色调，颜色不是唯一信号。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

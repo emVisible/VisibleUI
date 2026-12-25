@@ -30,11 +30,21 @@ import {
 import { ModeContext } from "./mode";
 import type { TokenMode } from "./tokens";
 import { PageHeader } from "./components/PageBlocks";
+import { PlatformSwitch } from "./components/PlatformSwitch";
+import { MobileDocs } from "./mobile/MobileDocs";
+import {
+  hrefWithPlatform,
+  platformFromSearch,
+  supportsMobile,
+  type DocsPlatform,
+} from "./platform";
 import { IntroductionPage } from "./pages/start/IntroductionPage";
 
 type PageModule = { default: ComponentType };
 
 export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
+  "start/desktop": () =>
+    import("./pages/start/DesktopPage").then((m) => ({ default: m.DesktopPage })),
   "start/quick-start": () =>
     import("./pages/start/QuickStartPage").then((m) => ({ default: m.QuickStartPage })),
   "start/style-prompt": () =>
@@ -55,6 +65,8 @@ export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
     import("./pages/Tokens").then((m) => ({ default: m.TokensPage })),
   "foundations/contracts": () =>
     import("./pages/Contracts").then((m) => ({ default: m.ContractsPage })),
+  "components/chart": () =>
+    import("./pages/components/ChartPage").then((m) => ({ default: m.ChartPage })),
   "components/field": () =>
     import("./pages/components/FieldPage").then((m) => ({ default: m.FieldPage })),
   "components/button": () =>
@@ -213,6 +225,8 @@ export function App({
 }: { initialPath?: string; pageOverride?: PageOverride } = {}) {
   const [mode, setMode] = useState<TokenMode>("light");
   const [location, setLocation] = useState<AppLocation>(() => resolveInitialLocation(initialPath));
+  const [platform, setPlatform] = useState<DocsPlatform>("web");
+  const platformRef = useRef<DocsPlatform>("web");
   const [query, setQuery] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const [isPending] = useTransition();
@@ -247,6 +261,29 @@ export function App({
   }, [mode, locale]);
 
   useEffect(() => {
+    const resolved = resolveLocation(window.location.pathname);
+    const requested = platformFromSearch(window.location.search);
+    const next: DocsPlatform =
+      requested === "mobile" && resolved && supportsMobile(resolved.slug) ? "mobile" : "web";
+    platformRef.current = next;
+    setPlatform(next);
+  }, []);
+
+  const changePlatform = (next: DocsPlatform) => {
+    platformRef.current = next;
+    setPlatform(next);
+    const url = new URL(window.location.href);
+    if (next === "mobile") url.searchParams.set("platform", "mobile");
+    else url.searchParams.delete("platform");
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    );
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  };
+
+  useEffect(() => {
     const applyLocation = (next: ResolvedLocation | null) => {
       if (!next) {
         const path = window.location.pathname;
@@ -258,7 +295,18 @@ export function App({
       startTransition(() => setLocation({ ...next, notFound: false }));
     };
 
-    const onPop = () => applyLocation(resolveLocation(window.location.pathname));
+    const onPop = () => {
+      const next = resolveLocation(window.location.pathname);
+      applyLocation(next);
+      const nextPlatform: DocsPlatform =
+        next &&
+        platformFromSearch(window.location.search) === "mobile" &&
+        supportsMobile(next.slug)
+          ? "mobile"
+          : "web";
+      platformRef.current = nextPlatform;
+      setPlatform(nextPlatform);
+    };
     const onClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -280,10 +328,14 @@ export function App({
         const legacy = resolveLegacyHash(rawHref);
         if (!legacy) return;
         event.preventDefault();
+        const nextPlatform: DocsPlatform =
+          platformRef.current === "mobile" && supportsMobile(legacy.slug) ? "mobile" : "web";
+        platformRef.current = nextPlatform;
+        setPlatform(nextPlatform);
         window.history.pushState(
           patternTabFromHash(rawHref) ? { patternTab: patternTabFromHash(rawHref) } : null,
           "",
-          routePath(legacy.locale, legacy.slug)
+          `${routePath(legacy.locale, legacy.slug)}${nextPlatform === "mobile" ? "?platform=mobile" : ""}`
         );
         applyLocation(legacy);
         setNavOpen(false);
@@ -296,7 +348,15 @@ export function App({
       if (!next) return;
       if (url.pathname === window.location.pathname && !url.search) return;
       event.preventDefault();
-      window.history.pushState(null, "", routePath(next.locale, next.slug));
+      const nextPlatform: DocsPlatform =
+        platformRef.current === "mobile" && supportsMobile(next.slug) ? "mobile" : "web";
+      platformRef.current = nextPlatform;
+      setPlatform(nextPlatform);
+      window.history.pushState(
+        null,
+        "",
+        `${routePath(next.locale, next.slug)}${nextPlatform === "mobile" ? "?platform=mobile" : ""}`
+      );
       applyLocation(next);
       setNavOpen(false);
     };
@@ -407,6 +467,9 @@ export function App({
       ? pageOverride.Component
       : PAGES[route];
   const isOverview = !location.notFound && route === "overview";
+  const mobileSupported = !location.notFound && supportsMobile(route);
+  const effectivePlatform: DocsPlatform = mobileSupported ? platform : "web";
+  const isMobilePlatform = effectivePlatform === "mobile";
 
   return (
     <DocsLocaleContext.Provider value={locale}>
@@ -442,7 +505,7 @@ export function App({
               <VisibleMark size={18} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
-            <span className="docs-brand__version">v0.5</span>
+            <span className="docs-brand__version">v0.6</span>
           </a>
           <span className="docs-header__spacer" />
           <div className="docs-lang-switch" role="group" aria-label={chrome.languageLabel}>
@@ -450,7 +513,11 @@ export function App({
               <a
                 key={item.code}
                 className="docs-lang-switch__link"
-                href={routePath(item.code, route === "__not-found" ? "overview" : route)}
+                href={hrefWithPlatform(
+                  routePath(item.code, route === "__not-found" ? "overview" : route),
+                  platform,
+                  route === "__not-found" ? "overview" : route
+                )}
                 lang={item.htmlLang}
                 aria-current={item.code === locale ? "true" : undefined}
               >
@@ -527,7 +594,7 @@ export function App({
                       {group.items.map((item) => (
                         <NavListLink
                           key={item.slug}
-                          href={routePath(locale, item.slug)}
+                          href={hrefWithPlatform(routePath(locale, item.slug), platform, item.slug)}
                           current={!location.notFound && route === item.slug}
                           onMouseEnter={() => preloadPage(item.slug)}
                           onFocus={() => preloadPage(item.slug)}
@@ -551,10 +618,31 @@ export function App({
               aria-label={chrome.contentRegion}
             >
               <div className="docs-main__content">
-                <div className="docs-page" key={routeKey}>
-                  <div className="docs-route">
+                <div
+                  className="docs-page"
+                  key={routeKey}
+                  data-docs-platform={mobileSupported ? effectivePlatform : undefined}
+                >
+                  {mobileSupported ? (
+                    <PlatformSwitch
+                      platform={effectivePlatform}
+                      onChange={changePlatform}
+                      chrome={chrome}
+                    />
+                  ) : null}
+                  <div
+                    className="docs-route"
+                    id={mobileSupported ? "docs-platform-panel" : undefined}
+                    role={mobileSupported ? "tabpanel" : undefined}
+                  >
                     <Suspense fallback={<PageLoading />}>
-                      {Page ? <Page /> : <NotFoundPage />}
+                      {isMobilePlatform ? (
+                        <MobileDocs slug={route} />
+                      ) : Page ? (
+                        <Page />
+                      ) : (
+                        <NotFoundPage />
+                      )}
                     </Suspense>
                   </div>
                   {isOverview || Page ? (

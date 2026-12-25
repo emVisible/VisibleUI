@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-25T04:06:04.092Z",
+  "environment": {
+    "node": "v24.22.0",
+    "platform": "darwin arm64",
+    "cpu": "Apple M4",
+    "cores": 10
+  },
+  "rendererBudget": 600,
+  "rendererEvidence": {
+    "line-100": {
+      "nodes": 58,
+      "points": 100,
+      "total": 158,
+      "renderer": "svg"
+    },
+    "line-1000": {
+      "nodes": 64,
+      "points": 1000,
+      "total": 1064,
+      "renderer": "canvas"
+    },
+    "line-10000": {
+      "nodes": 49,
+      "points": 1160,
+      "total": 1209,
+      "renderer": "canvas"
+    },
+    "line-10000-raw-total": {
+      "nodes": 49,
+      "points": 10000,
+      "renderer": "canvas"
+    }
+  },
+  "results": [
+    {
+      "case": "line-100-points-downsampled",
+      "iterations": 400,
+      "totalMs": 70.19,
+      "avgMs": 0.1755,
+      "meta": {
+        "sceneNodes": 58,
+        "scenePoints": 100
+      }
+    },
+    {
+      "case": "line-1000-points-downsampled",
+      "iterations": 80,
+      "totalMs": 96.56,
+      "avgMs": 1.207,
+      "meta": {
+        "sceneNodes": 64,
+        "scenePoints": 1000
+      }
+    },
+    {
+      "case": "line-10000-points-downsampled",
+      "iterations": 18,
+      "totalMs": 247.06,
+      "avgMs": 13.7254,
+      "meta": {
+        "sceneNodes": 49,
+        "scenePoints": 1160
+      }
+    },
+    {
+      "case": "line-10000-points-raw",
+      "iterations": 6,
+      "totalMs": 101.7,
+      "avgMs": 16.9506,
+      "meta": {
+        "sceneNodes": 49,
+        "scenePoints": 10000
+      }
+    },
+    {
+      "case": "downsampling-vs-raw-core-time-ratio-10000",
+      "iterations": 1,
+      "totalMs": 1.23,
+      "avgMs": 1.23,
+      "meta": {
+        "rawPoints": 10000,
+        "sampledPoints": 1160,
+        "pointsReduction": "88%"
+      }
+    },
+    {
+      "case": "bar-20-categories-two-series",
+      "iterations": 600,
+      "totalMs": 40.59,
+      "avgMs": 0.0677
+    },
+    {
+      "case": "bar-100-categories-two-series",
+      "iterations": 160,
+      "totalMs": 22.45,
+      "avgMs": 0.1403
+    },
+    {
+      "case": "donut-3-slices",
+      "iterations": 1000,
+      "totalMs": 7.7,
+      "avgMs": 0.0077
+    }
+  ],
+  "native": {
+    "status": "not-measured",
+    "note": "Core timings apply to both renderers; native first-paint / frame / memory numbers need a Development Build on a simulator or device and are tracked as unverified."
+  }
+}

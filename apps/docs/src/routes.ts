@@ -35,6 +35,7 @@ export const DEFAULT_LOCALE: DocsLocale = "en";
 export const ROUTE_SLUGS: string[] = [
   "overview",
   "start/quick-start",
+  "start/desktop",
   "start/style-prompt",
   "start/components",
   "foundations/colors",
@@ -53,6 +54,7 @@ export const ROUTE_SLUGS: string[] = [
   "components/text-area",
   "components/text-field",
   "components/badge",
+  "components/chart",
   "components/code-block",
   "components/data-table",
   "components/kbd",

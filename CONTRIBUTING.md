@@ -10,8 +10,8 @@ Requirements: Node >= 22 (developed on Node 24), pnpm 11.
 ```bash
 pnpm install
 pnpm dev          # docs site at http://localhost:4173
-pnpm build        # tokens → icons → react → native → RSC/consumer fixtures → docs
-pnpm test         # unit tests: tokens + icons + react + native
+pnpm build        # tokens → icons → react → native → charts → RSC/consumer fixtures → docs
+pnpm test         # unit tests: tokens + icons + react + charts + native (+ native theme node tests)
 pnpm test:e2e     # builds everything, then runs Playwright against the docs app
 ```
 
@@ -29,7 +29,8 @@ and all other assertions still run).
 | `packages/tokens` | DTCG token source (`tokens/visible.tokens.json`), zero-dependency build script, contrast gate, generated CSS / TS / RN theme / manifest |
 | `packages/icons` | Curated Lucide icons + `VisibleMark`, decorative by default |
 | `packages/react` | 30 React 19 components: Base UI behavior primitives + own CSS using `--vis-*` variables only |
-| `packages/native` | React Native theme generated from the same token source (v0.1: theme only) |
+| `packages/native` | React Native theme (root entry pure data), `/theme` provider/hook and 14 component subpaths (static primitives, gestures/overlays via RN Modal/Animated/PanResponder, accessible touch targets) |
+| `packages/charts` | `@visible-ui/charts`: platform-neutral `/core`, `/web` SVG+Canvas renderer, `/native` Skia v3 renderer, benchmarks (`bench/`) and engine tests |
 | `apps/docs` | Vite + React docs site, Playwright / axe / visual tests |
 | `apps/consumer-smoke` | Minimal Vite consumer proving per-component imports, tree-shaking and zero-config CSS |
 | `apps/rsc-smoke` | Minimal Next.js App Router fixture proving RSC/client boundaries |
@@ -116,7 +117,9 @@ pnpm docs:check                          # fail on stale/missing/extra generated
 pnpm check:style-prompt                  # validate style prompt token/path/export/command refs, length and English CJK
 pnpm check:seo                           # validate static heads, canonical/hreflang, JSON-LD, sitemap, robots, 404
 pnpm check:i18n                          # English routes CJK-free + Chinese copy present
-pnpm test:e2e                            # Playwright docs tests incl. axe and 56 visual baselines
+pnpm test:e2e                            # Playwright docs tests incl. platform switch, mobile docs axe and 60 visual baselines
+pnpm --filter @visible-ui/charts bench   # chart core benchmark → bench/latest.json + baseline trend check
+# desktop smoke (standalone fixture): cd apps/desktop-smoke && pnpm install --ignore-workspace && pnpm build:renderer && ELECTRON_BIN=<electron> pnpm smoke
 ```
 
 Visual baselines live in `apps/docs/tests/visual.spec.ts-snapshots/` (56 files) and were captured on macOS
@@ -176,3 +179,12 @@ yet and nothing is published from this repository by default.
 
 The license is not decided yet — see `LICENSE`. Do not assume an open-source license until the
 project owner replaces that placeholder.
+
+## Multi-platform contribution notes (v0.6)
+
+- **Architecture authority:** [`docs/architecture.md`](docs/architecture.md) §9 and [`docs/blueprint-platforms.md`](docs/blueprint-platforms.md). One token source, two renderers, three carriers: Web/desktop share `@visible-ui/react` + `@visible-ui/charts/web`; mobile uses `@visible-ui/native` + `@visible-ui/charts/native` (Skia v3 optional peer, static primitives stay dependency-light).
+- **Tokens:** chart tokens live under `color.semantic.<mode>.chart.*` in `visible.tokens.json`; update `check-contrast.mjs` when adding any series/axis/text role. Never hard-code colors inside charts or native components.
+- **Charts:** geometry/scales/downsampling/Scene belong in `packages/charts/src/core`; renderers only translate the Scene. Web renderer auto-uses SVG under 600 primitives and Canvas above; run `pnpm --filter @visible-ui/charts bench` when touching core/scene/thresholds and update the baseline/report only with measured justification. Native marks are evaluated outside the Skia Canvas (`ChartPlot` inspects mark declarations) because Skia's reconciler has its own root; `CustomMark` returns platform-neutral Scene primitives.
+- **Native:** static components must not import Skia/Reanimated/Gesture Handler; keep `@visible-ui/native` root pure data (theme provider/hook live at `/theme`); every new component needs a `package.json` export, subpath build output, accessibility/touch tests in `packages/native/test`, and a mobile doc entry in `apps/docs/src/mobile/content.ts` + `MOBILE_DOC_SLUGS`.
+- **Docs platform switch:** right-hand body only (`PlatformSwitch`, `?platform=mobile`); never add a Mobile sidebar group; new supported pages must be added to `MOBILE_DOC_SLUGS`, `src/mobile/content.ts`, and axe coverage. Run `pnpm --filter @visible-ui/docs build && pnpm docs:generate` after docs changes.
+- **Fixtures:** `apps/native-smoke` and `apps/desktop-smoke` are standalone (excluded from the root pnpm workspace). Do not add production app logic there; record evidence/limitations honestly (`apps/desktop-smoke/smoke-result.json`, Blueprint verification record).

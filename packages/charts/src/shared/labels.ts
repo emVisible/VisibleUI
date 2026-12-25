@@ -9,6 +9,7 @@ export interface ChartStrings {
   legend: string;
   valueLabel: string;
   plotHint: string;
+  unsupported: string;
   tableCaption: string;
 }
 
@@ -19,6 +20,7 @@ const EN: ChartStrings = {
   legend: "Legend",
   valueLabel: "Value",
   plotHint: "Chart. Use arrow keys to inspect data points.",
+  unsupported: "Chart unavailable: Skia v3 needs a Development Build (Expo Go is not supported).",
   tableCaption: "Chart data",
 };
 
@@ -29,6 +31,7 @@ const ZH: ChartStrings = {
   legend: "图例",
   valueLabel: "数值",
   plotHint: "图表。使用方向键查看数据点。",
+  unsupported: "图表不可用：Skia v3 需要 Development Build（不支持 Expo Go）。",
   tableCaption: "图表数据",
 };
 

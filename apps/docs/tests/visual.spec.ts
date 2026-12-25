@@ -329,3 +329,29 @@ test.describe("mobile visual baselines", () => {
   });
 
 });
+
+test.describe("multi-platform pages", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("Chart page light and dark", async ({ page }) => {
+    await openRoute(page, "components/chart");
+    await settle(page);
+    await page.waitForTimeout(250);
+    await expect(page).toHaveScreenshot("chart-light.png");
+    await setMode(page, "dark");
+    await settle(page);
+    await page.waitForTimeout(250);
+    await expect(page).toHaveScreenshot("chart-dark.png");
+  });
+
+  test("Desktop guide and mobile platform view", async ({ page }) => {
+    await openRoute(page, "start/desktop");
+    await settle(page);
+    await expect(page).toHaveScreenshot("desktop-light.png");
+
+    await page.goto("/zh/components/button?platform=mobile");
+    await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot("platform-mobile-button.png");
+  });
+});

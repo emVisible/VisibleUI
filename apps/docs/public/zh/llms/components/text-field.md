@@ -69,6 +69,46 @@
 - 不要只靠红色边框表达错误；必须同时提供错误文字与 aria-invalid。
 - 不要在字段旁并列多个互相矛盾的错误提示；一次只显示最需要修复的问题。
 
+## 移动端（React Native）
+
+单行输入框：令牌边框、聚焦色、标签 / 说明 / 错误外壳与可选前后缀；可独立使用或放进 Field。
+
+## 用法
+
+**Workspace.tsx**
+
+```
+import { TextField } from "@visible-ui/native/text-field";
+
+<TextField
+  label="工作区"
+  description="仅限小写字母"
+  value={name}
+  onChangeText={setName}
+  required
+  autoCapitalize="none"
+/>;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| label / description / error | ReactNode | — | 外壳文案；嵌套在 Field 中时改用 Field 的值。 |
+| size | "sm" \| "md" | "md" | sm 为平台触控目标，md 再加 4；字号来自令牌。 |
+| leading / trailing | ReactNode | — | 输入框内部装饰性前后缀，读屏忽略。 |
+| disabled | boolean | false | 设置 editable=false 与 accessibilityState.disabled，并淡化外壳。 |
+| onChangeText / value / placeholder | TextInputProps | — | 其余原生 TextInput 属性原样透传（keyboardType、autoCapitalize、onSubmitEditing 等）。 |
+
+## 触控与无障碍
+
+- 可访问名称取自 label；错误或说明作为 accessibilityHint；无效状态设置 aria-invalid。
+- 聚焦时发丝边框切换为 accent.default；错误使用 status.dangerFg。
+- 高度基于平台触控目标，字号来自令牌排印体系。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

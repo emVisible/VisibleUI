@@ -126,7 +126,8 @@ export function buildStylePromptFacts(
   );
 
   const components = navComponents
-    .filter((item) => item.slug.startsWith("components/"))
+    // Chart lives in the separate @visible-ui/charts package, not @visible-ui/react.
+    .filter((item) => item.slug.startsWith("components/") && item.slug !== "components/chart")
     .map((item) => ({
       name: item.label,
       subpath: item.slug.slice("components/".length),

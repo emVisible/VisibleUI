@@ -27,6 +27,9 @@ export interface ChromeCopy {
   description: string;
   a11y: string;
   keyboard: string;
+  platformLabel: string;
+  platformWeb: string;
+  platformMobile: string;
   recommended: string;
   avoid: string;
 }
@@ -59,6 +62,9 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     description: "Description",
     a11y: "Accessibility",
     keyboard: "Keyboard",
+    platformLabel: "Documentation platform",
+    platformWeb: "Web",
+    platformMobile: "Mobile",
     recommended: "Recommended",
     avoid: "Avoid",
   },
@@ -89,6 +95,9 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     description: "说明",
     a11y: "无障碍",
     keyboard: "键盘",
+    platformLabel: "文档平台",
+    platformWeb: "Web",
+    platformMobile: "移动端",
     recommended: "推荐",
     avoid: "避免",
   },

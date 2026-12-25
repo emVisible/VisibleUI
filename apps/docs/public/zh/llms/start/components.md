@@ -1,6 +1,6 @@
 # 组件索引
 
-按领域分组浏览全部 30 个组件。
+按领域分组浏览全部 31 个组件。
 
 ## 操作
 
@@ -16,9 +16,9 @@
 
 ## 数据展示
 
-5 个组件
+6 个组件
 
-[Badge等宽标签，六种语义色调与方点/图标位。](/zh/components/badge)[CodeBlock带语法高亮、复制按钮与复制反馈的代码块。](/zh/components/code-block)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](/zh/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](/zh/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](/zh/components/table)
+[Badge等宽标签，六种语义色调与方点/图标位。](/zh/components/badge)[Chart两级图表 API：基础预设与可组合高级原语；Web SVG/Canvas 与 React Native Skia v3。](/zh/components/chart)[CodeBlock带语法高亮、复制按钮与复制反馈的代码块。](/zh/components/code-block)[DataTable数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。](/zh/components/data-table)[Kbd键帽样式，用于快捷键与按键序列。](/zh/components/kbd)[Table语义化数据表格，发丝网格与等宽数字列。](/zh/components/table)
 
 ## 反馈与布局
 

@@ -1,6 +1,8 @@
 packages:
   - "packages/*"
   - "apps/*"
+  - "!apps/native-smoke"
+  - "!apps/desktop-smoke"
 minimumReleaseAgeExclude:
   - '@vitejs/plugin-react@6.4.0'
   - lucide-react@1.95.0

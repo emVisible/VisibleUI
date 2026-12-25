@@ -1,6 +1,6 @@
 # VisibleUI
 
-> VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、30 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS。
+> VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、31 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。
 >
 > 本目录由 `apps/docs` 单一源生成：`zh/llms.txt` 是中文页面索引，每页 Markdown 位于 `/zh/llms/<slug>.md`。请勿手改。
 
@@ -10,6 +10,7 @@ Base URL: http://localhost:4173/
 
 - [简介](/zh/llms/overview.md): VisibleUI 是什么、核心数据与设计约定。
 - [快速开始](/zh/llms/start/quick-start.md): 环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。
+- [桌面端](/zh/llms/start/desktop.md): 用 Electron / Tauri 壳承载 Web 组件：接入步骤、安全基线、平台支持矩阵与验证状态。
 - [风格提示词](/zh/llms/start/style-prompt.md): 把 VisibleUI 的视觉语法、组件契约与合入规格交给 AI 的完整/精简提示词。
 - [组件索引](/zh/llms/start/components.md): 全部组件按领域分组的入口与职责摘要。
 
@@ -40,6 +41,7 @@ Base URL: http://localhost:4173/
 ## 数据展示
 
 - [Badge](/zh/llms/components/badge.md): 等宽标签，六种语义色调与方点/图标位。
+- [Chart](/zh/llms/components/chart.md): 两级图表 API：基础预设与可组合高级原语；Web SVG/Canvas 与 React Native Skia v3。
 - [CodeBlock](/zh/llms/components/code-block.md): 带语法高亮、复制按钮与复制反馈的代码块。
 - [DataTable](/zh/llms/components/data-table.md): 数据表组合层：搜索、筛选、排序、分页、选择、密度与空/载/错状态。
 - [Kbd](/zh/llms/components/kbd.md): 键帽样式，用于快捷键与按键序列。

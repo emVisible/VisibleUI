@@ -73,6 +73,38 @@
 - 不要把多个 IconButton 挤在没有间距的容器里——保持至少 4px 间隔以保证触达。
 - 不要让仅图标按钮承担页面唯一的主要提交动作；搭配文字更清晰。
 
+## 移动端（React Native）
+
+用于工具条与标题栏的方形图标按钮，必须提供可访问名称。
+
+## 用法
+
+**Header.tsx**
+
+```
+import { IconButton } from "@visible-ui/native/icon-button";
+
+<IconButton label="关闭面板" icon={<CloseGlyph />} onPress={close} variant="ghost" />;
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| label | string | — | 必填的可访问名称；纯图标按钮没有可见文字。 |
+| icon | ReactNode | — | 图标节点，读屏会忽略。 |
+| variant | "primary" \| "secondary" \| "ghost" \| "danger" | "secondary" | 与 Button 相同的色板映射。 |
+| size | "sm" \| "md" \| "lg" | "md" | sm / md 为平台触控目标；lg 再加 8。 |
+| loading / disabled | boolean | false | 显示加载指示或禁用 Pressable。 |
+
+## 触控与无障碍
+
+- 始终通过 accessibilityLabel 播报名称；图标子树会从无障碍树移除。
+- 视觉方块与命中区都不小于 44×44pt / 48×48dp。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)

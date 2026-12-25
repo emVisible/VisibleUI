@@ -5,7 +5,6 @@ import {
   type AccessibilityActionEvent,
   type GestureResponderEvent,
 } from "react-native";
-import { Canvas } from "react-native-skia";
 import {
   buildAreaMarkScene,
   buildBarMarkScene,
@@ -47,7 +46,7 @@ import {
   type TooltipInfo,
 } from "../shared/labels";
 import { useNativeChartFrame } from "./frame";
-import { SceneSkia } from "./scene";
+import { ChartCanvas } from "./canvas";
 import {
   clampTooltipLeft,
   NativeChartState,
@@ -601,10 +600,15 @@ export function ChartPlot({ children, style, testID }: NativeChartPlotProps) {
       }}
       style={[{ width: ctx.width, height: ctx.height, position: "relative" }, style]}
     >
-      <Canvas pointerEvents="none" style={{ width: ctx.width, height: ctx.height }}>
-        <SceneSkia nodes={baseScene} fonts={ctx.fonts} />
-        {overlay && overlay.length > 0 ? <SceneSkia nodes={overlay} fonts={ctx.fonts} /> : null}
-      </Canvas>
+      <ChartCanvas
+        width={ctx.width}
+        height={ctx.height}
+        base={baseScene}
+        overlay={overlay}
+        fonts={ctx.fonts}
+        palette={ctx.palette}
+        locale={ctx.locale}
+      />
     </View>
   );
 }

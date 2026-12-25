@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "checks": {
+    "ready": true,
+    "securePreload": true,
+    "components": true,
+    "charts": true,
+    "sized": true,
+    "noConsoleErrors": true
+  },
+  "details": {
+    "ready": true,
+    "platform": "darwin",
+    "sheet": false,
+    "buttons": 3,
+    "cards": 1,
+    "charts": 2,
+    "renderers": [
+      "svg",
+      "svg",
+      "svg",
+      "svg"
+    ],
+    "polylines": 2,
+    "rects": 10,
+    "mode": "light",
+    "width": 998,
+    "heading": "Same Web renderer, inside a desktop shell"
+  },
+  "consoleErrors": [],
+  "capturedAt": "2026-12-25T03:59:13.271Z"
+}

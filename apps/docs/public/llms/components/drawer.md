@@ -84,6 +84,50 @@ All four directions share one Drawer component: side widths vary by size, and to
 - Don't open a same-direction drawer inside a drawer (nesting needs dedicated snap point and back-path design).
 - Don't implement autofocus and scroll locking yourself — Base UI manages them, and custom locks easily cause background scrolling or lost focus.
 
+## Mobile (React Native)
+
+Native Sheet is the mobile counterpart of Web Drawer: bottom sheet, top sheet or left/right edge drawer, built on React Native Modal, Animated and PanResponder.
+
+## Usage
+
+**FiltersSheet.tsx**
+
+```
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetBody, SheetFooter, SheetClose } from "@visible-ui/native/sheet";
+
+<Sheet>
+  <SheetTrigger>Open filters</SheetTrigger>
+  <SheetContent placement="bottom" insets={{ bottom: 16 }} closeLabel="Close sheet">
+    <SheetHeader>
+      <SheetTitle>Filters</SheetTitle>
+    </SheetHeader>
+    <SheetBody>…</SheetBody>
+    <SheetFooter>
+      <SheetClose>Done</SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>;
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| placement | "bottom" \| "top" \| "left" \| "right" | "bottom" | Bottom sheet, top sheet or edge drawer with placement-specific hairline border. |
+| insets | { top?: number; bottom?: number } | 0 | Safe-area insets supplied by the host; added to token padding. |
+| keyboardAvoiding | boolean | true | Wraps the modal in KeyboardAvoidingView (padding on iOS, height on Android). |
+| closeLabel / showClose | string / boolean | "Close" / true | Close button label and visibility. |
+| animationType | "none" \| "fade" \| "slide" | "fade" | Respects reduce motion; bottom sheets also support drag-to-dismiss via the handle. |
+
+## Touch and accessibility
+
+- Bottom sheets include a 44px wide drag handle; pulling down more than 72px or a fast swipe closes the sheet, otherwise it springs back (skipped under reduce motion).
+- Panel is role="dialog" + aria-modal + accessibilityViewIsModal; backdrop press and Android back close.
+- Safe-area and keyboard avoidance are opt-in via insets / keyboardAvoiding; the sheet never adds shadows or rounded corners.
+
+## Verification status
+
+Tokens, API, accessibility attributes, touch targets and state transitions are covered by unit tests and the apps/native-smoke gallery. Real iOS / Android rendering and screen-reader recordings require a simulator or device and are tracked as unverified in the verification record until captured.
 ---
 
 [Back to docs index](/llms.txt)

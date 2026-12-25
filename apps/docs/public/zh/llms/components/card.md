@@ -65,6 +65,45 @@
 - 不要在卡片里嵌套过深的卡片层级；需要分组时优先用分隔线或间距。
 - 不要用卡片承载整页内容；页面结构用布局与 Section 表达。
 
+## 移动端（React Native）
+
+带发丝边框的平面容器，0 圆角；可组合标题、说明、正文与页脚。
+
+## 用法
+
+**Brief.tsx**
+
+```
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@visible-ui/native/card";
+import { Button } from "@visible-ui/native/button";
+
+<Card padding="md">
+  <CardHeader>
+    <CardTitle>项目概要</CardTitle>
+    <CardDescription>默认编辑式风格</CardDescription>
+  </CardHeader>
+  <CardContent>正文内容</CardContent>
+  <CardFooter>
+    <Button>打开</Button>
+  </CardFooter>
+</Card>
+```
+
+## Props
+
+| Prop | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| padding | "none" \| "sm" \| "md" \| "lg" | "md" | 对应间距令牌 0 / 12 / 16 / 24。 |
+| CardTitle heading / level | boolean / 2 \| 3 \| 4 | true / 3 | 默认设置 accessibilityRole="header"。 |
+
+## 触控与无障碍
+
+- Card 本身不是交互控件；需要点击时请在内放置 ≥44pt 的 Button 或 Link，不要给整张卡片加 onPress。
+- 层级只用表面色阶 + 发丝边框表达，无阴影、无圆角。
+
+## 验证状态
+
+令牌、API、无障碍属性、触控目标与状态切换由单元测试和 apps/native-smoke 画廊覆盖。真实 iOS / Android 渲染与读屏录屏需要在模拟器或真机上采集；在采集之前，验证记录中会如实标注为未验证。
 ---
 
 [返回文档索引](/zh/llms.txt)
