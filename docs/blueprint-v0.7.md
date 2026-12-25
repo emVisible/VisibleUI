@@ -1,0 +1,195 @@
+---
+status: draft v0.1
+date: 2026-12-25
+tier: standard
+---
+
+# VisibleUI v0.7 Blueprint — 从精品种子到可采纳的组件库（20/10）
+
+> 依据：[`docs/shape-v0.7.md`](shape-v0.7.md)（Shape confirmed v1.0，含 2026-12-25 九项裁决 1A–9A）、[`docs/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md)、[`docs/research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)、[`docs/architecture.md`](architecture.md)、[`docs/roadmap.md`](roadmap.md)。
+> 状态：**draft v0.1（待主人 `blueprint confirmed`）**。基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
+> 已锁定裁决（2026-12-25 主人「全部按推荐」）：**1A** Docs 样张优先 + 活体图册索引；**2A** 叠层可选 `portalContainer`；**3A** Visible 默认 + 公共品牌覆盖层；**4A** Native/Charts 标 Preview + Android 补证、不追 parity；**5A** DataTable 轻量任务级 + 重型交 TanStack Table；**6A** 只支持 React ≥19；**7A** MIT；**8A** 首发 `0.7.0-beta.1`；**9A** 6 周、2–3 条并行工作流，**P1（DatePicker/Upload）与 Figma Variables 导出延后到 v0.8**。
+
+## 1. Goals & Non-Goals
+
+### 1.1 目标
+
+1. **能装上**：MIT License；`@visible-ui/{tokens,icons,react,charts,native}` 以 `0.7.0-beta.1` 首次发布 npm（含 Changesets 流程、包内容检查、可升级路径）；Quick start 改为消费者口径（`pnpm add` → 引 CSS → 渲染组件，10 分钟内跑通）。
+2. **读得懂、看得见**：公开用户文档与内部 Forge/Blueprint/验证记录分层；**Docs Specimen** —— 38/38 个组件页（31 既有 + 7 个新 P0）页头后即全宽实时样张，`/start/components` 变成 38 张活体迷你样张图册，8 个叠层/弹出页有打开态样张；Playground 与源码退居其次。
+3. **能套进产品**：**Theme Contract v1**（Visible 默认不动 + 公共品牌覆盖层 + `data-density="comfortable|compact"` + `data-shape="sharp|soft"` + shadow 可选变量）经 1 个非 Visible 品牌示例与对比度门禁验证；不设多主题预设、不引入运行时 CSS-in-JS。
+4. **业务闭环补齐**：P0 7 个组件上线——RadioGroup、Slider、Progress、Avatar、EmptyState、Breadcrumb、Pagination（含契约、双语文档、无障碍、视觉基线、组件样张）；DataTable 边界 ADR 落地（轻量任务级保留，重型网格交给 TanStack Table 配方）；Patterns 页新增登录/设置表单、表格 CRUD、主题换肤 3 个任务配方。
+5. **被外部证明**：2 个本 monorepo 之外的独立消费者仓库（Vite SPA / Next App Router + RSC）从 npm 安装并运行真实场景；公开接入报告（含耗时、bundle、遗留项）；人工 VoiceOver/NVDA 与 Safari/Firefox 手工验收报告。
+6. **跨端诚实**：`@visible-ui/native`（14 组件 + theme）与 `@visible-ui/charts/native` 在 README/文档/平台矩阵明确标 **Preview**，不宣称与 Web 同套/同成熟度；在环境允许时补 Android 真机烟雾（否则如实标未验证）。
+7. **纪律不降级**：现有视觉语言（0 圆角、发丝线、无阴影、暖纸/暖黑、灰紫强调、衬线/等宽）与 Web 现有 30 组件 API/行为不回归；`pnpm check` 全绿并纳入新门禁。
+
+### 1.2 非目标（v0.7 不做）
+
+- **不做 P1**：DatePicker / Calendar、Upload 延后到 v0.8；**不做 Figma Variables 导出**。
+- **不做 Native parity**：P0 7 件是 Web-only（`@visible-ui/react`），不新增 RN 组件/不新增 Mobile 文档档；Native/Charts Native 只做 Preview 定位与补证。
+- **不做**：MCP server / Registry / Agent Skills / CLI-eject / marketplace；Storybook 迁移；半屏粘性文档视频；React 18 回填；多主题预设/运行时 CSS-in-JS；完整 DataGrid/虚拟滚动自研；Blur/玻璃/装饰性循环动效。
+- **不改**：现有 30 个 React 组件的默认外观/API（仅新增可选 `portalContainer` 与主题/密度契约下的 opt-in 行为）；`@visible-ui/native` 已交付 14 组件的既有 API。
+- **不自动 push**：本地提交；push 与任何已发布版本的 retag 均等主人明确指令。
+
+## 2. Success Criteria
+
+| 维度 | 验收口径 |
+| --- | --- |
+| 发布 | LICENSE 为完整 MIT 全文；全部 package `license: "MIT"`、版本 `0.7.0-beta.1`；`check:pack` 通过；npm 首次公开 （或凭据阻塞时 tarball + dry-run 如实记录）；Changesets 发布/升级流程演练一次 |
+| 消费 Quick start | 2 个干净项目（Vite + Next RSC）仅按公开文档 `pnpm add` 安装、引 CSS、渲染首个组件，10 分钟内成功；无需 clone 本仓库构建 |
+| 主题契约 | Visible 默认零回归；1 个非 Visible 品牌示例（Light/Dark）+ compact 密度 + soft 形状/shadow opt-in 仅用公开变量工作；对比度门禁纳入品牌样例；无新预设/无运行时 CSS-in-JS |
+| 组件闭环 | P0 7 件全部上线（子路径 + 契约 + 单测 + axe + 视觉基线 + 双语文档 + 样张）；DataTable 边界 ADR 与 TanStack 配方、3 个任务 Recipes 落地；P1 未做 |
+| 文档分层 | 公开 README / Quick start / CHANGELOG / 文档站正文无 Forge/MP-T/V7-T 内部任务号正文；内部记录移入 internal 且可检索；链接检查通过 |
+| Docs Specimen | 1440×900 下 **38/38** 组件页首个样张顶部 ≤280px、舞台 ≥300px 且首屏完整可见；**8/8** 叠层/弹出页有打开态/完整表面；索引 **38/38** 活体迷你样张（首屏见首行）；无视频/无新运行时依赖；axe 0 critical/serious、无重复 tab 停靠、Light/Dark、移动宽、减动效通过 |
+| 外部证明 | 2 个独立外部仓库（Vite、Next）可运行；阻断问题清零；公开接入报告含耗时、bundle、未解决项 |
+| 可访问性人工 | 核心 10 组件人工检查表：macOS VoiceOver + Safari/Firefox 手工完成；Windows NVDA 若环境可得则完成，否则如实标未验证；阻断问题关闭 |
+| 跨端诚实 | Native 14 + Charts/native 明确 Preview 标注；Android 真机（如环境可得）烟雾/记录，未验证项不冒充完成 |
+| 回归与交付 | `pnpm check` 全绿（含新增门禁）；现有 Web 30 组件与体积预算不回归（预算更新须实测记录）；CI（Linux）绿；未验证项逐条列明；工作区干净、本地提交（不 push） |
+
+## 3. Technical Approach
+
+### 3.1 发布、版本与文档分层
+
+- **License**：`LICENSE` 用 MIT 全文替换占位（版权行 `Copyright (c) 2026 VisibleUI contributors`）；根与 5 个发布包 `license: "MIT"`；README 双语许可证段同步；贡献者条款沿用 CONTRIBUTING。
+- **版本**：全部发布包统一 `0.7.0-beta.1`（Changesets fixed group 或同步 bump）；`.changeset/config.json` 支持 prerelease；`scripts/check-pack.mjs` 用 `npm pack --dry-run --json` 检查 5 个包的 `dist`/类型/CSS/README/LICENSE，排除源码/测试/配置，并在干净临时目录解析 `exports`；`pnpm publish --filter ... --tag beta` 或等价方式发布（视 npm 账号可用性）。
+- **发布阻塞规则**：npm 发布需主人账号/2FA；若环境不具备，只完成 `npm pack` + `npm publish --dry-run` + 本地 tarball 安装演练，并在 Blueprint §9 写「已阻塞、未发布」，不得写成已上线。
+- **公开/内部文档分层**：新增 `docs/internal/` 存放 Blueprint、Shape、Forge 验证记录与详细 changelog；公开 `README.md`、`/start/quick-start`、`/start/style-prompt` 与公开 `CHANGELOG.md` 只保留用户语言；`CONTRIBUTING.md` 链接内部索引；旧链接与锚点保留重定向/索引，站内链接检查保持通过。
+- **Quick start v2**：README 双语 + `/start/quick-start` + zh 镜像：安装（`pnpm add @visible-ui/react @visible-ui/tokens`）、引入 CSS（`@visible-ui/react/styles.css`）、首个组件、Provider/locale、主题与 mode、按需导入、Next RSC 提示；仓库贡献步骤移入 CONTRIBUTING。
+
+### 3.2 Theme Contract v1（Visible 默认 + opt-in 覆盖）
+
+- **默认不变**：`Visible` 仍是唯一默认主题与 Light/Dark；不新增主题预设；所有现有组件默认输出与视觉基线不变。
+- **公开输入（`docs/theme-contract.md` + `/foundations/theming`）**：
+  - 语义 CSS 变量：颜色（canvas/surface/raised、fg、border、accent、focus、status、chart）、字体族/字号/行高/字重/字距、间距、动效时长/缓动、圆角、阴影、焦点几何。
+  - **品牌覆盖**：accent 系列（`--vis-color-accent-default|soft|fg|on`）、`--vis-color-focus-ring`、`--vis-color-chart-series-1..5`；按 `[data-mode="light"|"dark"]` 作用域分别覆写；默认值仍由 DTCG 生成。
+  - **密度**：`data-density="comfortable"`（默认，等同现状）与 `"compact"`；派生控件高度/内边距/间距/行高，覆盖 Button、IconButton、TextField、TextArea、Select、Combobox、NumberField、Checkbox、Switch、Tabs、DataTable；DataTable 既有 `density` prop 兼容，显式 prop 优先于祖先密度并写入文档。
+  - **形状**：`data-shape="sharp"`（默认，当前 0 圆角）与 `"soft"`（opt-in，经 radius 变量给小圆角；受影响组件清单化）；**阴影**默认 `none`，允许通过 `--vis-shadow-*` 语义变量 opt-in 到浮层/表面，默认视觉不变。
+- **契约边界**：公开变量名/语义/弃用策略（semver）写入契约；组件 CSS 不写裸色/裸圆角；语义变量覆盖优先级 `组件变量 > 语义变量 > 令牌默认`；不引入第二份色表或运行时样式引擎。
+- **对比度门禁**：`check:contrast` 增加品牌样例（Light/Dark）配对：文本 ≥4.5:1、图形/边界 ≥3:1（WCAG 1.4.11）；Visible 默认 194 组保持通过。
+- **示例品牌**：1 个非 Visible 数据密集型后台品牌（在 docs 主题页 live 演示 + 可复制 CSS 变量样例，不改组件 CSS、不产生裸色）。
+
+### 3.3 P0 组件（Web-only，`@visible-ui/react`）
+
+- 全部沿用现有骨架：`"use client"` 边界、Base UI 行为原语（能复用则复用：RadioGroup、Slider、Progress；其余用语义 HTML + ARIA）、token-only CSS、`data-*` 状态/slots 契约、子路径导出 + 类型、`VisibleUIProvider` 文案（Pagination 等全部带 aria 标签走 locale）、RSC/SSR 安全、无新增运行时依赖（Base UI 已存在）。
+- 7 件：`RadioGroup`（+ `RadioGroup.Item`；`RadioCard` 为可砍的可选变体）、`Slider`（单值/范围、键盘、step、禁用、格式化）、`Progress`（确定/不确定、tone、读屏、减动效）、`Avatar`（图/缩写/fallback、尺寸、alt 语义）、`EmptyState`（标题/描述/图标 slot/动作、标题层级可配）、`Breadcrumb`（nav/链接/当前页/分隔符、`render` 支持路由链接）、`Pagination`（受控/非受控、页码/前後/边界、i18n、`aria-current`；DataTable 内部复用）。
+- 每件验收：契约与 API 文档、单测（行为/键盘/受控/禁用/错误/表单集成按需）、axe 0 critical/serious、视觉基线、双语组件页（含组件样张）、组件索引/风格提示词/llms/SEO/i18n 同步；总组件数 30 → 37 个 `@visible-ui/react` 组件（+ Chart = 38 个组件路由）。
+- **不做 RN 对应物**；P0 页面不增加 `Web / 移动端` 切换（保持 Web-only 标注）。
+
+### 3.4 DataTable 边界与任务 Recipes
+
+- **边界 ADR**：`docs/adr-datatable-boundary.md`——保留轻量任务级 DataTable（搜索/筛选/排序/分页/选择/密度/空载错，DataTable 复用 Pagination）；虚拟滚动、列宽拖拽、固定列、列分组/树形、导出、列设置等重型网格明确委托 TanStack Table 配方；v0.7 不新增重型能力。
+- **TanStack 配方**：只在 `apps/docs` 用 devDependency 引入 `@tanstack/react-table`（不进入任何发布包）；live 配方用 VisibleUI `Table`/`Checkbox`/`Button`/`Input` 原语组合排序 + 列显隐/列宽或固定列，清楚标注边界，并进入 llms、axe 与视觉基线。
+- **3 个任务 Recipes**（Patterns 页新增 tabs，原有 4 个保留）：登录/设置表单（Field + 错误 + 提交反馈）、表格 CRUD（DataTable/Dialog/Toast/确认）、主题换肤（Theme Contract v1：品牌变量 + 密度 + 形状），均为真实可交互实现，不是静态代码块。
+
+### 3.5 Docs Specimen（详见调研报告）
+
+- **页面**：紧凑页头（平台切换并入 meta/样张顶栏）→ 全宽 `SpecimenPlate`（版号按导航顺序派生 + 类别；`bg-surface` 卡纸 + `bg-canvas` 画心 + 1px 发丝边框与角线；stage ≥300px；双语图注「展示：…」）→ `Playground / 实时示例`（控件/交互；代码默认折叠、`aria-expanded` 可开；复制仍可用）→ 状态/Props/A11y/Do/Don't。
+- **逐页编排**：38 页由人编排（按 Actions → Forms → Data/Display → Feedback → Navigation → Overlays）；叠层/弹出 8 页（Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox）用真实打开态样张，经可选 `portalContainer` 挂入画心（默认仍 body；无行为变更；ADR 记录）。
+- **索引**：`/start/components` 38 张活体迷你样张卡片（编号 + `inert`/`aria-hidden` 预览 + 名称 + 摘要）；卡片是单一链接（每卡 1 个 tab 停靠）；首屏见首行；不引图片/视频；实测索引 hydration/TBT，超标时缩小重组件活体范围并记录。
+- **合同**：实时 DOM + SSR；无视频/GIF/截图源；零新运行时依赖；无自动循环动效，`prefers-reduced-motion` 全静态；`role="group"` + 图注；Light/Dark 走 `data-mode`。
+- **llms**：跳过样张装饰 DOM，把样张图注摘要写入 Markdown；重生成全部页面（预期 50 路由 / 100 页 / 100 篇 llms + 2 索引，以 `docs:check` 实测为准）。
+- **门禁**：Playwright 几何断言（顶部 ≤280px、stage ≥300px、首屏完整）、8/8 打开态、38 索引卡、38×2 样张视觉基线 + 索引双语双模式基线、axe、键盘 tab 计数；CI 时长实测并记录。
+
+### 3.6 外部消费者、人工验收与 Preview 诚实化
+
+- **外部消费者**：在本仓库外新建 2 个独立 git 仓库（Vite SPA、Next App Router RSC），从 npm（或阻塞时的 packed tarball）安装 `0.7.0-beta.1`；实现真实任务（表单 + 表格 + Toast + Chart）；记录接入耗时、bundle、问题；阻断问题回修并进入报告；不把 `apps/consumer-smoke`/`apps/rsc-smoke` 当外部消费者。
+- **人工无障碍**：核心 10 组件（Button、IconButton、TextField、Field、Checkbox、Switch、Select、Combobox、Dialog、Tabs）逐项键盘/读屏 checklist；macOS VoiceOver + Safari/Firefox 手工可本机完成；Windows NVDA 与 Android 真机视环境可得性完成或明确记未验证。
+- **跨端 Preview**：README/Quick start/组件文档/平台矩阵把 `@visible-ui/native` 与 `@visible-ui/charts/native` 标为 Preview（14 组件 + 既有图表范围）；不新增 Native 组件；Android 真机用 `apps/native-smoke` 补烟雾/截图/至少 1 轮 TalkBack（若环境不可得则标未验证，不伪造）。
+
+## 4. Milestones & Schedule
+
+6 周 Shape Up cycle，3 个 2 周切片；2–3 条并行工作流（发布/文档站、库/主题与组件、图表/同源支持以外的外部验证）；Docs Specimen 为其中 1 条贯穿工作流（1 人当量）。
+
+| 里程碑 | 切片/周次 | 任务 | 退出条件 |
+| --- | --- | --- | --- |
+| **M1 发布与文档地基** | Slice 1 · 第 1–2 周 | V7-T01–T06 | License/版本/Changesets/npm 首发或阻塞记录；Quick start v2 在 2 个干净项目跑通；用户/内部文档分层；`portalContainer` 契约落地；样张基元 + 4 页 pilot 达到几何/axe/视觉门禁 |
+| **M2 主题契约** | Slice 2 · 第 3–4 周 | V7-T07–T10 | 契约文档 + density + 品牌/shape/shadow 示例通过对比度与视觉；`/foundations/theming` 双语上线；默认 Visible 无回归 |
+| **M3 P0 组件** | Slice 2 · 第 3–4 周 | V7-T11–T18 | 7 件 P0 全部上线（含样张/文档/测试）；组件 30 → 37（+Chart = 38）；全站清单与 100 页 llms 同步 |
+| **M4 DataTable 边界与 Recipes** | Slice 2 · 第 3–4 周 | V7-T19–T21 | 边界 ADR + TanStack 配方 + 3 个任务 Recipes 上线并通过 axe/视觉/llms |
+| **M5 Docs Specimen 全量** | Slice 2–3 · 第 3–5 周 | V7-T22–T28 | 38/38 页样张、8/8 叠层打开态、38 索引卡片达到几何与无障碍门禁；Playground/折叠代码、llms、视觉基线完成；盲看辨识审计记录 |
+| **M6 外部证明与诚实化** | Slice 3 · 第 5–6 周 | V7-T29–T33 | 2 个外部消费者可运行 + 公开报告；人工 a11y/跨浏览器报告；Native/Charts Preview 标注与 Android 补证（或未验证记录） |
+| **M7 总验收** | Slice 3 · 第 6 周 | V7-T34–T35 | `pnpm check` 全绿（含新门禁）与 CI 绿；体积预算/文档/CHANGELOG/Blueprint §9 记录完整；未验证项清单；本地提交、工作区干净（不 push） |
+
+## 5. Task List
+
+### M1 · 发布与文档地基
+
+- [ ] V7-T01 License MIT、版本与 Changesets 收口 | Acceptance: `LICENSE` 为完整 MIT 全文并替换占位；根与 5 个发布包 `license: "MIT"`、版本 `0.7.0-beta.1`；Changesets 首次发布 changeset 与 prerelease 配置完成，`changeset version` 演练产出正确版本与 CHANGELOG；README 许可证/版本段同步；无占位/待定文本 | M1
+- [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1` | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
+- [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
+- [ ] V7-T04 公开用户文档与内部记录分层 | Acceptance: 新增 `docs/internal/` 收录 Blueprint、Shape、Forge/验证记录、详版 CHANGELOG；公开 README/Quick start/公开 CHANGELOG/文档站页面正文不含 `MP-T`/`V7-T`/`Forge`/`Blueprint` 内部任务叙事；内部记录自 CONTRIBUTING/索引可达；全部相对链接校验通过 | M1
+- [ ] V7-T05 叠层 `portalContainer` 契约（2A） | Acceptance: 先写 ADR（`docs/adr-portal-container.md`：prop 名/类型/默认 body/8 个组件范围/SSR 语义）；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 支持可选容器并保留 `data-mode` 继承；每组件单测证明挂载到指定容器且默认行为不变；类型导出；双语 Props 文档更新；axe/`pnpm check` 通过、体积预算不破 | M1
+- [ ] V7-T06 Docs Specimen 基元 + 4 页 pilot（D1） | Acceptance: docs-only `SpecimenPlate`/版号/图注/角线基元（不进入库公共 API）；页头压缩与平台切换条归并先用于 pilot；Button、Badge、TextField、Dialog 四页完成样张（Dialog 打开态经 V7-T05）；1440×900 实测 4 页顶部 ≤280px、舞台 ≥300px、首屏完整可见；Playground 代码默认折叠；Light/Dark、axe 0 critical/serious、几何断言与视觉基线通过；记录 pilot 前后数据 | M1
+
+### M2 · 主题契约
+
+- [ ] V7-T07 Theme Contract v1 规范与公开变量目录 | Acceptance: `docs/theme-contract.md` 列出公开语义变量（色/字体/字号/间距/动效/圆角/阴影/焦点）、优先级（组件变量 > 语义变量 > 令牌默认）与 semver 弃用策略；变量名可追溯到 DTCG manifest（测试核对）；不引入第二份色表/预设 | M2
+- [ ] V7-T08 `data-density` 契约与组件对齐 | Acceptance: `data-density="comfortable"`（默认=现状）与 `"compact"` 在约定组件（Button、IconButton、TextField、TextArea、Select、Combobox、NumberField、Checkbox、Switch、Tabs、DataTable）上生效；尺寸/内边距经共享变量派生；DataTable 既有 `density` prop 兼容且显式 prop 优先；默认视觉零变化；两种密度 Light/Dark 测试与基线通过 | M2
+- [ ] V7-T09 品牌覆盖、`data-shape`、shadow opt-in 与对比度门禁 | Acceptance: 1 个非 Visible 数据后台品牌示例只用公开变量（accent/focus/chart 等，Light/Dark 分作用域）工作；`data-shape="soft"` 经 radius 变量 opt-in（默认 sharp=0 视觉不变）；shadow 变量 opt-in 仅作用于文档化清单；`check:contrast` 纳入品牌样例配对（文本 ≥4.5:1、图形 ≥3:1）并向 docs 报告；不改组件 CSS、无裸色 | M2
+- [ ] V7-T10 主题文档页 `/foundations/theming` 与示例 | Acceptance: 新双语 Foundations 页（侧栏 `主题`）含 live 品牌/密度/形状示例、可复制 CSS、覆盖边界与可访问性责任；链接自 Quick start/Tokens/Contracts/README；SEO/i18n/llms/axe 0 critical/serious/视觉基线通过；记录新路由（预期 50 路由/100 页） | M2
+
+### M3 · P0 组件
+
+- [ ] V7-T11 `RadioGroup`（含 Item；`RadioCard` 可选） | Acceptance: `@visible-ui/react/radio-group` 子路径 + 类型 + `"use client"`；复合 API 与 Field 集成（label/description/error）；受控/非受控、必填、禁用、方向与方向键 roving focus；axe 0 critical/serious；单测、双语页（样张/状态/Props/A11y/Do-Don't）与视觉基线 | M3
+- [ ] V7-T12 `Slider`（单值/范围） | Acceptance: 子路径 + 类型；min/max/step、键盘（方向键/PageUp/Down/Home/End）、禁用、格式化与输出可达、Field 集成；Base UI 行为层或等价原生语义；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T13 `Progress`（确定/不确定） | Acceptance: 子路径 + 类型；value/max、label、tone 语义映射、`role="progressbar"` 状态/值；不确定态在 reduced-motion 下静态且不空转；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T14 `Avatar`（图/缩写/fallback） | Acceptance: 子路径 + 类型；尺寸、图片加载失败回退、alt 语义（装饰 vs 有意义名称）、0 圆角；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T15 `EmptyState` | Acceptance: 子路径 + 类型；标题/描述/图标 slot/动作 slot、标题层级可配；与 DataTable 空态一致的间距/令牌；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T16 `Breadcrumb` | Acceptance: 子路径 + 类型；nav 语义、链接/当前页/分隔符、`aria-current="page"`、`render` 组合路由链接；文案走 locale；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T17 `Pagination` | Acceptance: 子路径 + 类型；受控/非受控、上一页/下一页/页码/边界、`aria-current`、全部 aria-label 走 locale；DataTable 内部复用 Pagination 且既有 DataTable API/测试不回归；axe/单测/双语页含样张/视觉基线 | M3
+- [ ] V7-T18 P0 文档与全站清单同步 | Acceptance: 7 个新组件页 + 侧栏分组 + `/start/components` 卡片 + 样张上线；全站 30 → 37 个 React 组件（含 Chart 共 38 组件路由）；风格提示词事实、README、llms（预期 100 篇）、SEO/i18n/`docs:check`、axe 与视觉基线同步；P0 不出现 Mobile 档/不宣称 RN 支持 | M3
+
+### M4 · DataTable 边界与任务 Recipes
+
+- [ ] V7-T19 DataTable 边界 ADR 与文档更新 | Acceptance: `docs/adr-datatable-boundary.md` 写清保留能力与委托 TanStack Table 的重型能力清单；DataTable 文档页增加「何时改用 TanStack Table」节并链接配方；既有 DataTable 测试/API 不回归 | M4
+- [ ] V7-T20 TanStack Table 重型网格配方 | Acceptance: `@tanstack/react-table` 只作为 `apps/docs` devDependency（发布包零依赖变化）；live 配方用 VisibleUI 原语实现至少列宽/固定列/列显隐/排序中的两项重型能力，边界说明清楚；双语、llms、axe 0 critical/serious、视觉基线通过 | M4
+- [ ] V7-T21 三个任务 Recipes（Patterns 页） | Acceptance: Patterns 页保留原 4 个 tab 并新增登录/设置表单、表格 CRUD、主题换肤 3 个真实可交互 tab；分别使用 Field 校验/Toast、DataTable/Dialog/确认、Theme Contract 变量；双语、键盘、axe 0 critical/serious、视觉基线与 llms 同步 | M4
+
+### M5 · Docs Specimen 全量
+
+- [ ] V7-T22 组件样张全量编排（D3） | Acceptance: 38/38 组件页按 6 族完成人工编排样张（含 8 个叠层/弹出打开态，经 V7-T05 挂入画心）；每页版号/类别/双语图注；1440×900 下 38/38 顶部 ≤280px、舞台 ≥300px、首屏完整可见；Light/Dark；无「通用边框 + 原 demo 放大」页面；记录逐页清单 | M5
+- [ ] V7-T23 Playground 与折叠代码（D2/D5） | Acceptance: 38/38 组件页原 Live demo 改为 `Playground / 实时示例`；代码块默认折叠，按钮 `aria-expanded` 可开、开后可复制；简单组件样张仍可交互且不重复放两张相同预览；相关 E2E/视觉基线更新并通过 | M5
+- [ ] V7-T24 组件索引活体图册（D4） | Acceptance: `/start/components` 为 38 张活体迷你样张卡片（编号+惰性预览+名称+摘要，整卡单链接；预览 `aria-hidden`+`inert`）；1440×900 首张卡片顶部 ≤350px；双语/Light-Dark；无图片/视频；实测索引 JS/TBT 前后值并记录，超标缩减重组件活体并记录决定；tab 停靠数=38 链接、axe 0 critical/serious | M5
+- [ ] V7-T25 页头压缩与平台切换条归并（全量） | Acceptance: 16 个支持移动档的页面（+ 受影响页面）平台切换并入紧凑页头/样张顶栏；`?platform=mobile` 深链/刷新保持、tablist 方向键/Home/End、侧栏高亮不动与 axe 全部回归通过；平台页样张顶部仍满足几何门禁；视觉基线更新 | M5
+- [ ] V7-T26 llms 与样张图注同步（D5） | Acceptance: 各组件内容源提供样张图注摘要；生成器跳过装饰 DOM 但保留图注；重生成全部 llms（预期 100 篇 + 2 索引），`docs:generate --check`/`docs:check` 通过；抽查中英页面含图注且无 DOM 垃圾 | M5
+- [ ] V7-T27 几何、视觉与无障碍门禁（D5） | Acceptance: Playwright 断言覆盖 38/38 页几何、8/8 叠层打开态、38 索引卡；新增每页 Light/Dark 样张基线与索引双语双模式基线（数量实测记录），刷新受影响全页基线；无重复 tab 停靠；全量 axe 0 critical/serious；记录 CI/E2E 运行时长 | M5
+- [ ] V7-T28 5 人盲看辨识小测与样张审计（D6） | Acceptance: 至少 5 名内部评审看无标题样张截图，逐组件目标 ≥4/5 正确说出组件；未达标页回炉并复测；同时审计 Light/Dark、390px 宽、reduced-motion、键盘焦点；结果与失败案例记录到报告（软指标但须如实呈现） | M5
+
+### M6 · 外部证明与诚实化
+
+- [ ] V7-T29 外部消费者 1：Vite SPA（独立仓库） | Acceptance: 在本 monorepo 外的新 git 仓库，经 npm/`0.7.0-beta.1`（或阻塞时 tarball）安装；实现真实表单 + 表格 + Toast + Chart 页面并通过 build/typecheck；记录安装耗时、bundle、问题清单与仓库路径/链接；不使用 workspace 引用 | M6
+- [ ] V7-T30 外部消费者 2：Next App Router + RSC（独立仓库） | Acceptance: 独立仓库用 Server Component 页面 + 客户端岛屿消费 `@visible-ui/react` 与 charts/web；build/typecheck/运行通过；记录 RSC 边界问题/耗时/bundle/仓库路径；不使用 workspace 引用 | M6
+- [ ] V7-T31 阻断问题修复与公开接入报告 | Acceptance: 修复消费者暴露的阻断问题（涉及发布包时走 Changesets 并发布新 beta 或如实记录阻塞）；`docs/external-consumers.md` 公开报告含版本、仓库、接入耗时、bundle、已关/未决问题；Quick start 按实际踩坑修正；无 monorepo-only 补丁 | M6
+- [ ] V7-T32 人工无障碍与跨浏览器验收 | Acceptance: 核心 10 组件（Button、IconButton、TextField、Field、Checkbox、Switch、Select、Combobox、Dialog、Tabs）逐项键盘/读屏 checklist；macOS VoiceOver + Safari、Firefox 手工各一轮完成并记录版本/步骤/结果；Windows NVDA 在可用环境完成，否则明确记未验证；阻断问题修复，非阻断遗留列明 | M6
+- [ ] V7-T33 跨端 Preview 标注与 Android 补证 | Acceptance: README/Quick start/平台矩阵/组件移动档/native 包 README 明确 `@visible-ui/native`（14 组件）与 `@visible-ui/charts/native` 为 Preview、不宣称 Web parity；P0 不新增移动档；Android 真机/模拟器跑 `apps/native-smoke` 并留存截图/TalkBack 一轮（环境不可得则如实记录未验证与原因）；文档 llms/axe/视觉基线同步 | M6
+
+### M7 · 总验收
+
+- [ ] V7-T34 全量门禁、回归与预算校准 | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
+- [ ] V7-T35 最终验收记录与交付收尾 | Acceptance: Blueprint §9 写入真实环境、命令、测试/axe/视觉基线数量、体积、性能、外部消费者与人工验收结果、所有未验证项；CHANGELOG/Blueprint 状态与版本收口；临时文件清理；工作区干净、本地提交（不 push 待主人指令）；不把未完成项写成通过 | M7
+
+## 6. Acceptance Criteria（整体）
+
+1. 第 1–5 节全部目标与任务验收有可复查证据；未实现/未验证项逐条列出，不冒充通过。
+2. `pnpm check` 全绿并含新门禁；现有 30 个 React 组件 API/默认视觉与既有测试不回归；视觉/体积基线的变化有实测依据。
+3. 发布链路真实可复跑：MIT、`0.7.0-beta.1`、`check:pack`、Changesets 演练、Quick start 在干净 Vite/Next 项目跑通；npm 发布状态如实记录。
+4. Theme Contract v1 仅用公开变量完成 Visible 默认 + 品牌示例 + compact + soft/shadow opt-in；对比度门禁覆盖品牌样例；无预设/无运行时 CSS-in-JS。
+5. P0 7 件含契约/测试/axe/视觉/双语文档/样张；DataTable 边界 ADR 与 TanStack 配方、3 个任务 Recipes 落地。
+6. Docs Specimen 指标 38/38 页、8/8 叠层、38 索引全部达标；语义/键盘/axe/llms/视觉基线通过；无视频、无新运行时依赖。
+7. 2 个外部消费者（独立仓库）可运行，公开报告与人工 a11y 报告落盘；Native/Charts Preview 定位无夸大。
+8. 公开文档无内部任务号正文，内部记录可检索；蓝图 §9 记录完整、工作区干净（本地提交，不 push）。
+
+## 7. Risks & Assumptions
+
+- **容量**：6 周 2–3 条并行工作流，Docs Specimen 占 1 人当量；如只有 1 条流，按 shape 降级（基元 + 重点页 + 轻量图册，全量样张顺延），不砍发布/主题/外部消费者。
+- **npm 凭据/2FA**：首发可能被账号环境阻塞；只记录 dry-run/tarball，不把未发布写成已发布。后续修 bug 需发 `0.7.0-beta.2` 时同样走 Changesets。
+- **环境边界**：Windows NVDA、Android 真机、其它 npm 账号操作可能需要主人提供环境；不可得时标未验证。Safari/Firefox 手工与 macOS VoiceOver 可用本机完成。
+- **P0 范围蔓延**：DatePicker/Upload/P1 明确延后；`RadioCard` 为可砍变体；P0 全部 Web-only，不新增 RN 组件。
+- **Theme Contract 审计量**：圆角/阴影在大量组件中有内联 0 值可能；只对文档化清单承诺 `soft`/shadow 生效，默认 Visible 不得有像素变化；不追求全量换肤引擎。
+- **Docs Specimen 成本**：38 页手工编排是最重工作流；索引 38 个活体实例有 hydration/重复交互风险（pilot 实测，超标缩减）；视觉基线预计显著增加（CI 时长实测）；不达标时不偷偷跳过基线。
+- **`portalContainer` 是库 API 增量**：只加可选入口、默认行为不变；必须先 ADR 再实现；若实现成本失控，降级为「按需打开 + 部分完成」并按 shape 记录（但目标仍为 8/8）。
+- **外部消费者仓库**：需要建在 monorepo 外（本地独立 git 仓库即可，不要求公开）；不把 `apps/consumer-smoke`/`apps/rsc-smoke` 计入 KPI。
+- **假设**：用户确认 9A 后容量为 6 周、2–3 条并行工作流；P1 与 Figma 导出顺延 v0.8；`@visible-ui/native` 保持当前 14 组件 + Preview；React 19+ 单一主版本。
+
+## 8. Change Log
+
+- **v0.1** 2026-12-25 — 依据 Shape v1.0 与主人九项裁决（1A–9A 全部推荐）写成本 Blueprint 草稿：MIT / `0.7.0-beta.1` 首发、消费者 Quick start 与文档分层、Theme Contract v1（品牌 + 密度 + 形状）、P0 7 组件、DataTable 边界与 3 Recipes、Docs Specimen 全量（含 `portalContainer`）、2 个外部消费者与人工验收、Native/Charts Preview 诚实化；形成 M1–M7 与 V7-T01–V7-T35。待主人 `blueprint confirmed` 后定稿 v1.0 进入 Forge。
