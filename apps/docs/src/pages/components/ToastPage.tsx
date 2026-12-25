@@ -11,6 +11,7 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { toastCopy } from "../../content/components/toast";
 
 function StaticToast({
@@ -40,6 +41,7 @@ function StaticToast({
 
 export function ToastPage() {
   const copy = pickCopy(useDocsLocale(), toastCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const toast = useToast();
   const [undoCount, setUndoCount] = useState(0);
   const [promiseState, setPromiseState] = useState("idle");
@@ -234,6 +236,12 @@ export function ToastPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "ToastProvider · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "ToastProvider · children",
               type: "ReactNode",

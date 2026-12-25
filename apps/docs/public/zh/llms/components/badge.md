@@ -2,15 +2,13 @@
 
 等宽标签，用于元数据、计数与状态标记。
 
+PLATE 11BadgeWEB · REACT 19
+
+六种色调的 sm / md 形态，同时展示图标、状态方点与组合样式。#badge
+
 ## 实时示例
 
 切换右上角模式，观察浅色底与文字在两种模式下的映射。
-
-```
-<Badge tone="success" dot>已发布</Badge>
-<Badge tone="accent" icon={<Sparkles size={12} />}>新功能</Badge>
-<Badge tone="warning" size="md">待审核</Badge>
-```
 
 ## 状态与规格
 

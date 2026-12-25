@@ -11,10 +11,12 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { selectCopy } from "../../content/components/select";
 
 export function SelectPage() {
   const copy = pickCopy(useDocsLocale(), selectCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const [value, setValue] = useState<string | null>(null);
   const [size, setSize] = useState<"sm" | "md">("md");
   const [showError, setShowError] = useState(false);
@@ -151,6 +153,12 @@ export function SelectPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "Select · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "options",
               type: "{ value: string; label: ReactNode; disabled?: boolean }[]",

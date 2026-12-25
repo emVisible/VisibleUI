@@ -2,18 +2,13 @@
 
 Single-line input field that wraps label, description, error and affixes in one field shell.
 
+PLATE 10TextFieldWEB · REACT 19
+
+Default, filled, error and disabled fields in sm / md with label, description and leading icon.#text-field
+
 ## Live demo
 
 Type a value, or toggle field size, error and disabled states.
-
-```
-<TextField
-  label="Workspace name"
-  description="Shown in the sidebar and invitation emails."
-  placeholder="e.g. Ametrine"
-  leading={<Search size={14} />}
-/>
-```
 
 ## States
 

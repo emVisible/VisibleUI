@@ -4,6 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · DATA DISPLAY",
   title: "Badge",
   lead: "Monospace label for metadata, counts and status markers.",
+  specimenCaption: "Six tones in sm / md, with icons, status dots and combined treatments shown together.",
   demoTitle: "Live demo",
   demoDescription:
     "Switch the mode in the top-right corner to see how soft backgrounds and text map in both modes.",
@@ -78,6 +79,7 @@ const zh: typeof en = {
   eyebrow: "COMPONENTS · DATA DISPLAY",
   title: "Badge",
   lead: "等宽标签，用于元数据、计数与状态标记。",
+  specimenCaption: "六种色调的 sm / md 形态，同时展示图标、状态方点与组合样式。",
   demoTitle: "实时示例",
   demoDescription: "切换右上角模式，观察浅色底与文字在两种模式下的映射。",
   demoLabel: "Badge 示例",

@@ -58,6 +58,7 @@ const [channels, setChannels] = useState<string[]>(["email"]);
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| Combobox · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | options | ComboboxOption[] | — | 选项数组：{ value, label, description?, disabled? }。value 作为表单值与受控值，label 用于显示与默认过滤。 |
 | multiple | boolean | false | 开启多选，已选项以 Chips 展示，可逐个移除或清空。 |
 | value / defaultValue | string \| string[] \| null | — | 单选为 string \| null，多选为 string[]；不传 value 时非受控。 |

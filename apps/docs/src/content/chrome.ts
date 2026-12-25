@@ -32,6 +32,7 @@ export interface ChromeCopy {
   platformMobile: string;
   recommended: string;
   avoid: string;
+  portalContainerDesc: string;
 }
 
 export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
@@ -67,6 +68,8 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     platformMobile: "Mobile",
     recommended: "Recommended",
     avoid: "Avoid",
+    portalContainerDesc:
+      "Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body.",
   },
   "zh-CN": {
     skipToContent: "跳到正文",
@@ -100,5 +103,7 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     platformMobile: "移动端",
     recommended: "推荐",
     avoid: "避免",
+    portalContainerDesc:
+      "可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。",
   },
 };

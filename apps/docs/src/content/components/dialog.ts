@@ -4,6 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · OVERLAY",
   title: "Dialog",
   lead: "Modal dialog with built-in focus trapping, Esc to close, and focus return.",
+  specimenCaption: "The dialog surface at rest inside its backdrop: header, body and footer actions together.",
   code: `<Dialog>
   <DialogTrigger render={<Button />}>Rename workspace</DialogTrigger>
   <DialogContent>
@@ -110,6 +111,7 @@ const zh: typeof en = {
   eyebrow: "COMPONENTS · OVERLAY",
   title: "Dialog",
   lead: "模态对话框，内置焦点陷阱、Esc 关闭与焦点归还。",
+  specimenCaption: "对话框在遮罩中的完整表面：标题区、正文与底部操作同时呈现。",
   code: `<Dialog>
   <DialogTrigger render={<Button />}>重命名工作区</DialogTrigger>
   <DialogContent>

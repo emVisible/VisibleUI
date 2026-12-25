@@ -57,6 +57,7 @@ import { ToastProvider } from "@visible-ui/react/toast";
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| ToastProvider · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | ToastProvider · children | ReactNode | — | 应用内容；其后自动渲染唯一视口与默认 Toast 渲染器。 |
 | ToastProvider · timeout / limit | number | 5000 / 3 | 默认自动关闭时间（0 为不自动关闭）与同时可见的最大数量；超出时旧 Toast 标记 data-limited 并隐藏。 |
 | ToastProvider · position | "bottom-right" \| "bottom-left" \| "top-right" \| "top-left" \| "bottom-center" | "bottom-right" | 视口位置；移动端自动收窄。 |

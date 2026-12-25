@@ -113,12 +113,12 @@ tier: standard
 
 ### M1 · 发布与文档地基
 
-- [ ] V7-T01 License MIT、版本与 Changesets 收口 | Acceptance: `LICENSE` 为完整 MIT 全文并替换占位；根与 5 个发布包 `license: "MIT"`、版本 `0.7.0-beta.1`；Changesets 首次发布 changeset 与 prerelease 配置完成，`changeset version` 演练产出正确版本与 CHANGELOG；README 许可证/版本段同步；无占位/待定文本 | M1
-- [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1` | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
-- [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
+- [x] V7-T01 License MIT、版本与 Changesets 收口 | Acceptance: `LICENSE` 为完整 MIT 全文并替换占位；根与 5 个发布包 `license: "MIT"`、版本 `0.7.0-beta.1`；Changesets 首次发布 changeset 与 prerelease 配置完成，`changeset version` 演练产出正确版本与 CHANGELOG；README 许可证/版本段同步；无占位/待定文本 | M1
+- [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1`（**部分完成**：`check:pack` PASS、5 个 tarball 在干净 Vite 项目经 npm 安装构建通过；`npm whoami` → ENEEDAUTH，发布阻塞待账号登录） | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
+- [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`）（**部分完成**：README 与快速开始双语已改消费者口径并从 tarball 验证 Vite 构建；Next 干净项目未跑） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
 - [ ] V7-T04 公开用户文档与内部记录分层 | Acceptance: 新增 `docs/internal/` 收录 Blueprint、Shape、Forge/验证记录、详版 CHANGELOG；公开 README/Quick start/公开 CHANGELOG/文档站页面正文不含 `MP-T`/`V7-T`/`Forge`/`Blueprint` 内部任务叙事；内部记录自 CONTRIBUTING/索引可达；全部相对链接校验通过 | M1
-- [ ] V7-T05 叠层 `portalContainer` 契约（2A） | Acceptance: 先写 ADR（`docs/adr-portal-container.md`：prop 名/类型/默认 body/8 个组件范围/SSR 语义）；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 支持可选容器并保留 `data-mode` 继承；每组件单测证明挂载到指定容器且默认行为不变；类型导出；双语 Props 文档更新；axe/`pnpm check` 通过、体积预算不破 | M1
-- [ ] V7-T06 Docs Specimen 基元 + 4 页 pilot（D1） | Acceptance: docs-only `SpecimenPlate`/版号/图注/角线基元（不进入库公共 API）；页头压缩与平台切换条归并先用于 pilot；Button、Badge、TextField、Dialog 四页完成样张（Dialog 打开态经 V7-T05）；1440×900 实测 4 页顶部 ≤280px、舞台 ≥300px、首屏完整可见；Playground 代码默认折叠；Light/Dark、axe 0 critical/serious、几何断言与视觉基线通过；记录 pilot 前后数据 | M1
+- [x] V7-T05 叠层 `portalContainer` 契约（2A） | Acceptance: 先写 ADR（`docs/adr-portal-container.md`：prop 名/类型/默认 body/8 个组件范围/SSR 语义）；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 支持可选容器并保留 `data-mode` 继承；每组件单测证明挂载到指定容器且默认行为不变；类型导出；双语 Props 文档更新；axe/`pnpm check` 通过、体积预算不破 | M1
+- [x] V7-T06 Docs Specimen 基元 + 4 页 pilot（D1） | Acceptance: docs-only `SpecimenPlate`/版号/图注/角线基元（不进入库公共 API）；页头压缩与平台切换条归并先用于 pilot；Button、Badge、TextField、Dialog 四页完成样张（Dialog 打开态经 V7-T05）；1440×900 实测 4 页顶部 ≤280px、舞台 ≥300px、首屏完整可见；Playground 代码默认折叠；Light/Dark、axe 0 critical/serious、几何断言与视觉基线通过；记录 pilot 前后数据 | M1
 
 ### M2 · 主题契约
 
@@ -195,6 +195,35 @@ tier: standard
 - **v0.1** 2026-12-25 — 依据 Shape v1.0 与主人九项裁决（1A–9A 全部推荐）写成本 Blueprint 草稿：MIT / `0.7.0-beta.1` 首发、消费者 Quick start 与文档分层、Theme Contract v1（品牌 + 密度 + 形状）、P0 7 组件、DataTable 边界与 3 Recipes、Docs Specimen 全量（含 `portalContainer`）、2 个外部消费者与人工验收、Native/Charts Preview 诚实化；形成 M1–M7 与 V7-T01–V7-T35。
 - **v1.0** 2026-12-25 — 主人回复「blueprint confirmed · 进入 Forge」；状态改为 confirmed v1.0，按 V7-T01–V7-T35 执行并记录验证证据。
 
-## 9. Forge 执行与验证记录（2026-12-25，进行中）
+## 9. Forge 执行与验证记录（2026-12-25，M1 进行中）
 
-> 执行中：完成任务后在此记录真实命令、环境、计数与未验证项，不把未完成写成通过。
+环境：macOS（arm64）· Node v24.22.0 · pnpm 11.7.0 · Chrome 159（Playwright `PW_CHANNEL=chrome`）。`main` 起点 `d4cb62a`，本轮未 push。
+
+### 9.1 已完成
+
+- **V7-T01 License MIT / 版本 / Changesets**：`LICENSE` 替换为 MIT 全文（`Copyright (c) 2026 VisibleUI contributors`）；根与 5 个发布包 `version: 0.7.0-beta.1`、`license: MIT`；5 包各自补齐 `README.md` 与 `LICENSE`；通过 `changeset pre enter beta` + `changeset version` 从 `0.7.0-beta.0` 生成 `0.7.0-beta.1`、`.changeset/pre.json`、`.changeset/pre/multi-platform.md` 与每包 `CHANGELOG.md`；`.changeset/config.json` 固定组保持。README 双语许可证/版本段同步。
+- **V7-T05 叠层 `portalContainer`（2A）**：`docs/adr-portal-container.md`；`packages/react/src/utils/portalMode.ts` 新增并导出 `PortalContainer` 类型；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 8 个入口支持可选 `portalContainer` 并透传 Base UI Portal 的 `container`，默认仍 `document.body`；8 个组件页 Props 表新增该行（中英，chrome 共享文案）；新增 `packages/react/test/portal-container.test.tsx` 9 个用例（8 组件挂载到指定容器 + 默认 body）。
+- **V7-T06 Docs Specimen 基元 + 4 页 pilot**：新增 docs-only `SpecimenPlate`（版号按导航顺序派生、`PLATE nn · 名称`、`WEB · REACT 19`、`bg-surface` 卡纸 + `bg-canvas` 画心 + 1px 发丝框 + 四角十字、`role="group"`/aria-label、舞台 `aria-hidden`+`inert`、双语图注、`#slug`）；页头/平台切换条改为绝对定位 meta 行（16 个平台支持页保持 `?platform=mobile` 切换、键盘与侧栏不动）；pilot 4 页完成并截图核对：Button（4 变体 × 3 尺寸 + loading/disabled 矩阵）、Badge（6 色调 × sm/md + 图标/方点/组合）、TextField（4 个真实字段片段）、Dialog（经 `portalContainer` 在画心内渲染真实打开态，非模态不锁滚动）；原首个 Demo 的代码块默认折叠（「查看代码/收起代码」`aria-expanded`，点击后显示 CodeBlock）。pilot 前后（1440×900 中文页首屏）：Button 首个预览 top 531 / h 84 → 样张 top **235** / 舞台 **320**（样张底 649 ≤ 900）；Badge top 448 / h 144 → top **235** / 舞台 **320**（底 649）；4 页样张 top 均 235、舞台 ≥320、底 ≤671；页头标题回到 y=92（原带平台条时 y=199）。
+- **文档/校验同步**：`apps/docs/src/docs.css` 新增样张与折叠代码样式；`PageBlocks.Demo` 新增 `collapsibleCode`；`tests/specimen.spec.ts` 新增 9 条测试（4 页几何/可访问/折叠代码 + 8 张样张明暗基线 + Dialog 打开态与滚动不锁）；重生成 84 篇 llms + 2 索引；视觉基线按实际变化刷新；全部相对链接校验通过。
+
+### 9.2 进行中 / 阻塞（不得当成完成）
+
+- **V7-T02 部分完成**：`node scripts/check-pack.mjs` PASS（5 包：tokens 11 files / icons 6 / react 113 / charts 45 / native 64，导出入口、类型、CSS、README、LICENSE 均在 tarball 内，无 src/tests/配置泄漏）；修复了 `@visible-ui/react` 两个 locale 子路径导出指向不存在的 `dist/locales/*.js`（实际为 `dist/locale/*.js`）的真实发布 bug；`pnpm pack` 生成 5 个 tarball 到 `/tmp/vui-packs`（`workspace:*` 已改写为 `0.7.0-beta.1`）；干净 `/tmp/vui-consumer`（Vite 8）经 npm 从 tarball 安装并 `vite build` 成功（CSS 75.15 kB / gzip 10.74 kB，JS 239.19 kB / gzip 75.65 kB，含 react-dom）。**npm 未发布**：`npm whoami` → `ENEEDAUTH`（本机未登录；当前 registry 为 npmmirror）；`pnpm --filter @visible-ui/react publish --dry-run --no-git-checks --tag beta` 仅输出 WARN Skip dry run。需主人 `npm login` / 提供发布环境后执行 `changeset publish --tag beta` 或等价发布并 `npm view` 核对。
+- **V7-T03 部分完成**：README 英文/中文 Quick start 改为消费者路径（`pnpm add @visible-ui/tokens @visible-ui/react` → 引 CSS → 首个组件，仓库开发步骤移至 CONTRIBUTING/脚本说明）；`/start/quick-start` 中英内容更新（移除 icons 安装、0.1.0/workspace-only 文案、修正 requirements、Native 标 Preview、五包口径）；docs tests 的旧断言 `.docs-code-block` 仍通过（`pnpm add @visible-ui/tokens` 前缀保留）。**未完成**：Next App Router 干净项目未实际运行；tarball 消费验证为 Vite 项目，npm 正式安装待发布。
+- **V7-T04 未开始**：公开/内部文档分层（`docs/internal/`、公开 CHANGELOG 精简、README 内部任务叙事清理）留待后续轮次；README 中仍存历史 Forge/Blueprint 章节与旧计数。
+- **M2–M7 未开始**（V7-T07–V7-T35）。
+
+### 9.3 验证命令与结果（本轮）
+
+- `pnpm --filter @visible-ui/react test`：**26 files / 146 tests passed**（含 `portal-container.test.tsx` 9 条；上轮 137）。
+- `pnpm --filter @visible-ui/react build`：通过；`pnpm --filter @visible-ui/docs typecheck`：通过。
+- `node scripts/check-pack.mjs`：**PASS**（5 包）。
+- `pnpm --filter @visible-ui/docs build`：**84 页预渲染**（42 路由 × 2）；`pnpm docs:generate`：84 Markdown + 2 索引；`pnpm docs:check`：**PASS**（84 页 + 2 索引、254 条站内链接）；`pnpm check:i18n`：**PASS**。
+- Playwright（Chrome 159）：`tests/specimen.spec.ts` **9 passed**；`tests/visual.spec.ts` **21 passed**（基线已含 pilot 4 页与样张 8 张 + 受影响页面刷新）；`tests/a11y.spec.ts + tests/docs.spec.ts + tests/platform.spec.ts` **198 passed**（含 axe 全套）；`tests/interactions.spec.ts + tests/docs.spec.ts + tests/specimen.spec.ts` 除当时 TextField 样张基线外 56 passed，更新基线后单独复跑 `tests/specimen.spec.ts` 9 passed。未在本轮重跑整包 `pnpm check`（M2–M7 未完成，最终 M7 再跑全量并记录）。
+- **未验证/边界**：npm 发布未执行；Next 干净消费项目未跑；Windows/Linux 未涉及；未做手工读屏（M6）。
+
+### 9.4 下一步（M1 余项）
+
+1. V7-T03：用干净的 Next App Router 项目验证 tarball/npm 消费并补记录。
+2. V7-T04：移动内部记录到 `docs/internal/`、精简公开 CHANGELOG/README 内部叙事、更新链接并重生成 llms。
+3. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。

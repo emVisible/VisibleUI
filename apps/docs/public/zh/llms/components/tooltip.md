@@ -29,6 +29,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| Tooltip · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | content | ReactNode | — | 气泡内容，建议一两个短句；可包含简单文本与行内代码。 |
 | children | ReactElement | — | 唯一触发器元素；Tooltip 的触发属性会合并到它上面（不需要额外包裹 div）。 |
 | side | "top" \| "bottom" \| "left" \| "right" | "top" | 优先出现的一侧，空间不足时自动翻转。 |

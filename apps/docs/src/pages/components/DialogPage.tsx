@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -13,6 +13,7 @@ import {
   DialogTrigger,
   TextField,
 } from "@visible-ui/react";
+import { SpecimenPlate } from "../../components/SpecimenPlate";
 import {
   A11y,
   Demo,
@@ -23,6 +24,7 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { dialogCopy } from "../../content/components/dialog";
 
 function RenameDialog() {
@@ -94,15 +96,53 @@ function SizeDialog({ size, label }: { size: "sm" | "md" | "lg"; label: string }
   );
 }
 
+function DialogSpecimen() {
+  const copy = pickCopy(useDocsLocale(), dialogCopy);
+  const portalRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="docs-specimen__frame" ref={portalRef}>
+      <Dialog open modal={false} onOpenChange={() => {}}>
+        <DialogContent
+          size="sm"
+          showClose={false}
+          portalContainer={portalRef}
+          aria-modal="false"
+        >
+          <DialogHeader>
+            <DialogTitle>{copy.dialogTitle}</DialogTitle>
+            <DialogDescription>{copy.dialogDescription}</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            <p className="docs-caption">{copy.workspaceNameDescription}</p>
+          </DialogBody>
+          <DialogFooter>
+            <Button variant="ghost" size="sm">
+              {copy.cancel}
+            </Button>
+            <Button size="sm">{copy.saveChanges}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
 export function DialogPage() {
   const copy = pickCopy(useDocsLocale(), dialogCopy);
+  const chrome = chromeCopy[useDocsLocale()];
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <div className="docs-plate-block">
+        <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+        <SpecimenPlate slug="components/dialog" caption={copy.specimenCaption}>
+          <DialogSpecimen />
+        </SpecimenPlate>
+      </div>
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
-        <Demo layout="column" code={copy.code} label={copy.demoLabel}>
+        <Demo layout="column" code={copy.code} label={copy.demoLabel} collapsibleCode>
           <RenameDialog />
         </Demo>
       </Section>
@@ -152,6 +192,12 @@ export function DialogPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "DialogContent · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "Dialog · open / defaultOpen",
               type: "boolean",

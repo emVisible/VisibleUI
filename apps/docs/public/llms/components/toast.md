@@ -57,6 +57,7 @@ import { ToastProvider } from "@visible-ui/react/toast";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| ToastProvider · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | ToastProvider · children | ReactNode | — | App content; the single viewport and default Toast renderer are rendered after it automatically. |
 | ToastProvider · timeout / limit | number | 5000 / 3 | Default auto-dismiss time (0 disables auto-dismiss) and maximum simultaneously visible Toasts; older Toasts beyond the limit are marked data-limited and hidden. |
 | ToastProvider · position | "bottom-right" \| "bottom-left" \| "top-right" \| "top-left" \| "bottom-center" | "bottom-right" | Viewport position; narrows automatically on mobile. |

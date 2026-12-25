@@ -5,6 +5,16 @@ const en = {
   eyebrow: "COMPONENTS · FORMS",
   title: "TextField",
   lead: "Single-line input field that wraps label, description, error and affixes in one field shell.",
+  specimenCaption: "Default, filled, error and disabled fields in sm / md with label, description and leading icon.",
+  specimenSlugLabel: "Workspace slug",
+  specimenSlugDescription: "Used in URLs and CLI commands.",
+  specimenSlugValue: "acme-docs",
+  specimenOwnerLabel: "Owner email",
+  specimenOwnerValue: "ada@",
+  specimenBillingLabel: "Billing ID",
+  specimenBillingValue: "ws_ametrine",
+  specimenDisplayLabel: "Display name",
+  specimenDisplayPlaceholder: "Required",
   code: `<TextField
   label="Workspace name"
   description="Shown in the sidebar and invitation emails."
@@ -89,6 +99,16 @@ const zh: typeof en = {
   eyebrow: "COMPONENTS · FORMS",
   title: "TextField",
   lead: "单行输入字段，把标签、说明、错误与前后缀收在同一个字段外壳里。",
+  specimenCaption: "默认、已填写、错误与禁用输入框，覆盖 sm / md，并展示标签、描述与前置图标。",
+  specimenSlugLabel: "工作区短名",
+  specimenSlugDescription: "用于 URL 与命令行。",
+  specimenSlugValue: "acme-docs",
+  specimenOwnerLabel: "负责人邮箱",
+  specimenOwnerValue: "ada@",
+  specimenBillingLabel: "账单 ID",
+  specimenBillingValue: "ws_ametrine",
+  specimenDisplayLabel: "显示名称",
+  specimenDisplayPlaceholder: "必填",
   code: `<TextField
   label="工作区名称"
   description="显示在侧边栏与邀请邮件中。"

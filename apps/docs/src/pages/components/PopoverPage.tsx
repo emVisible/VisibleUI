@@ -20,10 +20,12 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { popoverCopy } from "../../content/components/popover";
 
 export function PopoverPage() {
   const copy = pickCopy(useDocsLocale(), popoverCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const [selected, setSelected] = useState<string[]>([copy.filterOptions[0]]);
   const [applied, setApplied] = useState<string[]>([copy.filterOptions[0]]);
 
@@ -110,6 +112,12 @@ export function PopoverPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "PopoverContent · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "Popover · open / defaultOpen / onOpenChange",
               type: "boolean / (open, details) => void",

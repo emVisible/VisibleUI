@@ -11,7 +11,7 @@ English · [简体中文](#简体中文)
 One source of truth for design tokens, 30 accessible React 19 Web components, 14 React Native components, a two-tier charts package for Web and React Native Skia v3, and a documentation site built with VisibleUI itself.
 Visual style: square corners, 1px hairline borders, flat surfaces without shadows, warm paper and warm black, a muted slate-violet accent, serif 500 display, sans UI, mono micro labels.
 
-> **Status:** v0.6 multi-platform Forge · 30 Web components + `@visible-ui/native` (theme provider + 14 subpath components) + `@visible-ui/charts` (`/core`, `/web`, `/native` Skia v3) + docs `Web / 移动端` platform switch + desktop WebView guide. Task IDs, deviations and the verification record live in [docs/blueprint-platforms.md](docs/blueprint-platforms.md); v0.5 ADR deferrals are superseded for the native/charts slice while eject/registry/MCP/Skills remain deferred. Package versions remain 0.1.0 and are not yet published to npm · license is pending (see [LICENSE](LICENSE)).
+> **Status:** v0.6 multi-platform Forge · 30 Web components + `@visible-ui/native` (theme provider + 14 subpath components) + `@visible-ui/charts` (`/core`, `/web`, `/native` Skia v3) + docs `Web / 移动端` platform switch + desktop WebView guide. Task IDs, deviations and the verification record live in [docs/blueprint-platforms.md](docs/blueprint-platforms.md); v0.5 ADR deferrals are superseded for the native/charts slice while eject/registry/MCP/Skills remain deferred. Packages are versioned `0.7.0-beta.1` under the MIT license; the first npm publish is pending account authentication (not yet on the registry).
 
 ## Visual system
 
@@ -55,11 +55,10 @@ Visual style: square corners, 1px hairline borders, flat surfaces without shadow
 
 ## Quick start
 
-Requirements: Node >= 22, pnpm 11.
+Consumer requirements: **React 19 and React DOM 19** (peer dependencies supplied by your app). Node.js ≥ 22 and pnpm 11 are only needed for repository tooling.
 
 ```bash
-pnpm install
-pnpm build
+pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
 ```tsx
@@ -72,13 +71,7 @@ import { Field, FieldControl, FieldError, FieldLabel } from "@visible-ui/react/f
 
 export function Settings() {
   return (
-    <VisibleUIProvider
-      locale="zh-CN"
-      messages={{
-        alertDismiss: "关闭提示",
-        toastRegion: "通知中心",
-      }}
-    >
+    <VisibleUIProvider locale="en-US">
       <ToastProvider>
         <div data-mode="dark">
           <Field name="workspace">
@@ -94,9 +87,11 @@ export function Settings() {
 }
 ```
 
-Set `data-mode` on `<html>` (recommended) or on any subtree root; without it the Light tokens apply. Portaled layers (Select listbox, Dialog, Tooltip) carry the nearest ancestor `data-mode` with them, so subtree theming works for overlays too.
+Set `data-mode` on `<html>` (recommended) or on any subtree root; without it the Light tokens apply. Portaled layers (Select listbox, Dialog, Tooltip) carry the nearest ancestor `data-mode` with them. See the [Quick start page](https://github.com/emVisible/VisibleUI/blob/main/apps/docs/src/content/start/quick-start.ts) in the docs for Next.js RSC, on-demand subpaths, copy overrides, Theme Contract v1 and React Native Preview notes.
 
-React Native theme:
+Current release line: `0.7.0-beta.1`, MIT licensed. Repository development (`pnpm install`, `pnpm build`, tests) is documented in [CONTRIBUTING.md](CONTRIBUTING.md); npm publication of the first beta is pending registry authentication — if your registry does not serve it yet, use `pnpm pack` tarballs from the repository the same way.
+
+React Native Preview theme (the separate `@visible-ui/native` package):
 
 ```ts
 import { getNativeTheme } from "@visible-ui/native";
@@ -219,7 +214,7 @@ VisibleUI/
 - `pnpm check` ran on macOS with Node 24 / pnpm 11 and Chrome 159. Safari pointer interaction, Firefox pointer interaction (DOM-click smoke only) and real screen readers (VoiceOver/NVDA/JAWS/TalkBack) are not yet verified as automated gates; v0.4 manual checklist and smoke record are in [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4.
 - Native components and charts are verified by unit tests with mocked RN / Skia primitives plus a real-device smoke run of `apps/native-smoke` (iPhone 12, iOS 27.2.1): Release build, install and launch passed, and touch-driven checks covered scrolling, Tabs, Dialog, drag-dismissed Sheet, Toast, chart crosshair/tooltips and Light↔Dark switching, with 9 device screenshots and a 25.5 s recording in `apps/native-smoke/evidence/` (`ios-gallery-light.png`, `ios-gallery-dark.png`, `ios-charts-light.png`, `ios-charts-dark.png`, `ios-chart-tooltips-dark.png`, `ios-charts-tooltips-dark.png`, `ios-dialog-light.png`, `ios-sheet-light.png`, `ios-toast-light.png`, `ios-interactions.mp4`). `apps/native-smoke` TypeScript and `expo export` (iOS 873 modules / Android 871 modules, 2.1 MB `.hbc` each) pass after pinning Metro to a single React Native copy with `metro.config.js` + `babel-preset-expo`; its Jest-expo + RNTL + react-native-skia CanvasKit test harness passes (2 suites / 3 tests). Still unverified: VoiceOver/TalkBack spoken interactions, AppState background stop-drawing, reduced motion, Android physical device rendering and native per-frame FPS / JS-UI thread profiling (App Launch lifecycle 145.37 ms and 1 s CPU/memory/thread samples are recorded in [docs/research/charts-perf/device-ios.md](docs/research/charts-perf/device-ios.md)). Electron smoke is verified on macOS only; Windows/Linux Electron and Tauri are unverified. See [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9.3.
 - Visual baselines were captured on macOS + Chrome 159. Regenerate them on other platforms as described in [CONTRIBUTING.md](CONTRIBUTING.md).
-- Packages remain at 0.1.0 and are not published to npm. The license is not decided; `LICENSE` is a placeholder.
+- Packages are versioned `0.7.0-beta.1` under the MIT license ([LICENSE](LICENSE)); npm publish is pending account authentication and not yet on the registry.
 
 ## Research and blueprint
 
@@ -246,7 +241,7 @@ VisibleUI/
 
 ## License
 
-License pending — see [LICENSE](LICENSE). Until a formal license replaces the placeholder, all rights are reserved.
+MIT © 2026 VisibleUI contributors — see [LICENSE](LICENSE).
 
 ---
 
@@ -256,7 +251,7 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 
 一个主题，两种模式。直角、发丝线、无阴影的平面系统：暖纸与暖黑、克制的灰紫强调、衬线 500 标题、无衬线界面与等宽微标签。
 
-> **状态：** v0.6 多端扩展 Forge · 30 个 Web 组件 + `@visible-ui/native`（主题 Provider + 14 个子路径组件）+ `@visible-ui/charts`（`/core`、`/web`、Skia v3 `/native`）+ 文档右侧 `Web / 移动端` 切换 + 桌面 WebView 指南；任务 ID、偏差与验证记录见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md)；eject/registry/MCP/Skills 仍延后；包版本仍为 0.1.0、尚未发布到 npm · 许可证待定（见 [LICENSE](LICENSE)）。
+> **状态：** v0.6 多端扩展 Forge · 30 个 Web 组件 + `@visible-ui/native`（主题 Provider + 14 个子路径组件）+ `@visible-ui/charts`（`/core`、`/web`、Skia v3 `/native`）+ 文档右侧 `Web / 移动端` 切换 + 桌面 WebView 指南；任务 ID、偏差与验证记录见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md)；eject/registry/MCP/Skills 仍延后；包版本 `0.7.0-beta.1` · MIT 许可证（见 [LICENSE](LICENSE)）；npm 首次发布待账号认证，尚未上线。
 
 ### 视觉系统
 
@@ -298,11 +293,10 @@ License pending — see [LICENSE](LICENSE). Until a formal license replaces the 
 
 ### 快速开始
 
-要求：Node ≥ 22、pnpm 11。
+消费者要求：**React 19 与 React DOM 19**（作为 peerDependencies 由应用提供）。Node.js ≥ 22 与 pnpm 11 仅用于本仓库工具链。
 
 ```bash
-pnpm install
-pnpm build
+pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
 ```tsx
@@ -315,19 +309,13 @@ import { Field, FieldControl, FieldError, FieldLabel } from "@visible-ui/react/f
 
 export function Settings() {
   return (
-    <VisibleUIProvider
-      locale="zh-CN"
-      messages={{
-        alertDismiss: "关闭提示",
-        toastRegion: "通知中心",
-      }}
-    >
+    <VisibleUIProvider locale="zh-CN">
       <ToastProvider>
         <div data-mode="dark">
           <Field name="workspace">
             <FieldLabel required>工作区名称</FieldLabel>
-            <FieldControl placeholder="例如：Ametrine" required />
-            <FieldError match={false}>工作区名称为必填项。</FieldError>
+            <FieldControl placeholder="Ametrine" required />
+            <FieldError match={false}>请填写工作区名称。</FieldError>
           </Field>
           <Button loading>保存更改</Button>
         </div>
@@ -337,20 +325,22 @@ export function Settings() {
 }
 ```
 
-把 `data-mode` 设在 `<html>`（推荐）或任意子树根元素上；未设置时为 Light。Select 下拉列表、Dialog、Tooltip 等 Portal 弹层会自动携带最近祖先的 `data-mode`，子树主题对浮层同样生效。
+在 `<html>`（推荐）或任意子树根设置 `data-mode`；未设置时使用 Light。文档站「快速开始」页包含 Next.js RSC、按需子路径、文案覆写、Theme Contract v1 与 React Native Preview 说明。
 
-React Native 主题：
+当前发布线：`0.7.0-beta.1`，MIT 许可证。仓库开发（`pnpm install`、`pnpm build`、测试）见 [CONTRIBUTING.md](CONTRIBUTING.md)；首次 npm 发布待注册表认证；若当前注册表尚不可安装，可按同样方式使用仓库 `pnpm pack` 的 tarball。
+
+React Native Preview 主题（独立的 `@visible-ui/native` 包）：
 
 ```ts
 import { getNativeTheme } from "@visible-ui/native";
 
 const theme = getNativeTheme("dark");
-theme.colors.bgCanvas;        // 与 Web 同一语义令牌
-theme.colors.bgRaised;        // 浮起层表面（平面，配 1px 边框使用）
-theme.spacing[4];             // 16（number）
-theme.radius.md;              // 0（number）—— 默认直角
-theme.typography.family.sans; // string[] 回退栈
-theme.motion.duration.base;   // 220（ms）
+theme.colors.bgCanvas;        // 与 Web 相同的语义令牌
+theme.colors.bgRaised;
+theme.spacing[4];
+theme.radius.md;
+theme.typography.family.sans;
+theme.motion.duration.base;
 ```
 
 ### 组件
@@ -442,7 +432,7 @@ Playwright 默认使用本机 Google Chrome（`channel: "chrome"`），无需下
 - `pnpm check` 在本机 macOS（Node 24 / pnpm 11）与 Chrome 159 上运行；Safari/Firefox 真实指针交互（仅 DOM-click smoke）与真实读屏（VoiceOver/NVDA/JAWS/TalkBack）未作为自动门禁；v0.4 人工清单与 smoke 记录见 [docs/blueprint-v0.4.md](docs/blueprint-v0.4.md) §4。
 - Native 组件与图表已由 mock RN/Skia 的单元测试验证，并在 `apps/native-smoke` 的 iOS 真机（iPhone 12，iOS 27.2.1）完成 Release 构建、安装与运行：触控验收覆盖滚动、Tabs、Dialog 开关、Sheet 拖拽关闭、Toast、图表十字线/Tooltip 与 Light↔Dark 实时切换，9 张设备截图 + 25.5s 录屏已保存于 `apps/native-smoke/evidence/`（`ios-gallery-light/dark.png`、`ios-charts-light/dark.png`、`ios-chart-tooltips-dark.png`、`ios-charts-tooltips-dark.png`、`ios-dialog-light.png`、`ios-sheet-light.png`、`ios-toast-light.png`、`ios-interactions.mp4`）；`tsc --noEmit` 与 `expo export`（修复重复 React Native 后 iOS 873 modules / Android 871 modules，各 2.1MB `.hbc`）通过。仍未验证：VoiceOver/TalkBack 实机读屏与操作、AppState 后台/离屏停画、减动效、Android 真机渲染、原生逐帧 FPS/JS-UI 线程剖析（已采 App Launch 生命周期 145.37ms 与 1s 粒度 CPU/内存/线程，见 [docs/research/charts-perf/device-ios.md](docs/research/charts-perf/device-ios.md)）。Electron 冒烟仅在 macOS 验证；Windows/Linux Electron 与 Tauri 未验证。详见 [docs/blueprint-platforms.md](docs/blueprint-platforms.md) §9.3。
 - 截图基线在本机 macOS + Chrome 159 上生成；其他系统需按 [CONTRIBUTING.md](CONTRIBUTING.md) 重新生成。
-- 包版本仍为 0.1.0、尚未发布到 npm；许可证未定，[LICENSE](LICENSE) 为占位说明。
+- 包版本为 `0.7.0-beta.1`、MIT 许可证（见 [LICENSE](LICENSE)）；npm 首次发布待账号登录认证，尚未上线 npm。
 
 ### 调研与蓝本
 

@@ -43,6 +43,7 @@ All four directions share one Drawer component: side widths vary by size, and to
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| DrawerContent · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | Drawer · open / defaultOpen / onOpenChange | boolean / boolean / (open) => void | — | Controlled or uncontrolled open state; also supports Base UI root props such as modal, swipeDirection, snapPoints, and actionsRef. |
 | DrawerTrigger | button props + render | — | Renders a button by default; use render to delegate to a component such as Button. The trigger button's data-mode is carried through the Portal to the backdrop and panel. |
 | DrawerContent · placement | "right" \| "left" \| "top" \| "bottom" | "right" | Direction the panel slides in from; bottom is the Sheet familiar on mobile. |

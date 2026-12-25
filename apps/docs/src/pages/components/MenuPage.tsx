@@ -11,10 +11,12 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { menuCopy } from "../../content/components/menu";
 
 export function MenuPage() {
   const copy = pickCopy(useDocsLocale(), menuCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const [lastAction, setLastAction] = useState<string | null>(null);
 
   return (
@@ -100,6 +102,12 @@ export function MenuPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "MenuContent · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "Menu · open / defaultOpen / onOpenChange",
               type: "boolean / (open, details) => void",

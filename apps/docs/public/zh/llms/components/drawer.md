@@ -43,6 +43,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| DrawerContent · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | Drawer · open / defaultOpen / onOpenChange | boolean / boolean / (open) => void | — | 受控或非受控开关；也支持 Base UI 的 modal、swipeDirection、snapPoints、actionsRef 等根属性。 |
 | DrawerTrigger | button props + render | — | 默认按钮，可用 render 委托给 Button 等组件；触发按钮的 data-mode 会随 Portal 携带到遮罩与面板。 |
 | DrawerContent · placement | "right" \| "left" \| "top" \| "bottom" | "right" | 面板滑入方向；bottom 即移动端熟悉的 Sheet。 |

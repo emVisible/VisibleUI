@@ -2,28 +2,13 @@
 
 模态对话框，内置焦点陷阱、Esc 关闭与焦点归还。
 
+PLATE 27DialogWEB · REACT 19
+
+对话框在遮罩中的完整表面：标题区、正文与底部操作同时呈现。#dialog
+
 ## 实时示例
 
 打开对话框后：焦点进入并限制在内部；按 Esc、点击遮罩或关闭按钮都会关闭并把焦点还给触发器。
-
-```
-<Dialog>
-  <DialogTrigger render={<Button />}>重命名工作区</DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>重命名工作区</DialogTitle>
-      <DialogDescription>所有成员都会看到新名称。</DialogDescription>
-    </DialogHeader>
-    <DialogBody>
-      <TextField label="工作区名称" defaultValue="Ametrine" />
-    </DialogBody>
-    <DialogFooter>
-      <DialogClose render={<Button variant="ghost" />}>取消</DialogClose>
-      <DialogClose render={<Button />}>保存</DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-```
 
 ## 尺寸
 
@@ -46,6 +31,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| DialogContent · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | Dialog · open / defaultOpen | boolean | — | 受控或非受控打开状态。 |
 | Dialog · onOpenChange | (open, details) => void | — | 打开状态变化时回调（Esc、遮罩、关闭按钮都会触发）。 |
 | Dialog · modal | boolean \| 'trap-focus' | true | 是否模态：限制外部交互、锁定滚动、焦点陷阱。 |

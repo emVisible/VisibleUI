@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { CircleCheck, CircleX } from "@visible-ui/icons";
 import { CodeBlock as UiCodeBlock, Kbd, ScrollArea } from "@visible-ui/react";
 import { useDocsLocale } from "../i18n/DocsI18n";
@@ -48,15 +48,28 @@ export function Demo({
   controls,
   layout = "row",
   label,
+  collapsibleCode = false,
 }: {
   code?: string;
   children: ReactNode;
   controls?: ReactNode;
   layout?: "row" | "column" | "start";
   label?: string;
+  /** Hide the code block behind an accessible toggle (docs specimen Playground pattern). */
+  collapsibleCode?: boolean;
 }) {
+  const locale = useDocsLocale();
+  const codeId = useId();
+  const [codeOpen, setCodeOpen] = useState(false);
+  const toggleLabel = codeOpen
+    ? locale === "zh-CN"
+      ? "收起代码"
+      : "Hide code"
+    : locale === "zh-CN"
+      ? "查看代码"
+      : "View code";
   return (
-    <div className="docs-demo">
+    <div className="docs-demo" data-code-collapsible={collapsibleCode ? "" : undefined}>
       {controls ? <div className="docs-demo__controls">{controls}</div> : null}
       <div
         className="docs-demo__preview"
@@ -66,7 +79,28 @@ export function Demo({
       >
         {children}
       </div>
-      {code ? <UiCodeBlock className="docs-demo__code" code={code} /> : null}
+      {code ? (
+        collapsibleCode ? (
+          <>
+            <div className="docs-demo__code-toggle-row">
+              <button
+                type="button"
+                className="docs-demo__code-toggle"
+                aria-expanded={codeOpen}
+                aria-controls={codeId}
+                onClick={() => setCodeOpen((open) => !open)}
+              >
+                {toggleLabel}
+              </button>
+            </div>
+            {codeOpen ? (
+              <UiCodeBlock id={codeId} className="docs-demo__code" code={code} />
+            ) : null}
+          </>
+        ) : (
+          <UiCodeBlock className="docs-demo__code" code={code} />
+        )
+      ) : null}
     </div>
   );
 }

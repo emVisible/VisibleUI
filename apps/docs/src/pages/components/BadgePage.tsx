@@ -9,6 +9,7 @@ import {
   Section,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { SpecimenPlate } from "../../components/SpecimenPlate";
 import { badgeCopy } from "../../content/components/badge";
 
 const TONES = ["neutral", "accent", "success", "warning", "danger", "info"] as const;
@@ -22,14 +23,48 @@ export function BadgePage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        lead={copy.lead}
-      />
+      <div className="docs-plate-block">
+        <PageHeader
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          lead={copy.lead}
+        />
+        <SpecimenPlate slug="components/badge" caption={copy.specimenCaption}>
+          <div className="docs-specimen__badges">
+            <div className="docs-specimen__row">
+              {tones.map((item) => (
+                <Badge key={item.tone} tone={item.tone}>
+                  {item.label}
+                </Badge>
+              ))}
+            </div>
+            <div className="docs-specimen__row">
+              {tones.map((item) => (
+                <Badge key={item.tone} tone={item.tone} size="md" dot>
+                  {item.label}
+                </Badge>
+              ))}
+            </div>
+            <div className="docs-specimen__row">
+              <Badge tone="accent" icon={<Sparkles size={12} />}>
+                {copy.demoNewFeature}
+              </Badge>
+              <Badge tone="success" icon={<CircleCheck size={12} />}>
+                {copy.demoPublished}
+              </Badge>
+              <Badge tone="neutral" icon={<CircleDot size={12} />}>
+                {copy.demoDraft}
+              </Badge>
+              <Badge tone="danger" dot>
+                {copy.demoBlocked}
+              </Badge>
+            </div>
+          </div>
+        </SpecimenPlate>
+      </div>
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
-        <Demo layout="column" code={copy.code} label={copy.demoLabel}>
+        <Demo layout="column" code={copy.code} label={copy.demoLabel} collapsibleCode>
           <div className="docs-row">
             {tones.map((item) => (
               <Badge key={item.tone} tone={item.tone}>

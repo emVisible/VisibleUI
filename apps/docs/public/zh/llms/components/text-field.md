@@ -2,18 +2,13 @@
 
 单行输入字段，把标签、说明、错误与前后缀收在同一个字段外壳里。
 
+PLATE 10TextFieldWEB · REACT 19
+
+默认、已填写、错误与禁用输入框，覆盖 sm / md，并展示标签、描述与前置图标。#text-field
+
 ## 实时示例
 
 输入内容，或切换字段尺寸、错误与禁用状态。
-
-```
-<TextField
-  label="工作区名称"
-  description="显示在侧边栏与邀请邮件中。"
-  placeholder="例如：Ametrine"
-  leading={<Search size={14} />}
-/>
-```
 
 ## 状态
 

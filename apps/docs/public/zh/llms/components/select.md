@@ -30,6 +30,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| Select · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | options | { value: string; label: ReactNode; disabled?: boolean }[] | — | 选项列表；空数组时显示 emptyMessage。 |
 | value / defaultValue | string \| null | — | 受控 / 非受控值；null 显示 placeholder。 |
 | onValueChange | (value: string \| null) => void | — | 选中项变化时回调，参数为选项 value。 |

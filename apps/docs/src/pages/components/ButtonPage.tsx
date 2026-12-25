@@ -13,6 +13,7 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { SpecimenPlate } from "../../components/SpecimenPlate";
 import { buttonCopy } from "../../content/components/button";
 
 export function ButtonPage() {
@@ -25,12 +26,40 @@ export function ButtonPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <div className="docs-plate-block">
+        <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+        <SpecimenPlate slug="components/button" caption={copy.specimenCaption}>
+          <div className="docs-specimen__matrix">
+            {(["sm", "md", "lg"] as const).map((plateSize) => (
+              <div className="docs-specimen__row" key={plateSize}>
+                <span className="docs-specimen__rowlabel">{plateSize}</span>
+                <Button size={plateSize}>{copy.saveChanges}</Button>
+                <Button size={plateSize} variant="secondary">
+                  {copy.cancel}
+                </Button>
+                <Button size={plateSize} variant="ghost">
+                  {copy.learnMore}
+                </Button>
+                <Button size={plateSize} variant="danger">
+                  {copy.deleteText}
+                </Button>
+                <Button size={plateSize} loading>
+                  {copy.saveChanges}
+                </Button>
+                <Button size={plateSize} disabled>
+                  {copy.saveChanges}
+                </Button>
+              </div>
+            ))}
+          </div>
+        </SpecimenPlate>
+      </div>
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo
           layout="column"
           code={copy.code}
+          collapsibleCode
           controls={
             <>
               <Control label={copy.demoVariantLabel}>

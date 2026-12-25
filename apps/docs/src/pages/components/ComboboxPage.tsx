@@ -13,11 +13,13 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { comboboxCopy } from "../../content/components/combobox";
 import { PEOPLE_OPTIONS } from "../../demos/workspaceData";
 
 export function ComboboxPage() {
   const copy = pickCopy(useDocsLocale(), comboboxCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const [value, setValue] = useState<string | null>("ada");
   const [options, setOptions] = useState<ComboboxOption[]>(PEOPLE_OPTIONS);
   const [loading, setLoading] = useState(false);
@@ -202,6 +204,12 @@ export function ComboboxPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "Combobox · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "options",
               type: "ComboboxOption[]",

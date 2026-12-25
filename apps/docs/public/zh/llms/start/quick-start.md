@@ -4,35 +4,35 @@
 
 ## 环境要求
 
-Node.js ≥ 22 与 pnpm 11；React 与 React DOM 作为 peerDependencies 由应用提供（≥ 19）。
-
-### Node.js ≥ 22
-
-构建脚本与测试使用 Node 22+ 运行时。
-
-### pnpm 11
-
-仓库锁定 packageManager 为 pnpm@11.7.0；包之间使用 workspace 协议。
+React 19 与 React DOM 19 作为 peerDependencies 由应用提供；Node.js ≥ 22 与 pnpm 11 仅用于本仓库工具链。
 
 ### React 19
 
-peerDependencies 要求 react 与 react-dom ≥ 19；行为原语来自 @base-ui/react。
+react 与 react-dom ≥ 19 作为 peerDependencies 由应用提供；行为原语来自 @base-ui/react。
 
-### 样式与构建
+### 任意包管理器
 
-无需 Tailwind、PostCSS 或运行时 CSS-in-JS；样式是两份显式导入的 CSS。
+消费者可用 npm、pnpm、yarn 或 bun；本仓库工具链锁定 pnpm 11.7.0。
+
+### 样式
+
+无需 Tailwind、PostCSS 或运行时 CSS-in-JS；在应用入口导入两份 CSS 即可。
+
+### Node.js ≥ 22
+
+仅构建脚本与测试需要，安装和使用组件包不需要。
 
 ## 安装
 
-令牌、图标与 React 组件包一起安装；@visible-ui/native 仅在需要 React Native 主题时安装。
+从 npm 安装令牌与 React 组件包；React 19 由应用提供。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。
 
 **终端**
 
 ```
-pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons
+pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
-当前包版本为 0.1.0，尚未发布到 npm；仓库内通过 pnpm workspace 消费与测试。
+版本 0.7.0-beta.1（MIT）。仓库内消费同一套包导出；贡献者命令见 CONTRIBUTING.md。
 
 ## 引入样式
 
@@ -137,7 +137,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
 ## React Native 主题
 
-@visible-ui/native 从同一 DTCG 令牌源生成 React Native 主题数据（当前仅主题）。
+@visible-ui/native 为 Preview 包，由同一 DTCG 源生成（主题 Provider + 14 个组件子路径），不与 Web 对齐。
 
 **theme.ts**
 
@@ -155,7 +155,7 @@ theme.motion.duration.base;   // 220（ms）
 
 ## 包结构
 
-四个可发布包 + 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。
+五个可发布包（tokens、icons、react、native、charts）+ 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。
 
 ### `@visible-ui/tokens`
 

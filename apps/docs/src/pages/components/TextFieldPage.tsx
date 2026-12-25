@@ -12,6 +12,7 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { SpecimenPlate } from "../../components/SpecimenPlate";
 import { textFieldCopy } from "../../content/components/text-field";
 
 export function TextFieldPage() {
@@ -24,12 +25,41 @@ export function TextFieldPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <div className="docs-plate-block">
+        <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+        <SpecimenPlate slug="components/text-field" caption={copy.specimenCaption}>
+          <div className="docs-specimen__fields">
+            <TextField
+              label={copy.specimenSlugLabel}
+              description={copy.specimenSlugDescription}
+              leading={<Search size={14} />}
+              defaultValue={copy.specimenSlugValue}
+            />
+            <TextField
+              label={copy.specimenOwnerLabel}
+              error={copy.stateErrorMessage}
+              defaultValue={copy.specimenOwnerValue}
+            />
+            <TextField
+              label={copy.specimenBillingLabel}
+              disabled
+              defaultValue={copy.specimenBillingValue}
+            />
+            <TextField
+              label={copy.specimenDisplayLabel}
+              required
+              size="sm"
+              placeholder={copy.specimenDisplayPlaceholder}
+            />
+          </div>
+        </SpecimenPlate>
+      </div>
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo
           layout="column"
           code={copy.code}
+          collapsibleCode
           controls={
             <>
               <Control label={copy.demoSizeLabel}>

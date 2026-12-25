@@ -32,6 +32,7 @@ Click "Actions" or open the menu with the keyboard; select an item and read the 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| MenuContent · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | Menu · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | Controlled or uncontrolled open state (Base UI Root primitive). |
 | MenuTrigger · render | ReactElement | — | Merges trigger behavior onto an element such as a Button. |
 | MenuContent · side / align | "top" \| "bottom" \| "left" \| "right" / "start" \| "center" \| "end" | "bottom" / "start" | Preferred side and alignment; flips automatically when space is tight. |

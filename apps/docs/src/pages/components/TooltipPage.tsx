@@ -10,10 +10,12 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { tooltipCopy } from "../../content/components/tooltip";
 
 export function TooltipPage() {
   const copy = pickCopy(useDocsLocale(), tooltipCopy);
+  const chrome = chromeCopy[useDocsLocale()];
 
   return (
     <>
@@ -100,6 +102,12 @@ export function TooltipPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "Tooltip · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "content",
               type: "ReactNode",

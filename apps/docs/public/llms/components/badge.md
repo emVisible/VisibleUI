@@ -2,15 +2,13 @@
 
 Monospace label for metadata, counts and status markers.
 
+PLATE 11BadgeWEB · REACT 19
+
+Six tones in sm / md, with icons, status dots and combined treatments shown together.#badge
+
 ## Live demo
 
 Switch the mode in the top-right corner to see how soft backgrounds and text map in both modes.
-
-```
-<Badge tone="success" dot>Published</Badge>
-<Badge tone="accent" icon={<Sparkles size={12} />}>New feature</Badge>
-<Badge tone="warning" size="md">Pending review</Badge>
-```
 
 ## States and specs
 

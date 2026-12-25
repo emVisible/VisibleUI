@@ -31,6 +31,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| PopoverContent · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | Popover · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | 受控或非受控的打开状态（Base UI Root 原语）。 |
 | PopoverTrigger · render | ReactElement | — | 把触发行为合并到 VisibleUI Button 等元素上。 |
 | PopoverContent · side | "top" \| "bottom" \| "left" \| "right" | "bottom" | 优先出现的一侧，空间不足时自动翻转。 |

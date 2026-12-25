@@ -2,19 +2,13 @@
 
 Primary button for triggering actions, with four variants, three heights and loading/disabled states.
 
+PLATE 01ButtonWEB · REACT 19
+
+Primary, secondary, ghost and danger across sm / md / lg, with loading and disabled states.#button
+
 ## Live demo
 
 Switch variant, size and state to update the button instantly. The code panel shows minimal usage.
-
-```
-<Button variant="primary" size="md" onClick={() => save()}>
-  Save changes
-</Button>
-
-<Button variant="secondary" iconStart={<Check size={14} />}>
-  Cancel
-</Button>
-```
 
 ## States
 

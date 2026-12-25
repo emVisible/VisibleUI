@@ -32,6 +32,7 @@
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| MenuContent · portalContainer | PortalContainer | document.body | 可选的 Portal 挂载目标（HTMLElement、ShadowRoot、ref 或 null），默认挂载到 document.body。 |
 | Menu · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | 受控或非受控的打开状态（Base UI Root 原语）。 |
 | MenuTrigger · render | ReactElement | — | 把触发行为合并到 Button 等元素上。 |
 | MenuContent · side / align | "top" \| "bottom" \| "left" \| "right" / "start" \| "center" \| "end" | "bottom" / "start" | 优先出现方向与对齐方式，空间不足自动翻转。 |

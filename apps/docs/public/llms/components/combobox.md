@@ -58,6 +58,7 @@ const [channels, setChannels] = useState<string[]>(["email"]);
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| Combobox · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | options | ComboboxOption[] | — | Option array: { value, label, description?, disabled? }. value is the form and controlled value; label is displayed and used for default filtering. |
 | multiple | boolean | false | Enables multi-select; selected items appear as chips that can be removed individually or cleared. |
 | value / defaultValue | string \| string[] \| null | — | string \| null for single-select, string[] for multi-select; uncontrolled when value is omitted. |

@@ -31,6 +31,7 @@ Open the filter panel, check categories, and apply; Cancel restores the selectio
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| PopoverContent · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | Popover · open / defaultOpen / onOpenChange | boolean / (open, details) => void | — | Controlled or uncontrolled open state (Base UI Root primitive). |
 | PopoverTrigger · render | ReactElement | — | Merges trigger behavior onto an element such as a VisibleUI Button. |
 | PopoverContent · side | "top" \| "bottom" \| "left" \| "right" | "bottom" | Preferred side; flips automatically when space is tight. |

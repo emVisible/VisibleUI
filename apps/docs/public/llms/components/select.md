@@ -30,6 +30,7 @@ Click or use the keyboard to open the list; try arrow keys to highlight, Enter t
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| Select · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | options | { value: string; label: ReactNode; disabled?: boolean }[] | — | List of options; shows emptyMessage when the array is empty. |
 | value / defaultValue | string \| null | — | Controlled / uncontrolled value; null shows the placeholder. |
 | onValueChange | (value: string \| null) => void | — | Called when the selected option changes, with the option value as argument. |

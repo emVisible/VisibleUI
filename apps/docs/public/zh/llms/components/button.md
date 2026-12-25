@@ -2,19 +2,13 @@
 
 触发操作的主按钮，提供四种变体、三档高度与加载/禁用态。
 
+PLATE 01ButtonWEB · REACT 19
+
+主操作、次要、幽灵与危险四个变体，覆盖 sm / md / lg，并同时展示加载与禁用态。#button
+
 ## 实时示例
 
 切换变体、尺寸与状态，按钮即时更新。代码区为最小用法。
-
-```
-<Button variant="primary" size="md" onClick={() => save()}>
-  保存更改
-</Button>
-
-<Button variant="secondary" iconStart={<Check size={14} />}>
-  取消
-</Button>
-```
 
 ## 状态
 

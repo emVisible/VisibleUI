@@ -29,6 +29,7 @@ Hover or press Tab to focus any demo trigger; the tooltip opens after 300ms and 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| Tooltip · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | content | ReactNode | — | Tooltip content; one or two short sentences work best and may include simple text and inline code. |
 | children | ReactElement | — | The single trigger element; Tooltip's trigger attributes merge onto it (no extra wrapper div needed). |
 | side | "top" \| "bottom" \| "left" \| "right" | "top" | Preferred side; flips automatically when space is tight. |

@@ -5,7 +5,7 @@ const en = {
   eyebrow: "GETTING STARTED · QUICK START",
   title: "Quick start",
   lead: "From environment setup and installation to the first component, modes, on-demand imports, copy overrides and the React Native theme.",
-  installCode: `pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons`,
+  installCode: `pnpm add @visible-ui/tokens @visible-ui/react`,
   cssCode: `import "@visible-ui/tokens/css";
 import "@visible-ui/react/styles.css";`,
   usageCode: `import "@visible-ui/tokens/css";
@@ -61,28 +61,28 @@ theme.typography.family.sans; // string[] fallback stack
 theme.motion.duration.base;   // 220 (ms)`,
   requirementsTitle: "Requirements",
   requirementsDescription:
-    "Node.js ≥ 22 and pnpm 11; React and React DOM are provided by the app as peerDependencies (≥ 19).",
+    "React 19 and React DOM 19 are peerDependencies supplied by your app. Node.js ≥ 22 and pnpm 11 are needed only for repository tooling.",
   requirements: [
-    { title: "Node.js ≥ 22", body: "Build scripts and tests run on Node 22+." },
+    { title: "React 19", body: "react and react-dom ≥ 19 are peerDependencies supplied by the app; behavior primitives come from @base-ui/react." },
     {
-      title: "pnpm 11",
-      body: "The repository pins packageManager to pnpm@11.7.0; packages use the workspace protocol.",
+      title: "Any package manager",
+      body: "npm, pnpm, yarn or bun work for consumers; the repository pins pnpm 11.7.0 for tooling.",
     },
     {
-      title: "React 19",
-      body: "peerDependencies require react and react-dom ≥ 19; behavior primitives come from @base-ui/react.",
+      title: "Styles",
+      body: "No Tailwind, PostCSS or runtime CSS-in-JS; import the two CSS files once at your app entry.",
     },
     {
-      title: "Styles and build",
-      body: "No Tailwind, PostCSS or runtime CSS-in-JS; styles are two explicitly imported CSS files.",
+      title: "Node.js ≥ 22",
+      body: "Only required for repository tooling and tests, not for installing or using the packages.",
     },
   ],
   installTitle: "Install",
   installDescription:
-    "Install tokens, icons and React components together; install @visible-ui/native only when you need the React Native theme.",
+    "Install tokens and React components from npm; React 19 is supplied by the app. The separate @visible-ui/native package is a Preview for the React Native theme and components.",
   installFilename: "Terminal",
   installCaption:
-    "The current package version is 0.1.0 and is not yet published to npm; the repository consumes and tests packages via pnpm workspace.",
+    "Version 0.7.0-beta.1 (MIT). The repository consumes the same package exports; contributor commands live in CONTRIBUTING.md.",
   stylesTitle: "Import styles",
   stylesDescription:
     "Explicitly import token CSS and component CSS at the app entry; component styles live in @layer vis-tokens, vis-base, vis-components, vis-utils, and overrides should prefer component-level --vis-<component>-* variables.",
@@ -107,10 +107,10 @@ theme.motion.duration.base;   // 220 (ms)`,
     "Built-in component copy defaults to English; override it centrally with VisibleUIProvider messages, while per-component props still take precedence. See the Contracts page for all keys.",
   nativeTitle: "React Native theme",
   nativeDescription:
-    "@visible-ui/native generates React Native theme data from the same DTCG token source (theme only for now).",
+    "@visible-ui/native is a Preview package generated from the same DTCG source (theme provider + 14 subpath components); it is not at Web parity.",
   packagesTitle: "Package layout",
   packagesDescription:
-    "Four publishable packages + one private docs site, managed by pnpm workspace with a fixed version group in Changesets.",
+    "Five publishable packages (tokens, icons, react, native, charts) + one private docs site, managed by pnpm workspace with a fixed version group in Changesets.",
   packages: (componentCount: number) => [
     {
       name: "@visible-ui/tokens",
@@ -151,7 +151,7 @@ const zh: typeof en = {
   eyebrow: "GETTING STARTED · QUICK START",
   title: "快速开始",
   lead: "从环境、安装与样式引入，到第一个组件、模式、按需导入、文案覆写与 React Native 主题。",
-  installCode: `pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons`,
+  installCode: `pnpm add @visible-ui/tokens @visible-ui/react`,
   cssCode: `import "@visible-ui/tokens/css";
 import "@visible-ui/react/styles.css";`,
   usageCode: `import "@visible-ui/tokens/css";
@@ -207,27 +207,27 @@ theme.typography.family.sans; // string[] 回退栈
 theme.motion.duration.base;   // 220（ms）`,
   requirementsTitle: "环境要求",
   requirementsDescription:
-    "Node.js ≥ 22 与 pnpm 11；React 与 React DOM 作为 peerDependencies 由应用提供（≥ 19）。",
+    "React 19 与 React DOM 19 作为 peerDependencies 由应用提供；Node.js ≥ 22 与 pnpm 11 仅用于本仓库工具链。",
   requirements: [
-    { title: "Node.js ≥ 22", body: "构建脚本与测试使用 Node 22+ 运行时。" },
+    { title: "React 19", body: "react 与 react-dom ≥ 19 作为 peerDependencies 由应用提供；行为原语来自 @base-ui/react。" },
     {
-      title: "pnpm 11",
-      body: "仓库锁定 packageManager 为 pnpm@11.7.0；包之间使用 workspace 协议。",
+      title: "任意包管理器",
+      body: "消费者可用 npm、pnpm、yarn 或 bun；本仓库工具链锁定 pnpm 11.7.0。",
     },
     {
-      title: "React 19",
-      body: "peerDependencies 要求 react 与 react-dom ≥ 19；行为原语来自 @base-ui/react。",
+      title: "样式",
+      body: "无需 Tailwind、PostCSS 或运行时 CSS-in-JS；在应用入口导入两份 CSS 即可。",
     },
     {
-      title: "样式与构建",
-      body: "无需 Tailwind、PostCSS 或运行时 CSS-in-JS；样式是两份显式导入的 CSS。",
+      title: "Node.js ≥ 22",
+      body: "仅构建脚本与测试需要，安装和使用组件包不需要。",
     },
   ],
   installTitle: "安装",
   installDescription:
-    "令牌、图标与 React 组件包一起安装；@visible-ui/native 仅在需要 React Native 主题时安装。",
+    "从 npm 安装令牌与 React 组件包；React 19 由应用提供。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。",
   installFilename: "终端",
-  installCaption: "当前包版本为 0.1.0，尚未发布到 npm；仓库内通过 pnpm workspace 消费与测试。",
+  installCaption: "版本 0.7.0-beta.1（MIT）。仓库内消费同一套包导出；贡献者命令见 CONTRIBUTING.md。",
   stylesTitle: "引入样式",
   stylesDescription:
     "在应用入口显式导入令牌 CSS 与组件 CSS；组件样式位于 @layer vis-tokens, vis-base, vis-components, vis-utils，覆盖优先使用组件级 --vis-<component>-* 变量。",
@@ -252,10 +252,10 @@ theme.motion.duration.base;   // 220（ms）`,
     "组件内置文案默认为英文；用 VisibleUIProvider 的 messages 集中覆写，组件局部 props 仍然优先。完整键名见契约页。",
   nativeTitle: "React Native 主题",
   nativeDescription:
-    "@visible-ui/native 从同一 DTCG 令牌源生成 React Native 主题数据（当前仅主题）。",
+    "@visible-ui/native 为 Preview 包，由同一 DTCG 源生成（主题 Provider + 14 个组件子路径），不与 Web 对齐。",
   packagesTitle: "包结构",
   packagesDescription:
-    "四个可发布包 + 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。",
+    "五个可发布包（tokens、icons、react、native、charts）+ 一个私有文档站，pnpm workspace 管理，Changesets 固定版本组。",
   packages: (componentCount: number) => [
     {
       name: "@visible-ui/tokens",

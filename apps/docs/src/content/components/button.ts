@@ -5,6 +5,7 @@ const en = {
   eyebrow: "COMPONENTS · ACTIONS",
   title: "Button",
   lead: "Primary button for triggering actions, with four variants, three heights and loading/disabled states.",
+  specimenCaption: "Primary, secondary, ghost and danger across sm / md / lg, with loading and disabled states.",
   code: `<Button variant="primary" size="md" onClick={() => save()}>
   Save changes
 </Button>
@@ -96,6 +97,7 @@ const zh: typeof en = {
   eyebrow: "COMPONENTS · ACTIONS",
   title: "Button",
   lead: "触发操作的主按钮，提供四种变体、三档高度与加载/禁用态。",
+  specimenCaption: "主操作、次要、幽灵与危险四个变体，覆盖 sm / md / lg，并同时展示加载与禁用态。",
   code: `<Button variant="primary" size="md" onClick={() => save()}>
   保存更改
 </Button>

@@ -29,6 +29,7 @@ import {
   StateGrid,
 } from "../../components/PageBlocks";
 import { pickCopy, useDocsLocale } from "../../i18n/DocsI18n";
+import { chromeCopy } from "../../content/chrome";
 import { drawerCopy } from "../../content/components/drawer";
 
 function InviteDrawer({
@@ -133,6 +134,7 @@ function InviteDrawer({
 
 export function DrawerPage() {
   const copy = pickCopy(useDocsLocale(), drawerCopy);
+  const chrome = chromeCopy[useDocsLocale()];
   const [placement, setPlacement] = useState<DrawerPlacement>("right");
   const [size, setSize] = useState<DrawerSize>("md");
   const [open, setOpen] = useState(false);
@@ -246,6 +248,12 @@ export function DrawerPage() {
         <PropsTable
           caption={copy.propsCaption}
           rows={[
+            {
+              name: "DrawerContent · portalContainer",
+              type: "PortalContainer",
+              default: "document.body",
+              description: chrome.portalContainerDesc,
+            },
             {
               name: "Drawer · open / defaultOpen / onOpenChange",
               type: "boolean / boolean / (open) => void",

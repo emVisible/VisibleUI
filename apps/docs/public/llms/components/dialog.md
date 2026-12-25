@@ -2,28 +2,13 @@
 
 Modal dialog with built-in focus trapping, Esc to close, and focus return.
 
+PLATE 27DialogWEB · REACT 19
+
+The dialog surface at rest inside its backdrop: header, body and footer actions together.#dialog
+
 ## Live demo
 
 After opening the dialog, focus enters and stays inside it; pressing Esc, clicking the backdrop, or using a close button closes it and returns focus to the trigger.
-
-```
-<Dialog>
-  <DialogTrigger render={<Button />}>Rename workspace</DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>Rename workspace</DialogTitle>
-      <DialogDescription>All members will see the new name.</DialogDescription>
-    </DialogHeader>
-    <DialogBody>
-      <TextField label="Workspace name" defaultValue="Ametrine" />
-    </DialogBody>
-    <DialogFooter>
-      <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
-      <DialogClose render={<Button />}>Save</DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-```
 
 ## Sizes
 
@@ -46,6 +31,7 @@ Three maximum widths: sm 400px, md 480px (default), lg 640px. Content taller tha
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| DialogContent · portalContainer | PortalContainer | document.body | Optional mount target for the portal (HTMLElement, ShadowRoot, ref or null). Defaults to document.body. |
 | Dialog · open / defaultOpen | boolean | — | Controlled or uncontrolled open state. |
 | Dialog · onOpenChange | (open, details) => void | — | Called when the open state changes (triggered by Esc, backdrop click, or close buttons). |
 | Dialog · modal | boolean \| 'trap-focus' | true | Whether the dialog is modal: blocks outside interaction, locks scroll, and traps focus. |

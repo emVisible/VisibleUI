@@ -4,35 +4,35 @@ From environment setup and installation to the first component, modes, on-demand
 
 ## Requirements
 
-Node.js ≥ 22 and pnpm 11; React and React DOM are provided by the app as peerDependencies (≥ 19).
-
-### Node.js ≥ 22
-
-Build scripts and tests run on Node 22+.
-
-### pnpm 11
-
-The repository pins packageManager to pnpm@11.7.0; packages use the workspace protocol.
+React 19 and React DOM 19 are peerDependencies supplied by your app. Node.js ≥ 22 and pnpm 11 are needed only for repository tooling.
 
 ### React 19
 
-peerDependencies require react and react-dom ≥ 19; behavior primitives come from @base-ui/react.
+react and react-dom ≥ 19 are peerDependencies supplied by the app; behavior primitives come from @base-ui/react.
 
-### Styles and build
+### Any package manager
 
-No Tailwind, PostCSS or runtime CSS-in-JS; styles are two explicitly imported CSS files.
+npm, pnpm, yarn or bun work for consumers; the repository pins pnpm 11.7.0 for tooling.
+
+### Styles
+
+No Tailwind, PostCSS or runtime CSS-in-JS; import the two CSS files once at your app entry.
+
+### Node.js ≥ 22
+
+Only required for repository tooling and tests, not for installing or using the packages.
 
 ## Install
 
-Install tokens, icons and React components together; install @visible-ui/native only when you need the React Native theme.
+Install tokens and React components from npm; React 19 is supplied by the app. The separate @visible-ui/native package is a Preview for the React Native theme and components.
 
 **Terminal**
 
 ```
-pnpm add @visible-ui/tokens @visible-ui/react @visible-ui/icons
+pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
-The current package version is 0.1.0 and is not yet published to npm; the repository consumes and tests packages via pnpm workspace.
+Version 0.7.0-beta.1 (MIT). The repository consumes the same package exports; contributor commands live in CONTRIBUTING.md.
 
 ## Import styles
 
@@ -137,7 +137,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
 ## React Native theme
 
-@visible-ui/native generates React Native theme data from the same DTCG token source (theme only for now).
+@visible-ui/native is a Preview package generated from the same DTCG source (theme provider + 14 subpath components); it is not at Web parity.
 
 **theme.ts**
 
@@ -155,7 +155,7 @@ theme.motion.duration.base;   // 220 (ms)
 
 ## Package layout
 
-Four publishable packages + one private docs site, managed by pnpm workspace with a fixed version group in Changesets.
+Five publishable packages (tokens, icons, react, native, charts) + one private docs site, managed by pnpm workspace with a fixed version group in Changesets.
 
 ### `@visible-ui/tokens`
 
