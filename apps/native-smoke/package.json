@@ -10,9 +10,9 @@
     "build": "expo export --platform ios --platform android"
   },
   "dependencies": {
-    "@visible-ui/charts": "file:../../packages/charts",
-    "@visible-ui/native": "file:../../packages/native",
-    "@visible-ui/tokens": "file:../../packages/tokens",
+    "@visible-ui/charts": "link:../../packages/charts",
+    "@visible-ui/native": "link:../../packages/native",
+    "@visible-ui/tokens": "link:../../packages/tokens",
     "expo": "~58.1.4",
     "react": "19.3.0",
     "react-native": "0.88.2",

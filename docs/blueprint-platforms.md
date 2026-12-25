@@ -225,13 +225,13 @@ tier: standard
 ### 9.2 任务完成状态
 
 - **已完成（[x]）**：MP-T1、T2、T3、T5、T6、T7、T8、T9、T10、T11、T12、T13、T14、T19、T20、T21、T22、T23、T24、T25、T27、T28、T29、T30。
-- **部分完成（保持 [ ]，原因见 §9.3）**：MP-T4（夹具源码/README 已交付；独立 Expo 安装与 `expo export`/fixture RNTL 未执行）、MP-T15（实现 + mock 测试通过；真实 RNTL + Skia Jest 环境/设备未跑）、MP-T16（触控/读屏动作/AppState 后台停画/Skia 不可用降级已实现；未用 Reanimated/GH，离屏停画未单独实现，真机未验）、MP-T17（Core 基准与 Web 阈值已记录；原生设备首绘/帧/内存未测）、MP-T18（Chart 移动档文档已上线；真机/模拟器录屏未采集）、MP-T26（14 组件移动档文档与 axe 通过；真机截图/录屏未采集）。
+- **部分完成（保持 [ ]，原因见 §9.3）**：MP-T4（夹具源码/README/锁文件已交付；独立安装、`tsc --noEmit` 与 `expo export` iOS+Android 已通过；fixture 未单独建 RNTL/Jest 配置（共享逻辑由 Vitest+mock 测试覆盖）；iOS 原生模拟器构建因 CocoaPods 2.6GB 磁盘占用中止，未取得设备证据）、MP-T15（实现 + mock 测试 + `expo export` 打包通过；真实 RNTL + Skia Jest 环境/设备运行未完成）、MP-T16（触控/读屏动作/AppState 后台停画/Skia 不可用降级已实现；未用 Reanimated/GH，离屏停画未单独实现，真机未验）、MP-T17（Core 基准与 Web 阈值已记录；原生设备首绘/帧/内存未测）、MP-T18（Chart 移动档文档已上线；真机/模拟器录屏未采集）、MP-T26（14 组件移动档文档与 axe 通过；真机截图/录屏未采集）。
 
 ### 9.3 偏差与未验证项（不得当成完成）
 
 1. **原生浮层未引入 Reanimated 4 / Gesture Handler**：Sheet/Dialog/Toast 使用 RN 内置 `Modal` / `Animated` / `PanResponder` 与 `AccessibilityInfo` 减弱动效监听；因此 `@visible-ui/native` 仅 peer `react` / `react-native`，未声明或拉取 Reanimated/GH。原因：保持静态包轻量与无需 Babel/原生插件即可用；后续若真实拖拽帧率不达标再按需引入。
 2. **Native 图表交互不用 Reanimated shared value**：直接使用 RN responder 事件 + 状态选择最近点/扇区，静态 Scene 主体不变、覆盖层独立重绘；无障碍用 `accessibilityRole="adjustable"` + increment/decrement/activate actions 与 `accessibilityValue`。AppState 后台暂停渲染已实现；离屏暂停未单独实现（RN 视图在滚动中默认保持挂载）。
-3. **`apps/native-smoke` 未安装/运行**：为避免独立 Expo/Metro 依赖树（Expo 58 / RN 0.88）拖慢/污染当前环境，且本机未配置模拟器验证流程，未执行 `pnpm install --ignore-workspace`、`expo export` 与真机/模拟器运行。`packages/native` / `packages/charts` 的 226 单测覆盖逻辑与 mock 层，不替代真实设备渲染、VoiceOver/TalkBack、键盘/安全区/Expo Go 限制验证；`apps/native-smoke/README.md` 给出了运行命令，文档移动档的「验证状态」也如实写明 device evidence pending。
+3. **`apps/native-smoke` 已做打包验证，尚未做设备渲染验证**：独立安装（`--ignore-workspace`，lock 与 `.gitignore` 已提交）、`tsc --noEmit`、`expo export --platform ios --platform android` 已通过（Hermes bundles 3.5MB / 3.5MB，分别 1,725 / 1,721 modules）；`expo run:ios --configuration Release` 在本机 booted iPhone 15 Pro 上完成 prebuild，但 CocoaPods 安装阶段消耗约 2.6GB 使磁盘剩余降到 ~1.5GB，出于安全已中止并删除生成的 `ios/` 目录。因此没有 iOS/Android 模拟器或真机截图/录屏、没有 VoiceOver/TalkBack、软键盘或实际 Skia v3 GPU 首帧验证；`packages/native` / `packages/charts` 的 226 单测 + mock 不能替代设备验证。`apps/native-smoke/README.md` 给出运行命令与本次实测记录。
 4. **Electron 版本**：fixture 的 `electron@^45.0.0` postinstall（45.8.2 二进制）从 GitHub CDN 下载极慢（3 分钟仅 ~7.6MB）已中止；冒烟用本机既有 Electron 45.0.0 二进制（`ELECTRON_BIN`）实际运行并通过。Windows/Linux Electron 与 Tauri（WKWebView/WebView2/WebKitGTK）未运行；Tauri 仍属延后项。
 5. **图表性能**：Web 端在真实浏览器里的绘制/交互帧耗时未单独计时（只测 Core 构建、降采样、Scene 规模与渲染器选择，并用 docs E2E 验证交互行为）；原生 Skia 设备首绘/帧/内存未测。基准只在 Apple M4 单机 Node 24 上采样，不能外推低端设备。
 6. **预览服务器 clean URL**：本仓库既有 `vite preview` 对无扩展名路径（如 `/zh/components/button`）回退到根 `index.html`，直接静态预览会触发 locale/SSR hydration 文本不一致；文档验证使用仓库既有 dev server（`pnpm dev`，4173），公开部署按 `vercel.json` / 静态服务器需配置 clean URL。该现象在本轮前已存在（非本轮引入），在此显式列为已知限制。
