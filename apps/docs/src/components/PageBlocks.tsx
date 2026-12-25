@@ -48,7 +48,7 @@ export function Demo({
   controls,
   layout = "row",
   label,
-  collapsibleCode = false,
+  collapsibleCode = true,
 }: {
   code?: string;
   children: ReactNode;

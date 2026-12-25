@@ -2,23 +2,13 @@
 
 加载占位组件，支持单块与多行文本脉冲。
 
+PLATE 26SkeletonWEB · REACT 19
+
+内容加载时的方块与文本行占位。#skeleton
+
 ## 实时示例
 
 切换「加载中」，观察骨架与真实内容之间的切换、aria-busy 与读屏状态。
-
-```
-<div role="status" aria-busy={loading} aria-live="polite">
-  {loading ? (
-    <>
-      <span className="vis-visually-hidden">正在加载令牌管线说明</span>
-      <Skeleton width={40} height={40} />
-      <Skeleton lines={3} />
-    </>
-  ) : (
-    <RealContent />
-  )}
-</div>
-```
 
 ## 状态
 

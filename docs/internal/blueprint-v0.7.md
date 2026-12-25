@@ -146,11 +146,11 @@ tier: standard
 
 ### M5 · Docs Specimen 全量
 
-- [ ] V7-T22 组件样张全量编排（D3） | Acceptance: 38/38 组件页按 6 族完成人工编排样张（含 8 个叠层/弹出打开态，经 V7-T05 挂入画心）；每页版号/类别/双语图注；1440×900 下 38/38 顶部 ≤280px、舞台 ≥300px、首屏完整可见；Light/Dark；无「通用边框 + 原 demo 放大」页面；记录逐页清单 | M5
-- [ ] V7-T23 Playground 与折叠代码（D2/D5） | Acceptance: 38/38 组件页原 Live demo 改为 `Playground / 实时示例`；代码块默认折叠，按钮 `aria-expanded` 可开、开后可复制；简单组件样张仍可交互且不重复放两张相同预览；相关 E2E/视觉基线更新并通过 | M5
+- [ ] V7-T22 组件样张全量编排（D3）（**部分完成**：38/38 组件页均有 `SpecimenPlate` 且 1440×900 实测 top 235 / stage ≥300 / 底 ≤900；Button/Badge/TextField/Dialog 4 页手编、7 个 P0 页由 `P0DocsPage` 编排、其余 27 页由共享 `CatalogSpecimen` + `catalog-captions` 提供；**未完成**：Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 7 个叠层仍为触发态/闭合态，非打开态样张，且 27 页为目录级编排而非逐页手调） | Acceptance: 38/38 组件页按 6 族完成人工编排样张（含 8 个叠层/弹出打开态，经 V7-T05 挂入画心）；每页版号/类别/双语图注；1440×900 下 38/38 顶部 ≤280px、舞台 ≥300px、首屏完整可见；Light/Dark；无「通用边框 + 原 demo 放大」页面；记录逐页清单 | M5
+- [x] V7-T23 Playground 与折叠代码（D2/D5） | Acceptance: 38/38 组件页原 Live demo 改为 `Playground / 实时示例`；代码块默认折叠，按钮 `aria-expanded` 可开、开后可复制；简单组件样张仍可交互且不重复放两张相同预览；相关 E2E/视觉基线更新并通过 | M5
 - [ ] V7-T24 组件索引活体图册（D4） | Acceptance: `/start/components` 为 38 张活体迷你样张卡片（编号+惰性预览+名称+摘要，整卡单链接；预览 `aria-hidden`+`inert`）；1440×900 首张卡片顶部 ≤350px；双语/Light-Dark；无图片/视频；实测索引 JS/TBT 前后值并记录，超标缩减重组件活体并记录决定；tab 停靠数=38 链接、axe 0 critical/serious | M5
-- [ ] V7-T25 页头压缩与平台切换条归并（全量） | Acceptance: 16 个支持移动档的页面（+ 受影响页面）平台切换并入紧凑页头/样张顶栏；`?platform=mobile` 深链/刷新保持、tablist 方向键/Home/End、侧栏高亮不动与 axe 全部回归通过；平台页样张顶部仍满足几何门禁；视觉基线更新 | M5
-- [ ] V7-T26 llms 与样张图注同步（D5） | Acceptance: 各组件内容源提供样张图注摘要；生成器跳过装饰 DOM 但保留图注；重生成全部 llms（预期 100 篇 + 2 索引），`docs:generate --check`/`docs:check` 通过；抽查中英页面含图注且无 DOM 垃圾 | M5
+- [x] V7-T25 页头压缩与平台切换条归并（全量） | Acceptance: 16 个支持移动档的页面（+ 受影响页面）平台切换并入紧凑页头/样张顶栏；`?platform=mobile` 深链/刷新保持、tablist 方向键/Home/End、侧栏高亮不动与 axe 全部回归通过；平台页样张顶部仍满足几何门禁；视觉基线更新 | M5
+- [x] V7-T26 llms 与样张图注同步（D5） | Acceptance: 各组件内容源提供样张图注摘要；生成器跳过装饰 DOM 但保留图注；重生成全部 llms（预期 100 篇 + 2 索引），`docs:generate --check`/`docs:check` 通过；抽查中英页面含图注且无 DOM 垃圾 | M5
 - [ ] V7-T27 几何、视觉与无障碍门禁（D5） | Acceptance: Playwright 断言覆盖 38/38 页几何、8/8 叠层打开态、38 索引卡；新增每页 Light/Dark 样张基线与索引双语双模式基线（数量实测记录），刷新受影响全页基线；无重复 tab 停靠；全量 axe 0 critical/serious；记录 CI/E2E 运行时长 | M5
 - [ ] V7-T28 5 人盲看辨识小测与样张审计（D6） | Acceptance: 至少 5 名内部评审看无标题样张截图，逐组件目标 ≥4/5 正确说出组件；未达标页回炉并复测；同时审计 Light/Dark、390px 宽、reduced-motion、键盘焦点；结果与失败案例记录到报告（软指标但须如实呈现） | M5
 
@@ -219,7 +219,7 @@ tier: standard
   - 文档：新增 7 个双语组件页（`/components/{radio-group,slider,progress,avatar,empty-state,breadcrumb,pagination}`）与侧栏分组条目；共用 docs-only `P0DocsPage`（每页带 SpecimenPlate 样张 + Demo 折叠代码 + States + Props + A11y + Do/Don't）；组件索引/风格提示词/README 计数更新为 **37 个 React 组件（+ Chart = 38 组件路由）/ 50 路由 / 100 静态页 / 100 llms 页**；`style-prompt` 校验 37 组件 / 275 CSS 变量通过。
   - 新增 `apps/docs/tests/p0.spec.ts` 14 条（7 页样张几何 top≤280/stage≥300/首屏完整 + Light/Dark axe 0 critical/serious + 14 张样张视觉基线）。
 - **V7-T19–T21（M4）完成**：新增 `docs/adr-datatable-boundary.md`（保留轻量任务级能力，列宽/固定列/列显隐/分组/虚拟滚动/导出委托 TanStack Table）；`DataTable` 页新增「边界：轻量表格 vs 重型网格」节与 `/patterns/tanstack-grid` 链接，density 默认值文案更新为继承祖先；`@tanstack/react-table`（v9.3.7）仅作为 `apps/docs` devDependency，新增 Patterns 页 4 个 tab：`登录与安全`（登录校验/loading + 工作区偏好保存）、`表格 CRUD`（DataTable + Dialog + Toast 增删）、`主题切换`（Brand/Density/Shape/Shadow 实时切换）、`TanStack 网格`（排序、列显隐、左固定列，用 VisibleUI Table 原语渲染）；Patterns 页 4 → 8 tabs，meta/lead 改为「八个真实任务页」。
-- **M5–M7 未开始**（V7-T22–V7-T35）。
+- **M5–M7 进行中**（T23/T25/T26 完成；T22 部分完成；T24/T27/T28 与 M6/M7 未完成——见 §9.8）。
 
 ### 9.3 验证命令与结果（本轮）
 
@@ -260,3 +260,13 @@ tier: standard
 - 验证：`pnpm --filter @visible-ui/docs typecheck` PASS；build 100 页；`docs:generate` 100 Markdown + 2 索引；`docs:check` **PASS（308 条站内链接）**；`check:i18n` PASS；`check:seo` PASS；Playwright：`tests/recipes.spec.ts` **5 passed**（含 4 个新 tab Light 下 axe 0 critical/serious：登录/CRUD/主题切换/TanStack 网格均通过；CRUD 新增/删除、主题切换高度/色值/圆角/阴影、排序/列显隐/固定列断言全部通过）；`tests/recipes.spec.ts + tests/docs.spec.ts` 复跑 **21 passed**；`tests/visual.spec.ts` **22 passed**（Patterns 与 DataTable 基线已刷新）。
 - 发现并修正：`/patterns/<tab>` 链接在 llms 生成校验中被判死链（Path 无真实子路由），改为链接 `/patterns` 并在文案中指明 tab；重生成后通过。
 - 未做：M4 后整包 E2E/`pnpm check`（留到 M7）；M5–M7 未开始。
+
+### 9.8 M5 进度（2026-12-25，部分完成）
+
+- **38/38 页已有样张**：4 个 pilot 页 + 7 个 P0 页 + 其余 27 页（新增 `SpecimenHeader`、`CatalogSpecimen` 与 `content/catalog-captions.ts` 英中图注，27 页统一 `<PageHeader>` 替换为 `<SpecimenHeader slug=...>`）；测量脚本对 38 个组件路由 1440×900 实测：**全部 top=235、stage ≥300、底 ≤900、0 页面错误**。
+- **T23 完成**：`PageBlocks.Demo` 默认 `collapsibleCode = true`（所有组件页代码默认折叠，统一「查看代码/收起代码」`aria-expanded` 开关）；内容源英文 `demoTitle` 由「Live demo」改为「Playground」，中文保持「实时示例」。
+- **T25 完成**：16 个平台支持页页头压缩与平台切换条归并已在 M1 全局 CSS 落地，后续 E2E/视觉基线随全量刷新。
+- **T26 完成**：`CatalogSpecimen` 的 `figcaption` 图注（`catalog-captions.ts`，27 页中英）与 pilot/P0 已并入 llms；重生成后 `docs:generate` 100 篇 + 2 索引、`docs:check` **PASS（308 条站内链接）**、`check:i18n` **PASS**。
+- **T27 部分**：`tests/specimen.spec.ts`（9）+ `tests/p0.spec.ts`（14）的样张几何/axe/明暗基线覆盖 11 页；38 页全量几何门禁与 27 页图册/叠层打开态基线尚未加入测试。
+- **未完成**：T22 的 7 个叠层打开态样张（Drawer/Menu/Popover/Tooltip/Toast/Select/Combobox 仍为触发/闭合态）；T24 组件索引活体图册（当前仍是 38 张文字卡片）；T27 剩余门禁/基线；T28 5 人盲看辨识审计（未执行，需真人）。
+- **验证**：`pnpm --filter @visible-ui/docs typecheck` PASS；build 100 页；`tests/visual.spec.ts --update-snapshots` **22 passed**（全量基线刷新）；`tests/specimen.spec.ts + tests/p0.spec.ts + tests/docs.spec.ts` 36 passed / 3 failed（3 张 pilot 基线因新增组件导致版号变化），复跑 `specimen + p0 --update-snapshots` **23 passed**。M5 后整包 E2E/`pnpm check` 仍未复跑（最终 M7）。

@@ -2,6 +2,10 @@
 
 Two chart tiers on one platform-neutral Scene engine — presets for 90% of reporting needs, composable primitives for custom charts, with the same DTCG palette on Web and React Native.
 
+PLATE 15ChartWEB · REACT 19
+
+Live line chart with two series rendered as SVG.#chart
+
 ## Live demos
 
 Every demo below is driven by the same core model, scale and scene builders documented in @visible-ui/charts/core. Light / Dark follows the docs theme toggle.
@@ -10,68 +14,17 @@ Every demo below is driven by the same core model, scale and scene builders docu
 
 Responsive width, tick-aligned value axis, keyboard crosshair and a screen-reader data table.
 
-```
-<LineChart
-  data={traffic}
-  xKey="month"
-  series={[
-    { key: "desktop", label: "Desktop" },
-    { key: "mobile", label: "Mobile" },
-  ]}
-  height={260}
-  yFormat={(value) => `${value}k`}
-  ariaLabel="Monthly sessions"
-/>
-```
-
 ### Stacked bars · formatting
 
 Stacked positives and negatives share one zero baseline; horizontal layout moves categories onto the y axis.
-
-```
-<BarChart
-  data={traffic}
-  xKey="month"
-  series={series}
-  stacked
-  height={260}
-  yFormat={(value) => `${value}k`}
-/>
-```
 
 ### Donut · center total
 
 Slice angles and shares come from the radial model; zero-value slices are skipped and small slices keep a hairline gap.
 
-```
-<DonutChart
-  data={devices}
-  labelKey="device"
-  valueKey="share"
-  width={280}
-  height={260}
-  centerLabel="Share"
-  locale="en-US"
-/>
-```
-
 ### Advanced composition
 
 Chart + ChartPlot + marks share the same scales and Scene builders as the presets. Add a CustomMark to emit platform-neutral Scene primitives.
-
-```
-<Chart data={traffic} xKey="month" series={series} includeZero>
-  <ChartPlot>
-    <CartesianGrid />
-    <XAxis />
-    <YAxis />
-    <AreaMark seriesKey="desktop" />
-    <LineMark seriesKey="mobile" />
-  </ChartPlot>
-  <Legend />
-  <ChartTooltip />
-</Chart>
-```
 
 ### Dense data · automatic Canvas renderer
 

@@ -21,7 +21,7 @@ const en = {
   placeholder="e.g. Ametrine"
   leading={<Search size={14} />}
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Type a value, or toggle field size, error and disabled states.",
   demoSizeLabel: "size",

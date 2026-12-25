@@ -65,21 +65,6 @@
 
 尝试清空邮箱、输入错误格式、把席位调到 1–10 之外、取消角色或打开服务端错误后提交。
 
-```
-<form noValidate onSubmit={handleSubmit}>
-  <Fieldset>
-    <FieldsetLegend>邀请成员</FieldsetLegend>
-    <Field name="email" invalid={Boolean(errors.email)}>
-      <FieldLabel required>邮箱</FieldLabel>
-      <FieldControl type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <FieldError match={Boolean(errors.email)}>{errors.email}</FieldError>
-    </Field>
-    <NumberField label="席位数" min={1} max={10} value={seats} onValueChange={setSeats} error={errors.seats} />
-    <Button type="submit" loading={pending}>发送邀请</Button>
-  </Fieldset>
-</form>
-```
-
 ## 状态与规格
 
 表单错误的五个关键状态；同一错误文案始终出现在字段附近。
@@ -270,29 +255,6 @@ const [state, formAction, pending] = useActionState(inviteAction, initialState);
 
 吊销一个令牌观察确认与撤销流程；全部吊销后可一键恢复演示数据。
 
-```
-<Dialog open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>
-  <DialogContent role="alertdialog" size="sm" showClose={false}>
-    <DialogHeader>
-      <DialogTitle>吊销「{target?.label}」？</DialogTitle>
-      <DialogDescription>该令牌会立即失效，使用它的 CI 任务将失败。</DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <Button variant="secondary" autoFocus onClick={cancel}>取消</Button>
-      <Button variant="danger" loading={pending} onClick={confirm}>确认吊销</Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-
-// 确认后：移除条目 + 带撤销动作的 Toast
-toast.add({
-  title: "已吊销 " + token.label,
-  type: "danger",
-  timeout: 0,
-  actionProps: { children: "撤销", onClick: restore },
-});
-```
-
 ## 状态与规格
 
 确认流、pending 与撤销的完整状态。
@@ -358,29 +320,6 @@ toast.add({ title: "已吊销", type: "danger", timeout: 0,
 ## 实时示例
 
 输入不存在的成员名触发空结果与清除筛选；切换加载/错误/密度；勾选成员后在工具栏右侧执行批量操作。
-
-```
-<DataTable
-  label="工作区成员"
-  columns={columns}
-  rows={rows}
-  rowKey={(row) => row.id}
-  searchable
-  filters={filters}
-  pageSizeOptions={[3, 5]}
-  defaultPageSize={3}
-  selectable
-  selectedKeys={selected}
-  onSelectionChange={setSelected}
-  loading={loading}
-  error={error}
-  onRetry={retry}
-  emptyMessage="没有匹配的成员"
-  clearFiltersLabel="清除筛选"
-  density={density}
-  actions={<Button size="sm">添加成员</Button>}
-/>
-```
 
 ## 状态与规格
 

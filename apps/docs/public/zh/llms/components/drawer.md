@@ -2,33 +2,13 @@
 
 边缘抽屉与底部 Sheet，支持四向放置、焦点陷阱与滚动锁。
 
+PLATE 35DrawerWEB · REACT 19
+
+边缘抽屉的触发器与侧边任务标题表面。#drawer
+
 ## 实时示例
 
 切换位置与尺寸后打开面板；表单校验失败时保留在面板内并聚焦错误，成功后关闭面板并弹出 Toast。
-
-```
-<Drawer open={open} onOpenChange={setOpen}>
-  <DrawerTrigger render={<Button variant="secondary" />}>
-    邀请成员
-  </DrawerTrigger>
-  <DrawerContent placement="right" size="md">
-    <DrawerHeader>
-      <DrawerTitle>邀请成员</DrawerTitle>
-      <DrawerDescription>发送邀请链接，对方接受后占用一个席位。</DrawerDescription>
-    </DrawerHeader>
-    <DrawerBody>
-      <Field name="email">
-        <FieldLabel required>邮箱</FieldLabel>
-        <FieldControl type="email" required />
-      </Field>
-    </DrawerBody>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" />}>取消</DrawerClose>
-      <Button type="submit">发送邀请</Button>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>
-```
 
 ## 状态与规格
 

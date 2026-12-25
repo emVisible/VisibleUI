@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "Avatar",
   lead: "Compact identity mark showing a square image, derived initials or custom fallback; falls back automatically when the image fails to load.",
   specimenCaption: "Image, initials and custom fallback across sm / md / lg sizes.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Image avatars use alt text; initial avatars derive their label from `name` and shorten to the first and last initials.",
   demoLabel: "Avatar examples",
   code: `<Avatar src="/ada.png" alt="Ada Lovelace" size="lg" />

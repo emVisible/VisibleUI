@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "RadioGroup",
   lead: "Mutually exclusive options built on Base UI RadioGroup, with Field label/description/error wiring and an optional RadioCard surface.",
   specimenCaption: "Horizontal options and RadioCard billing choices in one plate.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Pick a plan; arrow keys move between options and the label toggles selection.",
   demoLabel: "RadioGroup example",
   code: `<RadioGroup label="Plan" value={plan} onValueChange={setPlan}>

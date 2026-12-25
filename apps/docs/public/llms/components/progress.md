@@ -6,7 +6,7 @@ PLATE 22ProgressWEB · REACT 19
 
 Determinate accent, complete success and indeterminate bars.#progress
 
-## Live demo
+## Playground
 
 Advance the task to see the bar, percentage and completion tone update.
 

@@ -2,6 +2,10 @@
 
 两级图表建立在一套平台无关的 Scene 引擎上：预设覆盖 90% 常规报表需求，可组合原语用于自定义图表，Web 与 React Native 共用同一套 DTCG 色板。
 
+PLATE 15ChartWEB · REACT 19
+
+两条系列的实时折线图（SVG 渲染）。#chart
+
 ## 实时示例
 
 下面的示例全部由 @visible-ui/charts/core 的同一套数据模型、比例尺与 Scene 构建器驱动；Light / Dark 跟随文档站主题切换。
@@ -10,68 +14,17 @@
 
 宽度自适应，数值轴对齐刻度；支持键盘十字线、读屏数据表与悬停提示。
 
-```
-<LineChart
-  data={traffic}
-  xKey="month"
-  series={[
-    { key: "desktop", label: "Desktop" },
-    { key: "mobile", label: "Mobile" },
-  ]}
-  height={260}
-  yFormat={(value) => `${value}k`}
-  ariaLabel="Monthly sessions"
-/>
-```
-
 ### 堆叠柱状图 · 格式化
 
 正负堆叠共用一条零基线；横向布局会把分类移到纵轴。
-
-```
-<BarChart
-  data={traffic}
-  xKey="month"
-  series={series}
-  stacked
-  height={260}
-  yFormat={(value) => `${value}k`}
-/>
-```
 
 ### 环形图 · 中心合计
 
 扇区角度与占比来自径向模型；零值扇区自动跳过，小扇区保留发丝间隙。
 
-```
-<DonutChart
-  data={devices}
-  labelKey="device"
-  valueKey="share"
-  width={280}
-  height={260}
-  centerLabel="Share"
-  locale="en-US"
-/>
-```
-
 ### 高级组合
 
 Chart + ChartPlot + 标记与预设共用同一套比例尺和 Scene 构建器；可以用 CustomMark 返回平台无关的 Scene 原语。
-
-```
-<Chart data={traffic} xKey="month" series={series} includeZero>
-  <ChartPlot>
-    <CartesianGrid />
-    <XAxis />
-    <YAxis />
-    <AreaMark seriesKey="desktop" />
-    <LineMark seriesKey="mobile" />
-  </ChartPlot>
-  <Legend />
-  <ChartTooltip />
-</Chart>
-```
 
 ### 密集数据 · 自动切换 Canvas 渲染
 

@@ -2,30 +2,13 @@
 
 全局通知队列，支持自动关闭、撤销动作与 promise 进度。
 
+PLATE 27ToastWEB · REACT 19
+
+Toast 触发器与排队反馈说明。#toast
+
 ## 实时示例
 
 点击触发不同语气与交互；Toast 渲染在页面根部的唯一视口中，离开页面时队列也会保留到超时。
-
-```
-<ToastProvider timeout={5000} limit={3} position="bottom-right">
-  <App />
-</ToastProvider>
-
-const toast = useToast();
-toast.add({ title: "设置已保存", description: "通知偏好已更新。", type: "success" });
-toast.add({
-  title: "成员已移除",
-  description: "Grace 已从工作区移除。",
-  type: "danger",
-  timeout: 0,
-  actionProps: { children: "撤销", onClick: restore },
-});
-toast.promise(save(), {
-  loading: "正在保存…",
-  success: "已保存并生效",
-  error: "保存失败",
-});
-```
 
 ## 状态与规格
 

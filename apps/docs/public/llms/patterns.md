@@ -65,21 +65,6 @@ The whole page composes only public VisibleUI APIs, with no inline behavior patc
 
 Try clearing the email, entering an invalid format, setting seats outside 1–10, clearing the role, or turning on the server error and submitting.
 
-```
-<form noValidate onSubmit={handleSubmit}>
-  <Fieldset>
-    <FieldsetLegend>Invite members</FieldsetLegend>
-    <Field name="email" invalid={Boolean(errors.email)}>
-      <FieldLabel required>Email</FieldLabel>
-      <FieldControl type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <FieldError match={Boolean(errors.email)}>{errors.email}</FieldError>
-    </Field>
-    <NumberField label="Seats" min={1} max={10} value={seats} onValueChange={setSeats} error={errors.seats} />
-    <Button type="submit" loading={pending}>Send invite</Button>
-  </Fieldset>
-</form>
-```
-
 ## States & spec
 
 Five key states for form errors; the same error message always appears near its field.
@@ -270,29 +255,6 @@ const [state, formAction, pending] = useActionState(inviteAction, initialState);
 
 Revoke a token to see the confirm and undo flow; once all tokens are revoked, restore the demo data in one click.
 
-```
-<Dialog open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>
-  <DialogContent role="alertdialog" size="sm" showClose={false}>
-    <DialogHeader>
-      <DialogTitle>Revoke “{target?.label}”?</DialogTitle>
-      <DialogDescription>This token stops working immediately and CI jobs using it will fail.</DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <Button variant="secondary" autoFocus onClick={cancel}>Cancel</Button>
-      <Button variant="danger" loading={pending} onClick={confirm}>Revoke</Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-
-// After confirming: remove the row + show a toast with an undo action
-toast.add({
-  title: "Revoked " + token.label,
-  type: "danger",
-  timeout: 0,
-  actionProps: { children: "Undo", onClick: restore },
-});
-```
-
 ## States & spec
 
 Complete states for confirmation, pending and undo.
@@ -358,29 +320,6 @@ The confirm button uses Button `variant="danger"` with `loading`; the cancel but
 ## Live demo
 
 Type a nonexistent member name to trigger the empty result and clear filters; toggle loading/error/density; select members to run bulk actions on the right side of the toolbar.
-
-```
-<DataTable
-  label="Workspace members"
-  columns={columns}
-  rows={rows}
-  rowKey={(row) => row.id}
-  searchable
-  filters={filters}
-  pageSizeOptions={[3, 5]}
-  defaultPageSize={3}
-  selectable
-  selectedKeys={selected}
-  onSelectionChange={setSelected}
-  loading={loading}
-  error={error}
-  onRetry={retry}
-  emptyMessage="No matching members"
-  clearFiltersLabel="Clear filters"
-  density={density}
-  actions={<Button size="sm">Add member</Button>}
-/>
-```
 
 ## States & spec
 

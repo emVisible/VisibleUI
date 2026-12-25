@@ -6,7 +6,7 @@ PLATE 21EmptyStateWEB · REACT 19
 
 Icon, title, description and one primary recovery action.#empty-state
 
-## Live demo
+## Playground
 
 Trigger the action to show the post-creation state; reset returns to the empty state.
 

@@ -2,30 +2,13 @@
 
 Searchable single- or multi-select combobox with async search, loading and error states.
 
-## Live demo
+PLATE 04ComboboxWEB · REACT 19
+
+Searchable combobox with a selected value and trigger.#combobox
+
+## Playground
 
 Typing a name simulates a 220ms async search; toggle the directory error to preview the err state. The second combobox shows multi-select chips, individual removal and clear-all.
-
-```
-<Combobox
-  label="Approver"
-  options={options}
-  value={value}
-  onValueChange={setValue}
-  onInputValueChange={search}
-  loading={loading}
-  loadError={error}
-  error={fieldError}
-  description="Search directory members asynchronously"
-/>
-
-<Combobox
-  label="Notification channels"
-  options={channelOptions}
-  multiple
-  defaultValue={["email", "slack"]}
-/>
-```
 
 ## States and specs
 

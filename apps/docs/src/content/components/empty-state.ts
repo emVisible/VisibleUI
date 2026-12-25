@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "EmptyState",
   lead: "Structured empty placeholder with a decorative icon, heading, supporting copy and an optional action area for lists, tables and search results.",
   specimenCaption: "Icon, title, description and one primary recovery action.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Trigger the action to show the post-creation state; reset returns to the empty state.",
   demoLabel: "EmptyState example",
   code: `<EmptyState

@@ -2,18 +2,13 @@
 
 Binary switch that takes effect immediately; clicking the label toggles it too.
 
-## Live demo
+PLATE 10SwitchWEB · REACT 19
+
+On, off and disabled binary settings.#switch
+
+## Playground
 
 Three settings rows driven by Switch; the track switches to the accent color with state, and the thumb moves in 150ms.
-
-```
-<Switch
-  label="Auto-save"
-  description="Write to the local draft immediately after editing tokens."
-  checked={autoSave}
-  onCheckedChange={setAutoSave}
-/>
-```
 
 ## States
 

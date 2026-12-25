@@ -1,10 +1,10 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Switch, TextArea } from "@visible-ui/react";
 import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -20,7 +20,7 @@ export function TextAreaPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/text-area" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo

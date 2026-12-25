@@ -1,10 +1,10 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Alert, Button } from "@visible-ui/react";
 import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -22,7 +22,7 @@ export function AlertPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/alert"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

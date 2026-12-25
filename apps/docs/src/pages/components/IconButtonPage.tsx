@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Copy, Pencil, Plus, Search, Trash2 } from "@visible-ui/icons";
 import { IconButton, Select, Switch, Tooltip } from "@visible-ui/react";
@@ -7,7 +8,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -25,7 +25,7 @@ export function IconButtonPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/icon-button" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo

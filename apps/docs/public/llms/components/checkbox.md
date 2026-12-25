@@ -2,21 +2,13 @@
 
 Checkbox and indeterminate state control; click the label to toggle.
 
-## Live demo
+PLATE 03CheckboxWEB · REACT 19
+
+Checked, indeterminate and disabled checkboxes with labels.#checkbox
+
+## Playground
 
 The parent "All notifications" checkbox demonstrates indeterminate: aria-checked="mixed" when partially selected, and clicking selects or clears all.
-
-```
-<Checkbox
-  label="All notifications"
-  description="Controls all three items below."
-  checked={all}
-  indeterminate={some}
-  onCheckedChange={...}
-/>
-
-<Checkbox label="Weekly digest" checked={...} onCheckedChange={...} />
-```
 
 ## States
 

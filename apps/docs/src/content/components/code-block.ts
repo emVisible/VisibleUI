@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · DATA DISPLAY",
   title: "CodeBlock",
   lead: "Code block with syntax highlighting, a copy button and copy feedback.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Click the copy button in the top-right corner to copy the source; the label and screen-reader status briefly switch to \"Copied\", and long lines scroll horizontally inside the container.",
   code: `<CodeBlock

@@ -1,10 +1,10 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Switch } from "@visible-ui/react";
 import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -21,7 +21,7 @@ export function SwitchPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/switch" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo layout="column" code={copy.code} label={copy.demoLabel}>

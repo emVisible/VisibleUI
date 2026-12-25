@@ -13,7 +13,7 @@ const en = {
     <NavListLink href="/components/icon-button">IconButton</NavListLink>
   </NavListGroup>
 </NavList>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch the column count within groups: one column for long labels and reading-oriented lists, two columns for component indexes, arranged in row-major order inside narrow sidebars.",
   demoNavLabel: "Demo navigation",

@@ -2,27 +2,13 @@
 
 把标题、说明、正文与操作区组合成一张可扫读的内容卡片。
 
+PLATE 23CardWEB · REACT 19
+
+标题、正文与页脚组合在同一个边框面板中。#card
+
 ## 实时示例
 
 切换内边距档位；卡片标题为衬线 17px，操作区右对齐。
-
-```
-<Card>
-  <CardHeader>
-    <CardTitle as="h2">令牌管线</CardTitle>
-    <CardDescription>一份 JSON，四种产物。</CardDescription>
-  </CardHeader>
-  <CardContent>
-    修改 visible.tokens.json 后运行 pnpm build:tokens。
-  </CardContent>
-  <CardFooter>
-    <Button variant="ghost">查看差异</Button>
-    <Button variant="secondary" iconEnd={<ArrowRight size={14} />}>
-      打开文档
-    </Button>
-  </CardFooter>
-</Card>
-```
 
 ## 状态与规格
 

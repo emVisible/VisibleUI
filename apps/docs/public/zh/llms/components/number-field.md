@@ -2,30 +2,13 @@
 
 带步进按钮与范围约束的数字输入框，可独立或嵌入 Field 使用。
 
+PLATE 06NumberFieldWEB · REACT 19
+
+带步进器、边界与格式化数值的数字输入框。#number-field
+
 ## 实时示例
 
 席位数用于校验与步进；预算使用 zh-CN 货币格式化。输入超过 20 会显示字段错误，禁用开关验证整组控件与读屏状态。
-
-```
-<NumberField
-  label="席位数"
-  description="包含工作区所有者"
-  min={1}
-  max={50}
-  step={1}
-  value={seats}
-  onValueChange={setSeats}
-  error={seatsError}
-/>
-
-<NumberField
-  label="月度预算"
-  locale="zh-CN"
-  format={{ style: "currency", currency: "CNY", maximumFractionDigits: 0 }}
-  step={100}
-  defaultValue={1200}
-/>
-```
 
 ## 状态与规格
 

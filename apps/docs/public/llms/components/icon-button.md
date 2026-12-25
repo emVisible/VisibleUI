@@ -2,21 +2,13 @@
 
 Square icon-only action button that requires an accessible label.
 
-## Live demo
+PLATE 02IconButtonWEB · REACT 19
+
+Square icon-only actions in primary, secondary and ghost variants.#icon-button
+
+## Playground
 
 Square 32 / 36 / 40px, with the same four variants and all states as Button.
-
-```
-<IconButton
-  icon={<Copy size={16} />}
-  label="Copy link"
-  variant="ghost"
-/>
-
-<Tooltip content="Copy link">
-  <IconButton icon={<Copy size={16} />} label="Copy link" />
-</Tooltip>
-```
 
 ## States
 

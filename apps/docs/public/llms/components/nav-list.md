@@ -2,21 +2,13 @@
 
 Grouped navigation list for sidebars and tables of contents, with numbered group headings, two-column indexes, and current-item marking.
 
-## Live demo
+PLATE 31NavListWEB · REACT 19
+
+Grouped sidebar list with an active item.#nav-list
+
+## Playground
 
 Switch the column count within groups: one column for long labels and reading-oriented lists, two columns for component indexes, arranged in row-major order inside narrow sidebars.
-
-```
-<NavList aria-label="Docs navigation">
-  <NavListGroup index="01" label="Start">
-    <NavListLink href="/" current>Overview</NavListLink>
-  </NavListGroup>
-  <NavListGroup index="02" label="Components · Actions" columns={2}>
-    <NavListLink href="/components/button">Button</NavListLink>
-    <NavListLink href="/components/icon-button">IconButton</NavListLink>
-  </NavListGroup>
-</NavList>
-```
 
 ## States
 

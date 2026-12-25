@@ -37,7 +37,7 @@ const en = {
   value={channels}
   onValueChange={(next) => setChannels(Array.isArray(next) ? next : [])}
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Typing a name simulates a 220ms async search; toggle the directory error to preview the err state. The second combobox shows multi-select chips, individual removal and clear-all.",
   controlAsyncLabel: "Async state",

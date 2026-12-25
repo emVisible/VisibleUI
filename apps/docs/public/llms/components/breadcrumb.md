@@ -6,7 +6,7 @@ PLATE 28BreadcrumbWEB · REACT 19
 
 Four-level trail ending in the current page.#breadcrumb
 
-## Live demo
+## Playground
 
 Ancestors are links; the final crumb is marked aria-current=page and is not focusable.
 

@@ -43,7 +43,7 @@ const en = {
   actions={<Button size="sm">Add member</Button>}
   density={density}
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Search, filter, click headers to sort, page through and select rows; toggle loading, error and density to verify states and layout.",
   controlTableState: "Table state",

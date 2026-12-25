@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · LAYOUT",
   title: "ScrollArea",
   lead: "Tokenized scroll area: native scrolling stays inside while the component draws a square hairline thumb.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch the scroll axis: vertical list, horizontal panels and a two-axis matrix share the same container and thumb styling. The thumb fades out after a short idle period and returns as soon as you scroll.",
   code: `<ScrollArea className="panel" axis="vertical" tabIndex={0} aria-label="Recent updates">

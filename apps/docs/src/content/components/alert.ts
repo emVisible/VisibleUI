@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · FEEDBACK",
   title: "Alert",
   lead: "Inline feedback bar using four semantic tones to convey results, risks and states needing attention.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Each of the four tones has a dismiss button; once dismissed, use \"Restore all\" to reset.",
   demoLabel: "Alert example",

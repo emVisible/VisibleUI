@@ -6,7 +6,7 @@ PLATE 07RadioGroupWEB · REACT 19
 
 Horizontal options and RadioCard billing choices in one plate.#radio-group
 
-## Live demo
+## Playground
 
 Pick a plan; arrow keys move between options and the label toggles selection.
 

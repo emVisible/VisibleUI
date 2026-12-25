@@ -2,20 +2,13 @@
 
 Tokenized scroll area: native scrolling stays inside while the component draws a square hairline thumb.
 
-## Live demo
+PLATE 24ScrollAreaWEB · REACT 19
+
+Token-styled scrollbar on a bounded content region.#scroll-area
+
+## Playground
 
 Switch the scroll axis: vertical list, horizontal panels and a two-axis matrix share the same container and thumb styling. The thumb fades out after a short idle period and returns as soon as you scroll.
-
-```
-<ScrollArea className="panel" axis="vertical" tabIndex={0} aria-label="Recent updates">
-  <ol>…</ol>
-</ScrollArea>
-
-/* Override component variables locally */
-.my-rail .vis-scroll-area {
-  --vis-scroll-area-thumb: var(--vis-color-accent-default);
-}
-```
 
 ## States
 

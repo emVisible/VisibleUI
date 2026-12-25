@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useEffect, useRef, useState } from "react";
 import { Button, Combobox, Switch } from "@visible-ui/react";
 import type { ComboboxOption } from "@visible-ui/react";
@@ -7,7 +8,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -58,7 +58,7 @@ export function ComboboxPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/combobox" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo

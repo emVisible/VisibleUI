@@ -14,7 +14,7 @@ const en = {
     <MenuItem tone="danger" hint="⌘⌫" onClick={remove}>Delete</MenuItem>
   </MenuContent>
 </Menu>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     'Click "Actions" or open the menu with the keyboard; select an item and read the status below.',
   triggerLabel: "Actions",

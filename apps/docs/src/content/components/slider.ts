@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "Slider",
   lead: "Single-value or range slider built on Base UI Slider: keyboard steps, drag gestures, optional value readout and Field description/error.",
   specimenCaption: "Single opacity slider and a two-thumb budget range with value readouts.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Drag a thumb or focus it and use arrow keys; Home/End jump to min/max.",
   demoLabel: "Slider example",
   code: `<Slider label="Opacity" value={value} showValue onValueChange={setValue} />

@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useMemo, useState } from "react";
 import { Badge, Button, DataTable, Link, Select, Switch } from "@visible-ui/react";
 import type { DataTableColumn, DataTableFilter } from "@visible-ui/react";
@@ -6,7 +7,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -98,7 +98,7 @@ export function DataTablePage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/data-table"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

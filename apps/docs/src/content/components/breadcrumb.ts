@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "Breadcrumb",
   lead: "Hierarchical navigation trail: a labelled nav landmark, ordered list, current-page marker and router-friendly links with custom separators.",
   specimenCaption: "Four-level trail ending in the current page.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Ancestors are links; the final crumb is marked aria-current=page and is not focusable.",
   demoLabel: "Breadcrumb example",
   code: `<Breadcrumb>

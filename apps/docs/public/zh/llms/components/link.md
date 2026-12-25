@@ -2,21 +2,13 @@
 
 行内文本链接，可自动为外链补充图标与读屏提示。
 
+PLATE 30LinkWEB · REACT 19
+
+行内链接与带提示的外链。#link
+
 ## 实时示例
 
 切换色调与外链模式，观察下划线、图标与可访问名称的变化。
-
-```
-<Link href="/zh/components/button">Button 组件文档</Link>
-
-<Link
-  href="https://github.com/emVisible/VisibleUI"
-  external
-  externalHint="（在新标签页打开）"
->
-  GitHub 仓库
-</Link>
-```
 
 ## 状态
 

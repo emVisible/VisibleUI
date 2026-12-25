@@ -53,7 +53,7 @@ const en = {
     </Field>
   )}
 </form.Field>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Full account form: required validation, helper text, server errors and submit feedback. Click Save to see errors, or toggle the server error switch to simulate an external validation failure.",
   controlServer: "server",

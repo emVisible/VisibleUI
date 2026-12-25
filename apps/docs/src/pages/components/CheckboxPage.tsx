@@ -1,10 +1,10 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Checkbox } from "@visible-ui/react";
 import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -21,7 +21,7 @@ export function CheckboxPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/checkbox" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo layout="column" code={copy.code} label={copy.demoLabel}>

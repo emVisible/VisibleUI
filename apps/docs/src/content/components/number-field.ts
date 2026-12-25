@@ -109,7 +109,7 @@ function SeatsForm() {
     </form>
   );
 }`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Seats drives validation and stepping; budget uses zh-CN currency formatting. Entering more than 20 shows a field error, and the disabled switch verifies the whole group and screen reader state.",
   controlStateLabel: "State",

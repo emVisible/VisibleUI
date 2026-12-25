@@ -2,19 +2,13 @@
 
 Inline feedback bar using four semantic tones to convey results, risks and states needing attention.
 
-## Live demo
+PLATE 20AlertWEB · REACT 19
+
+Info, success, warning and danger tones stacked.#alert
+
+## Playground
 
 Each of the four tones has a dismiss button; once dismissed, use "Restore all" to reset.
-
-```
-<Alert
-  tone="warning"
-  title="Token version expiring soon"
-  onDismiss={() => dismiss("tokens")}
->
-  Current tokens are out of sync with built artifacts. Re-run pnpm build:tokens.
-</Alert>
-```
 
 ## States
 

@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { ArrowRight } from "@visible-ui/icons";
 import {
@@ -15,7 +16,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -29,7 +29,7 @@ export function CardPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/card"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

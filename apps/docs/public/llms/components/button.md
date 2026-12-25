@@ -6,7 +6,7 @@ PLATE 01ButtonWEB · REACT 19
 
 Primary, secondary, ghost and danger across sm / md / lg, with loading and disabled states.#button
 
-## Live demo
+## Playground
 
 Switch variant, size and state to update the button instantly. The code panel shows minimal usage.
 

@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Button, useToast } from "@visible-ui/react";
 import {
@@ -5,7 +6,6 @@ import {
   CodeBlock,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -79,7 +79,7 @@ export function ToastPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/toast"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

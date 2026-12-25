@@ -2,21 +2,13 @@
 
 只有图标、需要可访问名称的方形操作按钮。
 
+PLATE 02IconButtonWEB · REACT 19
+
+主操作、次要与幽灵三种方形图标按钮。#icon-button
+
 ## 实时示例
 
 方形 32 / 36 / 40px，沿用 Button 的四种变体与全部状态。
-
-```
-<IconButton
-  icon={<Copy size={16} />}
-  label="复制链接"
-  variant="ghost"
-/>
-
-<Tooltip content="复制链接">
-  <IconButton icon={<Copy size={16} />} label="复制链接" />
-</Tooltip>
-```
 
 ## 状态
 

@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import {
   Badge,
@@ -15,7 +16,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
 } from "../../components/PageBlocks";
@@ -44,7 +44,7 @@ export function TablePage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/table"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

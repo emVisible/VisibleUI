@@ -2,20 +2,13 @@
 
 Single-select dropdown with keyboard support, type-ahead and an empty state.
 
-## Live demo
+PLATE 08SelectWEB · REACT 19
+
+Single-select trigger with label and selected option.#select
+
+## Playground
 
 Click or use the keyboard to open the list; try arrow keys to highlight, Enter to select, Esc to close and letter keys to type ahead.
-
-```
-<Select
-  label="Font stack"
-  description="Used for body and interface text."
-  placeholder="Choose a font stack"
-  options={options}
-  value={value}
-  onValueChange={setValue}
-/>
-```
 
 ## States
 

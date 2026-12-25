@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { Ellipsis } from "@visible-ui/icons";
 import { Button, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@visible-ui/react";
@@ -5,7 +6,6 @@ import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -21,7 +21,7 @@ export function MenuPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/menu" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo layout="column" code={copy.code}>

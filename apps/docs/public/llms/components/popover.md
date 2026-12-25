@@ -2,23 +2,13 @@
 
 Non-modal overlay with interactive content.
 
-## Live demo
+PLATE 37PopoverWEB · REACT 19
+
+Non-modal popover trigger with title and description.#popover
+
+## Playground
 
 Open the filter panel, check categories, and apply; Cancel restores the selection, and Esc or an outside click also closes the panel and returns focus.
-
-```
-<Popover>
-  <PopoverTrigger render={<Button variant="secondary" />}>
-    Filter
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverTitle>Filter components</PopoverTitle>
-    <PopoverDescription>Filter the component index by category.</PopoverDescription>
-    <Checkbox label="Forms" />
-    <PopoverClose render={<Button size="sm" />}>Apply</PopoverClose>
-  </PopoverContent>
-</Popover>
-```
 
 ## States
 

@@ -2,29 +2,13 @@
 
 语义化数据表格，提供发丝网格与等宽数字列。
 
+PLATE 19TableWEB · REACT 19
+
+发丝行线与等宽数字列的语义表格。#table
+
 ## 实时示例
 
 切换状态筛选，表格行与底部状态同步更新；表格可横向滚动时通过 wrapperLabel 成为可聚焦区域。
-
-```
-<Table wrapperLabel="构建产物">
-  <TableCaption>示例数据，非真实构建结果。</TableCaption>
-  <TableHeader>
-    <TableRow>
-      <TableHead scope="col">产物</TableHead>
-      <TableHead scope="col">类型</TableHead>
-      <TableHead scope="col" numeric>大小</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>tokens.css</TableCell>
-      <TableCell>CSS</TableCell>
-      <TableCell numeric>4.0 kB</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>
-```
 
 ## 状态
 

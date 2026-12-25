@@ -2,22 +2,13 @@
 
 Collapsible panels for FAQs and grouped explanations.
 
-## Live demo
+PLATE 29AccordionWEB · REACT 19
+
+Two disclosure rows with the first panel open.#accordion
+
+## Playground
 
 Only one item is open by default; click a question, or focus it and use ↑ ↓ to move and Enter / Space to toggle. The fourth item demonstrates the disabled state.
-
-```
-<Accordion defaultValue={["tokens"]}>
-  <AccordionItem value="tokens">
-    <AccordionHeader>
-      <AccordionTrigger>Where do tokens come from?</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionPanel>
-      The single source of truth is DTCG JSON; the build script generates CSS / TS / RN / manifest.
-    </AccordionPanel>
-  </AccordionItem>
-</Accordion>
-```
 
 ## States
 

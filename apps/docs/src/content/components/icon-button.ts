@@ -14,7 +14,7 @@ const en = {
 <Tooltip content="Copy link">
   <IconButton icon={<Copy size={16} />} label="Copy link" />
 </Tooltip>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Square 32 / 36 / 40px, with the same four variants and all states as Button.",
   demoVariantLabel: "variant",

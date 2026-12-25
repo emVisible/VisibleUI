@@ -2,29 +2,13 @@
 
 Semantic data table with hairline grid lines and tabular numeric columns.
 
-## Live demo
+PLATE 19TableWEB · REACT 19
+
+Semantic table with hairline rows and monospace numeric cells.#table
+
+## Playground
 
 Switch the status filter and the table rows and footer status update together; when the table scrolls horizontally, wrapperLabel makes it a focusable region.
-
-```
-<Table wrapperLabel="Build artifacts">
-  <TableCaption>Sample data, not a real build output.</TableCaption>
-  <TableHeader>
-    <TableRow>
-      <TableHead scope="col">Artifact</TableHead>
-      <TableHead scope="col">Type</TableHead>
-      <TableHead scope="col" numeric>Size</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>tokens.css</TableCell>
-      <TableCell>CSS</TableCell>
-      <TableCell numeric>4.0 kB</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>
-```
 
 ## States
 

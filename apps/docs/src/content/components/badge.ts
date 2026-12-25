@@ -5,7 +5,7 @@ const en = {
   title: "Badge",
   lead: "Monospace label for metadata, counts and status markers.",
   specimenCaption: "Six tones in sm / md, with icons, status dots and combined treatments shown together.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch the mode in the top-right corner to see how soft backgrounds and text map in both modes.",
   demoLabel: "Badge example",

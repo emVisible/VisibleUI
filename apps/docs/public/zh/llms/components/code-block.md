@@ -2,18 +2,13 @@
 
 带语法高亮、复制按钮与复制反馈的代码块。
 
+PLATE 16CodeBlockWEB · REACT 19
+
+带文件名与复制操作的语法高亮代码块。#code-block
+
 ## 实时示例
 
 点击右上角复制按钮复制源码，标签与读屏状态会短暂切换为「已复制」；长行在容器内横向滚动。
-
-```
-<CodeBlock
-  code={source}
-  filename="src/Settings.tsx"
-  language="tsx"
-  onCopy={(code) => track("code-copied", code.length)}
-/>
-```
 
 ## 状态
 

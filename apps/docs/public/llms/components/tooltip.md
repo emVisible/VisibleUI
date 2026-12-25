@@ -2,21 +2,13 @@
 
 Short explanation shown on hover or focus.
 
-## Live demo
+PLATE 38TooltipWEB · REACT 19
+
+Icon trigger with an inline hint label for hover or focus.#tooltip
+
+## Playground
 
 Hover or press Tab to focus any demo trigger; the tooltip opens after 300ms and closes with Esc.
-
-```
-<Tooltip content="Copy link">
-  <IconButton icon={<Copy size={16} />} label="Copy link" />
-</Tooltip>
-
-<Tooltip content="Switch to Dark mode" side="bottom" delay={300}>
-  <Button variant="secondary" iconStart={<Moon size={14} />}>
-    Switch mode
-  </Button>
-</Tooltip>
-```
 
 ## States
 

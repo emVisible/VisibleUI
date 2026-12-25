@@ -2,30 +2,13 @@
 
 可搜索的单选或多选组合框，支持异步搜索、加载与错误态。
 
+PLATE 04ComboboxWEB · REACT 19
+
+可搜索组合框，显示已选值与展开按钮。#combobox
+
 ## 实时示例
 
 输入姓名时模拟 220ms 异步搜索，可切换目录错误查看 err 态；第二个组合框展示多选标签、逐个移除与清空。
-
-```
-<Combobox
-  label="审批人"
-  options={options}
-  value={value}
-  onValueChange={setValue}
-  onInputValueChange={search}
-  loading={loading}
-  loadError={error}
-  error={fieldError}
-  description="异步搜索目录成员"
-/>
-
-<Combobox
-  label="通知渠道"
-  options={channelOptions}
-  multiple
-  defaultValue={["email", "slack"]}
-/>
-```
 
 ## 状态与规格
 

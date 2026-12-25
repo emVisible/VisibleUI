@@ -6,7 +6,7 @@ PLATE 12TextFieldWEB · REACT 19
 
 Default, filled, error and disabled fields in sm / md with label, description and leading icon.#text-field
 
-## Live demo
+## Playground
 
 Type a value, or toggle field size, error and disabled states.
 

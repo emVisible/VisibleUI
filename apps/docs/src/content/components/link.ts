@@ -13,7 +13,7 @@ const en = {
 >
   GitHub repository
 </Link>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Switch tone and external mode to see the underline, icon, and accessible name change.",
   externalModeLabel: "External mode",
   externalHint: "(opens in a new tab)",

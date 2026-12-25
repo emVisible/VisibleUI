@@ -2,21 +2,13 @@
 
 悬浮或聚焦时的简短说明。
 
+PLATE 38TooltipWEB · REACT 19
+
+带行内提示标签的图标触发器（悬停/聚焦）。#tooltip
+
 ## 实时示例
 
 悬停或按 Tab 聚焦触发任意示例；气泡 300ms 后打开，按 Esc 关闭。
-
-```
-<Tooltip content="复制链接">
-  <IconButton icon={<Copy size={16} />} label="复制链接" />
-</Tooltip>
-
-<Tooltip content="切换为 Dark 模式" side="bottom" delay={300}>
-  <Button variant="secondary" iconStart={<Moon size={14} />}>
-    切换模式
-  </Button>
-</Tooltip>
-```
 
 ## 状态
 

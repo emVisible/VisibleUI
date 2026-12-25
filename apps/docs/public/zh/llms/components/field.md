@@ -2,29 +2,13 @@
 
 可组合的表单字段底座，自动关联标签、描述、错误与 ARIA 属性。
 
+PLATE 05FieldWEB · REACT 19
+
+Field 复合结构：标签、必填输入与辅助说明。#field
+
 ## 实时示例
 
 完整账户表单：必填校验、字段说明、服务端错误与提交反馈。点击保存查看错误，切换服务端错误模拟外部校验失败。
-
-```
-<form onSubmit={save}>
-  <Fieldset>
-    <FieldsetLegend>账户设置</FieldsetLegend>
-    <Field name="workspace" invalid={nameMissing}>
-      <FieldLabel required>工作区名称</FieldLabel>
-      <FieldControl value={name} onChange={(e) => setName(e.target.value)} required />
-      <FieldDescription>显示在侧边栏与邀请邮件中。</FieldDescription>
-      <FieldError match={nameMissing}>名称为必填项。</FieldError>
-    </Field>
-    <Field name="email" invalid={Boolean(emailError)}>
-      <FieldLabel required>邮箱</FieldLabel>
-      <FieldControl type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <FieldError match={Boolean(emailError)}>{emailError}</FieldError>
-    </Field>
-    <Button type="submit">保存设置</Button>
-  </Fieldset>
-</form>
-```
 
 ## 状态与规格
 

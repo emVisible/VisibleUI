@@ -2,20 +2,13 @@
 
 下拉单选控件，支持键盘、类型查找与空状态。
 
+PLATE 08SelectWEB · REACT 19
+
+带标签与已选项的单选下拉框。#select
+
 ## 实时示例
 
 点击或用键盘打开列表；试试方向键高亮、Enter 选择、Esc 关闭与字母键查找。
-
-```
-<Select
-  label="字体栈"
-  description="用于正文与界面文字。"
-  placeholder="选择字体栈"
-  options={options}
-  value={value}
-  onValueChange={setValue}
-/>
-```
 
 ## 状态
 

@@ -2,31 +2,13 @@
 
 A table layer composing Table with existing controls: search, filter, sort, pagination, selection and density.
 
-## Live demo
+PLATE 17DataTableWEB · REACT 19
+
+Two-row task table with sortable header and built-in pagination.#data-table
+
+## Playground
 
 Search, filter, click headers to sort, page through and select rows; toggle loading, error and density to verify states and layout.
-
-```
-<DataTable
-  label="Workspace members"
-  columns={columns}
-  rows={members}
-  rowKey={(row) => row.id}
-  filters={[
-    { id: "role", label: "Role", options: roleOptions, predicate: (row, value) => row.role === value },
-  ]}
-  selectable
-  selectedKeys={selected}
-  onSelectionChange={setSelected}
-  pageSizeOptions={[3, 5, 10]}
-  defaultPageSize={3}
-  loading={loading}
-  error={error}
-  onRetry={reload}
-  actions={<Button size="sm">Add member</Button>}
-  density={density}
-/>
-```
 
 ## States and specs
 

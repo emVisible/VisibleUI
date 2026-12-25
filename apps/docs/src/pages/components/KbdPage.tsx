@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Kbd, Select } from "@visible-ui/react";
@@ -6,7 +7,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -47,7 +47,7 @@ export function KbdPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/kbd"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

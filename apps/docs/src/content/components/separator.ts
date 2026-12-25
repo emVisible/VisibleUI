@@ -9,7 +9,7 @@ const en = {
 <Separator orientation="vertical" />
 
 <Separator decorative />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Switch orientation to compare a horizontal content rule with a vertical toolbar group.",
   demoBuiltLabel: "Tokens built",
   demoBuiltCaption: "197 token leaves were generated into CSS, TS, the RN theme and a manifest.",

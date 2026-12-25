@@ -2,29 +2,13 @@
 
 Composable form field foundation that links labels, descriptions, errors and ARIA attributes automatically.
 
-## Live demo
+PLATE 05FieldWEB · REACT 19
+
+Field compound: label, required input and helper description.#field
+
+## Playground
 
 Full account form: required validation, helper text, server errors and submit feedback. Click Save to see errors, or toggle the server error switch to simulate an external validation failure.
-
-```
-<form onSubmit={save}>
-  <Fieldset>
-    <FieldsetLegend>Account settings</FieldsetLegend>
-    <Field name="workspace" invalid={nameMissing}>
-      <FieldLabel required>Workspace name</FieldLabel>
-      <FieldControl value={name} onChange={(e) => setName(e.target.value)} required />
-      <FieldDescription>Shown in the sidebar and invitation emails.</FieldDescription>
-      <FieldError match={nameMissing}>Name is required.</FieldError>
-    </Field>
-    <Field name="email" invalid={Boolean(emailError)}>
-      <FieldLabel required>Email</FieldLabel>
-      <FieldControl type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <FieldError match={Boolean(emailError)}>{emailError}</FieldError>
-    </Field>
-    <Button type="submit">Save settings</Button>
-  </Fieldset>
-</form>
-```
 
 ## States and specs
 

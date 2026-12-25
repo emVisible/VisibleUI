@@ -13,7 +13,7 @@ const en = {
     Switch mode
   </Button>
 </Tooltip>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Hover or press Tab to focus any demo trigger; the tooltip opens after 300ms and closes with Esc.",
   demoLabel: "Tooltip demo",

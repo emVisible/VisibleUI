@@ -2,18 +2,13 @@
 
 Code block with syntax highlighting, a copy button and copy feedback.
 
-## Live demo
+PLATE 16CodeBlockWEB · REACT 19
+
+Syntax-highlighted snippet with filename and copy action.#code-block
+
+## Playground
 
 Click the copy button in the top-right corner to copy the source; the label and screen-reader status briefly switch to "Copied", and long lines scroll horizontally inside the container.
-
-```
-<CodeBlock
-  code={source}
-  filename="src/Settings.tsx"
-  language="tsx"
-  onCopy={(code) => track("code-copied", code.length)}
-/>
-```
 
 ## States
 

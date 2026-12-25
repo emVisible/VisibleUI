@@ -2,18 +2,13 @@
 
 Multiline text input that reuses the TextField field shell and validation semantics.
 
-## Live demo
+PLATE 11TextAreaWEB · REACT 19
+
+Multiline field with label, description and prefilled text.#text-area
+
+## Playground
 
 Four rows by default with vertical drag resize; toggle error and disabled states.
-
-```
-<TextArea
-  label="Usage notes"
-  description="Supports Markdown, up to 280 characters."
-  rows={4}
-  placeholder="Describe what this workspace is for…"
-/>
-```
 
 ## States
 

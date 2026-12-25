@@ -24,7 +24,7 @@ const en = {
   sizeCode: `<DialogContent size="sm">…</DialogContent>
 <DialogContent size="md">…</DialogContent>
 <DialogContent size="lg">…</DialogContent>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "After opening the dialog, focus enters and stays inside it; pressing Esc, clicking the backdrop, or using a close button closes it and returns focus to the trigger.",
   demoLabel: "Dialog demo",

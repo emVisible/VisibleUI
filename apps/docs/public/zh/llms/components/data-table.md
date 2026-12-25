@@ -2,31 +2,13 @@
 
 组合 Table 与现有控件的表格层：搜索、筛选、排序、分页、选择与密度。
 
+PLATE 17DataTableWEB · REACT 19
+
+两行任务表格，含可排序表头与内置分页。#data-table
+
 ## 实时示例
 
 搜索、筛选、点击表头排序、翻页与勾选行；切换加载/错误/密度验证状态与布局。
-
-```
-<DataTable
-  label="工作区成员"
-  columns={columns}
-  rows={members}
-  rowKey={(row) => row.id}
-  filters={[
-    { id: "role", label: "角色", options: roleOptions, predicate: (row, value) => row.role === value },
-  ]}
-  selectable
-  selectedKeys={selected}
-  onSelectionChange={setSelected}
-  pageSizeOptions={[3, 5, 10]}
-  defaultPageSize={3}
-  loading={loading}
-  error={error}
-  onRetry={reload}
-  actions={<Button size="sm">添加成员</Button>}
-  density={density}
-/>
-```
 
 ## 状态与规格
 

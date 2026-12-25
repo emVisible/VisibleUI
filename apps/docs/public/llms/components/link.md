@@ -2,21 +2,13 @@
 
 Inline text link that adds a decorative icon and screen reader hint to external links automatically.
 
-## Live demo
+PLATE 30LinkWEB · REACT 19
+
+Inline link and external link with hint.#link
+
+## Playground
 
 Switch tone and external mode to see the underline, icon, and accessible name change.
-
-```
-<Link href="/components/button">Button component docs</Link>
-
-<Link
-  href="https://github.com/emVisible/VisibleUI"
-  external
-  externalHint="(opens in a new tab)"
->
-  GitHub repository
-</Link>
-```
 
 ## States
 

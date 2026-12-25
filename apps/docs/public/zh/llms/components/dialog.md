@@ -14,12 +14,6 @@ PLATE 34DialogWEB · REACT 19
 
 三档最大宽度：sm 400px、md 480px（默认）、lg 640px。内容超出视口高度时在对话框内滚动；表面始终直角、无阴影。
 
-```
-<DialogContent size="sm">…</DialogContent>
-<DialogContent size="md">…</DialogContent>
-<DialogContent size="lg">…</DialogContent>
-```
-
 ## 状态
 
 - **关闭**: Portal 不渲染；焦点停留在触发器上，背景可正常操作。

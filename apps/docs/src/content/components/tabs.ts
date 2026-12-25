@@ -14,7 +14,7 @@ const en = {
   <TabsContent value="tokens">…</TabsContent>
   <TabsContent value="a11y">…</TabsContent>
 </Tabs>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Click a tab, or focus it and use ← → to switch. The active state is a 2px muted purple underline; try the fourth, disabled tab.",
   demoLabel: "Tabs demo",

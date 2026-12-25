@@ -2,19 +2,13 @@
 
 页内反馈条，用四种语义色调传达结果、风险与需要用户注意的状态。
 
+PLATE 20AlertWEB · REACT 19
+
+信息、成功、警告与危险四种色调纵向排列。#alert
+
 ## 实时示例
 
 四种色调各带一个关闭按钮；关闭后可通过「恢复全部」重置。
-
-```
-<Alert
-  tone="warning"
-  title="令牌版本即将过期"
-  onDismiss={() => dismiss("tokens")}
->
-  当前令牌与已构建产物不一致，请重新运行 pnpm build:tokens。
-</Alert>
-```
 
 ## 状态
 

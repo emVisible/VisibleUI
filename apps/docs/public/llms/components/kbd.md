@@ -2,16 +2,13 @@
 
 Keycap styling for shortcuts and key sequences.
 
-## Live demo
+PLATE 18KbdWEB · REACT 19
+
+Keycaps for shortcuts and inline key sequences.#kbd
+
+## Playground
 
 Switch the size, or focus the key capture area below and press any key.
-
-```
-<Kbd>⌘</Kbd> <Kbd>K</Kbd> Open command palette
-<Kbd>Esc</Kbd> Close
-
-<Kbd size="sm">Tab</Kbd>
-```
 
 ## States
 

@@ -2,27 +2,13 @@
 
 Combines title, description, body and actions into a scannable content card.
 
-## Live demo
+PLATE 23CardWEB · REACT 19
+
+Header, body and footer composed inside one bordered panel.#card
+
+## Playground
 
 Switch padding levels; card titles use 17px serif and the action area is right-aligned.
-
-```
-<Card>
-  <CardHeader>
-    <CardTitle as="h2">Token pipeline</CardTitle>
-    <CardDescription>One JSON file, four outputs.</CardDescription>
-  </CardHeader>
-  <CardContent>
-    Edit visible.tokens.json and run pnpm build:tokens.
-  </CardContent>
-  <CardFooter>
-    <Button variant="ghost">View diff</Button>
-    <Button variant="secondary" iconEnd={<ArrowRight size={14} />}>
-      Open docs
-    </Button>
-  </CardFooter>
-</Card>
-```
 
 ## States and specs
 

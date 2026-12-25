@@ -14,7 +14,7 @@ const en = {
     </AccordionPanel>
   </AccordionItem>
 </Accordion>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Only one item is open by default; click a question, or focus it and use ↑ ↓ to move and Enter / Space to toggle. The fourth item demonstrates the disabled state.",
   demoItems: [

@@ -2,17 +2,13 @@
 
 1px hairline divider for content or toolbar groups.
 
-## Live demo
+PLATE 25SeparatorWEB · REACT 19
+
+Hairline rule between two content blocks.#separator
+
+## Playground
 
 Switch orientation to compare a horizontal content rule with a vertical toolbar group.
-
-```
-<Separator />
-
-<Separator orientation="vertical" />
-
-<Separator decorative />
-```
 
 ## States
 

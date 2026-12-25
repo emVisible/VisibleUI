@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "Pagination",
   lead: "Page controls with previous/next buttons, numbered pages, ellipses, aria-current and localised labels — controlled or uncontrolled.",
   specimenCaption: "Twelve pages with the current page and boundary controls.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Click a page or use previous/next; the current page is announced with aria-current and reported in the status line.",
   demoLabel: "Pagination example",
   code: `<Pagination totalPages={12} page={page} onPageChange={setPage} />`,

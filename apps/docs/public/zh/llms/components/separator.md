@@ -2,17 +2,13 @@
 
 1px 发丝分隔线，用于划分内容或工具栏分组。
 
+PLATE 25SeparatorWEB · REACT 19
+
+两块内容之间的发丝分隔线。#separator
+
 ## 实时示例
 
 切换方向，观察水平内容分隔与垂直工具栏分组。
-
-```
-<Separator />
-
-<Separator orientation="vertical" />
-
-<Separator decorative />
-```
 
 ## 状态
 

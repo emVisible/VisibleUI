@@ -2,21 +2,13 @@
 
 复选与不确定态控件，点击标签即可切换。
 
+PLATE 03CheckboxWEB · REACT 19
+
+选中、不确定与禁用复选框，均带标签。#checkbox
+
 ## 实时示例
 
 父级「全部通知」演示不确定态（indeterminate）：部分选中时 aria-checked="mixed"，点击后全选或清空。
-
-```
-<Checkbox
-  label="全部通知"
-  description="同时控制以下三项。"
-  checked={all}
-  indeterminate={some}
-  onCheckedChange={...}
-/>
-
-<Checkbox label="每周摘要" checked={...} onCheckedChange={...} />
-```
 
 ## 状态
 

@@ -11,7 +11,7 @@ const en = {
   checked={autoSave}
   onCheckedChange={setAutoSave}
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Three settings rows driven by Switch; the track switches to the accent color with state, and the thumb moves in 150ms.",
   demoLabel: "Settings demo",

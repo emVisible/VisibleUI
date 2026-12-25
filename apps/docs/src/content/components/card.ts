@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · LAYOUT",
   title: "Card",
   lead: "Combines title, description, body and actions into a scannable content card.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch padding levels; card titles use 17px serif and the action area is right-aligned.",
   paddingLabel: "padding",

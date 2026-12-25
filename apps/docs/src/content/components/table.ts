@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · DATA DISPLAY",
   title: "Table",
   lead: "Semantic data table with hairline grid lines and tabular numeric columns.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch the status filter and the table rows and footer status update together; when the table scrolls horizontally, wrapperLabel makes it a focusable region.",
   code: `<Table wrapperLabel="Build artifacts">

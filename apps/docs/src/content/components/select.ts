@@ -19,7 +19,7 @@ const en = {
   value={value}
   onValueChange={setValue}
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Click or use the keyboard to open the list; try arrow keys to highlight, Enter to select, Esc to close and letter keys to type ahead.",
   demoSizeLabel: "size",

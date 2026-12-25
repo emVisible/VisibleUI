@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { ScrollArea, Select } from "@visible-ui/react";
@@ -6,7 +7,6 @@ import {
   Control,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -31,7 +31,7 @@ export function ScrollAreaPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/scroll-area"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

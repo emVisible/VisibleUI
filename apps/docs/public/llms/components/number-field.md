@@ -2,30 +2,13 @@
 
 Numeric input with stepper buttons and range constraints, usable standalone or inside Field.
 
-## Live demo
+PLATE 06NumberFieldWEB · REACT 19
+
+Numeric input with steppers, bounds and formatted value.#number-field
+
+## Playground
 
 Seats drives validation and stepping; budget uses zh-CN currency formatting. Entering more than 20 shows a field error, and the disabled switch verifies the whole group and screen reader state.
-
-```
-<NumberField
-  label="Seats"
-  description="Includes the workspace owner"
-  min={1}
-  max={50}
-  step={1}
-  value={seats}
-  onValueChange={setSeats}
-  error={seatsError}
-/>
-
-<NumberField
-  label="Monthly budget"
-  locale="zh-CN"
-  format={{ style: "currency", currency: "CNY", maximumFractionDigits: 0 }}
-  step={100}
-  defaultValue={1200}
-/>
-```
 
 ## States and specs
 

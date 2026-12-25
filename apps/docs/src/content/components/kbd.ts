@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · DATA DISPLAY",
   title: "Kbd",
   lead: "Keycap styling for shortcuts and key sequences.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch the size, or focus the key capture area below and press any key.",
   code: `<Kbd>⌘</Kbd> <Kbd>K</Kbd> Open command palette

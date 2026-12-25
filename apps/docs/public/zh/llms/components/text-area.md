@@ -2,18 +2,13 @@
 
 多行文本输入，沿用 TextField 的字段外壳与校验语义。
 
+PLATE 11TextAreaWEB · REACT 19
+
+带标签、描述与预填文本的多行输入框。#text-area
+
 ## 实时示例
 
 默认 4 行，可垂直拖拽调整；切换错误与禁用状态。
-
-```
-<TextArea
-  label="使用说明"
-  description="支持 Markdown，最多 280 个字符。"
-  rows={4}
-  placeholder="写下这个工作区的用途…"
-/>
-```
 
 ## 状态
 

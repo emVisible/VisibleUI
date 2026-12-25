@@ -13,7 +13,7 @@ const en = {
 <Button variant="secondary" iconStart={<Check size={14} />}>
   Cancel
 </Button>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch variant, size and state to update the button instantly. The code panel shows minimal usage.",
   demoVariantLabel: "variant",

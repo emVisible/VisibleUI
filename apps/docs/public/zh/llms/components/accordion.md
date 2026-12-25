@@ -2,22 +2,13 @@
 
 折叠面板，用于 FAQ 与分组说明。
 
+PLATE 29AccordionWEB · REACT 19
+
+两行折叠项，第一项处于展开状态。#accordion
+
 ## 实时示例
 
 默认只展开一项；点击问题或聚焦后用 ↑ ↓ 移动、Enter / Space 切换。第四项演示禁用状态。
-
-```
-<Accordion defaultValue={["tokens"]}>
-  <AccordionItem value="tokens">
-    <AccordionHeader>
-      <AccordionTrigger>令牌从哪里来？</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionPanel>
-      唯一事实源是 DTCG JSON，构建脚本生成 CSS / TS / RN / 清单。
-    </AccordionPanel>
-  </AccordionItem>
-</Accordion>
-```
 
 ## 状态
 

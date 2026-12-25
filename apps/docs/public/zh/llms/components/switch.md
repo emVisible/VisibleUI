@@ -2,18 +2,13 @@
 
 即时生效的二元开关，点击标签同样切换。
 
+PLATE 10SwitchWEB · REACT 19
+
+开启、关闭与禁用的二元设置开关。#switch
+
 ## 实时示例
 
 三行设置项由 Switch 驱动，轨道随状态切换为强调色，滑块位移 150ms。
-
-```
-<Switch
-  label="自动保存"
-  description="编辑令牌后立即写入本地草稿。"
-  checked={autoSave}
-  onCheckedChange={setAutoSave}
-/>
-```
 
 ## 状态
 

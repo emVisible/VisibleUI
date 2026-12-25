@@ -2,22 +2,13 @@
 
 Underlined tabs for switching between peer content in the same region.
 
-## Live demo
+PLATE 32TabsWEB · REACT 19
+
+Underlined tab list with three triggers and a content panel.#tabs
+
+## Playground
 
 Click a tab, or focus it and use ← → to switch. The active state is a 2px muted purple underline; try the fourth, disabled tab.
-
-```
-<Tabs defaultValue="overview">
-  <TabsList aria-label="Token scope">
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="tokens">Tokens</TabsTrigger>
-    <TabsTrigger value="a11y">Accessibility</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">…</TabsContent>
-  <TabsContent value="tokens">…</TabsContent>
-  <TabsContent value="a11y">…</TabsContent>
-</Tabs>
-```
 
 ## States
 

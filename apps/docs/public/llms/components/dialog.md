@@ -6,19 +6,13 @@ PLATE 34DialogWEB · REACT 19
 
 The dialog surface at rest inside its backdrop: header, body and footer actions together.#dialog
 
-## Live demo
+## Playground
 
 After opening the dialog, focus enters and stays inside it; pressing Esc, clicking the backdrop, or using a close button closes it and returns focus to the trigger.
 
 ## Sizes
 
 Three maximum widths: sm 400px, md 480px (default), lg 640px. Content taller than the viewport scrolls inside the dialog; surfaces are always square with no shadow.
-
-```
-<DialogContent size="sm">…</DialogContent>
-<DialogContent size="md">…</DialogContent>
-<DialogContent size="lg">…</DialogContent>
-```
 
 ## States
 

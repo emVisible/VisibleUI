@@ -2,22 +2,13 @@
 
 在同一区域切换同级内容的下划线标签页。
 
+PLATE 32TabsWEB · REACT 19
+
+三个下划线标签与一个内容面板。#tabs
+
 ## 实时示例
 
 点击标签，或聚焦标签后用 ← → 切换。激活态是 2px 灰紫下划线；试试第四个被禁用的标签。
-
-```
-<Tabs defaultValue="overview">
-  <TabsList aria-label="令牌范围">
-    <TabsTrigger value="overview">概览</TabsTrigger>
-    <TabsTrigger value="tokens">令牌</TabsTrigger>
-    <TabsTrigger value="a11y">无障碍</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">…</TabsContent>
-  <TabsContent value="tokens">…</TabsContent>
-  <TabsContent value="a11y">…</TabsContent>
-</Tabs>
-```
 
 ## 状态
 

@@ -7,7 +7,7 @@ const en: P0Copy = {
   title: "Progress",
   lead: "Progress bar for determinate tasks (0–max) or an indeterminate busy state, with an optional label, value readout and semantic tone.",
   specimenCaption: "Determinate accent, complete success and indeterminate bars.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription: "Advance the task to see the bar, percentage and completion tone update.",
   demoLabel: "Progress example",
   code: `<Progress value={value} label="Uploading assets" tone={value >= 100 ? "success" : "accent"} />`,

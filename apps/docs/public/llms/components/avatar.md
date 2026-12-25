@@ -6,7 +6,7 @@ PLATE 14AvatarWEB · REACT 19
 
 Image, initials and custom fallback across sm / md / lg sizes.#avatar
 
-## Live demo
+## Playground
 
 Image avatars use alt text; initial avatars derive their label from `name` and shorten to the first and last initials.
 

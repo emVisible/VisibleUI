@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · FEEDBACK",
   title: "Skeleton",
   lead: "Loading placeholders with single-block and multi-line text pulses.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Toggle \"Loading\" to see skeletons swap with real content, along with aria-busy and screen-reader status.",
   switchLoading: "Loading",

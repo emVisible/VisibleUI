@@ -2,33 +2,13 @@
 
 Edge drawers and bottom sheets with four placements, focus trapping, and scroll locking.
 
-## Live demo
+PLATE 35DrawerWEB · REACT 19
+
+Edge drawer trigger and title surface for side tasks.#drawer
+
+## Playground
 
 Switch placement and size, then open the panel; failed validation keeps the form inside the panel and focuses the error, while success closes the panel and shows a Toast.
-
-```
-<Drawer open={open} onOpenChange={setOpen}>
-  <DrawerTrigger render={<Button variant="secondary" />}>
-    Invite members
-  </DrawerTrigger>
-  <DrawerContent placement="right" size="md">
-    <DrawerHeader>
-      <DrawerTitle>Invite members</DrawerTitle>
-      <DrawerDescription>Send an invite link; the recipient takes a seat once they accept.</DrawerDescription>
-    </DrawerHeader>
-    <DrawerBody>
-      <Field name="email">
-        <FieldLabel required>Email</FieldLabel>
-        <FieldControl type="email" required />
-      </Field>
-    </DrawerBody>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
-      <Button type="submit">Send invite</Button>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>
-```
 
 ## States & specs
 

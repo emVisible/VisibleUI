@@ -6,7 +6,7 @@ PLATE 13BadgeWEB · REACT 19
 
 Six tones in sm / md, with icons, status dots and combined treatments shown together.#badge
 
-## Live demo
+## Playground
 
 Switch the mode in the top-right corner to see how soft backgrounds and text map in both modes.
 

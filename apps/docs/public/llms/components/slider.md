@@ -6,7 +6,7 @@ PLATE 09SliderWEB · REACT 19
 
 Single opacity slider and a two-thumb budget range with value readouts.#slider
 
-## Live demo
+## Playground
 
 Drag a thumb or focus it and use arrow keys; Home/End jump to min/max.
 

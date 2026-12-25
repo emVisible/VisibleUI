@@ -45,7 +45,7 @@ const en = {
   toastTitle: "Invitation sent",
   toastDescriptionPrefix: "Invited ",
   toastDescriptionSuffix: " to join the workspace.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Switch placement and size, then open the panel; failed validation keeps the form inside the panel and focuses the error, while success closes the panel and shows a Toast.",
   placementLabel: "Placement",

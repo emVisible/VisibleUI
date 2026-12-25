@@ -1,10 +1,10 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { Copy, Info, Moon, Settings, Sun, Trash2 } from "@visible-ui/icons";
 import { Badge, Button, IconButton, Tooltip } from "@visible-ui/react";
 import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -19,7 +19,7 @@ export function TooltipPage() {
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <SpecimenHeader slug="components/tooltip" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       <Section title={copy.demoTitle} description={copy.demoDescription}>
         <Demo layout="column" code={copy.code} label={copy.demoLabel}>

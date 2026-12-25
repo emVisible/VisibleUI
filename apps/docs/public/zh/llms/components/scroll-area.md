@@ -2,20 +2,13 @@
 
 令牌化滚动区域：内部保留原生滚动，由组件绘制直角发丝滑块。
 
+PLATE 24ScrollAreaWEB · REACT 19
+
+有界内容区域上的令牌化滚动条。#scroll-area
+
 ## 实时示例
 
 切换滚动轴：纵向列表、横向面板与双向矩阵共用同一容器与滑块样式。滑块在短暂静止后淡出，再次滚动时立即出现。
-
-```
-<ScrollArea className="panel" axis="vertical" tabIndex={0} aria-label="最近更新">
-  <ol>…</ol>
-</ScrollArea>
-
-/* 组件变量可局部覆盖 */
-.my-rail .vis-scroll-area {
-  --vis-scroll-area-thumb: var(--vis-color-accent-default);
-}
-```
 
 ## 状态
 

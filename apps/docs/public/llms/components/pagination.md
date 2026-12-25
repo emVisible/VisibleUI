@@ -6,7 +6,7 @@ PLATE 33PaginationWEB · REACT 19
 
 Twelve pages with the current page and boundary controls.#pagination
 
-## Live demo
+## Playground
 
 Click a page or use previous/next; the current page is announced with aria-current and reported in the status line.
 

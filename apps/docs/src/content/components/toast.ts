@@ -4,7 +4,7 @@ const en = {
   eyebrow: "COMPONENTS · FEEDBACK",
   title: "Toast",
   lead: "Global notification queue supporting auto-dismiss, undo actions and promise progress.",
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Click to trigger different tones and interactions; Toasts render in the single viewport at the app root, and the queue persists until timeout even after leaving the page.",
   code: `<ToastProvider timeout={5000} limit={3} position="bottom-right">

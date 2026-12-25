@@ -2,23 +2,13 @@
 
 Loading placeholders with single-block and multi-line text pulses.
 
-## Live demo
+PLATE 26SkeletonWEB · REACT 19
+
+Block and text-line placeholders while content loads.#skeleton
+
+## Playground
 
 Toggle "Loading" to see skeletons swap with real content, along with aria-busy and screen-reader status.
-
-```
-<div role="status" aria-busy={loading} aria-live="polite">
-  {loading ? (
-    <>
-      <span className="vis-visually-hidden">Loading token pipeline description</span>
-      <Skeleton width={40} height={40} />
-      <Skeleton lines={3} />
-    </>
-  ) : (
-    <RealContent />
-  )}
-</div>
-```
 
 ## States
 

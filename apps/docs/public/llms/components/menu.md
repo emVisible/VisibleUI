@@ -2,22 +2,13 @@
 
 Keyboard-first action menu with destructive items, disabled items, and shortcut hints.
 
-## Live demo
+PLATE 36MenuWEB · REACT 19
+
+Action menu trigger with duplicate, rename and danger items.#menu
+
+## Playground
 
 Click "Actions" or open the menu with the keyboard; select an item and read the status below.
-
-```
-<Menu>
-  <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
-  <MenuContent>
-    <MenuItem hint="⌘R" onClick={rename}>Rename</MenuItem>
-    <MenuItem hint="⌘C" onClick={copy}>Copy link</MenuItem>
-    <MenuSeparator />
-    <MenuItem disabled>Move to archive</MenuItem>
-    <MenuItem tone="danger" hint="⌘⌫" onClick={remove}>Delete</MenuItem>
-  </MenuContent>
-</Menu>
-```
 
 ## States
 

@@ -2,30 +2,13 @@
 
 Global notification queue supporting auto-dismiss, undo actions and promise progress.
 
-## Live demo
+PLATE 27ToastWEB · REACT 19
+
+Toast trigger and caption for queued feedback with undo.#toast
+
+## Playground
 
 Click to trigger different tones and interactions; Toasts render in the single viewport at the app root, and the queue persists until timeout even after leaving the page.
-
-```
-<ToastProvider timeout={5000} limit={3} position="bottom-right">
-  <App />
-</ToastProvider>
-
-const toast = useToast();
-toast.add({ title: "Settings saved", description: "Notification preferences updated.", type: "success" });
-toast.add({
-  title: "Member removed",
-  description: "Grace was removed from the workspace.",
-  type: "danger",
-  timeout: 0,
-  actionProps: { children: "Undo", onClick: restore },
-});
-toast.promise(save(), {
-  loading: "Saving…",
-  success: "Saved and applied",
-  error: "Save failed",
-});
-```
 
 ## States and specs
 

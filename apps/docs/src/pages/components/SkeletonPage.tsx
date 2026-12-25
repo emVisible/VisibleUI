@@ -1,3 +1,4 @@
+import { SpecimenHeader } from "../../components/SpecimenHeader";
 import { useState } from "react";
 import { VisibleMark } from "@visible-ui/icons";
 import { Skeleton, Switch } from "@visible-ui/react";
@@ -5,7 +6,6 @@ import {
   A11y,
   Demo,
   DoDont,
-  PageHeader,
   PropsTable,
   Section,
   StateGrid,
@@ -19,7 +19,7 @@ export function SkeletonPage() {
 
   return (
     <>
-      <PageHeader
+      <SpecimenHeader slug="components/skeleton"
         eyebrow={copy.eyebrow}
         title={copy.title}
         lead={copy.lead}

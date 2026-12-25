@@ -2,21 +2,13 @@
 
 面向侧栏与目录的分组导航列表，支持编号组标题、双列索引与当前项标记。
 
+PLATE 31NavListWEB · REACT 19
+
+带当前项的分组侧栏导航列表。#nav-list
+
 ## 实时示例
 
 切换组内列数：单列用于长标签与阅读型目录，双列用于组件索引，在较窄的侧栏里按行主序排列。
-
-```
-<NavList aria-label="文档导航">
-  <NavListGroup index="01" label="开始">
-    <NavListLink href="/zh" current>简介</NavListLink>
-  </NavListGroup>
-  <NavListGroup index="02" label="组件 · 操作" columns={2}>
-    <NavListLink href="/zh/components/button">Button</NavListLink>
-    <NavListLink href="/zh/components/icon-button">IconButton</NavListLink>
-  </NavListGroup>
-</NavList>
-```
 
 ## 状态
 

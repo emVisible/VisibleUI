@@ -2,23 +2,13 @@
 
 带交互内容的非模态浮层。
 
+PLATE 37PopoverWEB · REACT 19
+
+非模态浮层触发器，含标题与描述。#popover
+
 ## 实时示例
 
 打开筛选面板勾选分类并应用；取消会还原选择，Esc 与外点也会关闭并归还焦点。
-
-```
-<Popover>
-  <PopoverTrigger render={<Button variant="secondary" />}>
-    筛选
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverTitle>筛选组件</PopoverTitle>
-    <PopoverDescription>按分类过滤组件索引。</PopoverDescription>
-    <Checkbox label="表单" />
-    <PopoverClose render={<Button size="sm" />}>应用</PopoverClose>
-  </PopoverContent>
-</Popover>
-```
 
 ## 状态
 

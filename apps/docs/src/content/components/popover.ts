@@ -15,7 +15,7 @@ const en = {
     <PopoverClose render={<Button size="sm" />}>Apply</PopoverClose>
   </PopoverContent>
 </Popover>`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Open the filter panel, check categories, and apply; Cancel restores the selection, and Esc or an outside click also closes the panel and returns focus.",
   filterOptions: ["Forms", "Overlays", "Data"],

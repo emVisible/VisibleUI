@@ -2,22 +2,13 @@
 
 键盘优先的动作菜单，支持危险项、禁用项与快捷键提示。
 
+PLATE 36MenuWEB · REACT 19
+
+操作菜单触发器，含复制、重命名与危险项。#menu
+
 ## 实时示例
 
 点击「操作」或用键盘打开菜单；选择一项后读取下方状态。
-
-```
-<Menu>
-  <MenuTrigger render={<Button variant="secondary" />}>操作</MenuTrigger>
-  <MenuContent>
-    <MenuItem hint="⌘R" onClick={rename}>重命名</MenuItem>
-    <MenuItem hint="⌘C" onClick={copy}>复制链接</MenuItem>
-    <MenuSeparator />
-    <MenuItem disabled>移动到归档</MenuItem>
-    <MenuItem tone="danger" hint="⌘⌫" onClick={remove}>删除</MenuItem>
-  </MenuContent>
-</Menu>
-```
 
 ## 状态
 

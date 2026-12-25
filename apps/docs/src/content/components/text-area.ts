@@ -11,7 +11,7 @@ const en = {
   rows={4}
   placeholder="Describe what this workspace is for…"
 />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "Four rows by default with vertical drag resize; toggle error and disabled states.",
   errorSwitchLabel: "Error state",

@@ -15,7 +15,7 @@ const en = {
 />
 
 <Checkbox label="Weekly digest" checked={...} onCheckedChange={...} />`,
-  demoTitle: "Live demo",
+  demoTitle: "Playground",
   demoDescription:
     "The parent \"All notifications\" checkbox demonstrates indeterminate: aria-checked=\"mixed\" when partially selected, and clicking selects or clears all.",
   demoLabel: "Notification preferences demo",
