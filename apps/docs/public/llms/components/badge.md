@@ -2,7 +2,7 @@
 
 Monospace label for metadata, counts and status markers.
 
-PLATE 11BadgeWEB · REACT 19
+PLATE 13BadgeWEB · REACT 19
 
 Six tones in sm / md, with icons, status dots and combined treatments shown together.#badge
 

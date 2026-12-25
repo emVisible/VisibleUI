@@ -163,6 +163,34 @@
     "./toast": {
       "types": "./dist/components/Toast.d.ts",
       "import": "./dist/components/Toast.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/RadioGroup.d.ts",
+      "import": "./dist/components/RadioGroup.js"
+    },
+    "./slider": {
+      "types": "./dist/components/Slider.d.ts",
+      "import": "./dist/components/Slider.js"
+    },
+    "./progress": {
+      "types": "./dist/components/Progress.d.ts",
+      "import": "./dist/components/Progress.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/Avatar.d.ts",
+      "import": "./dist/components/Avatar.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/EmptyState.d.ts",
+      "import": "./dist/components/EmptyState.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/Breadcrumb.d.ts",
+      "import": "./dist/components/Breadcrumb.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/Pagination.d.ts",
+      "import": "./dist/components/Pagination.js"
     }
   },
   "files": [

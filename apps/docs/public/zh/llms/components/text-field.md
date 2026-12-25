@@ -2,7 +2,7 @@
 
 单行输入字段，把标签、说明、错误与前后缀收在同一个字段外壳里。
 
-PLATE 10TextFieldWEB · REACT 19
+PLATE 12TextFieldWEB · REACT 19
 
 默认、已填写、错误与禁用输入框，覆盖 sm / md，并展示标签、描述与前置图标。#text-field
 

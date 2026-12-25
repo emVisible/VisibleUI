@@ -2,7 +2,7 @@
 
 等宽标签，用于元数据、计数与状态标记。
 
-PLATE 11BadgeWEB · REACT 19
+PLATE 13BadgeWEB · REACT 19
 
 六种色调的 sm / md 形态，同时展示图标、状态方点与组合样式。#badge
 

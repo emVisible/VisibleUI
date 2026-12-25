@@ -127,6 +127,13 @@ export const ROUTES: RouteInfo[] = [
   { slug: "components/dialog", heading: "Dialog", navLabel: "Dialog", isComponent: true },
   { slug: "components/drawer", heading: "Drawer", navLabel: "Drawer", isComponent: true },
   { slug: "components/tooltip", heading: "Tooltip", navLabel: "Tooltip", isComponent: true },
+  { slug: "components/radio-group", heading: "RadioGroup", navLabel: "RadioGroup", isComponent: true },
+  { slug: "components/slider", heading: "Slider", navLabel: "Slider", isComponent: true },
+  { slug: "components/progress", heading: "Progress", navLabel: "Progress", isComponent: true },
+  { slug: "components/avatar", heading: "Avatar", navLabel: "Avatar", isComponent: true },
+  { slug: "components/empty-state", heading: "EmptyState", navLabel: "EmptyState", isComponent: true },
+  { slug: "components/breadcrumb", heading: "Breadcrumb", navLabel: "Breadcrumb", isComponent: true },
+  { slug: "components/pagination", heading: "Pagination", navLabel: "Pagination", isComponent: true },
   { slug: "patterns", heading: "模式", navLabel: "模式" },
 ];
 

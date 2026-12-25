@@ -129,14 +129,14 @@ tier: standard
 
 ### M3 · P0 组件
 
-- [ ] V7-T11 `RadioGroup`（含 Item；`RadioCard` 可选） | Acceptance: `@visible-ui/react/radio-group` 子路径 + 类型 + `"use client"`；复合 API 与 Field 集成（label/description/error）；受控/非受控、必填、禁用、方向与方向键 roving focus；axe 0 critical/serious；单测、双语页（样张/状态/Props/A11y/Do-Don't）与视觉基线 | M3
-- [ ] V7-T12 `Slider`（单值/范围） | Acceptance: 子路径 + 类型；min/max/step、键盘（方向键/PageUp/Down/Home/End）、禁用、格式化与输出可达、Field 集成；Base UI 行为层或等价原生语义；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T13 `Progress`（确定/不确定） | Acceptance: 子路径 + 类型；value/max、label、tone 语义映射、`role="progressbar"` 状态/值；不确定态在 reduced-motion 下静态且不空转；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T14 `Avatar`（图/缩写/fallback） | Acceptance: 子路径 + 类型；尺寸、图片加载失败回退、alt 语义（装饰 vs 有意义名称）、0 圆角；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T15 `EmptyState` | Acceptance: 子路径 + 类型；标题/描述/图标 slot/动作 slot、标题层级可配；与 DataTable 空态一致的间距/令牌；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T16 `Breadcrumb` | Acceptance: 子路径 + 类型；nav 语义、链接/当前页/分隔符、`aria-current="page"`、`render` 组合路由链接；文案走 locale；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T17 `Pagination` | Acceptance: 子路径 + 类型；受控/非受控、上一页/下一页/页码/边界、`aria-current`、全部 aria-label 走 locale；DataTable 内部复用 Pagination 且既有 DataTable API/测试不回归；axe/单测/双语页含样张/视觉基线 | M3
-- [ ] V7-T18 P0 文档与全站清单同步 | Acceptance: 7 个新组件页 + 侧栏分组 + `/start/components` 卡片 + 样张上线；全站 30 → 37 个 React 组件（含 Chart 共 38 组件路由）；风格提示词事实、README、llms（预期 100 篇）、SEO/i18n/`docs:check`、axe 与视觉基线同步；P0 不出现 Mobile 档/不宣称 RN 支持 | M3
+- [x] V7-T11 `RadioGroup`（含 Item；`RadioCard` 可选） | Acceptance: `@visible-ui/react/radio-group` 子路径 + 类型 + `"use client"`；复合 API 与 Field 集成（label/description/error）；受控/非受控、必填、禁用、方向与方向键 roving focus；axe 0 critical/serious；单测、双语页（样张/状态/Props/A11y/Do-Don't）与视觉基线 | M3
+- [x] V7-T12 `Slider`（单值/范围） | Acceptance: 子路径 + 类型；min/max/step、键盘（方向键/PageUp/Down/Home/End）、禁用、格式化与输出可达、Field 集成；Base UI 行为层或等价原生语义；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T13 `Progress`（确定/不确定） | Acceptance: 子路径 + 类型；value/max、label、tone 语义映射、`role="progressbar"` 状态/值；不确定态在 reduced-motion 下静态且不空转；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T14 `Avatar`（图/缩写/fallback） | Acceptance: 子路径 + 类型；尺寸、图片加载失败回退、alt 语义（装饰 vs 有意义名称）、0 圆角；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T15 `EmptyState` | Acceptance: 子路径 + 类型；标题/描述/图标 slot/动作 slot、标题层级可配；与 DataTable 空态一致的间距/令牌；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T16 `Breadcrumb` | Acceptance: 子路径 + 类型；nav 语义、链接/当前页/分隔符、`aria-current="page"`、`render` 组合路由链接；文案走 locale；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T17 `Pagination` | Acceptance: 子路径 + 类型；受控/非受控、上一页/下一页/页码/边界、`aria-current`、全部 aria-label 走 locale；DataTable 内部复用 Pagination 且既有 DataTable API/测试不回归；axe/单测/双语页含样张/视觉基线 | M3
+- [x] V7-T18 P0 文档与全站清单同步 | Acceptance: 7 个新组件页 + 侧栏分组 + `/start/components` 卡片 + 样张上线；全站 30 → 37 个 React 组件（含 Chart 共 38 组件路由）；风格提示词事实、README、llms（预期 100 篇）、SEO/i18n/`docs:check`、axe 与视觉基线同步；P0 不出现 Mobile 档/不宣称 RN 支持 | M3
 
 ### M4 · DataTable 边界与任务 Recipes
 
@@ -212,7 +212,13 @@ tier: standard
 - **V7-T03 部分完成**：README 英文/中文 Quick start 改为消费者路径（`pnpm add @visible-ui/tokens @visible-ui/react` → 引 CSS → 首个组件，仓库开发步骤移至 CONTRIBUTING/脚本说明）；`/start/quick-start` 中英内容更新（移除 icons 安装、0.1.0/workspace-only 文案、修正 requirements、Native 标 Preview、五包口径）；docs tests 的旧断言 `.docs-code-block` 仍通过（`pnpm add @visible-ui/tokens` 前缀保留）。**未完成**：Next App Router 干净项目未实际运行；tarball 消费验证为 Vite 项目，npm 正式安装待发布。
 - **V7-T04 完成**：新增 `docs/internal/` 收纳 `blueprint-*.md`（v0.1/v0.2/v0.4/v0.5/i18n/style-prompt/platforms/v0.7）、`shape-v0.7.md`、`research/` 与完整历史 `CHANGELOG-full.md`；新增 `docs/internal/README.md` 索引；根 `CHANGELOG.md` 改为精简公开版（0.7.0-beta.1 进行中 + 0.6 基线，指向内部全文）；README 中英重写为消费者/贡献者双段（无 Forge/Blueprint/MP-T/V7-T 叙事，删除旧计数），Quick start 消费者口径保留；全仓 Markdown 相对链接校验 0 死链（`docs/roadmap.md`、`docs/architecture.md`、`CONTRIBUTING.md`、ADR 与内部记录互链均已修正）；移动端文档 body 中的研究路径改为 `docs/internal/research/...` 并重生成 llms。
 - **V7-T07–T10（M2 主题契约）完成**：新增 `docs/theme-contract.md`（公开变量目录、优先级、semver 稳定承诺、边界）与 `docs/architecture.md` §10；`visible-ui.css` 追加 Theme Contract v1 层——`data-density="compact"`（Button/IconButton、TextField/TextArea、FieldControl、Select、Combobox、NumberField、Checkbox、Switch、Tabs、Table、DataTable；默认 comfortable 像素不变）；DataTable `density` 默认改为省略（无 `data-density` 属性 → 继承祖先，显式 prop 优先）；`data-shape="soft"` 映射 radius 令牌为 2/4/6/8/10px（默认 sharp 0px，full 9999px）；`--vis-shadow-raised` / `--vis-shadow-overlay` 默认 `var(--vis-shadow-none)`，Card 与 8 个浮层可 opt-in；对比度门禁加入 Ledger 品牌样例（`packages/tokens/test/fixtures/ledger-brand.json`），Visible 194 + Ledger 194 = **388 组**；新增双语 `/foundations/theming`（live Ledger 品牌 + compact + soft + shadow 示例、密度/形状对照、可复制 CSS），侧栏 Foundations 新增「主题/Theming」，路由 42 → **43**（86 静态页 / 86 llms 页 / 264 条站内链接）；新增 `apps/docs/tests/theming.spec.ts`（3 条）与 theming 明暗视觉基线；React 单测 146 → **148**（styles 契约断言 + DataTable density 语义）。
-- **M3–M7 未开始**（V7-T11–V7-T35）。
+- **V7-T11–T18（M3 P0 组件）完成**：新增 7 个 `@visible-ui/react` 组件与子路径导出（`radio-group`、`slider`、`progress`、`avatar`、`empty-state`、`breadcrumb`、`pagination`）：
+  - `RadioGroup`（Base UI RadioGroup/Radio + Field 集成 + `RadioGroupItem` + 可选 `RadioCard`，方向键/点击标签/受控与禁用）；`Slider`（Base UI Slider，单值/范围、键盘步进、`showValue`、`error/description`）；`Progress`（determinate/indeterminate、tone、aria-valuenow/valuetext、reduced-motion 静态）；`Avatar`（图片/首字母/自定义 fallback、alt/装饰语义、错误回退）；`EmptyState`（标题层级/图标/描述/操作）；`Breadcrumb`（nav 地标、`aria-current`、自定义分隔符与 `render` 路由链接）；`Pagination`（受控/非受控、页码省略号、边界禁用、本地化标签）。
+  - Provider 文案新增 `breadcrumbLabel`、`paginationLabel/Previous/Next/Page`、`progressLabel`（en-US / zh-CN 同步）；**DataTable 页脚改用 `Pagination` 组件**（保留 `previousLabel/nextLabel` 覆盖与全部既有 DataTable 测试）。
+  - 组件子路径、`index.ts` 导出、`"use client"` 边界、CSS（新增 P0 样式块）与 docs 主题/密度/形状变量兼容；React 单测新增 `p0.test.tsx` 7 条 → **155 tests / 26 files**（含 DataTable/Pagination 复用）。
+  - 文档：新增 7 个双语组件页（`/components/{radio-group,slider,progress,avatar,empty-state,breadcrumb,pagination}`）与侧栏分组条目；共用 docs-only `P0DocsPage`（每页带 SpecimenPlate 样张 + Demo 折叠代码 + States + Props + A11y + Do/Don't）；组件索引/风格提示词/README 计数更新为 **37 个 React 组件（+ Chart = 38 组件路由）/ 50 路由 / 100 静态页 / 100 llms 页**；`style-prompt` 校验 37 组件 / 275 CSS 变量通过。
+  - 新增 `apps/docs/tests/p0.spec.ts` 14 条（7 页样张几何 top≤280/stage≥300/首屏完整 + Light/Dark axe 0 critical/serious + 14 张样张视觉基线）。
+- **M4–M7 未开始**（V7-T19–V7-T35）。
 
 ### 9.3 验证命令与结果（本轮）
 
@@ -227,7 +233,7 @@ tier: standard
 
 1. V7-T03：用干净的 Next App Router 项目验证 tarball/npm 消费并补记录。
 2. V7-T02：待 owner npm 凭据后发布 `0.7.0-beta.1` 并核对 `npm view`；未发布前不标记完成。
-3. M3–M6：M3 P0 7 组件（RadioGroup / Slider / Progress / Avatar / EmptyState / Breadcrumb / Pagination，含样张与文档）→ M4 DataTable 边界 ADR + TanStack 配方 + 3 个任务 Recipes → M5 Docs Specimen 全量（38 页/图册/门禁）→ M6 外部消费者/人工验收/Preview 诚实化；M7 跑完整 `pnpm check` 并补本记录。
+3. M4–M6：M4 DataTable 边界 ADR + TanStack 配方 + 3 个任务 Recipes → M5 Docs Specimen 全量（38 页/图册/门禁）→ M6 外部消费者/人工验收/Preview 诚实化；M7 跑完整 `pnpm check` 并补本记录。
 
 ### 9.5 M2 验证（2026-12-25）
 
@@ -238,3 +244,10 @@ tier: standard
 - Playwright（Chrome 159，全套）：**268 passed（4.2m）**——含 `tests/theming.spec.ts` 3 条（品牌 Light/Dark computed 色、compact 高度 32 vs 36、TextField 32 vs 28、Card sharp 0px/soft 8px、Ledger 阴影 opt-in、Visible 默认 Card 零阴影、DataTable 祖先 compact 继承 + 显式 prop 优先、axe Light/Dark 0 critical/serious）；`tests/visual.spec.ts` 22 测试（含新增 `theming-light.png` / `theming-dark.png`；其余基线因侧栏新增「主题」与 docs CSS 变动已刷新）。
 - 文档链接：`/foundations/theming` 自侧栏、Quick start「接下来」、Tokens 页、Contracts 页与 README 链接；`docs/theme-contract.md` 为权威契约；`docs/architecture.md` §10 摘要。
 - 说明：M2 完成后尚未重跑整包 `pnpm check`（M3–M7 未完成；最终 M7 一次性全量验证）；全量 E2E 为独立 Playwright 全量（未加 `CI=1` 的跳过像素比较）。
+
+### 9.6 M3 验证（2026-12-25）
+
+- React 单测：**26 files / 155 tests passed**（新增 `p0.test.tsx` 7 条覆盖 RadioGroup/RadioCard、Slider 单值/范围/键盘、Progress、Avatar、EmptyState、Breadcrumb、Pagination；DataTable 复用 Pagination 后既有 DataTable 测试全过）。
+- `pnpm --filter @visible-ui/react build` / `typecheck`：通过；`check:pack`：**PASS**（react 134 files / 86 required entries，含 7 个新子路径）；`check:size`：**PASS**（37 个组件模块 `"use client"`；React JS 101.00/110 kB raw · 23.36/25.50 gzip；CSS 81.71/90 kB raw · 10.42/11.50 gzip —— 预算按新增 7 组件实测上调并记录依据）；`pnpm test:tokens` 6 passed（388 对比度配对）；`check:style-prompt`：**PASS**（37 components / 275 CSS variables / 94 references）。
+- Docs：`pnpm --filter @visible-ui/docs build` → **100 页**（50 路由 × 2）；`pnpm docs:generate` → 100 Markdown + 2 索引；`pnpm docs:check` **PASS**（306 条站内链接）；`pnpm check:seo` **PASS**（100 页 / 100 sitemap URLs）；`pnpm check:i18n` **PASS**（50 路由 × 2 locale，已修正英文页里残留中文 lang 标签）。
+- Playwright（Chrome 159）：`tests/p0.spec.ts` **14 passed**（7 篇样张 top 235 / stage ≥300 / 首屏完整 + Light/Dark axe 0 critical/serious + 14 张样张明暗基线）；新增后 `tests/visual.spec.ts` **22 passed**（全量基线已按侧栏 7 个新条目与 DataTable 页脚刷新）；`tests/p0 + theming + docs + platform + interactions` 首轮 70 passed / 1 failed（docs 组件索引断言旧的 31 → 应为 38），修正后 `tests/docs.spec.ts` **16 passed**；尚未重跑 M3 后整包 E2E 与 `pnpm check`（M4–M7 继续，最终 M7 一次全量）。

@@ -58,7 +58,7 @@ test.describe("docs shell & routing", () => {
     await openRoute(page, "start/components");
     await expect(
       page.locator('.docs-page .docs-link-card[href^="/zh/components/"]')
-    ).toHaveCount(31);
+    ).toHaveCount(38);
   });
 
   test("patterns page switches four task pages with tabs", async ({ page }) => {
@@ -79,7 +79,7 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first()).toBeVisible();
   });
 
-  test("renders all 43 pages with required sections and updates title/nav", async ({
+  test("renders all 50 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -187,7 +187,7 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(43);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
 
     await search.fill("对话框");
     await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
@@ -203,7 +203,7 @@ test.describe("docs shell & routing", () => {
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(43);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

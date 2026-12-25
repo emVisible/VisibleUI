@@ -1,0 +1,71 @@
+import type { P0Copy } from "./p0-types";
+
+const en: P0Copy = {
+  metaTitle: "Slider",
+  metaDescription: "Single-value or range slider with keyboard support, step control and Field integration.",
+  eyebrow: "COMPONENTS · FORMS",
+  title: "Slider",
+  lead: "Single-value or range slider built on Base UI Slider: keyboard steps, drag gestures, optional value readout and Field description/error.",
+  specimenCaption: "Single opacity slider and a two-thumb budget range with value readouts.",
+  demoTitle: "Live demo",
+  demoDescription: "Drag a thumb or focus it and use arrow keys; Home/End jump to min/max.",
+  demoLabel: "Slider example",
+  code: `<Slider label="Opacity" value={value} showValue onValueChange={setValue} />
+<Slider label="Budget" range defaultValue={[20, 80]} showValue />`,
+  statesTitle: "States",
+  stateLabels: ["Single", "Range", "Disabled", "Error"],
+  demo: { opacity: "Opacity", budget: "Budget range", error: "Value is out of range.", description: "Drag or use arrow keys." },
+  propsTitle: "Props", propsCaption: "Slider props",
+  props: [
+    { name: "value / defaultValue", type: "number | readonly number[]", description: "Single value or [start, end] range." },
+    { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "Range and keyboard step size." },
+    { name: "range", type: "boolean", default: "false", description: "Render two thumbs before a range value exists." },
+    { name: "showValue", type: "boolean", default: "false", description: "Show the formatted value beside the label." },
+    { name: "label / description / error", type: "ReactNode", description: "Field wrapper copy and accessible name." },
+    { name: "orientation / disabled", type: '"horizontal" | "vertical" / boolean', description: "Layout direction and disabled state." },
+  ],
+  a11yTitle: "Accessibility & keyboard",
+  a11yItems: [
+    "Each thumb is a role=slider with aria-valuemin/max/now and an accessible label from the slider label.",
+    "Arrow keys step by `step`; PageUp/PageDown jump by a larger step; Home/End reach min/max.",
+    "A two-thumb range announces start and end values and keeps thumbs from crossing.",
+    "Error text is wired via aria-describedby and the field carries data-invalid.",
+  ],
+  dos: ["Use for bounded numeric adjustments where approximate position is enough.", "Show the current value when precision matters.", "Pair with a NumberField when exact typing is needed."],
+  donts: ["Don't use for discrete choices with long labels — use RadioGroup or Select.", "Don't hide the current value on precision-critical forms.", "Don't use vertical orientation in dense horizontal toolbars."],
+};
+const zh: P0Copy = {
+  metaTitle: "Slider",
+  metaDescription: "单值或范围滑块：键盘步进、拖动与 Field 集成。",
+  eyebrow: "COMPONENTS · FORMS",
+  title: "Slider",
+  lead: "基于 Base UI Slider 的单值/范围滑块：方向键步进、拖动、可选数值读数与 Field 描述/错误。",
+  specimenCaption: "单值透明度滑块与双滑块预算范围，均显示当前读数。",
+  demoTitle: "实时示例",
+  demoDescription: "拖动滑块，或聚焦后用方向键调整；Home/End 跳到最小/最大值。",
+  demoLabel: "Slider 示例",
+  code: `<Slider label="不透明度" value={value} showValue onValueChange={setValue} />
+<Slider label="预算" range defaultValue={[20, 80]} showValue />`,
+  statesTitle: "状态",
+  stateLabels: ["单值", "范围", "禁用", "错误"],
+  demo: { opacity: "不透明度", budget: "预算范围", error: "数值超出范围。", description: "拖动或使用方向键。" },
+  propsTitle: "Props", propsCaption: "Slider 参数",
+  props: [
+    { name: "value / defaultValue", type: "number | readonly number[]", description: "单值或 [起始, 结束] 范围。" },
+    { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "范围与键盘步长。" },
+    { name: "range", type: "boolean", default: "false", description: "在尚无范围值时也渲染两个滑块。" },
+    { name: "showValue", type: "boolean", default: "false", description: "在标签旁显示格式化后的当前值。" },
+    { name: "label / description / error", type: "ReactNode", description: "Field 外壳文案与无障碍名称。" },
+    { name: "orientation / disabled", type: '"horizontal" | "vertical" / boolean', description: "方向与禁用态。" },
+  ],
+  a11yTitle: "无障碍与键盘",
+  a11yItems: [
+    "每个滑块是 role=slider，带 aria-valuemin/max/now，名称取自标签。",
+    "方向键按 `step` 步进；PageUp/PageDown 大步跳转；Home/End 到最小/最大值。",
+    "双滑块范围会同时播报起始与结束值，并限制两者不交叉。",
+    "错误文案通过 aria-describedby 关联，字段带 data-invalid。",
+  ],
+  dos: ["用于有界数值调节，位置本身就能表达大致大小。", "需要精确读数时开启当前值显示。", "需要精确键入时搭配 NumberField。"],
+  donts: ["选项标签较长时不要用它——改用 RadioGroup 或 Select。", "精度敏感的数值不要隐藏当前读数。", "紧凑横向工具栏中不要使用竖向滑块。"],
+};
+export const sliderCopy = { en, "zh-CN": zh };

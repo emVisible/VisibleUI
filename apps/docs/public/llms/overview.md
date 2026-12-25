@@ -10,7 +10,7 @@ REACT COMPONENT LIBRARY · V0.5
 
 223Token leaves
 
-31Core components
+38Core components
 
 128Contrast checks
 
@@ -38,7 +38,7 @@ Focus, keyboard and ARIA behavior come from Base UI primitives; releases pass co
 
 Follow the steps to install and add your first component, or browse components by domain.
 
-[Quick startEnvironment and installation, styles, first component, Light / Dark modes, on-demand imports and copy overrides.](/start/quick-start)[Component index31 components with entries and summaries grouped by domain.](/start/components)
+[Quick startEnvironment and installation, styles, first component, Light / Dark modes, on-demand imports and copy overrides.](/start/quick-start)[Component index38 components with entries and summaries grouped by domain.](/start/components)
 
 ★Enjoying VisibleUI or finding it useful? A Star on GitHub helps a lot.
 

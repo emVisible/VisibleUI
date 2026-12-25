@@ -2,7 +2,7 @@
 
 模态对话框，内置焦点陷阱、Esc 关闭与焦点归还。
 
-PLATE 27DialogWEB · REACT 19
+PLATE 34DialogWEB · REACT 19
 
 对话框在遮罩中的完整表面：标题区、正文与底部操作同时呈现。#dialog
 

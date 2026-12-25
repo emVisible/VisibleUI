@@ -2,7 +2,7 @@
 
 Modal dialog with built-in focus trapping, Esc to close, and focus return.
 
-PLATE 27DialogWEB · REACT 19
+PLATE 34DialogWEB · REACT 19
 
 The dialog surface at rest inside its backdrop: header, body and footer actions together.#dialog
 

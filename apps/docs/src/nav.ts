@@ -126,10 +126,22 @@ const forms: NavItem[] = [
     summary: "数字步进输入框，支持 min/max、键盘/格式化与 Field 集成。",
   },
   {
+    slug: "components/radio-group",
+    label: "RadioGroup",
+    keywords: "radio radiogroup 单选 选择 选项 表单 卡片",
+    summary: "互斥单选组，方向键切换、Field 语义与可选 RadioCard。",
+  },
+  {
     slug: "components/select",
     label: "Select",
     keywords: "下拉选择 select combobox 选项 列表 表单",
     summary: "下拉单选，支持键盘、类型查找与空状态。",
+  },
+  {
+    slug: "components/slider",
+    label: "Slider",
+    keywords: "slider 滑块 范围 range 数值 拖动 表单",
+    summary: "单值或范围滑块，键盘步进、拖动与数值读数。",
   },
   {
     slug: "components/switch",
@@ -157,6 +169,12 @@ const dataDisplay: NavItem[] = [
     label: "Badge",
     keywords: "徽标 标签 badge 状态 色调 方点 等宽",
     summary: "等宽标签，六种语义色调与方点/图标位。",
+  },
+  {
+    slug: "components/avatar",
+    label: "Avatar",
+    keywords: "avatar 头像 首字母 图片 回退 身份",
+    summary: "头像：图片、首字母或自定义回退，支持明确的 alt 语义。",
   },
   {
     slug: "components/chart",
@@ -198,6 +216,18 @@ const feedbackLayout: NavItem[] = [
     summary: "页内反馈条，四种色调、动作区与关闭按钮。",
   },
   {
+    slug: "components/empty-state",
+    label: "EmptyState",
+    keywords: "empty 空状态 占位 无数据 空列表 反馈",
+    summary: "结构化空状态：图标、标题、说明与操作区。",
+  },
+  {
+    slug: "components/progress",
+    label: "Progress",
+    keywords: "progress 进度 进度条 加载 完成 indeterminate",
+    summary: "确定/不确定进度条：标签、百分比与语义色调。",
+  },
+  {
     slug: "components/card",
     label: "Card",
     keywords: "卡片 card 容器 面板 标题 页脚",
@@ -231,6 +261,12 @@ const feedbackLayout: NavItem[] = [
 
 const navigationDisclosure: NavItem[] = [
   {
+    slug: "components/breadcrumb",
+    label: "Breadcrumb",
+    keywords: "breadcrumb 面包屑 路径 层级 导航 当前页",
+    summary: "层级导航路径：aria-current、自定义分隔符与路由链接。",
+  },
+  {
     slug: "components/accordion",
     label: "Accordion",
     keywords: "折叠 手风琴 faq accordion 展开 收起",
@@ -253,6 +289,12 @@ const navigationDisclosure: NavItem[] = [
     label: "Tabs",
     keywords: "标签页 tabs 切换 面板 选项卡 键盘 下划线",
     summary: "下划线标签页，方向键移动焦点并自动激活。",
+  },
+  {
+    slug: "components/pagination",
+    label: "Pagination",
+    keywords: "pagination 分页 页码 上一页 下一页 省略号",
+    summary: "分页导航：受控/非受控页码、省略号与本地化标签。",
   },
 ];
 

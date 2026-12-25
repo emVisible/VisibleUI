@@ -34,7 +34,9 @@ Base URL: http://localhost:4173/
 - [Combobox](/llms/components/combobox.md): Searchable single/multiple combobox with async search, loading and error states.
 - [Field](/llms/components/field.md): Composable form field foundation wiring labels, descriptions, errors and ARIA.
 - [NumberField](/llms/components/number-field.md): Numeric input with steppers, range limits and Field integration.
+- [RadioGroup](/llms/components/radio-group.md): Single-choice group with roving focus, Field semantics and optional RadioCard.
 - [Select](/llms/components/select.md): Single-select dropdown with keyboard navigation, typeahead and empty state.
+- [Slider](/llms/components/slider.md): Single-value or range slider with keyboard steps, drag and Field integration.
 - [Switch](/llms/components/switch.md): Instant on/off switch; the label toggles it too.
 - [TextArea](/llms/components/text-area.md): Multiline text input sharing TextField's shell and validation semantics.
 - [TextField](/llms/components/text-field.md): Single-line input keeping label, description, error and affixes in one shell.
@@ -42,6 +44,7 @@ Base URL: http://localhost:4173/
 ## Data
 
 - [Badge](/llms/components/badge.md): Monospace label for metadata, counts and status.
+- [Avatar](/llms/components/avatar.md): Image, initials or custom fallback with explicit alt semantics.
 - [Chart](/llms/components/chart.md): Two chart tiers — presets and composable primitives — on Web SVG/Canvas and React Native Skia v3.
 - [CodeBlock](/llms/components/code-block.md): Code block with syntax highlighting, copy button and copy feedback.
 - [DataTable](/llms/components/data-table.md): Table composition layer: search, filters, sorting, pagination, selection and density.
@@ -51,6 +54,8 @@ Base URL: http://localhost:4173/
 ## Feedback
 
 - [Alert](/llms/components/alert.md): Inline feedback bar using four semantic tones for results, risks and attention.
+- [EmptyState](/llms/components/empty-state.md): Structured empty placeholder with icon, title, description and actions.
+- [Progress](/llms/components/progress.md): Determinate or indeterminate progress bar with label, percentage and tone.
 - [Card](/llms/components/card.md): Content card composing title, description, body and actions.
 - [ScrollArea](/llms/components/scroll-area.md): Token-styled scroll container with native scrolling and a drawn hairline scrollbar.
 - [Separator](/llms/components/separator.md): 1px hairline divider for content or toolbar groups.
@@ -59,10 +64,12 @@ Base URL: http://localhost:4173/
 
 ## Navigation
 
+- [Breadcrumb](/llms/components/breadcrumb.md): Hierarchy trail with aria-current, custom separators and router links.
 - [Accordion](/llms/components/accordion.md): Disclosure list for FAQs and grouped notes.
 - [Link](/llms/components/link.md): Inline text link with automatic external icon and screen-reader hint.
 - [NavList](/llms/components/nav-list.md): Grouped navigation list for sidebars and indexes with numbered labels and 1/2-column grids.
 - [Tabs](/llms/components/tabs.md): Underline tabs for switching peer content in one region.
+- [Pagination](/llms/components/pagination.md): Page navigation with controlled/uncontrolled page, ellipses and localized labels.
 
 ## Overlays
 

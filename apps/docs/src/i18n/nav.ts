@@ -173,6 +173,13 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
   },
   "components/popover": { label: "Popover", summary: "Non-modal popover for interactive content." },
   "components/tooltip": { label: "Tooltip", summary: "Short hint on hover or keyboard focus." },
+  "components/radio-group": { label: "RadioGroup", summary: "Single-choice group with roving focus, Field semantics and optional RadioCard." },
+  "components/slider": { label: "Slider", summary: "Single-value or range slider with keyboard steps, drag and Field integration." },
+  "components/progress": { label: "Progress", summary: "Determinate or indeterminate progress bar with label, percentage and tone." },
+  "components/avatar": { label: "Avatar", summary: "Image, initials or custom fallback with explicit alt semantics." },
+  "components/empty-state": { label: "EmptyState", summary: "Structured empty placeholder with icon, title, description and actions." },
+  "components/breadcrumb": { label: "Breadcrumb", summary: "Hierarchy trail with aria-current, custom separators and router links." },
+  "components/pagination": { label: "Pagination", summary: "Page navigation with controlled/uncontrolled page, ellipses and localized labels." },
   patterns: {
     label: "Patterns",
     summary: "Four real task pages, switched with tabs: settings, form errors, confirm & undo, table toolbar.",

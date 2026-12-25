@@ -167,7 +167,7 @@ Lucide-based 24px icon set and the VisibleMark logo; inlined, using currentColor
 
 ### `@visible-ui/react`
 
-31 React 19 components: Base UI behavior primitives + custom square-corner styling; includes the Field foundation, Combobox, NumberField, Toast, Drawer, DataTable, NavList, ScrollArea and CodeBlock.
+38 React 19 components: Base UI behavior primitives + custom square-corner styling; includes the Field foundation, Combobox, NumberField, Toast, Drawer, DataTable, NavList, ScrollArea and CodeBlock.
 
 ### `@visible-ui/native`
 

@@ -75,6 +75,13 @@ export const ROUTE_SLUGS: string[] = [
   "components/menu",
   "components/popover",
   "components/tooltip",
+  "components/radio-group",
+  "components/slider",
+  "components/progress",
+  "components/avatar",
+  "components/empty-state",
+  "components/breadcrumb",
+  "components/pagination",
   "patterns",
 ];
 

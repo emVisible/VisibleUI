@@ -23,6 +23,12 @@ export interface VisibleUIMessages {
   selectEmptyMessage: string;
   toastDismiss: string;
   toastRegion: string;
+  breadcrumbLabel: string;
+  paginationLabel: string;
+  paginationPrevious: string;
+  paginationNext: string;
+  paginationPage: (page: number) => string;
+  progressLabel: string;
   dataTableLabel: string;
   dataTableSearchPlaceholder: string;
   dataTableSearchLabel: string;

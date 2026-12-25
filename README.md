@@ -22,10 +22,10 @@ Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publi
 | --- | --- |
 | `@visible-ui/tokens` | DTCG source → CSS variables, TS, RN theme, manifest; contrast gate |
 | `@visible-ui/icons` | 24px-grid line icons + `VisibleMark`; bundled, `currentColor`, decorative by default |
-| `@visible-ui/react` | 30 Web components with root and per-component subpath exports, `styles.css`, TypeScript declarations |
+| `@visible-ui/react` | 37 Web components with root and per-component subpath exports, `styles.css`, TypeScript declarations |
 | `@visible-ui/native` | React Native **Preview**: DTCG-generated theme, optional `NativeThemeProvider`, 14 subpath components |
 | `@visible-ui/charts` | Platform-neutral chart core (`/core`), Web SVG + Canvas 2D renderer (`/web`), RN Skia v3 renderer (`/native`) |
-| `apps/docs` (private) | Bilingual Vite docs site (43 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
+| `apps/docs` (private) | Bilingual Vite docs site (50 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
 
 Desktop apps reuse `@visible-ui/react` + `@visible-ui/charts/web` inside Electron or Tauri WebView shells — there is no separate desktop component set.
 
@@ -99,7 +99,7 @@ Each component page in the docs includes a live demo, states, Props, accessibili
 
 ```bash
 pnpm dev          # docs dev server on http://localhost:4173
-pnpm build        # build all packages + docs (43 routes × 2 locales pre-rendered)
+pnpm build        # build all packages + docs (50 routes × 2 locales pre-rendered)
 pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, docs/llms/SEO/i18n and E2E
 ```
 
@@ -144,10 +144,10 @@ VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲
 | --- | --- |
 | `@visible-ui/tokens` | DTCG 源 → CSS 变量 / TS / RN 主题 / manifest，对比度门禁 |
 | `@visible-ui/icons` | 24px 网格线性图标 + `VisibleMark`，`currentColor`，默认装饰性 |
-| `@visible-ui/react` | 30 个 Web 组件，根入口 + 单组件子路径 + `styles.css` + 类型声明 |
+| `@visible-ui/react` | 37 个 Web 组件，根入口 + 单组件子路径 + `styles.css` + 类型声明 |
 | `@visible-ui/native` | React Native **Preview**：同一源的 RN 主题、可选 Provider + 14 个组件子路径 |
 | `@visible-ui/charts` | 平台无关图表核心（`/core`）、Web SVG + Canvas 2D（`/web`）、RN Skia v3（`/native`） |
-| `apps/docs`（私有） | 双语文档站（43 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
+| `apps/docs`（私有） | 双语文档站（50 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
 
 桌面端复用 `@visible-ui/react` + `@visible-ui/charts/web`，放进 Electron 或 Tauri WebView 壳中，没有独立的桌面组件集。
 
@@ -218,7 +218,7 @@ theme.radius.md;
 
 ```bash
 pnpm dev          # 文档开发服务器 http://localhost:4173
-pnpm build        # 构建全部包与文档（43 路由 × 2 语言预渲染）
+pnpm build        # 构建全部包与文档（50 路由 × 2 语言预渲染）
 pnpm check        # 单测、对比度、构建、类型检查、体积、打包门禁、文档/llms/SEO/i18n 与 E2E
 ```
 

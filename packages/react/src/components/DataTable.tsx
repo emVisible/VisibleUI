@@ -7,6 +7,7 @@ import { cx } from "../utils/cx";
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
 import { Select } from "./Select";
+import { Pagination } from "./Pagination";
 import { Skeleton } from "./Skeleton";
 import {
   Table,
@@ -437,27 +438,16 @@ export function DataTable<Row>({
               {`${from}–${to} / ${total}`}
             </p>
             <div className="vis-data-table__pager">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setState((prev) => ({ ...prev, page: Math.max(1, page - 1) }))}
-                disabled={page <= 1}
-              >
-                {resolvedPreviousPageLabel}
-              </Button>
-              <span className="vis-data-table__page-count" aria-label={messages.dataTablePageStatus(page, totalPages)}>
-                {`${page} / ${totalPages}`}
-              </span>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() =>
-                  setState((prev) => ({ ...prev, page: Math.min(totalPages, page + 1) }))
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                onPageChange={(nextPage) =>
+                  setState((prev) => ({ ...prev, page: Math.min(totalPages, Math.max(1, nextPage)) }))
                 }
-                disabled={page >= totalPages}
-              >
-                {resolvedNextPageLabel}
-              </Button>
+                label={messages.dataTableLabel}
+                previousLabel={resolvedPreviousPageLabel}
+                nextLabel={resolvedNextPageLabel}
+              />
               <div className="vis-data-table__page-size">
                 <span className="vis-data-table__page-size-label">{resolvedPageSizeLabel}</span>
                 <Select

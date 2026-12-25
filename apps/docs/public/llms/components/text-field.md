@@ -2,7 +2,7 @@
 
 Single-line input field that wraps label, description, error and affixes in one field shell.
 
-PLATE 10TextFieldWEB · REACT 19
+PLATE 12TextFieldWEB · REACT 19
 
 Default, filled, error and disabled fields in sm / md with label, description and leading icon.#text-field
 
