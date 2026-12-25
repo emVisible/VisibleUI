@@ -1,0 +1,194 @@
+/*
+ * VisibleUI Charts — web renderer styles.
+ * Every color, font, space and focus value comes from @visible-ui/tokens CSS
+ * variables; square corners, hairline boundaries, no shadows.
+ */
+
+@layer vis-charts;
+
+@layer vis-charts {
+  .vis-chart {
+    --vis-chart-gap: var(--vis-space-3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vis-chart-gap);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    color: var(--vis-color-fg-primary);
+    font-family: var(--vis-font-family-sans);
+  }
+
+  .vis-chart--sparkline {
+    gap: var(--vis-space-1);
+  }
+
+  .vis-chart__plot {
+    position: relative;
+    max-width: 100%;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .vis-chart__plot:focus-visible {
+    outline: var(--vis-focus-width) solid var(--vis-color-focus-ring);
+    outline-offset: var(--vis-focus-offset);
+  }
+
+  .vis-chart__surface {
+    position: relative;
+  }
+
+  .vis-chart__svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .vis-chart__canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  .vis-chart__canvas--overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vis-chart__mark {
+    pointer-events: none;
+  }
+
+  .vis-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vis-space-2) var(--vis-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--vis-color-fg-secondary);
+    font-family: var(--vis-font-family-sans);
+    font-size: var(--vis-font-size-md);
+    line-height: var(--vis-font-leading-snug);
+  }
+
+  .vis-chart__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vis-space-2);
+    min-width: 0;
+  }
+
+  .vis-chart__swatch {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--vis-radius-none);
+  }
+
+  .vis-chart__legend-label {
+    overflow-wrap: anywhere;
+  }
+
+  .vis-chart__tooltip {
+    position: absolute;
+    z-index: 5;
+    min-width: 112px;
+    max-width: 240px;
+    padding: var(--vis-space-2) var(--vis-space-3);
+    border: 1px solid var(--vis-color-chart-border);
+    border-radius: var(--vis-radius-none);
+    background: var(--vis-color-chart-surface);
+    color: var(--vis-color-fg-primary);
+    font-family: var(--vis-font-family-sans);
+    font-size: var(--vis-font-size-md);
+    line-height: var(--vis-font-leading-snug);
+    pointer-events: none;
+  }
+
+  .vis-chart__tooltip[data-placement="left"] {
+    transform: translate(-100%, 0);
+  }
+
+  .vis-chart__tooltip[data-placement="center"] {
+    transform: translate(-50%, -50%);
+  }
+
+  .vis-chart__tooltip-label {
+    margin: 0 0 var(--vis-space-1);
+    color: var(--vis-color-fg-secondary);
+    font-family: var(--vis-font-family-mono);
+    font-size: var(--vis-font-size-xs);
+    letter-spacing: 0.02em;
+  }
+
+  .vis-chart__tooltip-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vis-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--vis-space-2);
+    min-width: 0;
+  }
+
+  .vis-chart__tooltip-name {
+    margin-right: auto;
+    color: var(--vis-color-fg-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .vis-chart__tooltip-value {
+    flex: none;
+    color: var(--vis-color-fg-primary);
+    font-family: var(--vis-font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vis-chart__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .vis-chart__state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    padding: var(--vis-space-4) var(--vis-space-5);
+    border: 1px dashed var(--vis-color-border-default);
+    border-radius: var(--vis-radius-none);
+    color: var(--vis-color-fg-secondary);
+    font-family: var(--vis-font-family-mono);
+    font-size: var(--vis-font-size-sm);
+    text-align: center;
+  }
+
+  .vis-chart__state[data-state="error"] {
+    border-color: var(--vis-color-status-danger-border);
+    color: var(--vis-color-status-danger-fg);
+  }
+
+  .vis-chart[data-state="loading"] .vis-chart__state {
+    color: var(--vis-color-fg-tertiary);
+  }
+}

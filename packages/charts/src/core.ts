@@ -1,0 +1,86 @@
+/**
+ * @visible-ui/charts/core — pure TypeScript chart engine.
+ * Zero React / DOM / React Native / Skia dependencies.
+ */
+
+export type * from "./core/types";
+export {
+  axisTickBudget,
+  chooseTimeStep,
+  createBandScale,
+  createLinearScale,
+  createTimeScale,
+  linearTicks,
+  niceDomain,
+  niceStep,
+  niceTimeDomain,
+  scaleTickCount,
+  timeTicks,
+} from "./core/scale";
+export {
+  defaultXLabel,
+  defaultValueFormatter,
+  formatNumber,
+  formatPercent,
+  formatTickValue,
+  formatTimeValue,
+  toNumericX,
+  type NumberFormatOptions,
+} from "./core/format";
+export {
+  downsampleLTTB,
+  downsampleMinMax,
+  sampleSegment,
+  type SamplePoint,
+} from "./core/downsample";
+export {
+  buildCartesianModel,
+  buildRadialModel,
+  computePlot,
+  defaultMargins,
+  isInsidePlot,
+  nearestIndexAt,
+  normalizeNumericValues,
+  pointPosition,
+  polarPoint,
+  radialIndexAt,
+  resolveSeries,
+  toNumericValue,
+  valueTickStep,
+  xAxisTicks,
+  xPosition,
+  yAxisTicks,
+  yPosition,
+  type RadialModelOptions,
+} from "./core/model";
+export {
+  buildAreaMarkScene,
+  buildBarMarkScene,
+  buildCartesianOverlayScene,
+  buildCartesianSummary,
+  buildDonutCenterScene,
+  buildDonutMarkScene,
+  buildGridScene,
+  buildLineMarkScene,
+  buildRadialOverlayScene,
+  buildRadialSummary,
+  buildSceneStats,
+  buildSparklineScene,
+  buildSparklineSummary,
+  buildXAxisScene,
+  buildYAxisScene,
+  formatModelXValue,
+  nearestIndexForPointer,
+  type AreaMarkSceneOptions,
+  type BarMarkSceneOptions,
+  type CartesianOverlaySceneOptions,
+  type CartesianSummaryOptions,
+  type DonutCenterSceneOptions,
+  type DonutMarkSceneOptions,
+  type GridSceneOptions,
+  type LineMarkSceneOptions,
+  type SparklineSceneOptions,
+  type SparklineSceneResult,
+  type XAxisSceneOptions,
+  type YAxisSceneOptions,
+} from "./core/scene";

@@ -117,6 +117,23 @@
           "infoFg": { "$type": "color", "$value": "{color.violet.700}", "$description": "Info text / icon" },
           "infoSoft": { "$type": "color", "$value": "{color.violet.50}", "$description": "Info soft background" },
           "infoBorder": { "$type": "color", "$value": "{color.violet.300}", "$description": "Info border" }
+        },
+        "chart": {
+          "series": {
+            "1": { "$type": "color", "$value": "{color.violet.600}", "$description": "Chart series 1 (slate violet)" },
+            "2": { "$type": "color", "$value": "{color.green.700}", "$description": "Chart series 2 (olive)" },
+            "3": { "$type": "color", "$value": "{color.amber.700}", "$description": "Chart series 3 (ochre)" },
+            "4": { "$type": "color", "$value": "{color.red.700}", "$description": "Chart series 4 (brick)" },
+            "5": { "$type": "color", "$value": "{color.neutral.700}", "$description": "Chart series 5 (ink neutral)" }
+          },
+          "grid": { "$type": "color", "$value": "{color.neutral.200}", "$description": "Decorative chart grid hairline" },
+          "axis": { "$type": "color", "$value": "{color.neutral.500}", "$description": "Chart axis line and ticks (non-text 3:1)" },
+          "label": { "$type": "color", "$value": "{color.neutral.700}", "$description": "Chart axis labels and values (text 4.5:1)" },
+          "labelMuted": { "$type": "color", "$value": "{color.neutral.600}", "$description": "Secondary chart labels" },
+          "crosshair": { "$type": "color", "$value": "{color.neutral.600}", "$description": "Pointer crosshair and active dot ring" },
+          "selection": { "$type": "color", "$value": "{color.violet.100}", "$description": "Chart hover / selected band tint" },
+          "surface": { "$type": "color", "$value": "{color.neutral.0}", "$description": "Chart tooltip surface" },
+          "border": { "$type": "color", "$value": "{color.neutral.500}", "$description": "Chart tooltip boundary (non-text 3:1)" }
         }
       },
       "dark": {
@@ -168,6 +185,23 @@
           "infoFg": { "$type": "color", "$value": "#CFC6E2", "$description": "Info text / icon" },
           "infoSoft": { "$type": "color", "$value": "#211E2B", "$description": "Info soft background" },
           "infoBorder": { "$type": "color", "$value": "#514A69", "$description": "Info border" }
+        },
+        "chart": {
+          "series": {
+            "1": { "$type": "color", "$value": "{color.violet.400}", "$description": "Chart series 1 (slate violet)" },
+            "2": { "$type": "color", "$value": "{color.green.400}", "$description": "Chart series 2 (olive)" },
+            "3": { "$type": "color", "$value": "{color.amber.400}", "$description": "Chart series 3 (ochre)" },
+            "4": { "$type": "color", "$value": "{color.red.400}", "$description": "Chart series 4 (brick)" },
+            "5": { "$type": "color", "$value": "{color.neutral.300}", "$description": "Chart series 5 (ink neutral)" }
+          },
+          "grid": { "$type": "color", "$value": "{color.neutral.800}", "$description": "Decorative chart grid hairline" },
+          "axis": { "$type": "color", "$value": "#757168", "$description": "Chart axis line and ticks (non-text 3:1)" },
+          "label": { "$type": "color", "$value": "#A6A29A", "$description": "Chart axis labels and values (text 4.5:1)" },
+          "labelMuted": { "$type": "color", "$value": "#8F8B83", "$description": "Secondary chart labels" },
+          "crosshair": { "$type": "color", "$value": "#A8A39A", "$description": "Pointer crosshair and active dot ring" },
+          "selection": { "$type": "color", "$value": "#211E2B", "$description": "Chart hover / selected band tint" },
+          "surface": { "$type": "color", "$value": "#1E1E1C", "$description": "Chart tooltip surface" },
+          "border": { "$type": "color", "$value": "#757168", "$description": "Chart tooltip boundary (non-text 3:1)" }
         }
       }
     }

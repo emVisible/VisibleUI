@@ -128,6 +128,23 @@ export const semanticColors = {
       "infoFg": "#58516A",
       "infoSoft": "#F2F0F6",
       "infoBorder": "#BDB4D0"
+    },
+    "chart": {
+      "series": {
+        "1": "#696179",
+        "2": "#476341",
+        "3": "#6E4F28",
+        "4": "#833630",
+        "5": "#5C5852"
+      },
+      "grid": "#DCD9D2",
+      "axis": "#878178",
+      "label": "#5C5852",
+      "labelMuted": "#6B665D",
+      "crosshair": "#6B665D",
+      "selection": "#E9E6F1",
+      "surface": "#FFFFFF",
+      "border": "#878178"
     }
   },
   "dark": {
@@ -179,6 +196,23 @@ export const semanticColors = {
       "infoFg": "#CFC6E2",
       "infoSoft": "#211E2B",
       "infoBorder": "#514A69"
+    },
+    "chart": {
+      "series": {
+        "1": "#A99FC0",
+        "2": "#88A881",
+        "3": "#B99460",
+        "4": "#C56F66",
+        "5": "#C7C3BA"
+      },
+      "grid": "#3A3733",
+      "axis": "#757168",
+      "label": "#A6A29A",
+      "labelMuted": "#8F8B83",
+      "crosshair": "#A8A39A",
+      "selection": "#211E2B",
+      "surface": "#1E1E1C",
+      "border": "#757168"
     }
   }
 } as const;
@@ -1114,6 +1148,123 @@ export const tokenManifest: TokenManifestEntry[] = [
     "mode": "light"
   },
   {
+    "path": "color.semantic.light.chart.series.1",
+    "cssVar": "--vis-color-chart-series-1",
+    "type": "color",
+    "value": "#696179",
+    "description": "Chart series 1 (slate violet)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.series.2",
+    "cssVar": "--vis-color-chart-series-2",
+    "type": "color",
+    "value": "#476341",
+    "description": "Chart series 2 (olive)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.series.3",
+    "cssVar": "--vis-color-chart-series-3",
+    "type": "color",
+    "value": "#6E4F28",
+    "description": "Chart series 3 (ochre)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.series.4",
+    "cssVar": "--vis-color-chart-series-4",
+    "type": "color",
+    "value": "#833630",
+    "description": "Chart series 4 (brick)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.series.5",
+    "cssVar": "--vis-color-chart-series-5",
+    "type": "color",
+    "value": "#5C5852",
+    "description": "Chart series 5 (ink neutral)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.grid",
+    "cssVar": "--vis-color-chart-grid",
+    "type": "color",
+    "value": "#DCD9D2",
+    "description": "Decorative chart grid hairline",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.axis",
+    "cssVar": "--vis-color-chart-axis",
+    "type": "color",
+    "value": "#878178",
+    "description": "Chart axis line and ticks (non-text 3:1)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.label",
+    "cssVar": "--vis-color-chart-label",
+    "type": "color",
+    "value": "#5C5852",
+    "description": "Chart axis labels and values (text 4.5:1)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.labelMuted",
+    "cssVar": "--vis-color-chart-label-muted",
+    "type": "color",
+    "value": "#6B665D",
+    "description": "Secondary chart labels",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.crosshair",
+    "cssVar": "--vis-color-chart-crosshair",
+    "type": "color",
+    "value": "#6B665D",
+    "description": "Pointer crosshair and active dot ring",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.selection",
+    "cssVar": "--vis-color-chart-selection",
+    "type": "color",
+    "value": "#E9E6F1",
+    "description": "Chart hover / selected band tint",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.surface",
+    "cssVar": "--vis-color-chart-surface",
+    "type": "color",
+    "value": "#FFFFFF",
+    "description": "Chart tooltip surface",
+    "group": "color",
+    "mode": "light"
+  },
+  {
+    "path": "color.semantic.light.chart.border",
+    "cssVar": "--vis-color-chart-border",
+    "type": "color",
+    "value": "#878178",
+    "description": "Chart tooltip boundary (non-text 3:1)",
+    "group": "color",
+    "mode": "light"
+  },
+  {
     "path": "color.semantic.dark.bg.canvas",
     "cssVar": "--vis-color-bg-canvas",
     "type": "color",
@@ -1443,6 +1594,123 @@ export const tokenManifest: TokenManifestEntry[] = [
     "type": "color",
     "value": "#514A69",
     "description": "Info border",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.series.1",
+    "cssVar": "--vis-color-chart-series-1",
+    "type": "color",
+    "value": "#A99FC0",
+    "description": "Chart series 1 (slate violet)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.series.2",
+    "cssVar": "--vis-color-chart-series-2",
+    "type": "color",
+    "value": "#88A881",
+    "description": "Chart series 2 (olive)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.series.3",
+    "cssVar": "--vis-color-chart-series-3",
+    "type": "color",
+    "value": "#B99460",
+    "description": "Chart series 3 (ochre)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.series.4",
+    "cssVar": "--vis-color-chart-series-4",
+    "type": "color",
+    "value": "#C56F66",
+    "description": "Chart series 4 (brick)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.series.5",
+    "cssVar": "--vis-color-chart-series-5",
+    "type": "color",
+    "value": "#C7C3BA",
+    "description": "Chart series 5 (ink neutral)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.grid",
+    "cssVar": "--vis-color-chart-grid",
+    "type": "color",
+    "value": "#3A3733",
+    "description": "Decorative chart grid hairline",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.axis",
+    "cssVar": "--vis-color-chart-axis",
+    "type": "color",
+    "value": "#757168",
+    "description": "Chart axis line and ticks (non-text 3:1)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.label",
+    "cssVar": "--vis-color-chart-label",
+    "type": "color",
+    "value": "#A6A29A",
+    "description": "Chart axis labels and values (text 4.5:1)",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.labelMuted",
+    "cssVar": "--vis-color-chart-label-muted",
+    "type": "color",
+    "value": "#8F8B83",
+    "description": "Secondary chart labels",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.crosshair",
+    "cssVar": "--vis-color-chart-crosshair",
+    "type": "color",
+    "value": "#A8A39A",
+    "description": "Pointer crosshair and active dot ring",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.selection",
+    "cssVar": "--vis-color-chart-selection",
+    "type": "color",
+    "value": "#211E2B",
+    "description": "Chart hover / selected band tint",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.surface",
+    "cssVar": "--vis-color-chart-surface",
+    "type": "color",
+    "value": "#1E1E1C",
+    "description": "Chart tooltip surface",
+    "group": "color",
+    "mode": "dark"
+  },
+  {
+    "path": "color.semantic.dark.chart.border",
+    "cssVar": "--vis-color-chart-border",
+    "type": "color",
+    "value": "#757168",
+    "description": "Chart tooltip boundary (non-text 3:1)",
     "group": "color",
     "mode": "dark"
   },

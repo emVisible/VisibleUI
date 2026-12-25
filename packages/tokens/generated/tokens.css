@@ -165,6 +165,19 @@
   --vis-color-status-info-fg: #58516A;
   --vis-color-status-info-soft: #F2F0F6;
   --vis-color-status-info-border: #BDB4D0;
+  --vis-color-chart-series-1: #696179;
+  --vis-color-chart-series-2: #476341;
+  --vis-color-chart-series-3: #6E4F28;
+  --vis-color-chart-series-4: #833630;
+  --vis-color-chart-series-5: #5C5852;
+  --vis-color-chart-grid: #DCD9D2;
+  --vis-color-chart-axis: #878178;
+  --vis-color-chart-label: #5C5852;
+  --vis-color-chart-label-muted: #6B665D;
+  --vis-color-chart-crosshair: #6B665D;
+  --vis-color-chart-selection: #E9E6F1;
+  --vis-color-chart-surface: #FFFFFF;
+  --vis-color-chart-border: #878178;
 }
 
 [data-mode="dark"] {
@@ -206,4 +219,17 @@
   --vis-color-status-info-fg: #CFC6E2;
   --vis-color-status-info-soft: #211E2B;
   --vis-color-status-info-border: #514A69;
+  --vis-color-chart-series-1: #A99FC0;
+  --vis-color-chart-series-2: #88A881;
+  --vis-color-chart-series-3: #B99460;
+  --vis-color-chart-series-4: #C56F66;
+  --vis-color-chart-series-5: #C7C3BA;
+  --vis-color-chart-grid: #3A3733;
+  --vis-color-chart-axis: #757168;
+  --vis-color-chart-label: #A6A29A;
+  --vis-color-chart-label-muted: #8F8B83;
+  --vis-color-chart-crosshair: #A8A39A;
+  --vis-color-chart-selection: #211E2B;
+  --vis-color-chart-surface: #1E1E1C;
+  --vis-color-chart-border: #757168;
 }

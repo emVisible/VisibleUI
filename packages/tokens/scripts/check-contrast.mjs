@@ -80,6 +80,8 @@ function sem(mode, path) {
 }
 
 const SURFACES = ["bg.canvas", "bg.surface", "bg.raised", "bg.subtle"];
+const CHART_SURFACES = ["bg.canvas", "bg.surface", "bg.raised"];
+const CHART_SERIES = ["chart.series.1", "chart.series.2", "chart.series.3", "chart.series.4", "chart.series.5"];
 
 const TEXT_PAIRS = [
   ["fg.primary", [...SURFACES, "bg.selected", "bg.hover"]],
@@ -94,6 +96,9 @@ const TEXT_PAIRS = [
     "fg.primary",
     ["status.successSoft", "status.warningSoft", "status.dangerSoft", "status.infoSoft"],
   ],
+  ["fg.primary", ["chart.surface"]],
+  ["chart.label", [...CHART_SURFACES, "chart.surface"]],
+  ["chart.labelMuted", [...CHART_SURFACES, "chart.surface"]],
 ];
 
 const INVERSE_PAIRS = [
@@ -107,6 +112,10 @@ const NON_TEXT_PAIRS = [
   ["accent.default", ["bg.canvas", "bg.surface"]],
   ["border.control", ["bg.canvas", "bg.surface", "bg.raised"]],
   ["status.dangerFg", ["bg.surface"]],
+  ["chart.axis", CHART_SURFACES],
+  ["chart.crosshair", CHART_SURFACES],
+  ["chart.border", CHART_SURFACES],
+  ...CHART_SERIES.map((series) => [series, CHART_SURFACES]),
 ];
 
 let failures = 0;

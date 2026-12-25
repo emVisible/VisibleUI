@@ -1,0 +1,74 @@
+{
+  "name": "@visible-ui/charts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "VisibleUI charts — a token-driven, platform-neutral chart core with DOM (SVG/Canvas) and React Native Skia v3 renderers, two composition tiers and measured performance.",
+  "keywords": ["charts", "data-visualization", "design-system", "react", "react-native", "skia", "accessible"],
+  "homepage": "https://github.com/emVisible/VisibleUI#readme",
+  "bugs": {
+    "url": "https://github.com/emVisible/VisibleUI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emVisible/VisibleUI.git",
+    "directory": "packages/charts"
+  },
+  "sideEffects": ["**/*.css"],
+  "files": ["dist"],
+  "exports": {
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.js"
+    },
+    "./styles.css": "./dist/visible-ui-charts.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bench": "node --experimental-strip-types scripts/bench-core.mjs"
+  },
+  "peerDependencies": {
+    "@visible-ui/native": ">=0.1.0",
+    "@visible-ui/tokens": ">=0.1.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-native": ">=0.79.0",
+    "react-native-gesture-handler": ">=2.0.0",
+    "react-native-reanimated": ">=4.0.0",
+    "react-native-skia": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@visible-ui/native": { "optional": true },
+    "@visible-ui/tokens": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true },
+    "react-native": { "optional": true },
+    "react-native-gesture-handler": { "optional": true },
+    "react-native-reanimated": { "optional": true },
+    "react-native-skia": { "optional": true }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@visible-ui/native": "workspace:*",
+    "@visible-ui/tokens": "workspace:*",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

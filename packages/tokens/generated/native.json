@@ -37,7 +37,20 @@
       "statusDangerBorder": "#D4928B",
       "statusInfoFg": "#58516A",
       "statusInfoSoft": "#F2F0F6",
-      "statusInfoBorder": "#BDB4D0"
+      "statusInfoBorder": "#BDB4D0",
+      "chartSeries1": "#696179",
+      "chartSeries2": "#476341",
+      "chartSeries3": "#6E4F28",
+      "chartSeries4": "#833630",
+      "chartSeries5": "#5C5852",
+      "chartGrid": "#DCD9D2",
+      "chartAxis": "#878178",
+      "chartLabel": "#5C5852",
+      "chartLabelMuted": "#6B665D",
+      "chartCrosshair": "#6B665D",
+      "chartSelection": "#E9E6F1",
+      "chartSurface": "#FFFFFF",
+      "chartBorder": "#878178"
     },
     "spacing": {
       "0": 0,
@@ -183,7 +196,20 @@
       "statusDangerBorder": "#5C322D",
       "statusInfoFg": "#CFC6E2",
       "statusInfoSoft": "#211E2B",
-      "statusInfoBorder": "#514A69"
+      "statusInfoBorder": "#514A69",
+      "chartSeries1": "#A99FC0",
+      "chartSeries2": "#88A881",
+      "chartSeries3": "#B99460",
+      "chartSeries4": "#C56F66",
+      "chartSeries5": "#C7C3BA",
+      "chartGrid": "#3A3733",
+      "chartAxis": "#757168",
+      "chartLabel": "#A6A29A",
+      "chartLabelMuted": "#8F8B83",
+      "chartCrosshair": "#A8A39A",
+      "chartSelection": "#211E2B",
+      "chartSurface": "#1E1E1C",
+      "chartBorder": "#757168"
     },
     "spacing": {
       "0": 0,
