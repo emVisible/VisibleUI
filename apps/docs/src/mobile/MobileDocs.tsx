@@ -14,6 +14,11 @@ export function MobileDocs({ slug }: { slug: string }) {
   return (
     <div className="docs-mobile-doc" data-mobile-doc={slug}>
       <PageHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <p className="docs-caption">
+        {locale === "zh-CN"
+          ? "Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。"
+          : "Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending."}
+      </p>
       {copy.sections.map((section) => (
         <Section key={section.title} title={section.title} description={section.description}>
           {section.paragraphs?.map((paragraph) => (

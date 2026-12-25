@@ -68,6 +68,8 @@ Type a value, or toggle field size, error and disabled states.
 
 Single-line input with token border, focus color, label/description/error shell and optional affixes. Use standalone or inside Field.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Workspace.tsx**

@@ -88,6 +88,8 @@ import { ToastProvider } from "@visible-ui/react/toast";
 
 Global toast queue for React Native with tones, auto-dismiss, action buttons, safe-area insets and live-region announcements.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **SaveToast.tsx**

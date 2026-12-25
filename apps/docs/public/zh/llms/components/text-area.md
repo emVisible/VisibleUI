@@ -65,6 +65,8 @@ PLATE 11TextAreaWEB · REACT 19
 
 多行输入，沿用 TextField 的标签 / 说明 / 错误外壳与校验语义。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Notes.tsx**

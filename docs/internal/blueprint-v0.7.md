@@ -156,11 +156,11 @@ tier: standard
 
 ### M6 · 外部证明与诚实化
 
-- [ ] V7-T29 外部消费者 1：Vite SPA（独立仓库） | Acceptance: 在本 monorepo 外的新 git 仓库，经 npm/`0.7.0-beta.1`（或阻塞时 tarball）安装；实现真实表单 + 表格 + Toast + Chart 页面并通过 build/typecheck；记录安装耗时、bundle、问题清单与仓库路径/链接；不使用 workspace 引用 | M6
-- [ ] V7-T30 外部消费者 2：Next App Router + RSC（独立仓库） | Acceptance: 独立仓库用 Server Component 页面 + 客户端岛屿消费 `@visible-ui/react` 与 charts/web；build/typecheck/运行通过；记录 RSC 边界问题/耗时/bundle/仓库路径；不使用 workspace 引用 | M6
-- [ ] V7-T31 阻断问题修复与公开接入报告 | Acceptance: 修复消费者暴露的阻断问题（涉及发布包时走 Changesets 并发布新 beta 或如实记录阻塞）；`docs/external-consumers.md` 公开报告含版本、仓库、接入耗时、bundle、已关/未决问题；Quick start 按实际踩坑修正；无 monorepo-only 补丁 | M6
-- [ ] V7-T32 人工无障碍与跨浏览器验收 | Acceptance: 核心 10 组件（Button、IconButton、TextField、Field、Checkbox、Switch、Select、Combobox、Dialog、Tabs）逐项键盘/读屏 checklist；macOS VoiceOver + Safari、Firefox 手工各一轮完成并记录版本/步骤/结果；Windows NVDA 在可用环境完成，否则明确记未验证；阻断问题修复，非阻断遗留列明 | M6
-- [ ] V7-T33 跨端 Preview 标注与 Android 补证 | Acceptance: README/Quick start/平台矩阵/组件移动档/native 包 README 明确 `@visible-ui/native`（14 组件）与 `@visible-ui/charts/native` 为 Preview、不宣称 Web parity；P0 不新增移动档；Android 真机/模拟器跑 `apps/native-smoke` 并留存截图/TalkBack 一轮（环境不可得则如实记录未验证与原因）；文档 llms/axe/视觉基线同步 | M6
+- [x] V7-T29 外部消费者 1：Vite SPA（独立仓库） | Acceptance: 在本 monorepo 外的新 git 仓库，经 npm/`0.7.0-beta.1`（或阻塞时 tarball）安装；实现真实表单 + 表格 + Toast + Chart 页面并通过 build/typecheck；记录安装耗时、bundle、问题清单与仓库路径/链接；不使用 workspace 引用 | M6
+- [x] V7-T30 外部消费者 2：Next App Router + RSC（独立仓库） | Acceptance: 独立仓库用 Server Component 页面 + 客户端岛屿消费 `@visible-ui/react` 与 charts/web；build/typecheck/运行通过；记录 RSC 边界问题/耗时/bundle/仓库路径；不使用 workspace 引用 | M6
+- [x] V7-T31 阻断问题修复与公开接入报告 | Acceptance: 修复消费者暴露的阻断问题（涉及发布包时走 Changesets 并发布新 beta 或如实记录阻塞）；`docs/external-consumers.md` 公开报告含版本、仓库、接入耗时、bundle、已关/未决问题；Quick start 按实际踩坑修正；无 monorepo-only 补丁 | M6
+- [ ] V7-T32 人工无障碍与跨浏览器验收（**未完成**：需真人 VoiceOver/NVDA、Safari/Firefox 手工实操；`check:cross-browser` 已把图表选择器 scope 到 `.docs-chart-grid`，但 Firefox/WebKit 在 M5 样张加入后仍不稳定，尚未复跑通过） | Acceptance: 核心 10 组件（Button、IconButton、TextField、Field、Checkbox、Switch、Select、Combobox、Dialog、Tabs）逐项键盘/读屏 checklist；macOS VoiceOver + Safari、Firefox 手工各一轮完成并记录版本/步骤/结果；Windows NVDA 在可用环境完成，否则明确记未验证；阻断问题修复，非阻断遗留列明 | M6
+- [ ] V7-T33 跨端 Preview 标注与 Android 补证（**部分完成**：README/Quick start/package READMEs/MobileDocs 页首均标注 Preview；Android 真机/模拟器未运行（无设备/模拟器环境），TalkBack 未测） | Acceptance: README/Quick start/平台矩阵/组件移动档/native 包 README 明确 `@visible-ui/native`（14 组件）与 `@visible-ui/charts/native` 为 Preview、不宣称 Web parity；P0 不新增移动档；Android 真机/模拟器跑 `apps/native-smoke` 并留存截图/TalkBack 一轮（环境不可得则如实记录未验证与原因）；文档 llms/axe/视觉基线同步 | M6
 
 ### M7 · 总验收
 
@@ -278,3 +278,12 @@ tier: standard
 - **T27 门禁完成**：新增 `tests/specimens-all.spec.ts`——① 38 页几何（top≤280 / stage≥300 / 底≤900）；② 7 个叠层打开态可见；③ 索引 38 卡 + 38 预览 + inert/aria-hidden + 首行 ≤350；④ **38 页 × Light/Dark axe 0 critical/serious**；⑤ 索引 axe；⑥ 38 页 × Light/Dark 共 **76 张** `plate-*-latest/dark` 样张基线已生成。实测：几何/叠层/索引 3 条测试 **3 passed**；axe 2 条 **2 passed**（38 页双模式 49.8s + 索引 0.8s）；76 张基线测试 **1 passed（38.2s）**；`tests/visual.spec.ts` 22 条通过（修复 Popover 基线测试因样张与 playground 双 `.vis-popover` 的 strict locator 冲突，改 `.last()`；更新 overlay/data 基线）。
 - **T26 补充**：`generate-llms.mjs` SKIP_SELECTOR 增加 `.docs-link-card__preview`，避免索引页活体预览文本污染 llms；重生成后 100 篇 + 2 索引、`docs:check` **PASS（308 链接）**。
 - **仍未完成**：T28 5 人盲看审计（需真人）；M6 外部消费者/人工验收/Preview 诚实化；M7 总验收（含整包 `pnpm check`/E2E 与 CI）。
+
+### 9.10 M6 进度（2026-12-25，部分完成）
+
+- **T29 外部消费者 Vite SPA 完成**：独立仓库 `~/Self/visible-ui-consumers/vite-ledger`（git `b7e4ee4`，monorepo 外，npm tarball 0.7.0-beta.1 + overrides）；场景含 Field/TextField/Switch/Button+Toast、DataTable（搜索/排序/分页）、LineChart（`@visible-ui/charts/web` + styles.css）；`tsc --noEmit && vite build` 通过（CSS 92.65 kB raw / 12.80 gzip；JS 455.78 kB raw / 148.87 gzip）。
+- **T30 外部消费者 Next App Router 完成**：独立仓库 `~/Self/visible-ui-consumers/next-ledger`（git `77cf4b9`）；Next 16.5.3 + React 19.3；Server Component `/` 导入 `@visible-ui/react/badge` + `"use client"` 岛屿 `SettingsForm`（Card/Field/FieldControl/FieldDescription/FieldLabel/Button）；`next build` 通过并静态预渲染 `/`。
+- **T31 报告完成**：`docs/external-consumers.md`（路径、版本、命令、bundle、发现）。无阻断包缺陷；发现非阻断摩擦：TypeScript 7 对 `@visible-ui/*/styles.css` 等副作用 CSS 导入需要消费者声明 `declare module`（两仓都加了 d.ts），建议后续提供 package types/CSS 声明；npm 未发布仍用 tarball + overrides，发布后需复验。未改动发布包代码来绕过（无阻断）。
+- **T33 部分完成**：README/Quick Start/`MobileDocs` 页首/`packages/native/README`/`packages/charts/README` 标注 Native 与 Charts `/native` 为 Preview；Android 真机/模拟器与 TalkBack 因无设备未运行，如实记录。
+- **T32 未完成**：人工 VoiceOver/NVDA/Safari/Firefox 实操未执行（需真人/Windows）；`scripts/check-cross-browser.mjs` 已把图表断言 scope 到 `.docs-chart-grid` 避开样张图表干扰，但 Firefox/WebKit 在 M5 样张加入后仍偶发 chart-mount/canvas 断言失败，未作为通过记录。
+- M6 验证：两外部仓 build 通过；`docs:generate`/`docs:check` 在本轮构建后复跑（见提交记录）；未跑整包 `pnpm check`（M7）。

@@ -64,6 +64,8 @@ Three settings rows driven by Switch; the track switches to the accent color wit
 
 Binary setting switch. The full row is the switch, so small native switches still meet the touch target.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **AutoSave.tsx**

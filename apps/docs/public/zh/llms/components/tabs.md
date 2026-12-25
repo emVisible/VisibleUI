@@ -64,6 +64,8 @@ PLATE 32TabsWEB · REACT 19
 
 下划线页签：可横向滚动的页签列表，支持受控 / 非受控状态与页签无障碍语义。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Sections.tsx**

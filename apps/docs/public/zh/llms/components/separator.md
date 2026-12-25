@@ -53,6 +53,8 @@ PLATE 25SeparatorWEB · REACT 19
 
 物理设备发丝线，用于分隔内容或工具组，支持水平与垂直方向。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Divider.tsx**

@@ -181,6 +181,8 @@ DTCG 令牌源，生成 CSS 变量、TS、RN 主题与清单。
 
 安装 @visible-ui/native 与令牌包，可选地套上主题 Provider，再从子路径按需导入组件。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 环境要求
 
 - React 19 与 React Native ≥ 0.79（图表按新架构设计；静态原语只使用 RN 原生视图）。

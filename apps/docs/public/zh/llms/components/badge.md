@@ -61,6 +61,8 @@ PLATE 13BadgeWEB · REACT 19
 
 等宽方形元信息标签：六种语义色调、可选方点与图标位。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Status.tsx**

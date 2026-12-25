@@ -66,6 +66,8 @@ The parent "All notifications" checkbox demonstrates indeterminate: aria-checked
 
 Square checkbox with checked, unchecked and indeterminate states. The whole row is the touch target.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Digest.tsx**

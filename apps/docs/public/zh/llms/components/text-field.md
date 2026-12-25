@@ -68,6 +68,8 @@ PLATE 12TextFieldWEB · REACT 19
 
 单行输入框：令牌边框、聚焦色、标签 / 说明 / 错误外壳与可选前后缀；可独立使用或放进 Field。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Workspace.tsx**

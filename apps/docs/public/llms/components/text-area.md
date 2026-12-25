@@ -65,6 +65,8 @@ Four rows by default with vertical drag resize; toggle error and disabled states
 
 Multiline input sharing TextField's label/description/error shell and validation semantics.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Notes.tsx**

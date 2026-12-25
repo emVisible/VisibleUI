@@ -53,6 +53,8 @@ Switch orientation to compare a horizontal content rule with a vertical toolbar 
 
 Physical device hairline for dividing content or toolbar groups, horizontal or vertical.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Divider.tsx**

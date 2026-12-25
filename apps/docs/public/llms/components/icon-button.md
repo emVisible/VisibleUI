@@ -69,6 +69,8 @@ Square 32 / 36 / 40px, with the same four variants and all states as Button.
 
 Square icon-only action for toolbars and headers. An explicit accessible label is required.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Header.tsx**

@@ -69,6 +69,8 @@ All four directions share one Drawer component: side widths vary by size, and to
 
 Native Sheet is the mobile counterpart of Web Drawer: bottom sheet, top sheet or left/right edge drawer, built on React Native Modal, Animated and PanResponder.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **FiltersSheet.tsx**

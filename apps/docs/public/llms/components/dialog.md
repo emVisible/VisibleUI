@@ -72,6 +72,8 @@ Three maximum widths: sm 400px, md 480px (default), lg 640px. Content taller tha
 
 Modal dialog on React Native Modal with a hairline panel, backdrop dismissal, close affordance and reduced-motion aware transitions.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **RenameDialog.tsx**

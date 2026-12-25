@@ -69,6 +69,8 @@ PLATE 35DrawerWEB · REACT 19
 
 原生 Sheet 是 Web Drawer 的移动端对应：底部 / 顶部 Sheet 或左右抽屉，基于 React Native Modal、Animated 与 PanResponder。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **FiltersSheet.tsx**

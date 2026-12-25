@@ -55,6 +55,8 @@ Switch padding levels; card titles use 17px serif and the action area is right-a
 
 Flat surface with a hairline border and zero radius. Compose header, title, description, body and footer.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Brief.tsx**

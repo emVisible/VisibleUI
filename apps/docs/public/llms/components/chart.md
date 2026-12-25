@@ -110,6 +110,8 @@ Every preset shares the same state model. Loading, error and empty states replac
 
 The same two-tier chart API as Web, rendered by @visible-ui/charts/native on one Skia v3 Canvas. Basic presets cover routine reporting; advanced primitives compose custom charts from shared Scene builders.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Requirements and install
 
 - react-native-skia@^3 (Graphite; package renamed from @shopify/react-native-skia v2).

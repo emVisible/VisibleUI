@@ -61,6 +61,8 @@ Sizes: sm is 20px tall with a 10.5px font; md is 24px tall with an 11px font. Mo
 
 Square mono metadata tag with six semantic tones, optional dot and icon slot.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Status.tsx**

@@ -111,6 +111,8 @@ Server errors: pass an external `invalid` to `Field` and render the error messag
 
 Form field shell: renders label, control, description or error and shares state with a nested TextField / TextArea.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **EmailField.tsx**

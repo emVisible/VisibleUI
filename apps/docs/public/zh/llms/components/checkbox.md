@@ -66,6 +66,8 @@ PLATE 03CheckboxWEB · REACT 19
 
 方形复选框，支持未选、选中与不确定态；整行都是可点击区域。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Digest.tsx**

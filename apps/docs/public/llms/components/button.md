@@ -77,6 +77,8 @@ Variant × state matrix plus three sizes. Hover and press are driven by CSS pseu
 
 Native action button with four variants, platform touch targets, loading state and hairline borders.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **SaveBar.tsx**

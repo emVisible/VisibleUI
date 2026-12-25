@@ -111,6 +111,8 @@ VisibleUI 不自建表单状态库。Base UI Field 负责字段语义、原生�
 
 表单字段外壳：渲染标签、控件、说明或错误，并把状态传给嵌套的 TextField / TextArea。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **EmailField.tsx**

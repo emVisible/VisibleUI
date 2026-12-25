@@ -64,6 +64,8 @@ Click a tab, or focus it and use ← → to switch. The active state is a 2px mu
 
 Underline tabs with a scrollable tab list, controlled or uncontrolled state and accessible tab semantics.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Usage
 
 **Sections.tsx**

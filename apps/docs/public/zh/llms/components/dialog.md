@@ -72,6 +72,8 @@ PLATE 34DialogWEB · REACT 19
 
 基于 React Native Modal 的模态对话框：发丝面板、遮罩关闭、关闭按钮，以及遵循减弱动效的过渡。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **RenameDialog.tsx**

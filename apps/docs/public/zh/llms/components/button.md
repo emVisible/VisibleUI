@@ -77,6 +77,8 @@ PLATE 01ButtonWEB · REACT 19
 
 原生操作按钮：四种变体、平台触控目标、加载态与发丝边框。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **SaveBar.tsx**

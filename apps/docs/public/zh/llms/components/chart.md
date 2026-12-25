@@ -110,6 +110,8 @@ Chart 或 RadialChart 提供模型、色板与交互上下文；ChartPlot 负责
 
 与 Web 相同的两级图表 API，由 @visible-ui/charts/native 画在单张 Skia v3 画布上：基础预设覆盖常规报表，高级原语用共享 Scene 构建器组合自定义图表。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 要求与安装
 
 - react-native-skia@^3（Graphite；包名已从 @shopify/react-native-skia v2 迁移）。

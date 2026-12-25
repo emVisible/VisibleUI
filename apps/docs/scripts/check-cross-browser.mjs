@@ -58,22 +58,23 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     );
 
     await go("/zh/components/chart");
-    const chartCount = await page.locator(".vis-chart").count();
-    const svgCount = await page.locator(".vis-chart__surface[data-renderer='svg']").count();
-    const canvasCount = await page.locator(".vis-chart__surface[data-renderer='canvas']").count();
+    const chartGrid = page.locator(".docs-chart-grid");
+    const chartCount = await chartGrid.locator(".vis-chart").count();
+    const svgCount = await chartGrid.locator(".vis-chart__surface[data-renderer='svg']").count();
+    const canvasCount = await chartGrid.locator(".vis-chart__surface[data-renderer='canvas']").count();
     result.chartCount = chartCount;
     result.svgCount = svgCount;
     result.canvasCount = canvasCount;
     check("5 charts mounted", chartCount === 5);
     check("SVG renderer used", svgCount >= 3);
     check("Canvas renderer used for dense chart", canvasCount === 1);
-    const plot = page.locator(".vis-chart__plot").first();
+    const plot = chartGrid.locator(".vis-chart__plot").first();
     await plot.focus();
     await page.keyboard.press("ArrowRight");
-    check("keyboard tooltip", await page.locator(".vis-chart__tooltip").first().isVisible());
+    check("keyboard tooltip", await chartGrid.locator(".vis-chart__tooltip").first().isVisible());
     const darkButton = page.getByRole("button", { name: "Dark", exact: true });
     await darkButton.click();
-    check("dark mode canvas persists", (await page.locator(".vis-chart").count()) === 5);
+    check("dark mode canvas persists", (await chartGrid.locator(".vis-chart").count()) === 5);
     await page.getByRole("button", { name: "Light", exact: true }).click();
 
     await go("/zh/components/chart?platform=mobile");

@@ -64,6 +64,8 @@ PLATE 10SwitchWEB · REACT 19
 
 二元设置开关；整行都是 switch，因此小尺寸原生开关也能满足触控目标。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **AutoSave.tsx**

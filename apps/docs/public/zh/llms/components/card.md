@@ -55,6 +55,8 @@ PLATE 23CardWEB · REACT 19
 
 带发丝边框的平面容器，0 圆角；可组合标题、说明、正文与页脚。
 
+Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
 ## 用法
 
 **Brief.tsx**

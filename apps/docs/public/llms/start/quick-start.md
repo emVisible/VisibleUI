@@ -181,6 +181,8 @@ React Native theme generated from the same token source, with no second color ta
 
 Install @visible-ui/native alongside the token package, wrap with an optional theme provider and import components from their subpaths.
 
+Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
 ## Requirements
 
 - React 19 and React Native ≥ 0.79 (New Architecture assumed for charts; static primitives use plain RN views).
