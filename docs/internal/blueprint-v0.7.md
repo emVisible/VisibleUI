@@ -7,7 +7,7 @@ tier: standard
 # VisibleUI v0.7 Blueprint — 从精品种子到可采纳的组件库（20/10）
 
 > 依据：[`docs/internal/shape-v0.7.md`](shape-v0.7.md)（Shape confirmed v1.0，含 2026-12-25 九项裁决 1A–9A）、[`docs/internal/research/docs-specimen/REPORT.md`](research/docs-specimen/REPORT.md)、[`docs/internal/research/charts-perf/REPORT.md`](research/charts-perf/REPORT.md)、[`docs/architecture.md`](../architecture.md)、[`docs/roadmap.md`](../roadmap.md)。
-> 状态：**confirmed v1.0（2026-12-25 主人回复「blueprint confirmed · 进入 Forge」）；执行到 M7 本地收口（2026-12-27，见 §9.11）。**基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
+> 状态：**confirmed v1.0（2026-12-25 主人回复「blueprint confirmed · 进入 Forge」）；执行到 M7 收口（2026-12-27 本地验收 + 2026-12-28 CI 绿，见 §9.11）。**基线：`main` `89676ff` 之后的文档提交（v0.6 完成态；31 个组件路由 = 30 个 `@visible-ui/react` 组件 + Chart；npm 未发布；LICENSE 为占位；当前 42 路由 × 2 语言 = 84 静态页 / 84 篇 llms）。
 > 已锁定裁决（2026-12-25 主人「全部按推荐」）：**1A** Docs 样张优先 + 活体图册索引；**2A** 叠层可选 `portalContainer`；**3A** Visible 默认 + 公共品牌覆盖层；**4A** Native/Charts 标 Preview + Android 补证、不追 parity；**5A** DataTable 轻量任务级 + 重型交 TanStack Table；**6A** 只支持 React ≥19；**7A** MIT；**8A** 首发 `0.7.0-beta.1`；**9A** 6 周、2–3 条并行工作流，**P1（DatePicker/Upload）与 Figma Variables 导出延后到 v0.8**。
 
 ## 1. Goals & Non-Goals
@@ -164,7 +164,7 @@ tier: standard
 
 ### M7 · 总验收
 
-- [ ] V7-T34 全量门禁、回归与预算校准（**本地部分完成**：2026-12-27 `pnpm check` exit 0——单测 244、E2E 321（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按 M3 实测校准；CI（Linux）待 push 后验证，本轮按约束未 push） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
+- [x] V7-T34 全量门禁、回归与预算校准（**完成**：2026-12-27 本地 `pnpm check` exit 0——单测 244、E2E 321（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按 M3 实测校准；2026-12-28 CI（Linux）run `52214468857` success，9m29s，commit `6781328`） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
 - [x] V7-T35 最终验收记录与交付收尾（**完成（本地收尾）**：§9.11 写入环境、命令、计数、体积、外部消费者与人工验收结果及全部未验证项；README/architecture/roadmap/CHANGELOG/CHANGELOG-full/Blueprint 同步；临时文件清理；本地提交、工作区干净，未 push 待主人指令；未完成项未写成通过） | Acceptance: Blueprint §9 写入真实环境、命令、测试/axe/视觉基线数量、体积、性能、外部消费者与人工验收结果、所有未验证项；CHANGELOG/Blueprint 状态与版本收口；临时文件清理；工作区干净、本地提交（不 push 待主人指令）；不把未完成项写成通过 | M7
 
 ## 6. Acceptance Criteria（整体）
@@ -288,9 +288,9 @@ tier: standard
 - **T32 未完成**：人工 VoiceOver/NVDA/Safari/Firefox 实操未执行（需真人/Windows）；`scripts/check-cross-browser.mjs` 已把图表断言 scope 到 `.docs-chart-grid` 避开样张图表干扰，但 Firefox/WebKit 在 M5 样张加入后仍偶发 chart-mount/canvas 断言失败，未作为通过记录。
 - M6 验证：两外部仓 build 通过；`docs:generate`/`docs:check` 在本轮构建后复跑（见提交记录）；未跑整包 `pnpm check`（M7）。
 
-### 9.11 M7 总验收（2026-12-27，本地收口）
+### 9.11 M7 总验收（2026-12-27 本地验收，2026-12-28 CI 绿）
 
-**环境**：macOS arm64 · Node v24.22.0 · pnpm 11.7.0 · Chrome 159（Playwright `PW_CHANNEL=chrome`）· Playwright 本地预览 `vite preview :4173`。
+**环境**：macOS arm64 · Node v24.22.0 · pnpm 11.7.0 · Chrome 159（Playwright `PW_CHANNEL=chrome`）· Playwright 本地预览 `vite preview :4173` · CI GitHub Actions `check`（Linux）run `52214468857` success（9m29s，commit `6781328`）。
 
 **先修门禁回归（CI run `51779464825` 与 M5/M6 后首次全量复跑）**
 - GitHub CI run `51779464825`（2026-12-25 push，9m39s）failure：**318 passed / 3 failed** —— `tests/a11y.spec.ts:76` 与 `tests/interactions.spec.ts:444` 的 Popover 打开态断言在 M5 样张加入后同时命中样张与 Playground 的 `.vis-popover`，改为按 dialog 角色名「筛选组件」定位；`tests/platform.spec.ts:104` Chart 页 `.vis-chart` 由 5 变 6（5 个演示 + 1 个样张），scope 到 `.docs-chart-card`（5 张演示图；`.docs-chart-grid` 仅包住 3 张）后通过。
@@ -312,7 +312,7 @@ tier: standard
 - `check:cross-browser`（不在 `pnpm check` 内，需本地 Firefox/WebKit）：**33 checks × 3 engines PASS** —— chromium 159.0.8154.113、firefox 162.0.1、webkit 27.2。
 - 外部消费者（M6，tarball `0.7.0-beta.1`，monorepo 外独立 git 仓库）：`vite-ledger`（`b7e4ee4`）`tsc --noEmit && vite build` 通过（CSS 92.65 kB raw / 12.80 gzip，JS 455.78 / 148.87 gzip）；`next-ledger`（`77cf4b9`，Next 16.5.3）`next build` 通过并静态预渲染 `/`；报告 `docs/external-consumers.md`。
 - 文档同步：README（英/中）、`docs/architecture.md`、`docs/roadmap.md`、`CHANGELOG.md`、`docs/internal/CHANGELOG-full.md` 与本 Blueprint；无内部任务号进入公开文档。
-- Git / 清理：本轮修复与记录在 `2c8970b` 之后本地提交（未 push）；工作区干净；临时 `test-results/` 已清理。
+- Git / 清理：修复与记录提交 `6781328` 已 push 到 `origin/main`（owner 明确指令「push 6781328 并验证 CI」）；CI run `52214468857` **success**（9m29s）；工作区干净；临时 `test-results/` 已清理。
 
 **未验证 / 阻塞（不得写成通过）**
 1. **npm 首发 `0.7.0-beta.1`**：`npm whoami` → `ENEEDAUTH`，本机未登录；`pnpm pack` + `check:pack` 通过并用于外部消费者，但 npm registry 安装与 `npm view` 未验证；发布后需用 registry 安装重验 Quick start 与 2 个外部消费者（现为 tarball + npm overrides）。
@@ -320,5 +320,4 @@ tier: standard
 3. **T33 Android 补证**：无 Android 真机 / 模拟器环境，`apps/native-smoke` Android 设备运行与 TalkBack 一轮未执行；Preview 标注与文档已补齐（部分完成）。
 4. **T28 5 人盲看辨识**：需至少 5 名真人评审，未执行。
 5. **T22 Combobox 打开态样张**：Base UI modal Combobox 打开会把整页其余内容 aria-hidden/inert，导致页面 H1 从无障碍树消失，保持闭合；其余 7/8 叠层打开态完成（T22 部分完成）。
-6. **CI（Linux）**：上次 CI run `51779464825` 失败（3 failed，本轮已修）；本轮修复与记录提交仅本地，尚未 push，故尚无绿 CI 证据；T34 保持部分完成直至 push 后 CI 绿。
-7. **外部消费者后续**：npm 发布后需复验；Next 消费者本轮未覆盖 Charts；TypeScript 7 仍需消费者声明 CSS 模块（`declare module "@visible-ui/*/styles.css"`），非阻断，建议后续提供类型声明 / 文档（v0.8 文档打磨）。
+6. **外部消费者后续**：npm 发布后需复验；Next 消费者本轮未覆盖 Charts；TypeScript 7 仍需消费者声明 CSS 模块（`declare module "@visible-ui/*/styles.css"`），非阻断，建议后续提供类型声明 / 文档（v0.8 文档打磨）。
