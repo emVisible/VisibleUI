@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "@visible-ui/icons";
-import { componentsIndexCopy } from "../content/start/components";
-import { pickCopy, useDocsLocale } from "../i18n/DocsI18n";
+import { useDocsLocale } from "../i18n/DocsI18n";
 import { CatalogSpecimen } from "./CatalogSpecimen";
 import { localizedNavGroups } from "../i18n/nav";
 import { routePath } from "../routes";
 
 /**
- * Live 38-card component contact sheet. Previews mount only on the client and
- * stay inert/aria-hidden so each card remains a single link.
+ * Live 38-card component contact sheet. Previews mount on the client and are
+ * directly interactive; the title link opens the component page.
  */
 export function ComponentIndexSections({
   id,
@@ -20,7 +19,6 @@ export function ComponentIndexSections({
   const locale = useDocsLocale();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const copy = pickCopy(locale, componentsIndexCopy);
   const groups = localizedNavGroups(locale)
     .filter((group) => group.items.some((item) => item.slug.startsWith("components/")))
     .map((group) => ({
@@ -34,13 +32,13 @@ export function ComponentIndexSections({
       {groups.map((group) => (
         <section className="docs-section docs-index__group" key={group.title}>
           <Heading>{group.title}</Heading>
-          <p>{copy.groupCount(group.items.length)}</p>
+          <p>{locale === "zh-CN" ? `${group.items.length} 个组件` : `${group.items.length} components`}</p>
           <div className="docs-card-grid docs-card-grid--two">
             {group.items.map((item) => (
               <div className="docs-link-card docs-link-card--specimen" key={item.slug}>
-                <span className="docs-link-card__preview" aria-hidden="true" inert>
-                  {mounted ? <CatalogSpecimen slug={item.slug} preview /> : null}
-                </span>
+                <div className="docs-link-card__preview">
+                  {mounted ? <CatalogSpecimen slug={item.slug} interactive /> : null}
+                </div>
                 <a className="docs-link-card__link" href={routePath(locale, item.slug)}>
                   <span className="docs-link-card__title">
                     {item.label}

@@ -12,11 +12,15 @@ export function SpecimenPlate({
   caption,
   children,
   meta = "WEB · REACT 19",
+  variant = "web",
+  name,
 }: {
   slug: string;
   caption: ReactNode;
   children: ReactNode;
   meta?: string;
+  variant?: "web" | "mobile";
+  name?: string;
 }) {
   const locale = useDocsLocale();
   const componentItems = localizedAllNavItems(locale).filter((item) =>
@@ -25,14 +29,20 @@ export function SpecimenPlate({
   const index = componentItems.findIndex((item) => item.slug === slug);
   const item = index >= 0 ? componentItems[index] : undefined;
   const plate = String((index >= 0 ? index : 0) + 1).padStart(2, "0");
-  const label = locale === "zh-CN" ? `${item?.label ?? slug} 样张` : `${item?.label ?? slug} specimen`;
+  const displayName = name ?? item?.label ?? slug;
+  const label = locale === "zh-CN" ? `${displayName} 样张` : `${displayName} specimen`;
 
   return (
-    <figure className="docs-specimen" data-specimen={slug} aria-label={label}>
+    <figure
+      className={variant === "mobile" ? "docs-specimen docs-specimen--mobile" : "docs-specimen"}
+      data-specimen={slug}
+      data-specimen-variant={variant}
+      aria-label={label}
+    >
       <div className="docs-specimen__meta">
         <span className="docs-specimen__id">
           <span className="docs-specimen__no">PLATE {plate}</span>
-          <span className="docs-specimen__name">{item?.label ?? slug}</span>
+          <span className="docs-specimen__name">{displayName}</span>
         </span>
         <span className="docs-specimen__meta-right">{meta}</span>
       </div>

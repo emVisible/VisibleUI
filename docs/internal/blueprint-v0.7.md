@@ -355,3 +355,14 @@ tier: standard
 - **记录**：CHANGELOG / CHANGELOG-full / architecture / README / CONTRIBUTING 同步；提交与 push 后 CI 结果见下。
 
 **Docs UX 提交后 CI**：commit `4e28420` 的 CI run `52236333644` 失败 1 条——`docs.spec.ts` 的 reduced-motion hero 测试在 Linux 冷启动时早于 hydration effect 读取 `data-hero-field`（SSR 初始 `running` 属预期，非产品缺陷）；改为 Playwright auto-retry 断言后提交 `cbc2dfa`，CI run `52237718022` **success**（9m58s，`pnpm check` 全绿含 E2E 323）。
+
+### 9.14 Docs UX 第二轮（2026-12-27，owner 反馈：移除侧栏元件索引、简介索引可交互、平台偏好持久化、移动端 plate 区分度）
+
+- **移除左侧 Component index 与独立路由**：`ROUTE_SLUGS` 移除 `start/components` 并 `mapLegacySlug("start/components") → overview`；删除 `PAGE_LOADERS["start/components"]`、`ComponentsIndexPage.tsx`、`content/start/components.ts`；nav / i18n nav 移除条目；quick-start / style-prompt 的 next links 改指 overview；NavList 示例、P0DocsPage breadcrumb、CatalogSpecimen 内部链接改有效路由；`generate-llms.mjs` 摘要 31 → 37 组件。文档规模变为 **49 路由 / 98 静态页 / 98 llms 页 / 302 链接**。
+- **简介组件索引可交互**：`ComponentIndexSections` 预览移除 `aria-hidden`/`inert`，卡片改为预览区 + 标题/摘要 `.docs-link-card__link`（去掉覆盖整卡的 `::after` 与 `pointer-events:none`）；`CatalogSpecimen` 增加 `interactive` 变体——Button 点击切换 Saved，Dialog/Drawer/Menu/Popover/Tooltip/Select/Toast 以闭合触发器响应点击（打开后 portal 到 body），表单/Checkbox/Switch/Tabs/Accordion/DataTable/Chart 原生交互；`docs.spec` 断言 Switch 点击状态变化，`specimens-all` 改为 38 卡 live interactive、无 inert/aria-hidden、每卡 1 个页面链接、overview axe。
+- **平台偏好持久化**：`platform.ts` 新增 `PLATFORM_STORAGE_KEY`（`vis-docs-platform`）、`readStoredPlatform`/`storePlatform`/`platformPreferenceFromSearch`；App 初始化 `query > localStorage > web`，切换写入 storage 并只在支持页保留 `?platform=mobile`；点击导航/legacy hash 不再把偏好重置为 web（仅决定 URL query），popstate 不重写偏好；Web-only 组件页在 mobile 偏好下显示 `.docs-platform-note` 说明移动 Preview 仅含 14 组件 + 图表并保留偏好；`platform.spec` 新增跨 Web-only 组件页 + reload 持久化、手动切 Web 测试。
+- **移动端 plate 区分**：新增 `MobileSpecimen.tsx`（手持设备框：状态栏 `9:41`、点阵舞台背景、底部 home indicator；按 slug 的移动端构图：全宽按钮栈、app bar、Badge 列表、移动 Card、设置行 Separator、表单、Checkbox/Switch、Tabs、居中 Dialog、底部 Sheet、底部 Toast、手机宽度 LineChart；Drawer 对应移动 Sheet）；`SpecimenPlate` 增加 `variant="mobile"` / `docs-specimen--mobile` / `data-specimen-variant` 与可选 `name`；`MobileDocs` 改用 `MobileSpecimen`；`platform.spec` 断言 variant/device/status。
+- **测试与基线**：docs 测试改为 49 路由 / 49 侧栏链接；platform 新增 1 条（共 8 条 + 移动档 axe）；刷新 `plate-link-*`、`plate-nav-list-*` 4 张（文案变化）与 visual 全页基线（侧栏移除、移动 plate、交互卡片等）；总 PNG 基线仍 160。
+- **验证**：`pnpm --filter @visible-ui/docs build` **98 页**；`pnpm docs:generate` 98 篇 + 2 索引 / **302 链接**；`docs:check` / `check:i18n`（49×2）/ `check:seo`（98 页 / 98 sitemap）/ `check:style-prompt` / `typecheck` PASS；全量 `pnpm check` **exit 0**：单测 247、E2E **320 passed（5.1m）**（a11y 204、platform 8、docs 16）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 kB gzip、CSS 81.89/10.43 kB gzip、docs 98 页 + 2 索引 / 302 链接、SEO 98 页 / 98 sitemap、i18n 49×2；刷新 59 张 visual 全页基线与 4 张 plate 基线（`plate-link-*` / `plate-nav-list-*`，总 160 张不变）；`check:cross-browser` 本次未重跑；未验证项沿用 §9.11–§9.12。
+
+**Docs UX 第二轮提交后 CI**：待 push 后补记。

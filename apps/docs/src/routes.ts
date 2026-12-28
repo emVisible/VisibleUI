@@ -37,7 +37,6 @@ export const ROUTE_SLUGS: string[] = [
   "start/quick-start",
   "start/desktop",
   "start/style-prompt",
-  "start/components",
   "foundations/colors",
   "foundations/typography",
   "foundations/motion",
@@ -109,6 +108,7 @@ function mapLegacySlug(slug: string): string | null {
   if (!slug) return "overview";
   if (slug === "overview") return "overview";
   if (slug === "start/installation") return "start/quick-start";
+  if (slug === "start/components") return "overview";
   if (slug === "patterns" || slug.startsWith("patterns/")) return "patterns";
   return ROUTE_SLUGS.includes(slug) ? slug : null;
 }

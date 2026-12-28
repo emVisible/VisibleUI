@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import {
   Accordion,
@@ -32,12 +32,15 @@ import {
   Combobox,
   DataTable,
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
@@ -59,6 +62,7 @@ import {
   NavListLink,
   NumberField,
   Popover,
+  PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
@@ -86,6 +90,8 @@ import {
 import type { DataTableColumn } from "@visible-ui/react";
 import { LineChart } from "@visible-ui/charts/web";
 import { Copy, Pencil, Plus, Search, Trash2 } from "@visible-ui/icons";
+import { useDocsLocale } from "../i18n/DocsI18n";
+import { routePath } from "../routes";
 
 const chartData = [
   { month: "Jan", signups: 12, active: 8 },
@@ -127,26 +133,121 @@ function ToastSeed() {
   return null;
 }
 
-/** Compact live specimens for every component route (plates + contact sheet). */
-export function CatalogSpecimen({ slug, preview = false }: { slug: string; preview?: boolean }) {
-  // Index cards are inert decoration: keep overlay previews closed/static so
-  // their Base UI roots never register document-level key handlers or inerting.
-  if (preview) {
+function InteractiveButtonPreview() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <div className="docs-specimen__row">
+      <Button onClick={() => setSaved(true)}>{saved ? "Saved" : "Save changes"}</Button>
+      <Button variant="secondary" onClick={() => setSaved(false)}>Cancel</Button>
+      <Button variant="ghost">Preview</Button>
+      <Button variant="danger">Delete</Button>
+    </div>
+  );
+}
+
+function ToastTriggerPreview() {
+  const toast = useToast();
+  return (
+    <Button
+      variant="secondary"
+      onClick={() =>
+        toast.add({
+          title: "Changes saved",
+          description: "Workspace preferences updated.",
+          type: "success",
+        })
+      }
+    >
+      Show toast
+    </Button>
+  );
+}
+
+/** Compact live specimens for every component route (plates + intro contact sheet). */
+export function CatalogSpecimen({ slug, interactive = false }: { slug: string; interactive?: boolean }) {
+  const locale = useDocsLocale();
+  // Intro cards are live and interactive: overlays stay closed until clicked.
+  if (interactive) {
     switch (slug) {
+      case "components/button":
+        return <InteractiveButtonPreview />;
       case "components/dialog":
-        return <div className="docs-specimen__row"><Button variant="secondary">Rename workspace</Button><Button size="sm">Save</Button></div>;
+        return (
+          <Dialog>
+            <DialogTrigger render={<Button variant="secondary" />}>Rename workspace</DialogTrigger>
+            <DialogContent size="sm">
+              <DialogHeader>
+                <DialogTitle>Rename workspace</DialogTitle>
+                <DialogDescription>All members see the new name.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button size="sm" variant="ghost" />}>Cancel</DialogClose>
+                <DialogClose render={<Button size="sm" />}>Save</DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        );
       case "components/drawer":
-        return <div className="docs-specimen__row"><Button variant="secondary">Workspace details</Button></div>;
+        return (
+          <Drawer>
+            <DrawerTrigger render={<Button variant="secondary" />}>Workspace details</DrawerTrigger>
+            <DrawerContent placement="right">
+              <DrawerHeader>
+                <DrawerTitle>Workspace details</DrawerTitle>
+                <DrawerDescription>Edge panel for secondary tasks.</DrawerDescription>
+              </DrawerHeader>
+              <DrawerClose render={<Button size="sm" variant="secondary" />}>Invite member</DrawerClose>
+            </DrawerContent>
+          </Drawer>
+        );
       case "components/menu":
-        return <div className="docs-specimen__row"><Button variant="secondary">Actions</Button></div>;
+        return (
+          <Menu>
+            <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
+            <MenuContent>
+              <MenuItem>Duplicate</MenuItem>
+              <MenuItem>Rename</MenuItem>
+              <MenuItem tone="danger">Delete</MenuItem>
+            </MenuContent>
+          </Menu>
+        );
       case "components/popover":
-        return <div className="docs-specimen__row"><Button variant="secondary">Filters</Button></div>;
+        return (
+          <Popover>
+            <PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Filters</PopoverTitle>
+              <PopoverDescription>Narrow the member list by role and status.</PopoverDescription>
+              <PopoverClose render={<Button size="sm" variant="ghost" />}>Done</PopoverClose>
+            </PopoverContent>
+          </Popover>
+        );
       case "components/tooltip":
-        return <div className="docs-specimen__row"><IconButton icon={<Copy size={16} />} label="Copy link" variant="secondary" /></div>;
+        return (
+          <Tooltip content="Copy link" delay={0}>
+            <IconButton icon={<Copy size={16} />} label="Copy link" variant="secondary" />
+          </Tooltip>
+        );
       case "components/select":
-        return <div className="docs-recipe-form"><Select label="Role" defaultValue="editor" options={[{ value: "admin", label: "Admin" }, { value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]} /></div>;
+        return (
+          <div className="docs-recipe-form">
+            <Select
+              label="Role"
+              defaultValue="editor"
+              options={[
+                { value: "admin", label: "Admin" },
+                { value: "editor", label: "Editor" },
+                { value: "viewer", label: "Viewer" },
+              ]}
+            />
+          </div>
+        );
       case "components/toast":
-        return <div className="docs-specimen__row"><Badge tone="success" dot>Changes saved</Badge></div>;
+        return (
+          <ToastProvider>
+            <ToastTriggerPreview />
+          </ToastProvider>
+        );
     }
   }
   switch (slug) {
@@ -191,9 +292,9 @@ export function CatalogSpecimen({ slug, preview = false }: { slug: string; previ
     case "components/accordion":
       return <div className="docs-catalog-accordion"><Accordion defaultValue={["a"]}><AccordionItem value="a"><AccordionHeader><AccordionTrigger>What is VisibleUI?</AccordionTrigger></AccordionHeader><AccordionPanel>One sharp editorial theme with Light and Dark.</AccordionPanel></AccordionItem><AccordionItem value="b"><AccordionHeader><AccordionTrigger>Does it support RSC?</AccordionTrigger></AccordionHeader><AccordionPanel>Yes, component subpaths keep a client boundary.</AccordionPanel></AccordionItem></Accordion></div>;
     case "components/link":
-      return <div className="docs-specimen__row"><Link href="/zh/start/components">Component index</Link><Link href="https://github.com/emVisible/VisibleUI" external>Source on GitHub</Link></div>;
+      return <div className="docs-specimen__row"><Link href={routePath(locale, "foundations/theming")}>Theming</Link><Link href="https://github.com/emVisible/VisibleUI" external>Source on GitHub</Link></div>;
     case "components/nav-list":
-      return <div className="docs-catalog-nav"><NavList><NavListGroup title="Workspace"><NavListLink href="/zh" aria-current="page">Overview</NavListLink><NavListLink href="/zh/start/components">Components</NavListLink><NavListLink href="/zh/foundations/theming">Theming</NavListLink></NavListGroup></NavList></div>;
+      return <div className="docs-catalog-nav"><NavList><NavListGroup title="Workspace"><NavListLink href={routePath(locale, "overview")} aria-current="page">Overview</NavListLink><NavListLink href={routePath(locale, "components/button")}>Button</NavListLink><NavListLink href={routePath(locale, "foundations/theming")}>Theming</NavListLink></NavListGroup></NavList></div>;
     case "components/tabs":
       return <Tabs defaultValue="overview"><TabsList aria-label="Specimen tabs"><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="activity">Activity</TabsTrigger><TabsTrigger value="settings">Settings</TabsTrigger></TabsList><TabsContent value="overview"><p className="docs-caption">Balances and approvals.</p></TabsContent><TabsContent value="activity"><p className="docs-caption">Recent changes.</p></TabsContent><TabsContent value="settings"><p className="docs-caption">Workspace preferences.</p></TabsContent></Tabs>;
     case "components/dialog":
@@ -290,7 +391,7 @@ export function CatalogSpecimen({ slug, preview = false }: { slug: string; previ
     case "components/empty-state":
       return <div className="docs-empty-demo"><EmptyState headingLevel={3} icon={<Search size={18} />} title="No invoices yet" description="Create your first invoice to get started." action={<Button size="sm">New invoice</Button>} /></div>;
     case "components/breadcrumb":
-      return <Breadcrumb><BreadcrumbItem><BreadcrumbLink href="/zh">Home</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink href="/zh/start/components">Workspace</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink current>Invoice settings</BreadcrumbLink></BreadcrumbItem></Breadcrumb>;
+      return <Breadcrumb><BreadcrumbItem><BreadcrumbLink href={routePath(locale, "overview")}>Home</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink href={routePath(locale, "components/button")}>Workspace</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink current>Invoice settings</BreadcrumbLink></BreadcrumbItem></Breadcrumb>;
     case "components/pagination":
       return <div className="docs-pagination-demo"><Pagination totalPages={12} page={5} /></div>;
     default:

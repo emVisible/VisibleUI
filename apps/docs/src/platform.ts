@@ -24,8 +24,29 @@ export function supportsMobile(slug: string): boolean {
   return (MOBILE_DOC_SLUGS as readonly string[]).includes(slug);
 }
 
-export function platformFromSearch(search: string): DocsPlatform {
-  return new URLSearchParams(search).get("platform") === "mobile" ? "mobile" : "web";
+export const PLATFORM_STORAGE_KEY = "vis-docs-platform";
+
+/** Explicit `?platform=mobile|web` override, or null when absent. */
+export function platformPreferenceFromSearch(search: string): DocsPlatform | null {
+  const value = new URLSearchParams(search).get("platform");
+  return value === "mobile" || value === "web" ? value : null;
+}
+
+export function readStoredPlatform(): DocsPlatform | null {
+  try {
+    const value = window.localStorage.getItem(PLATFORM_STORAGE_KEY);
+    return value === "mobile" || value === "web" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function storePlatform(platform: DocsPlatform): void {
+  try {
+    window.localStorage.setItem(PLATFORM_STORAGE_KEY, platform);
+  } catch {
+    /* private mode or blocked storage: preference still applies for this session */
+  }
 }
 
 /** Append the shareable platform query for supported pages. */

@@ -125,7 +125,7 @@ Base UI 行为、"use client" 与 forwardRef、状态与键盘/ARIA、Provider �
 
 ## 相关页面
 
-[契约白盒组合、CSS 层与变量、文案键与 RSC 边界。](/zh/foundations/contracts)[令牌DTCG 单一令牌源、生成管线与完整令牌目录。](/zh/foundations/tokens)[组件索引按领域浏览全部已有组件——先看已经有什么。](/zh/start/components)
+[契约白盒组合、CSS 层与变量、文案键与 RSC 边界。](/zh/foundations/contracts)[令牌DTCG 单一令牌源、生成管线与完整令牌目录。](/zh/foundations/tokens)[简介与组件索引按领域浏览全部已有组件与实时预览——先看已经有什么。](/zh)
 
 ---
 

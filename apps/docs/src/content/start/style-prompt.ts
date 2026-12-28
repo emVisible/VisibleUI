@@ -110,9 +110,9 @@ const en = {
       desc: "DTCG source, generated outputs and the complete token catalog.",
     },
     {
-      slug: "start/components",
-      title: "Component index",
-      desc: "Every existing component grouped by domain — check what already exists.",
+      slug: "overview",
+      title: "Introduction & component index",
+      desc: "Every existing component grouped by domain with live previews — check what already exists.",
     },
   ],
   fullPrompt: (facts: StylePromptFacts) => `# VisibleUI Style Prompt
@@ -243,9 +243,9 @@ const zh: typeof en = {
       desc: "DTCG 单一令牌源、生成管线与完整令牌目录。",
     },
     {
-      slug: "start/components",
-      title: "组件索引",
-      desc: "按领域浏览全部已有组件——先看已经有什么。",
+      slug: "overview",
+      title: "简介与组件索引",
+      desc: "按领域浏览全部已有组件与实时预览——先看已经有什么。",
     },
   ],
   fullPrompt: (facts: StylePromptFacts) => `# VisibleUI 风格提示词

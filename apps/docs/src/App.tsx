@@ -34,7 +34,9 @@ import { PlatformSwitch } from "./components/PlatformSwitch";
 import { MobileDocs } from "./mobile/MobileDocs";
 import {
   hrefWithPlatform,
-  platformFromSearch,
+  platformPreferenceFromSearch,
+  readStoredPlatform,
+  storePlatform,
   supportsMobile,
   type DocsPlatform,
 } from "./platform";
@@ -50,10 +52,6 @@ export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
   "start/style-prompt": () =>
     import("./pages/start/StylePromptPage").then((m) => ({
       default: m.StylePromptPage,
-    })),
-  "start/components": () =>
-    import("./pages/start/ComponentsIndexPage").then((m) => ({
-      default: m.ComponentsIndexPage,
     })),
   "foundations/colors": () =>
     import("./pages/Colors").then((m) => ({ default: m.ColorsPage })),
@@ -277,19 +275,22 @@ export function App({
   }, [mode, locale]);
 
   useEffect(() => {
-    const resolved = resolveLocation(window.location.pathname);
-    const requested = platformFromSearch(window.location.search);
-    const next: DocsPlatform =
-      requested === "mobile" && resolved && supportsMobile(resolved.slug) ? "mobile" : "web";
+    const requested = platformPreferenceFromSearch(window.location.search);
+    const stored = readStoredPlatform();
+    const next = requested ?? stored ?? "web";
     platformRef.current = next;
     setPlatform(next);
+    if (requested) storePlatform(requested);
   }, []);
 
   const changePlatform = (next: DocsPlatform) => {
     platformRef.current = next;
     setPlatform(next);
+    storePlatform(next);
     const url = new URL(window.location.href);
-    if (next === "mobile") url.searchParams.set("platform", "mobile");
+    const resolved = resolveLocation(url.pathname);
+    const showMobile = next === "mobile" && resolved && supportsMobile(resolved.slug);
+    if (showMobile) url.searchParams.set("platform", "mobile");
     else url.searchParams.delete("platform");
     window.history.replaceState(
       window.history.state,
@@ -314,14 +315,7 @@ export function App({
     const onPop = () => {
       const next = resolveLocation(window.location.pathname);
       applyLocation(next);
-      const nextPlatform: DocsPlatform =
-        next &&
-        platformFromSearch(window.location.search) === "mobile" &&
-        supportsMobile(next.slug)
-          ? "mobile"
-          : "web";
-      platformRef.current = nextPlatform;
-      setPlatform(nextPlatform);
+      // Platform is a saved user preference, not per-history-entry state.
     };
     const onClick = (event: MouseEvent) => {
       if (
@@ -344,14 +338,11 @@ export function App({
         const legacy = resolveLegacyHash(rawHref);
         if (!legacy) return;
         event.preventDefault();
-        const nextPlatform: DocsPlatform =
-          platformRef.current === "mobile" && supportsMobile(legacy.slug) ? "mobile" : "web";
-        platformRef.current = nextPlatform;
-        setPlatform(nextPlatform);
+        const showMobile = platformRef.current === "mobile" && supportsMobile(legacy.slug);
         window.history.pushState(
           patternTabFromHash(rawHref) ? { patternTab: patternTabFromHash(rawHref) } : null,
           "",
-          `${routePath(legacy.locale, legacy.slug)}${nextPlatform === "mobile" ? "?platform=mobile" : ""}`
+          `${routePath(legacy.locale, legacy.slug)}${showMobile ? "?platform=mobile" : ""}`
         );
         applyLocation(legacy);
         setNavOpen(false);
@@ -364,14 +355,11 @@ export function App({
       if (!next) return;
       if (url.pathname === window.location.pathname && !url.search) return;
       event.preventDefault();
-      const nextPlatform: DocsPlatform =
-        platformRef.current === "mobile" && supportsMobile(next.slug) ? "mobile" : "web";
-      platformRef.current = nextPlatform;
-      setPlatform(nextPlatform);
+      const showMobile = platformRef.current === "mobile" && supportsMobile(next.slug);
       window.history.pushState(
         null,
         "",
-        `${routePath(next.locale, next.slug)}${nextPlatform === "mobile" ? "?platform=mobile" : ""}`
+        `${routePath(next.locale, next.slug)}${showMobile ? "?platform=mobile" : ""}`
       );
       applyLocation(next);
       setNavOpen(false);
@@ -486,6 +474,8 @@ export function App({
   const mobileSupported = !location.notFound && supportsMobile(route);
   const effectivePlatform: DocsPlatform = mobileSupported ? platform : "web";
   const isMobilePlatform = effectivePlatform === "mobile";
+  const showMobileUnavailableNotice =
+    !location.notFound && platform === "mobile" && !mobileSupported && route.startsWith("components/");
 
   return (
     <DocsLocaleContext.Provider value={locale}>
@@ -651,6 +641,11 @@ export function App({
                     id={mobileSupported ? "docs-platform-panel" : undefined}
                     role={mobileSupported ? "tabpanel" : undefined}
                   >
+                    {showMobileUnavailableNotice ? (
+                      <p className="docs-platform-note" role="note">
+                        {chrome.mobileUnavailableNotice}
+                      </p>
+                    ) : null}
                     <Suspense fallback={<PageLoading />}>
                       {isMobilePlatform ? (
                         <MobileDocs slug={route} />

@@ -51,18 +51,16 @@ test("7 overlay/popup pages show an open surface inside their specimen frame (Co
   }
 });
 
-test("component index renders a 38-card live contact sheet with the first row above the fold", async ({ page }) => {
+test("introduction embeds a 38-card live and interactive contact sheet", async ({ page }) => {
   test.setTimeout(60_000);
-  await openRoute(page, "start/components");
+  await openRoute(page, "overview");
   const cards = page.locator(".docs-link-card--specimen");
   await expect(cards).toHaveCount(38);
-  await expect(page.locator(".docs-link-card__preview:hover, .docs-link-card__preview:active")).toHaveCount(0);
   const previewsWithContent = page.locator(".docs-link-card__preview > *");
   await expect(previewsWithContent).toHaveCount(38);
-  const first = await cards.first().boundingBox();
-  expect(first!.y).toBeLessThanOrEqual(350);
-  // Previews are inert and hidden from assistive tech; each card is one link.
-  await expect(page.locator(".docs-link-card__preview[aria-hidden='true'][inert]")).toHaveCount(38);
+  // Previews are live controls (not inert/aria-hidden); each card links once to its page.
+  await expect(page.locator(".docs-link-card__preview[aria-hidden='true'], .docs-link-card__preview[inert]")).toHaveCount(0);
+  await expect(page.locator(".docs-link-card__preview button, .docs-link-card__preview input")).not.toHaveCount(0);
   await expect(page.locator(".docs-link-card--specimen > .docs-link-card__link")).toHaveCount(38);
 });
 
@@ -80,9 +78,9 @@ test("all 38 component pages pass axe with specimen plates (Light/Dark, critical
   }
 });
 
-test("the component index passes axe", async ({ page }) => {
-  await openRoute(page, "start/components");
-  await page.waitForTimeout(200);
+test("the introduction with the interactive component index passes axe", async ({ page }) => {
+  await openRoute(page, "overview");
+  await page.locator(".docs-link-card__preview > *").first().waitFor();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.filter((v) => v.impact === "critical" || v.impact === "serious")).toEqual([]);
 });

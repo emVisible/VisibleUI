@@ -25,7 +25,7 @@ Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publi
 | `@visible-ui/react` | 37 Web components with root and per-component subpath exports, `styles.css`, TypeScript declarations |
 | `@visible-ui/native` | React Native **Preview**: DTCG-generated theme, optional `NativeThemeProvider`, 14 subpath components |
 | `@visible-ui/charts` | Platform-neutral chart core (`/core`), Web SVG + Canvas 2D renderer (`/web`), RN Skia v3 renderer (`/native`) |
-| `apps/docs` (private) | Bilingual Vite docs site (50 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
+| `apps/docs` (private) | Bilingual Vite docs site (49 routes × 2), platform switch, generated `llms.txt` + per-page Markdown |
 
 Desktop apps reuse `@visible-ui/react` + `@visible-ui/charts/web` inside Electron or Tauri WebView shells — there is no separate desktop component set.
 
@@ -99,16 +99,16 @@ Each component page opens with a live specimen plate and includes a Playground, 
 
 ```bash
 pnpm dev          # docs dev server on http://localhost:4173
-pnpm build        # build all packages + docs (50 routes × 2 locales pre-rendered)
+pnpm build        # build all packages + docs (49 routes × 2 locales pre-rendered)
 pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, docs/llms/SEO/i18n and E2E
 ```
 
 - Docs routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,desktop,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts,theming}`, `/components/<name>`, `/patterns`; Chinese mirrors under `/zh/...`.
 - **Bilingual + static:** every page is pre-rendered with localized metadata, canonical/hreflang alternates, JSON-LD, sitemap and robots files.
 - **AI-readable:** `pnpm docs:generate` writes `/llms.txt`, `/zh/llms.txt` and per-page Markdown mirrors; `pnpm docs:check` fails on stale files or dead internal links.
-- **Platform switch:** supported component pages and Quick start show a `Web / 移动端` switch in the site header (`?platform=mobile`) that swaps only the content pane; mobile component guides keep a specimen plate and the same section rhythm.
+- **Platform switch:** supported component pages and Quick start show a `Web / 移动端` switch in the site header (`?platform=mobile`) that swaps only the content pane. The choice is saved across navigation and reloads (and kept while visiting Web-only components) until you switch back; mobile component guides keep a distinct specimen plate and the same section rhythm.
 - **Theme Contract v1:** `/foundations/theming` documents brand overrides (Ledger example, 194 extra contrast pairs), `data-density="compact"`, `data-shape="soft"` and opt-in shadow variables while Visible stays the default.
-- **Docs Specimen:** all 38 component pages open with a numbered, live specimen plate above the fold (7 of 8 overlay pages show an open-state specimen; Combobox stays closed to keep the page accessible); `/start/components` is a 38-card live contact sheet, and Playground code is collapsed behind an accessible toggle.
+- **Docs Specimen:** all 38 component pages open with a numbered, live specimen plate above the fold (7 of 8 overlay pages show an open-state specimen; Combobox stays closed to keep the page accessible); the introduction embeds a 38-card live, interactive component index; mobile guides use a distinct handset specimen plate; Playground code is collapsed behind an accessible toggle.
 
 ## Contributing, verification and boundaries
 
@@ -147,7 +147,7 @@ VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲
 | `@visible-ui/react` | 37 个 Web 组件，根入口 + 单组件子路径 + `styles.css` + 类型声明 |
 | `@visible-ui/native` | React Native **Preview**：同一源的 RN 主题、可选 Provider + 14 个组件子路径 |
 | `@visible-ui/charts` | 平台无关图表核心（`/core`）、Web SVG + Canvas 2D（`/web`）、RN Skia v3（`/native`） |
-| `apps/docs`（私有） | 双语文档站（50 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
+| `apps/docs`（私有） | 双语文档站（49 路由 × 2）、平台切换、`llms.txt` 与逐页 Markdown |
 
 桌面端复用 `@visible-ui/react` + `@visible-ui/charts/web`，放进 Electron 或 Tauri WebView 壳中，没有独立的桌面组件集。
 
@@ -218,16 +218,16 @@ theme.radius.md;
 
 ```bash
 pnpm dev          # 文档开发服务器 http://localhost:4173
-pnpm build        # 构建全部包与文档（50 路由 × 2 语言预渲染）
+pnpm build        # 构建全部包与文档（49 路由 × 2 语言预渲染）
 pnpm check        # 单测、对比度、构建、类型检查、体积、打包门禁、文档/llms/SEO/i18n 与 E2E
 ```
 
 - 文档路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts,theming}`、`/components/<name>`、`/patterns`，中文位于 `/zh/...`。
 - **静态双语**：每页带本地化 metadata、canonical/hreflang、JSON-LD、sitemap 与 robots。
 - **AI 可读**：`pnpm docs:generate` 生成 `/llms.txt`、`/zh/llms.txt` 与逐页 Markdown；`pnpm docs:check` 校验过期与站内死链。
-- **平台切换**：支持的组件页与快速开始在页面 header 提供 `Web / 移动端`（`?platform=mobile`），只切换正文；移动端组件页同样带样张与一致的章节间距。
+- **平台切换**：支持的组件页与快速开始在页面 header 提供 `Web / 移动端`（`?platform=mobile`），只切换正文。选择会跨导航与刷新保存（进入仅 Web 的组件页时也保留），直到手动切回；移动端组件页带独立的手持设备样张 plate 与一致的章节间距。
 - **Theme Contract v1**：`/foundations/theming` 说明品牌覆盖（Ledger 示例，额外 194 组对比度）、`data-density="compact"`、`data-shape="soft"` 与可选阴影变量；Visible 仍是默认主题。
-- **Docs Specimen**：全部 38 个组件页首屏即编号实时样张（8 个叠层页中 7 个展示真实打开态，Combobox 保持闭合以保证页面可访问性）；`/start/components` 为 38 张活体图册卡片，Playground 代码默认折叠并可通过可访问开关展开。
+- **Docs Specimen**：全部 38 个组件页首屏即编号实时样张（8 个叠层页中 7 个展示真实打开态，Combobox 保持闭合以保证页面可访问性）；简介直接内嵌 38 张可交互的活体组件索引；移动端指南使用独立的手持设备样张 plate；Playground 代码默认折叠并可通过可访问开关展开。
 
 ### 贡献、验证与边界
 

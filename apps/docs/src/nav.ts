@@ -38,12 +38,6 @@ const gettingStarted: NavItem[] = [
       "风格 提示词 prompt ai vibe coding 规范 沿用 style 指南 merge 合入 main 设计 提示词",
     summary: "把 VisibleUI 的视觉语法、组件契约与合入规格交给 AI 的完整/精简提示词。",
   },
-  {
-    slug: "start/components",
-    label: "组件索引",
-    keywords: "components index 组件索引 列表 目录 全部 components",
-    summary: "全部组件按领域分组的入口与职责摘要。",
-  },
 ];
 
 const foundations: NavItem[] = [

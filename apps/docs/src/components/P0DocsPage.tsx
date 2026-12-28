@@ -123,7 +123,7 @@ function BreadcrumbDemo({ copy }: { copy: P0Copy }) {
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbLink href={routePath(locale, "start/components")}>{copy.demo.library}</BreadcrumbLink>
+        <BreadcrumbLink href={routePath(locale, "components/button")}>{copy.demo.library}</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
@@ -170,7 +170,7 @@ function DemoFor({ slug, copy }: { slug: string; copy: P0Copy }) {
 function StatesFor({ slug, copy }: { slug: string; copy: P0Copy }) {
   const locale = useDocsLocale();
   const homeHref = routePath(locale, "overview");
-  const libraryHref = routePath(locale, "start/components");
+  const libraryHref = routePath(locale, "components/button");
   const labels = copy.stateLabels;
   let samples: React.ReactNode[] = [];
   if (slug === "components/radio-group") {
@@ -265,7 +265,7 @@ function StatesFor({ slug, copy }: { slug: string; copy: P0Copy }) {
 function SpecimenFor({ slug, copy }: { slug: string; copy: P0Copy }) {
   const locale = useDocsLocale();
   const homeHref = routePath(locale, "overview");
-  const libraryHref = routePath(locale, "start/components");
+  const libraryHref = routePath(locale, "components/button");
   const buttonHref = routePath(locale, "components/button");
   if (slug === "components/radio-group") {
     return (

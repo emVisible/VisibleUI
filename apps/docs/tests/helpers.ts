@@ -14,7 +14,6 @@ export const ROUTES: RouteInfo[] = [
   { slug: "start/quick-start", heading: "快速开始", navLabel: "快速开始" },
   { slug: "start/desktop", heading: "桌面端", navLabel: "桌面端" },
   { slug: "start/style-prompt", heading: "风格提示词", navLabel: "风格提示词" },
-  { slug: "start/components", heading: "组件索引", navLabel: "组件索引" },
   { slug: "foundations/colors", heading: "颜色", navLabel: "颜色" },
   { slug: "foundations/typography", heading: "字体排印", navLabel: "字体排印" },
   { slug: "foundations/motion", heading: "动效", navLabel: "动效" },

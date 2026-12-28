@@ -1,6 +1,6 @@
 import { CodeBlock, PageHeader, PropsTable, Section } from "../components/PageBlocks";
-import { CatalogSpecimen } from "../components/CatalogSpecimen";
 import { catalogCaptions } from "../content/catalog-captions";
+import { MobileSpecimen } from "../components/MobileSpecimen";
 import { SpecimenPlate } from "../components/SpecimenPlate";
 import { mobileDocCopy, mobileStatusText } from "./content";
 import { useDocsLocale } from "../i18n/DocsI18n";
@@ -27,8 +27,14 @@ export function MobileDocs({ slug }: { slug: string }) {
             : "Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending."}
         </p>
         {hasSpecimen ? (
-          <SpecimenPlate slug={slug} caption={specimenCaption} meta="REACT NATIVE · PREVIEW">
-            <CatalogSpecimen slug={slug} />
+          <SpecimenPlate
+            slug={slug}
+            caption={specimenCaption}
+            meta="REACT NATIVE · PREVIEW"
+            variant="mobile"
+            name={copy.title}
+          >
+            <MobileSpecimen slug={slug} />
           </SpecimenPlate>
         ) : null}
       </div>

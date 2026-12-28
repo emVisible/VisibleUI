@@ -2,6 +2,15 @@
 
 VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.md`; package versions are `0.7.0-beta.1` and npm publication of the first beta is pending registry credentials. Version notes are grouped by milestone (v0.7 is the current Forge milestone, executed through M7 local closeout — full evidence in `docs/internal/blueprint-v0.7.md` §9.11).
 
+## Unreleased — 2026-12-27 · Docs UX 第二轮（移除独立组件索引页、简介索引可交互、平台偏好持久化、移动端手持设备样张）
+
+- **移除侧栏 Component index 与独立路由**：`routes.ts` 移除 `start/components`，`/start/components` 重定向到简介（overview）；删除 `ComponentsIndexPage` 与 `content/start/components.ts`，侧栏/搜索/llms 与 static pages 变为 **49 路由 / 98 静态页 / 98 llms 页 / 302 链接**；quick-start / style-prompt next links、NavList 示例、P0DocsPage breadcrumb、CatalogSpecimen 内部链接替换为有效路由（overview / components/button / theming）；`generate-llms.mjs` 摘要组件数 31 → 37。
+- **简介组件索引可交互**：`ComponentIndexSections` 移除预览 `aria-hidden` / `inert` 与整卡覆盖链接（改为预览区 + 标题/摘要 `.docs-link-card__link`；每卡仍一个组件页链接，但不再 `::after` 覆盖预览）；`CatalogSpecimen` 新增 `interactive` 变体：Button 点击后切换 Saved、Dialog/Drawer/Menu/Popover/Tooltip/Select/Toast 以闭合触发器交互（点击后 portal 到 body 打开）、其余表单/开关/Tabs/Accordion/DataTable/Chart 原生可交互；链接类预览按 locale 路由。`docs.spec` 增加 Switch 点击切换断言，`specimens-all` 改为验证 38 卡可交互预览、无 inert/aria-hidden、每卡 1 链接与 axe。
+- **平台偏好持久化**：`platform.ts` 增加 `PLATFORM_STORAGE_KEY = "vis-docs-platform"`、`readStoredPlatform` / `storePlatform` / `platformPreferenceFromSearch`；App 初始化优先级 query (`?platform=mobile|web`) > localStorage > web 并持久化 query；`changePlatform` 写入 localStorage 并只在支持页保留 `?platform=mobile`；点击导航/legacy hash 不再把不支持页面重置为 web（只影响 URL query 是否携带），popstate 不重写偏好；Web-only 组件页在 mobile 偏好下显示 `.docs-platform-note`（说明 Preview 仅覆盖 14 组件 + 图表，偏好保留）；`platform.spec` 新增跨 Web-only 组件页 + reload 持久化与手动切 Web 的测试。
+- **移动端样张区分**：新增 `MobileSpecimen`（236×258 手持设备框：9:41 状态栏、点阵舞台底、底部 home indicator；按 slug 的移动端布局：全宽按钮栈、app bar、列表行 Badge、移动 Card、设置行 Separator、表单、Checkbox/Switch 列表、Tabs、居中 Dialog、底部 Sheet、底部 Toast、手机宽度 LineChart）；`SpecimenPlate` 新增 `variant="mobile"`（class `docs-specimen--mobile`，`data-specimen-variant`）与可选 `name`（移动端 Drawer 页显示 Sheet）；`MobileDocs` 改用 MobileSpecimen；`platform.spec` 断言 variant、`.docs-mobile-device` 与状态栏。
+- **基线/测试**：更新 `plate-link-*` / `plate-nav-list-*` 4 张（链接文案）与 visual 全页基线（侧栏移除 + 移动 plate + 交互卡片等）；测试更新为 49 路由 / 49 侧栏链接（docs.spec）、platform 新增 1 条（共 8 条 + 移动档 axe）。
+- **验证**：`pnpm --filter @visible-ui/docs build` 98 页；`pnpm docs:generate` 98 篇 + 2 索引 / **302 链接**；`docs:check` / `check:i18n`（49×2） / `check:seo`（98 页 / 98 sitemap）/ `check:style-prompt` / `typecheck` PASS；全量 `pnpm check` exit 0：单测 247、E2E 320 passed（5.1m）、对比度 388、check:pack 5 包、docs 98 页 + 2 索引 / 302 链接、SEO 98 页、i18n 49×2；刷新 59 张 visual 全页基线与 4 张 plate 基线。
+
 ## Unreleased — 2026-12-27 · Docs UX 收口（简介整合、header 平台切换、移动端样张与间距）
 
 - **简介整合**：IntroductionPage 在 hero + 统计/设计约定带后直接嵌入 38 卡活体组件索引（新增共享 `ComponentIndexSections`，`/start/components` 继续复用）；移除「开始使用」两卡段落，改为简介底部单个 Quick start card；hero「浏览组件」改为页内锚点 `#component-index`；`docs.spec` 覆盖 38 卡、单 quick-start 卡与新 manifest 文案。

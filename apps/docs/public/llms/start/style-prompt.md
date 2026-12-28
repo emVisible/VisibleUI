@@ -125,7 +125,7 @@ This prompt is an entry point for AI, not a second source of truth. When anythin
 
 ## Related pages
 
-[ContractsWhite-box composition, CSS layers, variables, copy keys and RSC boundaries.](/foundations/contracts)[TokensDTCG source, generated outputs and the complete token catalog.](/foundations/tokens)[Component indexEvery existing component grouped by domain — check what already exists.](/start/components)
+[ContractsWhite-box composition, CSS layers, variables, copy keys and RSC boundaries.](/foundations/contracts)[TokensDTCG source, generated outputs and the complete token catalog.](/foundations/tokens)[Introduction & component indexEvery existing component grouped by domain with live previews — check what already exists.](/)
 
 ---
 

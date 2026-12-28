@@ -369,9 +369,9 @@ async function generate() {
       }
 
       const summaryEn =
-        "VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 31 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.";
+        "VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 37 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.";
       const summaryZh =
-        "VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、31 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。";
+        "VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、37 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。";
       const indexLines = [
         "# VisibleUI",
         "",

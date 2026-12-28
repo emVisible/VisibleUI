@@ -132,9 +132,9 @@ theme.motion.duration.base;   // 220 (ms)`,
   nextTitle: "Read next",
   nextLinks: [
     {
-      slug: "start/components",
-      title: "Component index",
-      desc: "Browse all components and their responsibility summaries by domain.",
+      slug: "overview",
+      title: "Introduction & component index",
+      desc: "All components with live, interactive previews, grouped by domain.",
     },
     {
       slug: "foundations/contracts",
@@ -282,9 +282,9 @@ theme.motion.duration.base;   // 220（ms）`,
   nextTitle: "继续阅读",
   nextLinks: [
     {
-      slug: "start/components",
-      title: "组件索引",
-      desc: "按领域查看全部组件及其职责摘要。",
+      slug: "overview",
+      title: "简介与组件索引",
+      desc: "按领域查看全部组件，并直接试用实时预览。",
     },
     {
       slug: "foundations/contracts",

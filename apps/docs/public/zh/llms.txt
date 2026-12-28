@@ -1,6 +1,6 @@
 # VisibleUI
 
-> VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、31 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。
+> VisibleUI — 令牌优先的 React 19 组件库与设计系统：一个主题 Visible（Light / Dark）两种模式、37 个可访问组件、单一 DTCG 令牌源、Base UI 行为层与零运行时 CSS；包含 React Native 移动端与 Skia v3 图表指南，以及 Electron 桌面端接入说明。
 >
 > 本目录由 `apps/docs` 单一源生成：`zh/llms.txt` 是中文页面索引，每页 Markdown 位于 `/zh/llms/<slug>.md`。请勿手改。
 
@@ -12,7 +12,6 @@ Base URL: http://localhost:4173/
 - [快速开始](/zh/llms/start/quick-start.md): 环境、安装、样式引入、第一个组件、模式、按需导入与文案覆写。
 - [桌面端](/zh/llms/start/desktop.md): 用 Electron / Tauri 壳承载 Web 组件：接入步骤、安全基线、平台支持矩阵与验证状态。
 - [风格提示词](/zh/llms/start/style-prompt.md): 把 VisibleUI 的视觉语法、组件契约与合入规格交给 AI 的完整/精简提示词。
-- [组件索引](/zh/llms/start/components.md): 全部组件按领域分组的入口与职责摘要。
 
 ## 基础
 

@@ -1,6 +1,6 @@
 # VisibleUI
 
-> VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 31 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.
+> VisibleUI — a token-first React 19 component library and design system with one unified theme Visible (Light / Dark), 37 accessible components, a single DTCG token source, Base UI behavior primitives and zero-runtime CSS. Mobile guides cover React Native and Skia v3 charts; desktop guidance covers Electron WebView shells.
 >
 > Generated from the `apps/docs` single source: this index lists English pages; each Markdown page lives at `/llms/<slug>.md`. Do not edit by hand. Use `/zh/llms.txt` for the Chinese index.
 
@@ -12,7 +12,6 @@ Base URL: http://localhost:4173/
 - [Quick start](/llms/start/quick-start.md): Environment, installation, styles, first component, modes, imports and copy.
 - [Desktop](/llms/start/desktop.md): Ship Web components inside Electron / Tauri shells: setup, security baseline and a verified platform matrix.
 - [Style prompt](/llms/start/style-prompt.md): Copyable full and compact prompts that hand VisibleUI's visual grammar, contracts and merge map to AI.
-- [Component index](/llms/start/components.md): All components grouped by domain.
 
 ## Foundations
 

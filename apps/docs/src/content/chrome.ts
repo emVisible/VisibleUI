@@ -30,6 +30,7 @@ export interface ChromeCopy {
   platformLabel: string;
   platformWeb: string;
   platformMobile: string;
+  mobileUnavailableNotice: string;
   recommended: string;
   avoid: string;
   portalContainerDesc: string;
@@ -66,6 +67,8 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     platformLabel: "Documentation platform",
     platformWeb: "Web",
     platformMobile: "Mobile",
+    mobileUnavailableNotice:
+      "This component is Web-only in the current React Native Preview (14 components + charts). Your Mobile preference is saved for supported pages.",
     recommended: "Recommended",
     avoid: "Avoid",
     portalContainerDesc:
@@ -101,6 +104,8 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     platformLabel: "文档平台",
     platformWeb: "Web",
     platformMobile: "移动端",
+    mobileUnavailableNotice:
+      "此组件当前仅提供 Web 文档；React Native Preview 覆盖 14 个组件与图表。移动端偏好已保存，进入支持的页面时继续生效。",
     recommended: "推荐",
     avoid: "避免",
     portalContainerDesc:

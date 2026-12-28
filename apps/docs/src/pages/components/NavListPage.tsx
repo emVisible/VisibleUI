@@ -165,8 +165,8 @@ export function NavListPage() {
                       {copy.tokensLabel}
                     </NavListLink>
                     <NavListLink
-                      href={routePath(locale, "start/components")}
-                      meta="30"
+                      href={routePath(locale, "overview")}
+                      meta="38"
                       onClick={(event) => event.preventDefault()}
                     >
                       {copy.componentsLabel}

@@ -18,6 +18,13 @@ test.describe("docs shell & routing", () => {
     await expect(page.getByRole("heading", { level: 2, name: "组件索引" })).toBeVisible();
     await expect(page.locator(".docs-link-card--specimen")).toHaveCount(38);
     await expect(page.locator(".docs-link-card--specimen .docs-link-card__link")).toHaveCount(38);
+    const switchCard = page.locator(".docs-link-card--specimen").filter({
+      has: page.locator('.docs-link-card__link[href="/zh/components/switch"]'),
+    });
+    const switchControl = switchCard.getByRole("switch", { name: "Weekly digest" });
+    await expect(switchControl).toHaveAttribute("aria-checked", "true");
+    await switchControl.click();
+    await expect(switchControl).toHaveAttribute("aria-checked", "false");
     expect(errors).toEqual([]);
   });
 
@@ -47,7 +54,7 @@ test.describe("docs shell & routing", () => {
     await expect(field).toHaveAttribute("data-hero-field", /^(static|unavailable)$/);
   });
 
-  test("quick start includes installation and component index lists every component", async ({
+  test("quick start includes installation and modes; removed component index route falls back to the introduction", async ({
     page,
   }) => {
     await openRoute(page, "start/quick-start");
@@ -59,10 +66,10 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".docs-mode-card[data-mode='dark']")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "第一个组件" })).toBeVisible();
 
-    await openRoute(page, "start/components");
-    await expect(
-      page.locator('.docs-page .docs-link-card--specimen .docs-link-card__link[href^="/zh/components/"]')
-    ).toHaveCount(38);
+    await page.goto("/zh/start/components");
+    await expect(page).toHaveURL(/\/zh$/);
+    await expect(page.getByRole("heading", { level: 1, name: "VisibleUI" })).toBeVisible();
+    await expect(page.locator(".docs-link-card--specimen")).toHaveCount(38);
   });
 
   test("patterns page switches eight task pages with tabs", async ({ page }) => {
@@ -83,7 +90,7 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first()).toBeVisible();
   });
 
-  test("renders all 50 pages with required sections and updates title/nav", async ({
+  test("renders all 49 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -191,7 +198,7 @@ test.describe("docs shell & routing", () => {
   test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
     await openRoute(page, "overview");
     const search = page.getByLabel("搜索文档");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
 
     await search.fill("对话框");
     await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
@@ -207,7 +214,7 @@ test.describe("docs shell & routing", () => {
 
     await page.getByRole("button", { name: "清空搜索" }).click();
     await expect(search).toHaveValue("");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

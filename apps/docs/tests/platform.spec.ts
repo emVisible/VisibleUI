@@ -27,8 +27,8 @@ test.describe("header platform switch", () => {
     await expect(mobileTab).toHaveAttribute("aria-selected", "false");
     await expect(page.locator(".docs-demo").first()).toBeVisible();
     await expect(page.locator("[data-mobile-doc]")).toHaveCount(0);
-    // Sidebar is untouched: 50 links, no Mobile group.
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
+    // Sidebar is untouched: 49 links, no Mobile group.
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
     await expect(page.locator("#docs-sidebar")).not.toContainText("Mobile");
 
     await mobileTab.click();
@@ -37,7 +37,7 @@ test.describe("header platform switch", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Button", exact: true })).toBeVisible();
     await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
     await expect(page.locator(".docs-demo")).toHaveCount(0);
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
     await expect(
       page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")
     ).toHaveAttribute("href", "/zh/components/button?platform=mobile");
@@ -95,20 +95,53 @@ test.describe("header platform switch", () => {
     await expect(page).toHaveURL(/\/components\/button$/);
   });
 
-  test("unsupported pages ignore the mobile query and show no switch", async ({ page }) => {
+  test("unsupported pages ignore the mobile query, show no switch and keep the preference", async ({ page }) => {
     await page.goto("/zh/components/menu?platform=mobile");
     await expect(page.getByRole("heading", { level: 1, name: "Menu", exact: true })).toBeVisible();
     await expect(page.getByRole("tablist", { name: "文档平台" })).toHaveCount(0);
     await expect(page.locator("[data-mobile-doc]")).toHaveCount(0);
+    await expect(page.locator(".docs-platform-note")).toContainText("仅提供 Web 文档");
+    await expect(
+      page.locator('#docs-sidebar .vis-nav-list__link[href="/zh/components/button?platform=mobile"]')
+    ).toBeVisible();
   });
 
-  test("mobile component guides keep a specimen plate and section spacing", async ({ page }) => {
+  test("persists Mobile preference across unsupported pages and reloads until Web is chosen", async ({ page }) => {
+    await openRoute(page, "components/button");
+    const tabs = page.locator(".docs-header").getByRole("tablist", { name: "文档平台" });
+    await tabs.getByRole("tab", { name: "移动端", exact: true }).click();
+    await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
+
+    await page.locator('#docs-sidebar .vis-nav-list__link[href="/zh/components/menu"]').click();
+    await expect(page).toHaveURL(/\/zh\/components\/menu$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Menu", exact: true })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "文档平台" })).toHaveCount(0);
+    await expect(page.locator(".docs-platform-note")).toBeVisible();
+
+    await page.locator('#docs-sidebar .vis-nav-list__link[href="/zh/components/button?platform=mobile"]').click();
+    await expect(page).toHaveURL(/\/zh\/components\/button\?platform=mobile$/);
+    await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
+    await page.reload();
+    await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
+
+    await page.getByRole("tab", { name: "Web", exact: true }).click();
+    await expect(page).toHaveURL(/\/zh\/components\/button$/);
+    await expect(page.locator(".docs-demo").first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".docs-demo").first()).toBeVisible();
+    await expect(page.locator("[data-mobile-doc]")).toHaveCount(0);
+  });
+
+  test("mobile component guides keep a distinct mobile specimen plate and section spacing", async ({ page }) => {
     await page.goto("/zh/components/button?platform=mobile");
     const mobile = page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]');
     await expect(mobile).toBeVisible();
     const plate = mobile.locator('[data-specimen="components/button"]');
     await expect(plate).toBeVisible();
+    await expect(plate).toHaveAttribute("data-specimen-variant", "mobile");
     await expect(plate.locator(".docs-specimen__meta")).toContainText("REACT NATIVE · PREVIEW");
+    await expect(plate.locator(".docs-mobile-device")).toBeVisible();
+    await expect(plate.locator(".docs-mobile-device__status")).toContainText("9:41");
     await expect(mobile).toHaveCSS("display", "flex");
     await expect(mobile).toHaveCSS("row-gap", "40px");
   });
