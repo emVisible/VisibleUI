@@ -43,8 +43,8 @@ test.describe("docs shell & routing", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openRoute(page, "overview");
     const field = page.locator("[data-hero-field]");
-    const status = await field.getAttribute("data-hero-field");
-    expect(["static", "unavailable"]).toContain(status);
+    // Hydration applies the reduced-motion effect after first paint; retry.
+    await expect(field).toHaveAttribute("data-hero-field", /^(static|unavailable)$/);
   });
 
   test("quick start includes installation and component index lists every component", async ({
