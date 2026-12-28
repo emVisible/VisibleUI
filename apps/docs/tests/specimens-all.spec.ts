@@ -62,6 +62,25 @@ test("introduction embeds a 38-card live and interactive contact sheet", async (
   await expect(page.locator(".docs-link-card__preview[aria-hidden='true'], .docs-link-card__preview[inert]")).toHaveCount(0);
   await expect(page.locator(".docs-link-card__preview button, .docs-link-card__preview input")).not.toHaveCount(0);
   await expect(page.locator(".docs-link-card--specimen > .docs-link-card__link")).toHaveCount(38);
+  // Every preview auto-sizes to its content instead of clipping inside a fixed-height box.
+  const overflowing = await page.evaluate(() =>
+    [...document.querySelectorAll(".docs-link-card__preview")].flatMap((preview) => {
+      const box = preview.getBoundingClientRect();
+      const href = preview.parentElement?.querySelector(".docs-link-card__link")?.getAttribute("href") ?? "?";
+      return [...preview.children].some((child) => {
+        const rect = child.getBoundingClientRect();
+        return (
+          rect.top < box.top + 1 ||
+          rect.bottom > box.bottom - 1 ||
+          rect.left < box.left + 1 ||
+          rect.right > box.right - 1
+        );
+      })
+        ? [href]
+        : [];
+    })
+  );
+  expect(overflowing).toEqual([]);
 });
 
 test("all 38 component pages pass axe with specimen plates (Light/Dark, critical/serious)", async ({ page }) => {

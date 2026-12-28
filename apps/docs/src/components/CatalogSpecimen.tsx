@@ -248,6 +248,10 @@ export function CatalogSpecimen({ slug, interactive = false }: { slug: string; i
             <ToastTriggerPreview />
           </ToastProvider>
         );
+      case "components/alert":
+        return <div className="docs-alert-grid"><Alert tone="info">Workspace settings are synced.</Alert><Alert tone="success">Changes saved.</Alert><Alert tone="warning">Your session expires in 5 minutes.</Alert><Alert tone="danger">Could not reach the registry.</Alert></div>;
+      case "components/chart":
+        return <div className="docs-catalog-chart"><LineChart data={chartData} xKey="month" series={chartSeries} height={160} ariaLabel="Monthly signups and active workspaces" /></div>;
     }
   }
   switch (slug) {
@@ -280,7 +284,7 @@ export function CatalogSpecimen({ slug, interactive = false }: { slug: string; i
     case "components/table":
       return <div className="docs-catalog-table"><Table><TableHeader><TableRow><TableHead>Member</TableHead><TableHead>Role</TableHead><TableHead>Seats</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Ada Lovelace</TableCell><TableCell>Admin</TableCell><TableCell numeric>8</TableCell></TableRow><TableRow><TableCell>Grace Hopper</TableCell><TableCell>Editor</TableCell><TableCell numeric>4</TableCell></TableRow></TableBody></Table></div>;
     case "components/scroll-area":
-      return <div className="docs-catalog-scroll"><ScrollArea axis="vertical" className="docs-catalog-scroll__inner"><p>Tokens define surfaces, typography and spacing.</p><p>Components compose those tokens into primitives.</p><p>Patterns combine primitives into tasks.</p><p>Theme Contract v1 adds opt-in overrides.</p></ScrollArea></div>;
+      return <div className="docs-catalog-scroll"><ScrollArea axis="vertical" className="docs-catalog-scroll__inner" tabIndex={0} aria-label={locale === "zh-CN" ? "可滚动示例" : "Scrollable example"}><p>Tokens define surfaces, typography and spacing.</p><p>Components compose those tokens into primitives.</p><p>Patterns combine primitives into tasks.</p><p>Theme Contract v1 adds opt-in overrides.</p></ScrollArea></div>;
     case "components/separator":
       return <div className="docs-specimen__matrix"><p className="docs-caption">Above the rule</p><Separator /><p className="docs-caption">Below the rule</p></div>;
     case "components/skeleton":
