@@ -164,7 +164,7 @@ tier: standard
 
 ### M7 · 总验收
 
-- [x] V7-T34 全量门禁、回归与预算校准（**完成**：2026-12-27 本地 `pnpm check` exit 0——review 后最终单测 247、E2E 322（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按实测校准（React JS 101.65/110 kB raw · 23.63/25.5 kB gzip、CSS 81.89/90 · 10.43/11.5）；CI（Linux）run `52214468857` success（9m29s，commit `6781328`）；review 修复提交后的最终 CI 见 §9.12） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
+- [x] V7-T34 全量门禁、回归与预算校准（**完成**：2026-12-27 本地 `pnpm check` exit 0——review 后最终单测 247、E2E 322（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按实测校准（React JS 101.65/110 kB raw · 23.63/25.5 kB gzip、CSS 81.89/90 · 10.43/11.5）；CI（Linux）run `52214468857`（commit `6781328`）与 review 修复后的 run `52221018773`（commit `00cfd19`，11m2s）均 success，见 §9.12） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
 - [x] V7-T35 最终验收记录与交付收尾（**完成**：§9.11 写入环境、命令、计数、体积、外部消费者与人工验收结果及全部未验证项；§9.12 记录 M7 独立 review 发现、修复与复核；README/architecture/roadmap/CHANGELOG/CHANGELOG-full/Blueprint 同步；临时文件清理；提交已 push、工作区干净；未完成项未写成通过） | Acceptance: Blueprint §9 写入真实环境、命令、测试/axe/视觉基线数量、体积、性能、外部消费者与人工验收结果、所有未验证项；CHANGELOG/Blueprint 状态与版本收口；临时文件清理；工作区干净、本地提交（不 push 待主人指令）；不把未完成项写成通过 | M7
 
 ## 6. Acceptance Criteria（整体）
@@ -337,9 +337,7 @@ tier: standard
 - 单测 **247**（tokens 6、icons 5、react **158** / 27 files、charts 55、native 19 + 4）；E2E **322 passed（5.1m）**，160 张 PNG 视觉基线不变；对比度 388 对；`check:pack` 5 包（tokens 11/ icons 6/ react 134/ charts 45/ native 64）；docs 100 页 + 2 索引 / 308 链接；style prompt 37 组件 / 275 变量 / 94 引用；SEO 100 页；i18n 50×2。
 - `check:size`：React JS 101.65/110 kB raw · 23.63/25.5 kB gzip；CSS 81.89/90 kB raw · 10.43/11.5 kB gzip（较 review 前 +0.52 kB raw / +0.21 gzip，仍低于预算）；Charts `/core` 36.96/40 · 10.55/12，`/web` 82.83/90 · 21.82/24，`/native` 78.18/85 · 21.17/23，CSS 3.30/4 · 0.95/1.2；Native total 52.67/60 · 11.61/13，largest subpath `./sheet` 15.88/18 · 4.70/5.5；consumer smoke JS 529.09 kB / CSS 82.24 kB，Button subpath JS 237.65 kB，unused markers=0；RSC / Next smoke 通过。
 - `check:cross-browser` 本次未改跨引擎脚本，沿用 M7 结果（33 项 × 3 engines PASS）。
-- Git / CI：review 修复与记录提交在本节记录提交；push 后 CI（Linux）结果见下。
-
-**Review 后 CI**：待 push 后补记。
+- Git / CI：review 修复与记录提交 `00cfd19` 已 push 到 `origin/main`；CI（Linux）run `52221018773` **success**（11m2s，`pnpm check` 全绿，含 E2E 322）。
 
 **未修复的 Optional / Nit（明确延后）**
 - `BreadcrumbLink` 的 `ref` 仅在普通 `<a>` 分支生效；`current`（span）与 `render` 分支未转发 ref（类型为 HTMLAnchorElement，改 span 需 API 决策）。
