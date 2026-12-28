@@ -68,6 +68,10 @@ Square checkbox with checked, unchecked and indeterminate states. The whole row 
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 03CheckboxREACT NATIVE · PREVIEW
+
+Checked, indeterminate and disabled checkboxes with labels.#checkbox
+
 ## Usage
 
 **Digest.tsx**

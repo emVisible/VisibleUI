@@ -66,6 +66,10 @@ PLATE 32TabsWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 32TabsREACT NATIVE · PREVIEW
+
+三个下划线标签与一个内容面板。#tabs
+
 ## 用法
 
 **Sections.tsx**

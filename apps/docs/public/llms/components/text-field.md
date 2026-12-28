@@ -70,6 +70,10 @@ Single-line input with token border, focus color, label/description/error shell 
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 12TextFieldREACT NATIVE · PREVIEW
+
+Single-line field with label, value and helper text.#text-field
+
 ## Usage
 
 **Workspace.tsx**

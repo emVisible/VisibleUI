@@ -79,6 +79,10 @@ Native action button with four variants, platform touch targets, loading state a
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 01ButtonREACT NATIVE · PREVIEW
+
+Four variants with loading, disabled and icon slots.#button
+
 ## Usage
 
 **SaveBar.tsx**

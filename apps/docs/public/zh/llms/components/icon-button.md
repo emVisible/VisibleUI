@@ -71,6 +71,10 @@ PLATE 02IconButtonWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 02IconButtonREACT NATIVE · PREVIEW
+
+主操作、次要与幽灵三种方形图标按钮。#icon-button
+
 ## 用法
 
 **Header.tsx**

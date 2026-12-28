@@ -4,7 +4,7 @@
 
 PLATE 15ChartWEB · REACT 19
 
-两条系列的实时折线图（SVG 渲染）。#chart
+两条系列的实时折线图。#chart
 
 ## 实时示例
 
@@ -111,6 +111,10 @@ Chart 或 RadialChart 提供模型、色板与交互上下文；ChartPlot 负责
 与 Web 相同的两级图表 API，由 @visible-ui/charts/native 画在单张 Skia v3 画布上：基础预设覆盖常规报表，高级原语用共享 Scene 构建器组合自定义图表。
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
+
+PLATE 15ChartREACT NATIVE · PREVIEW
+
+两条系列的实时折线图。#chart
 
 ## 要求与安装
 

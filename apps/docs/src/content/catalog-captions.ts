@@ -1,8 +1,10 @@
 export const catalogCaptions: Record<string, { en: string; "zh-CN": string }> = {
+  "components/badge": { en: "Status tones, dots and sizes stacked as compact labels.", "zh-CN": "多种状态色调、圆点与尺寸的紧凑标签。" },
+  "components/button": { en: "Four variants with loading, disabled and icon slots.", "zh-CN": "四种变体，含加载、禁用与图标插槽。" },
   "components/accordion": { en: "Two disclosure rows with the first panel open.", "zh-CN": "两行折叠项，第一项处于展开状态。" },
   "components/alert": { en: "Info, success, warning and danger tones stacked.", "zh-CN": "信息、成功、警告与危险四种色调纵向排列。" },
   "components/card": { en: "Header, body and footer composed inside one bordered panel.", "zh-CN": "标题、正文与页脚组合在同一个边框面板中。" },
-  "components/chart": { en: "Live line chart with two series rendered as SVG.", "zh-CN": "两条系列的实时折线图（SVG 渲染）。" },
+  "components/chart": { en: "Live line chart with two series.", "zh-CN": "两条系列的实时折线图。" },
   "components/checkbox": { en: "Checked, indeterminate and disabled checkboxes with labels.", "zh-CN": "选中、不确定与禁用复选框，均带标签。" },
   "components/code-block": { en: "Syntax-highlighted snippet with filename and copy action.", "zh-CN": "带文件名与复制操作的语法高亮代码块。" },
   "components/combobox": { en: "Searchable combobox with a selected value and trigger.", "zh-CN": "可搜索组合框，显示已选值与展开按钮。" },
@@ -24,6 +26,7 @@ export const catalogCaptions: Record<string, { en: string; "zh-CN": string }> = 
   "components/table": { en: "Semantic table with hairline rows and monospace numeric cells.", "zh-CN": "发丝行线与等宽数字列的语义表格。" },
   "components/tabs": { en: "Underlined tab list with three triggers and a content panel.", "zh-CN": "三个下划线标签与一个内容面板。" },
   "components/text-area": { en: "Multiline field with label, description and prefilled text.", "zh-CN": "带标签、描述与预填文本的多行输入框。" },
+  "components/text-field": { en: "Single-line field with label, value and helper text.", "zh-CN": "带标签、输入值与辅助文本的单行输入框。" },
   "components/toast": { en: "Toast trigger and caption for queued feedback with undo.", "zh-CN": "Toast 触发器与排队反馈说明。" },
   "components/tooltip": { en: "Icon trigger with an inline hint label for hover or focus.", "zh-CN": "带行内提示标签的图标触发器（悬停/聚焦）。" },
 };

@@ -113,6 +113,10 @@ Form field shell: renders label, control, description or error and shares state 
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 05FieldREACT NATIVE · PREVIEW
+
+Field compound: label, required input and helper description.#field
+
 ## Usage
 
 **EmailField.tsx**

@@ -63,6 +63,10 @@ PLATE 13BadgeWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 13BadgeREACT NATIVE · PREVIEW
+
+多种状态色调、圆点与尺寸的紧凑标签。#badge
+
 ## 用法
 
 **Status.tsx**

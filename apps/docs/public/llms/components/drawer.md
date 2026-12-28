@@ -71,6 +71,10 @@ Native Sheet is the mobile counterpart of Web Drawer: bottom sheet, top sheet or
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 35DrawerREACT NATIVE · PREVIEW
+
+Edge drawer trigger and title surface for side tasks.#drawer
+
 ## Usage
 
 **FiltersSheet.tsx**

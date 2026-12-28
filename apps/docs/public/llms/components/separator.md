@@ -55,6 +55,10 @@ Physical device hairline for dividing content or toolbar groups, horizontal or v
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 25SeparatorREACT NATIVE · PREVIEW
+
+Hairline rule between two content blocks.#separator
+
 ## Usage
 
 **Divider.tsx**

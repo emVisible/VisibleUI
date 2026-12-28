@@ -43,36 +43,31 @@ export function PlatformSwitch({
   };
 
   return (
-    <div className="docs-platform-bar">
-      <div
-        className="docs-platform-switch"
-        role="tablist"
-        aria-label={chrome.platformLabel}
-        onKeyDown={onKeyDown}
-      >
-        {options.map((option) => {
-          const selected = option.value === platform;
-          return (
-            <button
-              key={option.value}
-              ref={option.ref}
-              type="button"
-              role="tab"
-              className="docs-platform-switch__tab"
-              aria-selected={selected}
-              aria-controls="docs-platform-panel"
-              data-platform={option.value}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => select(option.value)}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-      <span className="docs-platform-bar__hint" aria-hidden="true">
-        {platform === "web" ? "DOM · React 19" : "React Native · iOS / Android"}
-      </span>
+    <div
+      className="docs-platform-switch"
+      role="tablist"
+      aria-label={chrome.platformLabel}
+      onKeyDown={onKeyDown}
+    >
+      {options.map((option) => {
+        const selected = option.value === platform;
+        return (
+          <button
+            key={option.value}
+            ref={option.ref}
+            type="button"
+            role="tab"
+            className="docs-platform-switch__tab"
+            aria-selected={selected}
+            aria-controls="docs-platform-panel"
+            data-platform={option.value}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => select(option.value)}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

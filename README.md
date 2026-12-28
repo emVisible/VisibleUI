@@ -106,7 +106,7 @@ pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, 
 - Docs routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,desktop,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts,theming}`, `/components/<name>`, `/patterns`; Chinese mirrors under `/zh/...`.
 - **Bilingual + static:** every page is pre-rendered with localized metadata, canonical/hreflang alternates, JSON-LD, sitemap and robots files.
 - **AI-readable:** `pnpm docs:generate` writes `/llms.txt`, `/zh/llms.txt` and per-page Markdown mirrors; `pnpm docs:check` fails on stale files or dead internal links.
-- **Platform switch:** supported component pages and Quick start include a right-hand `Web / 移动端` switch (`?platform=mobile`) that swaps only the content pane.
+- **Platform switch:** supported component pages and Quick start show a `Web / 移动端` switch in the site header (`?platform=mobile`) that swaps only the content pane; mobile component guides keep a specimen plate and the same section rhythm.
 - **Theme Contract v1:** `/foundations/theming` documents brand overrides (Ledger example, 194 extra contrast pairs), `data-density="compact"`, `data-shape="soft"` and opt-in shadow variables while Visible stays the default.
 - **Docs Specimen:** all 38 component pages open with a numbered, live specimen plate above the fold (7 of 8 overlay pages show an open-state specimen; Combobox stays closed to keep the page accessible); `/start/components` is a 38-card live contact sheet, and Playground code is collapsed behind an accessible toggle.
 
@@ -225,7 +225,7 @@ pnpm check        # 单测、对比度、构建、类型检查、体积、打包
 - 文档路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts,theming}`、`/components/<name>`、`/patterns`，中文位于 `/zh/...`。
 - **静态双语**：每页带本地化 metadata、canonical/hreflang、JSON-LD、sitemap 与 robots。
 - **AI 可读**：`pnpm docs:generate` 生成 `/llms.txt`、`/zh/llms.txt` 与逐页 Markdown；`pnpm docs:check` 校验过期与站内死链。
-- **平台切换**：支持的组件页与快速开始在右侧正文提供 `Web / 移动端`（`?platform=mobile`），只切换正文。
+- **平台切换**：支持的组件页与快速开始在页面 header 提供 `Web / 移动端`（`?platform=mobile`），只切换正文；移动端组件页同样带样张与一致的章节间距。
 - **Theme Contract v1**：`/foundations/theming` 说明品牌覆盖（Ledger 示例，额外 194 组对比度）、`data-density="compact"`、`data-shape="soft"` 与可选阴影变量；Visible 仍是默认主题。
 - **Docs Specimen**：全部 38 个组件页首屏即编号实时样张（8 个叠层页中 7 个展示真实打开态，Combobox 保持闭合以保证页面可访问性）；`/start/components` 为 38 张活体图册卡片，Playground 代码默认折叠并可通过可访问开关展开。
 

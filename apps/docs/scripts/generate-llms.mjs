@@ -58,7 +58,7 @@ const extractPage = () => {
     ".docs-sim-controls",
     ".docs-task-page",
     ".docs-contract-demo",
-    ".docs-platform-bar",
+    ".docs-platform-switch",
   ].join(", ");
 
   const isSkipped = (node) =>

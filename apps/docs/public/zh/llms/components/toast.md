@@ -90,6 +90,10 @@ React Native 全局 Toast 队列：语义色调、自动消失、操作按钮、
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 27ToastREACT NATIVE · PREVIEW
+
+Toast 触发器与排队反馈说明。#toast
+
 ## 用法
 
 **SaveToast.tsx**

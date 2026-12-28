@@ -113,6 +113,10 @@ VisibleUI 不自建表单状态库。Base UI Field 负责字段语义、原生�
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 05FieldREACT NATIVE · PREVIEW
+
+Field 复合结构：标签、必填输入与辅助说明。#field
+
 ## 用法
 
 **EmailField.tsx**

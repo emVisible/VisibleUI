@@ -57,6 +57,10 @@ PLATE 23CardWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 23CardREACT NATIVE · PREVIEW
+
+标题、正文与页脚组合在同一个边框面板中。#card
+
 ## 用法
 
 **Brief.tsx**

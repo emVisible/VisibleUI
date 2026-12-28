@@ -2,6 +2,15 @@
 
 VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.md`; package versions are `0.7.0-beta.1` and npm publication of the first beta is pending registry credentials. Version notes are grouped by milestone (v0.7 is the current Forge milestone, executed through M7 local closeout — full evidence in `docs/internal/blueprint-v0.7.md` §9.11).
 
+## Unreleased — 2026-12-27 · Docs UX 收口（简介整合、header 平台切换、移动端样张与间距）
+
+- **简介整合**：IntroductionPage 在 hero + 统计/设计约定带后直接嵌入 38 卡活体组件索引（新增共享 `ComponentIndexSections`，`/start/components` 继续复用）；移除「开始使用」两卡段落，改为简介底部单个 Quick start card；hero「浏览组件」改为页内锚点 `#component-index`；`docs.spec` 覆盖 38 卡、单 quick-start 卡与新 manifest 文案。
+- **设计约定融合**：删除「设计约定」title + 4 张 info card，`.docs-manifest` 四列合并统计数字与设计约定（单一令牌源 / 直角与发丝线 / 无障碍默认 / 一套主题两种模式），对比度计数 128 → 388；hero eyebrow V0.5 → V0.7，站点 header 版本 v0.6 → v0.7。
+- **平台切换入 header**：`PlatformSwitch` 从内容区 `.docs-page` 移入 `.docs-header`（仅支持移动档页面渲染），`aria-controls` 指向 `#docs-platform-panel`；新增 header 控件样式与 ≤760px 紧凑规则（隐藏 version、模式文字视觉隐藏保留可访问名，有平台切换时 ≤560px 隐藏品牌名）；移除 `.docs-platform-bar` 与 `.docs-page:has(...)` 规则。README / architecture / CONTRIBUTING 文案同步为 header 切换。
+- **移动端 docs 对齐**：`MobileDocs` 对 `components/*` 移动档渲染 `SpecimenPlate`（复用 `CatalogSpecimen`，meta `REACT NATIVE · PREVIEW`，caption 来自 catalog captions / mobile chart caption）；`.docs-mobile-doc` 改为 flex column gap 40px（≤760px 为 30px），修复 用法 / Props / 触控与无障碍 / 验证状态 直接堆叠问题。`CatalogSpecimen` 新增 `preview` 变体用于索引卡（overlay 预览以闭合/静态呈现，避免打开态 menu/popover/select 的 document 级键盘处理影响页面 Escape/inert）；索引卡改为 `div` + 单 overlay `.docs-link-card__link`（消除嵌套 `<a>` 与 hydration console error，仍整卡单链接且 38 tab 停靠）；`CatalogSpecimen` 增补 button/badge/text-field captions，chart caption 去掉 Web-only SVG 表述；Menu/Popover 标本保持 `modal={false}`。
+- **验证**：`pnpm --filter @visible-ui/docs build` 100 页；`pnpm docs:generate` 100 篇 + 2 索引 / **382 链接**；全量 `pnpm check` **exit 0**：单测 247、E2E **323 passed（5.2m）**（新增 mobile plate/spacing 测试）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 gzip、CSS 81.89/10.43 gzip 不回归；刷新 59 张 visual 基线（header v0.7 / 支持页 header 平台切换 / 简介整合 / 响应式 header）与 2 张 `plate-chart-*`（caption），总 PNG 基线仍 160。
+- **未验证**：沿用 §9.11–§9.12（npm 发布暂缓、人工读屏/Android/TalkBack、5 人盲看、Combobox 打开态样张等）；`check:cross-browser` 本次未重跑。
+
 ## Unreleased — 2026-12-27 · v0.7 Forge（M1–M7 本地收口）
 
 - **M1 发布与文档地基**：`LICENSE` 替换为 MIT 全文，根与 5 个发布包统一 `0.7.0-beta.1` / `MIT`，Changesets 预发布演练产出 beta；`check:pack` 5 包（tokens 11/ icons 6/ react 134/ charts 45/ native 64 files）与 tarball 安装通过；npm 首发仍阻塞（`npm whoami` → `ENEEDAUTH`，未登录）。README/Quick start 改为消费者口径，内部记录迁入 `docs/internal/`（索引、Blueprint/Shape、研究、完整 changelog），公开文档无内部任务号。`portalContainer` 可选挂载容器落地（ADR + 8 个叠层组件 + 9 单测）。Docs Specimen 基元与 4 页 pilot 完成（Button/Badge/TextField/Dialog，top ≤280 / stage ≥300）。

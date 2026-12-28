@@ -12,8 +12,12 @@ test.describe("docs shell & routing", () => {
     await expect(page.getByText("简约锐利的现代 UI 组件库", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
     await expect(page.getByLabel("搜索文档")).toBeVisible();
-    await expect(page.locator('.docs-link-card[href^="/zh/start/quick-start"]')).toBeVisible();
-    await expect(page.getByRole("heading", { name: "设计约定" })).toBeVisible();
+    await expect(page.locator('.docs-link-card[href^="/zh/start/quick-start"]')).toHaveCount(1);
+    await expect(page.locator(".docs-manifest")).toContainText("单一令牌源");
+    await expect(page.locator(".docs-manifest")).toContainText("直角与发丝线");
+    await expect(page.getByRole("heading", { level: 2, name: "组件索引" })).toBeVisible();
+    await expect(page.locator(".docs-link-card--specimen")).toHaveCount(38);
+    await expect(page.locator(".docs-link-card--specimen .docs-link-card__link")).toHaveCount(38);
     expect(errors).toEqual([]);
   });
 
@@ -57,7 +61,7 @@ test.describe("docs shell & routing", () => {
 
     await openRoute(page, "start/components");
     await expect(
-      page.locator('.docs-page .docs-link-card[href^="/zh/components/"]')
+      page.locator('.docs-page .docs-link-card--specimen .docs-link-card__link[href^="/zh/components/"]')
     ).toHaveCount(38);
   });
 

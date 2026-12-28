@@ -128,7 +128,27 @@ function ToastSeed() {
 }
 
 /** Compact live specimens for every component route (plates + contact sheet). */
-export function CatalogSpecimen({ slug }: { slug: string }) {
+export function CatalogSpecimen({ slug, preview = false }: { slug: string; preview?: boolean }) {
+  // Index cards are inert decoration: keep overlay previews closed/static so
+  // their Base UI roots never register document-level key handlers or inerting.
+  if (preview) {
+    switch (slug) {
+      case "components/dialog":
+        return <div className="docs-specimen__row"><Button variant="secondary">Rename workspace</Button><Button size="sm">Save</Button></div>;
+      case "components/drawer":
+        return <div className="docs-specimen__row"><Button variant="secondary">Workspace details</Button></div>;
+      case "components/menu":
+        return <div className="docs-specimen__row"><Button variant="secondary">Actions</Button></div>;
+      case "components/popover":
+        return <div className="docs-specimen__row"><Button variant="secondary">Filters</Button></div>;
+      case "components/tooltip":
+        return <div className="docs-specimen__row"><IconButton icon={<Copy size={16} />} label="Copy link" variant="secondary" /></div>;
+      case "components/select":
+        return <div className="docs-recipe-form"><Select label="Role" defaultValue="editor" options={[{ value: "admin", label: "Admin" }, { value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]} /></div>;
+      case "components/toast":
+        return <div className="docs-specimen__row"><Badge tone="success" dot>Changes saved</Badge></div>;
+    }
+  }
   switch (slug) {
     case "components/button":
       return <div className="docs-specimen__row"><Button>Save changes</Button><Button variant="secondary">Cancel</Button><Button variant="ghost">Preview</Button><Button variant="danger">Delete</Button></div>;
@@ -206,7 +226,7 @@ export function CatalogSpecimen({ slug }: { slug: string }) {
       return (
         <OverlayFrame>
           {(container) => (
-            <Menu open onOpenChange={() => {}}>
+            <Menu open modal={false} onOpenChange={() => {}}>
               <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
               <MenuContent portalContainer={container}>
                 <MenuItem>Duplicate</MenuItem><MenuItem>Rename</MenuItem><MenuItem tone="danger">Delete</MenuItem>
@@ -219,7 +239,7 @@ export function CatalogSpecimen({ slug }: { slug: string }) {
       return (
         <OverlayFrame>
           {(container) => (
-            <Popover open onOpenChange={() => {}}>
+            <Popover open modal={false} onOpenChange={() => {}}>
               <PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
               <PopoverContent portalContainer={container}>
                 <PopoverTitle>Filters</PopoverTitle>

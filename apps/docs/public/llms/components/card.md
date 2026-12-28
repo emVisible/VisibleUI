@@ -57,6 +57,10 @@ Flat surface with a hairline border and zero radius. Compose header, title, desc
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 23CardREACT NATIVE · PREVIEW
+
+Header, body and footer composed inside one bordered panel.#card
+
 ## Usage
 
 **Brief.tsx**

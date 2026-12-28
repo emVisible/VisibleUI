@@ -74,6 +74,10 @@ Modal dialog on React Native Modal with a hairline panel, backdrop dismissal, cl
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 34DialogREACT NATIVE · PREVIEW
+
+Modal dialog on React Native Modal with a hairline panel, backdrop dismissal, close affordance and reduced-motion aware transitions.#dialog
+
 ## Usage
 
 **RenameDialog.tsx**

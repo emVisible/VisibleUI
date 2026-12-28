@@ -67,6 +67,10 @@ Multiline input sharing TextField's label/description/error shell and validation
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 11TextAreaREACT NATIVE · PREVIEW
+
+Multiline field with label, description and prefilled text.#text-area
+
 ## Usage
 
 **Notes.tsx**

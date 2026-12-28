@@ -63,6 +63,7 @@ test("component index renders a 38-card live contact sheet with the first row ab
   expect(first!.y).toBeLessThanOrEqual(350);
   // Previews are inert and hidden from assistive tech; each card is one link.
   await expect(page.locator(".docs-link-card__preview[aria-hidden='true'][inert]")).toHaveCount(38);
+  await expect(page.locator(".docs-link-card--specimen > .docs-link-card__link")).toHaveCount(38);
 });
 
 test("all 38 component pages pass axe with specimen plates (Light/Dark, critical/serious)", async ({ page }) => {

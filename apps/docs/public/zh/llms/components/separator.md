@@ -55,6 +55,10 @@ PLATE 25SeparatorWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 25SeparatorREACT NATIVE · PREVIEW
+
+两块内容之间的发丝分隔线。#separator
+
 ## 用法
 
 **Divider.tsx**

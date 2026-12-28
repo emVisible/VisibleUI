@@ -4,7 +4,7 @@ Two chart tiers on one platform-neutral Scene engine — presets for 90% of repo
 
 PLATE 15ChartWEB · REACT 19
 
-Live line chart with two series rendered as SVG.#chart
+Live line chart with two series.#chart
 
 ## Live demos
 
@@ -111,6 +111,10 @@ Every preset shares the same state model. Loading, error and empty states replac
 The same two-tier chart API as Web, rendered by @visible-ui/charts/native on one Skia v3 Canvas. Basic presets cover routine reporting; advanced primitives compose custom charts from shared Scene builders.
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
+
+PLATE 15ChartREACT NATIVE · PREVIEW
+
+Live line chart with two series.#chart
 
 ## Requirements and install
 

@@ -66,6 +66,10 @@ PLATE 10SwitchWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 10SwitchREACT NATIVE · PREVIEW
+
+开启、关闭与禁用的二元设置开关。#switch
+
 ## 用法
 
 **AutoSave.tsx**

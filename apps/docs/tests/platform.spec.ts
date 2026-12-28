@@ -14,12 +14,13 @@ async function seriousViolations(page: import("@playwright/test").Page) {
     .map((violation) => `${violation.id}: ${violation.help}`);
 }
 
-test.describe("right-hand platform switch", () => {
+test.describe("header platform switch", () => {
   test("swaps Web / Mobile content in place, updates the URL and survives reload", async ({ page }) => {
     const errors = collectPageErrors(page);
     await openRoute(page, "components/button");
-    const tabs = page.getByRole("tablist", { name: "文档平台" });
+    const tabs = page.locator(".docs-header").getByRole("tablist", { name: "文档平台" });
     await expect(tabs).toBeVisible();
+    await expect(page.locator(".docs-route .docs-platform-switch")).toHaveCount(0);
     const webTab = tabs.getByRole("tab", { name: "Web", exact: true });
     const mobileTab = tabs.getByRole("tab", { name: "移动端", exact: true });
     await expect(webTab).toHaveAttribute("aria-selected", "true");
@@ -101,6 +102,17 @@ test.describe("right-hand platform switch", () => {
     await expect(page.locator("[data-mobile-doc]")).toHaveCount(0);
   });
 
+  test("mobile component guides keep a specimen plate and section spacing", async ({ page }) => {
+    await page.goto("/zh/components/button?platform=mobile");
+    const mobile = page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]');
+    await expect(mobile).toBeVisible();
+    const plate = mobile.locator('[data-specimen="components/button"]');
+    await expect(plate).toBeVisible();
+    await expect(plate.locator(".docs-specimen__meta")).toContainText("REACT NATIVE · PREVIEW");
+    await expect(mobile).toHaveCSS("display", "flex");
+    await expect(mobile).toHaveCSS("row-gap", "40px");
+  });
+
   test("chart page renders the web presets and switches to the Skia v3 guide", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/zh/components/chart");
@@ -119,6 +131,7 @@ test.describe("right-hand platform switch", () => {
     await page.getByRole("tab", { name: "移动端", exact: true }).click();
     await expect(page).toHaveURL(/\/zh\/components\/chart\?platform=mobile$/);
     const mobile = page.locator('.docs-mobile-doc[data-mobile-doc="components/chart"]');
+    await expect(mobile.locator('[data-specimen="components/chart"]')).toBeVisible();
     await expect(mobile).toContainText("react-native-skia@^3");
     await expect(mobile).toContainText("Vulkan 1.1");
     await expect(mobile).toContainText("CustomMark");

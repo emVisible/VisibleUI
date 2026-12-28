@@ -67,6 +67,10 @@ PLATE 11TextAreaWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 11TextAreaREACT NATIVE · PREVIEW
+
+带标签、描述与预填文本的多行输入框。#text-area
+
 ## 用法
 
 **Notes.tsx**

@@ -70,6 +70,10 @@ PLATE 12TextFieldWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 12TextFieldREACT NATIVE · PREVIEW
+
+带标签、输入值与辅助文本的单行输入框。#text-field
+
 ## 用法
 
 **Workspace.tsx**

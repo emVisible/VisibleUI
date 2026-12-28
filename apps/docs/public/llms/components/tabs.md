@@ -66,6 +66,10 @@ Underline tabs with a scrollable tab list, controlled or uncontrolled state and 
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 32TabsREACT NATIVE · PREVIEW
+
+Underlined tab list with three triggers and a content panel.#tabs
+
 ## Usage
 
 **Sections.tsx**

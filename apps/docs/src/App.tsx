@@ -521,9 +521,16 @@ export function App({
               <VisibleMark size={18} aria-hidden="true" />
             </span>
             <span className="docs-brand__name">VisibleUI</span>
-            <span className="docs-brand__version">v0.6</span>
+            <span className="docs-brand__version">v0.7</span>
           </a>
           <span className="docs-header__spacer" />
+          {mobileSupported ? (
+            <PlatformSwitch
+              platform={effectivePlatform}
+              onChange={changePlatform}
+              chrome={chrome}
+            />
+          ) : null}
           <div className="docs-lang-switch" role="group" aria-label={chrome.languageLabel}>
             {DOCS_LOCALES.map((item) => (
               <a
@@ -550,7 +557,7 @@ export function App({
               onClick={() => setMode("light")}
             >
               <Sun size={14} aria-hidden="true" />
-              Light
+              <span className="docs-mode-toggle__label">Light</span>
             </button>
             <button
               type="button"
@@ -559,7 +566,7 @@ export function App({
               onClick={() => setMode("dark")}
             >
               <Moon size={14} aria-hidden="true" />
-              Dark
+              <span className="docs-mode-toggle__label">Dark</span>
             </button>
           </div>
         </header>
@@ -639,13 +646,6 @@ export function App({
                   key={routeKey}
                   data-docs-platform={mobileSupported ? effectivePlatform : undefined}
                 >
-                  {mobileSupported ? (
-                    <PlatformSwitch
-                      platform={effectivePlatform}
-                      onChange={changePlatform}
-                      chrome={chrome}
-                    />
-                  ) : null}
                   <div
                     className="docs-route"
                     id={mobileSupported ? "docs-platform-panel" : undefined}

@@ -79,6 +79,10 @@ PLATE 01ButtonWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 01ButtonREACT NATIVE · PREVIEW
+
+四种变体，含加载、禁用与图标插槽。#button
+
 ## 用法
 
 **SaveBar.tsx**

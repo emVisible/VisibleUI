@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, ExternalLink } from "@visible-ui/icons";
 import { Badge } from "@visible-ui/react";
+import { ComponentIndexSections } from "../../components/ComponentIndex";
 import { HeroField } from "../../components/HeroField";
 import { Section } from "../../components/PageBlocks";
 import { overviewCopy } from "../../content/overview";
@@ -14,8 +15,7 @@ const HERO_BANDS = [0, 1, 2, 3];
 export function IntroductionPage() {
   const locale = useDocsLocale();
   const copy = pickCopy(locale, overviewCopy);
-  const stats = copy.stats(tokenManifest.length, componentNavItems.length);
-  const nextSteps = copy.nextSteps(componentNavItems.length);
+  const manifest = copy.manifest(tokenManifest.length, componentNavItems.length);
 
   return (
     <>
@@ -71,7 +71,7 @@ export function IntroductionPage() {
             className="vis-button"
             data-variant="secondary"
             data-size="md"
-            href={routePath(locale, "start/components")}
+            href="#component-index"
           >
             <span className="vis-button__label">{copy.browseComponentsAction}</span>
           </a>
@@ -79,43 +79,39 @@ export function IntroductionPage() {
         <p className="docs-hero__eyebrow">{copy.heroEyebrow}</p>
       </div>
 
-      <div className="docs-stats">
-        {stats.map((stat) => (
-          <div className="docs-stat" key={stat.label}>
-            <span className="docs-stat__value">{stat.value}</span>
-            <span className="docs-stat__label">{stat.label}</span>
+      <div className="docs-manifest">
+        {manifest.map((item) => (
+          <div className="docs-manifest__cell" key={item.title}>
+            <div className="docs-stat">
+              <span className="docs-stat__value">{item.value}</span>
+              <span className="docs-stat__label">{item.label}</span>
+            </div>
+            <div className="docs-manifest__principle">
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </div>
           </div>
         ))}
       </div>
 
-      <Section title={copy.principlesTitle}>
-        <div className="docs-card-grid docs-card-grid--two">
-          {copy.principles.map((item) => (
-            <div className="docs-info-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </div>
-          ))}
-        </div>
+      <Section
+        id="component-index"
+        title={copy.indexTitle}
+        description={copy.indexDescription(componentNavItems.length)}
+      >
+        <ComponentIndexSections headingLevel="h3" />
       </Section>
 
-      <Section title={copy.getStartedTitle} description={copy.getStartedDescription}>
-        <div className="docs-card-grid docs-card-grid--two">
-          {nextSteps.map((step) => (
-            <a
-              className="docs-link-card"
-              href={routePath(locale, step.slug)}
-              key={step.slug}
-            >
-              <span className="docs-link-card__title">
-                {step.title}
-                <ArrowRight size={14} aria-hidden="true" />
-              </span>
-              <span className="docs-link-card__desc">{step.desc}</span>
-            </a>
-          ))}
-        </div>
-      </Section>
+      <a
+        className="docs-link-card docs-link-card--quick-start"
+        href={routePath(locale, "start/quick-start")}
+      >
+        <span className="docs-link-card__title">
+          {copy.quickStart.title}
+          <ArrowRight size={14} aria-hidden="true" />
+        </span>
+        <span className="docs-link-card__desc">{copy.quickStart.desc}</span>
+      </a>
 
       <div className="docs-star">
         <p className="docs-star__text">

@@ -71,6 +71,10 @@ Square icon-only action for toolbars and headers. An explicit accessible label i
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 02IconButtonREACT NATIVE · PREVIEW
+
+Square icon-only actions in primary, secondary and ghost variants.#icon-button
+
 ## Usage
 
 **Header.tsx**

@@ -344,3 +344,14 @@ tier: standard
 - `tests/p0.spec.ts` 与 `tests/specimens-all.spec.ts` 对 7 个 P0 样张的几何/axe/基线有重复覆盖（不影响正确性，仅增加测试时长/重复基线；删减需同步清理 14 张 `p0-*` 基线）。
 - `ComponentsIndexPage` 的活体预览用 `<span>` 包裹 inert / aria-hidden 的交互预览并位于整卡 `<a>` 内，HTML 内容模型不严格（inert 预览不可交互，功能与读屏正常；结构重构留待后续）。
 - `ThemeSwitchRecipe` 上未读取的 `data-brand` 属性（仅样式钩子残留，无行为影响）。
+
+### 9.13 Docs UX 收口（2026-12-27，owner 反馈：移动端 plate/间距、平台切换入 header、简介整合索引与设计约定）
+
+- **组件索引嵌入简介**：`IntroductionPage` 在 hero + 统计/设计约定带后直接渲染 38 卡活体索引（抽取共享 `ComponentIndexSections`，与 `/start/components` 共用）；hero「浏览组件」改为页内锚点 `#component-index`；删除简介「开始使用」两卡段落，改为底部单个 Quick start card；`docs.spec` 更新断言（38 卡、单 quick start、manifest 文案）。
+- **设计约定融合统计带**：删除「设计约定」title + 4 张 info card；`docs-manifest` 用 4 列把统计数字与设计约定合并（单一令牌源 / 直角与发丝线 / 无障碍默认 / 一套主题两种模式），对比度计数 **128 → 388**；hero eyebrow V0.5 → V0.7，站点 header 版本 v0.6 → v0.7。
+- **平台切换移入页面 header**：`PlatformSwitch` 从 `.docs-page` 内容区移入 `.docs-header`（仅 `mobileSupported` 页面渲染），`aria-controls` 仍指向 `#docs-platform-panel`；header 控件沿用语言/模式切换样式；新增 ≤760px 紧凑 header（隐藏 version、模式文字视觉隐藏但保留可访问名、缩小间距）与 ≤560px 有平台切换时隐藏品牌名；移除旧 `.docs-platform-bar` 绝对定位及 `.docs-page:has(...)` 规则；README / architecture / CONTRIBUTING 文案同步为 header 切换。
+- **移动端 docs**：`MobileDocs` 为 `components/*` 移动档渲染 `SpecimenPlate`（复用 `CatalogSpecimen`，meta `REACT NATIVE · PREVIEW`，caption 用 catalog captions / chart caption；`Gallery` 预览仍 inert）；`.docs-mobile-doc` 改为 flex column gap 40px（≤760px 30px），修复「用法 / Props / 触控与无障碍 / 验证状态」直接堆叠。`CatalogSpecimen` 新增 `preview` 变体：索引卡中 overlay 预览改为闭合/静态呈现（避免打开态 Menu/Popover/Select 的 document 级键处理干扰页面 Escape/inert）；索引卡结构改为 `div.docs-link-card` + 单 `.docs-link-card__link` overlay 链接（修复嵌套 `<a>` 导致的 hydration console error，仍整卡单链接与 38 tab 停靠）；增补 button/badge/text-field captions，chart caption 去掉 Web-only SVG 表述；Menu/Popover 标本 `modal={false}`；`generate-llms.mjs` skip selector 更新。
+- **验证**：`pnpm --filter @visible-ui/docs build` **100 页**；`pnpm docs:generate` 100 篇 + 2 索引 / **382 条链接**；`pnpm docs:check` / `check:i18n` / `check:seo` / `check:style-prompt` PASS；`pnpm check` **exit 0**：单测 247（React 158）、E2E **323 passed（5.2m）**（新增 1 条 mobile plate/spacing 测试；`docs.spec` 16 passed）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 kB gzip、CSS 81.89/10.43 kB gzip；刷新 59 张 visual 全页基线与 2 张 `plate-chart-*` 基线（总 160 张不变）；`check:cross-browser` 本次未重跑。
+- **记录**：CHANGELOG / CHANGELOG-full / architecture / README / CONTRIBUTING 同步；提交与 push 后 CI 结果见下。
+
+**Docs UX 提交后 CI**：待 push 后补记。

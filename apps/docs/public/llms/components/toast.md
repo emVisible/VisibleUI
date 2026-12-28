@@ -90,6 +90,10 @@ Global toast queue for React Native with tones, auto-dismiss, action buttons, sa
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 27ToastREACT NATIVE · PREVIEW
+
+Toast trigger and caption for queued feedback with undo.#toast
+
 ## Usage
 
 **SaveToast.tsx**

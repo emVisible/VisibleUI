@@ -63,6 +63,10 @@ Square mono metadata tag with six semantic tones, optional dot and icon slot.
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 13BadgeREACT NATIVE · PREVIEW
+
+Status tones, dots and sizes stacked as compact labels.#badge
+
 ## Usage
 
 **Status.tsx**

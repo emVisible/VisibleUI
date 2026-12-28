@@ -68,6 +68,10 @@ PLATE 03CheckboxWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 03CheckboxREACT NATIVE · PREVIEW
+
+选中、不确定与禁用复选框，均带标签。#checkbox
+
 ## 用法
 
 **Digest.tsx**

@@ -71,6 +71,10 @@ PLATE 35DrawerWEB · REACT 19
 
 Preview · React Native 范围：14 个组件 + 主题，不与 Web 对齐；Android 真机与读屏验证待补。
 
+PLATE 35DrawerREACT NATIVE · PREVIEW
+
+边缘抽屉的触发器与侧边任务标题表面。#drawer
+
 ## 用法
 
 **FiltersSheet.tsx**

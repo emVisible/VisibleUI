@@ -66,6 +66,10 @@ Binary setting switch. The full row is the switch, so small native switches stil
 
 Preview · React Native scope: 14 components + theme, not Web parity; Android device and screen-reader verification pending.
 
+PLATE 10SwitchREACT NATIVE · PREVIEW
+
+On, off and disabled binary settings.#switch
+
 ## Usage
 
 **AutoSave.tsx**
