@@ -6,9 +6,19 @@ export interface ChromeCopy {
   closeNav: string;
   languageLabel: string;
   themeLabel: string;
-  searchLabel: string;
-  searchPlaceholder: string;
-  clearSearch: string;
+  searchTrigger: string;
+  searchShortcutLabel: string;
+  searchDialogLabel: string;
+  searchGlobalPlaceholder: string;
+  searchResultsLabel: string;
+  searchHintNavigate: string;
+  searchHintOpen: string;
+  searchHintClose: string;
+  searchActionGroup: string;
+  searchSwitchToMobile: string;
+  searchSwitchToWeb: string;
+  searchSwitchToDark: string;
+  searchSwitchToLight: string;
   navLabel: string;
   noResults: (query: string) => string;
   contentRegion: string;
@@ -43,9 +53,19 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     closeNav: "Close navigation",
     languageLabel: "Language",
     themeLabel: "Color mode",
-    searchLabel: "Search documentation",
-    searchPlaceholder: "Search docs…",
-    clearSearch: "Clear search",
+    searchTrigger: "Search",
+    searchShortcutLabel: "Search documentation (⌘K / Command K)",
+    searchDialogLabel: "Search documentation",
+    searchGlobalPlaceholder: "Search pages, components and actions…",
+    searchResultsLabel: "Search results",
+    searchHintNavigate: "navigate",
+    searchHintOpen: "open",
+    searchHintClose: "close",
+    searchActionGroup: "Action",
+    searchSwitchToMobile: "Switch docs to Mobile",
+    searchSwitchToWeb: "Switch docs to Web",
+    searchSwitchToDark: "Switch to Dark mode",
+    searchSwitchToLight: "Switch to Light mode",
     navLabel: "Site navigation",
     noResults: (query) => `No pages match “${query}”. Try “button”, “color” or “tokens”.`,
     contentRegion: "Document content",
@@ -80,9 +100,19 @@ export const chromeCopy: Record<DocsLocale, ChromeCopy> = {
     closeNav: "关闭导航",
     languageLabel: "语言",
     themeLabel: "颜色模式",
-    searchLabel: "搜索文档",
-    searchPlaceholder: "搜索页面或组件…",
-    clearSearch: "清空搜索",
+    searchTrigger: "搜索",
+    searchShortcutLabel: "搜索文档（⌘K / Command K）",
+    searchDialogLabel: "全局搜索",
+    searchGlobalPlaceholder: "搜索页面、组件与操作…",
+    searchResultsLabel: "搜索结果",
+    searchHintNavigate: "选择",
+    searchHintOpen: "打开",
+    searchHintClose: "关闭",
+    searchActionGroup: "操作",
+    searchSwitchToMobile: "切换文档到移动端",
+    searchSwitchToWeb: "切换文档到 Web",
+    searchSwitchToDark: "切换为深色模式",
+    searchSwitchToLight: "切换为浅色模式",
     navLabel: "站点目录",
     noResults: (query) => `没有匹配「${query}」的页面，试试「按钮」「颜色」或「令牌」。`,
     contentRegion: "文档内容",

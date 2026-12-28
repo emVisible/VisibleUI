@@ -367,3 +367,15 @@ tier: standard
 - **验证**：`pnpm --filter @visible-ui/docs build` **98 页**；`pnpm docs:generate` 98 篇 + 2 索引 / **302 链接**；`docs:check` / `check:i18n`（49×2）/ `check:seo`（98 页 / 98 sitemap）/ `check:style-prompt` / `typecheck` PASS；全量 `pnpm check` **exit 0**：单测 247、E2E **320 passed（5.0m）**（a11y 204、platform 8、docs 16）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 kB gzip、CSS 81.89/10.43 kB gzip、docs 98 页 + 2 索引 / 302 链接、SEO 98 页 / 98 sitemap、i18n 49×2；刷新 59 张 visual 全页基线、4 张 plate 基线（`plate-link-*` / `plate-nav-list-*`）与 5 张 overview 基线（总 160 张不变）；`check:cross-browser` 本次未重跑；未验证项沿用 §9.11–§9.12。
 
 **Docs UX 第二轮提交后 CI**：commit `387ab61` 的 CI run `52245394113` **success**（11m14s，`pnpm check` 全绿，含 E2E 320）；索引预览补修 commit `ed07144` 的 CI run `52252719443` **success**（12m29s，含无裁剪断言与 overview 基线）。
+
+### 9.15 Docs 全局搜索（Cmd/Ctrl+K，2026-12-28）
+
+- **搜索核心**：`src/search.ts` `searchDocs()` 对页面标签/关键词/摘要/分组做包含匹配与多 token AND，并支持标签字符顺序子序列模糊匹配（如 `btn` → Button）；空查询保持原顺序、`requireQuery` 可关闭。
+- **命令面板**：`src/components/CommandPalette.tsx` 使用 VisibleUI `Dialog` 渲染命令面板（隐藏 `DialogTitle` 保证可访问名），内部 `combobox` 输入 + `listbox` 选项、`aria-activedescendant`；支持 ↑/↓/Home/End/Enter/Esc、鼠标 hover 选中、选中项滚动入视口、命中高亮、空态复用 `noResults`；查询非空时附加 Quick actions（切换 Web/移动端文档偏好、切换 Light/Dark 模式）；选中页面通过 App `navigateFromSearch` pushState 并更新 location；删除/切换动作同步 localStorage/URL。
+- **入口**：App 全局 `keydown` 监听 `Cmd/Ctrl+K`（Meta/Ctrl 均可）打开；header 新增 `.docs-search-trigger`（**240px 宽**：图标+“搜索”+`⌘K`，≤760px 仅图标）；**按 owner 反馈移除侧栏内联搜索与 `.docs-search-kbd`，header 为唯一搜索入口**；移除 App `query`/`filteredGroups`/TextField 依赖与未使用 chrome 字段（`searchLabel`/`searchPlaceholder`/`clearSearch`）。
+- **侧栏精简**：首个分组（开始/Start）不渲染 `NavListGroup` 标题与分割线；其余分组不再传 `index`，只保留文字标签 + `::after` 发丝分割线（无 01/02 数字前缀）。
+- **样式**：`.docs-command-dialog` 顶部对齐搜索面板（`clamp(24px,12vh,120px)` 顶部留白、640px 宽、`max-height` 自适应）；`.docs-command__field/list/option/footer`、`mark` 高亮、kbd 使用 token；meta/kbd 使用 `fg-secondary` 通过 Light/Dark 对比度；≤760px 隐藏 header 搜索文案/kbd 并压缩面板高度。
+- **测试与验证**：新增 `tests/search.spec.ts` **5 条**（Ctrl+K 打开/方向键/Enter 导航/Esc 关闭；过滤+高亮+打开 Dialog 页；`btn` 模糊+空态；快捷操作切换 Light/Dark + 打开态 axe Light/Dark；header 唯一入口且侧栏无搜索）；`docs.spec` 侧栏测试改为 49 链接 / 无输入框 / 无数字前缀 / 8 个分组标签（首组无标签）；全量 `pnpm check` **exit 0**：单测 247、E2E **325 passed（5.2m）**、a11y 204、docs 98 页 + 2 索引 / 302 链接、SEO 98 页、i18n 49×2、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 gzip、CSS 81.89/10.43 gzip；刷新 60 张 visual 基线（总 160 张不变）；`check:cross-browser` 本次未重跑。
+- **记录**：README 双语、architecture、CHANGELOG、CHANGELOG-full、Blueprint 同步；CI 结果见下。
+
+**搜索提交后 CI**：待 push 后补记。

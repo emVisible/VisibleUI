@@ -1,4 +1,4 @@
-import { Suspense, lazy, startTransition, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { Suspense, lazy, startTransition, useEffect, useRef, useState, useTransition } from "react";
 import type { ComponentType, ElementType } from "react";
 import { Menu, Moon, Search, Sun, VisibleMark, X } from "@visible-ui/icons";
 import {
@@ -9,7 +9,6 @@ import {
   NavListLink,
   ScrollArea,
   Skeleton,
-  TextField,
   ToastProvider,
   VisibleUIProvider,
 } from "@visible-ui/react";
@@ -31,6 +30,7 @@ import { ModeContext } from "./mode";
 import type { TokenMode } from "./tokens";
 import { PageHeader } from "./components/PageBlocks";
 import { PlatformSwitch } from "./components/PlatformSwitch";
+import { CommandPalette } from "./components/CommandPalette";
 import { MobileDocs } from "./mobile/MobileDocs";
 import {
   hrefWithPlatform,
@@ -241,7 +241,7 @@ export function App({
   const [location, setLocation] = useState<AppLocation>(() => resolveInitialLocation(initialPath));
   const [platform, setPlatform] = useState<DocsPlatform>("web");
   const platformRef = useRef<DocsPlatform>("web");
-  const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [isPending] = useTransition();
   const mainRef = useRef<HTMLElement>(null);
@@ -448,22 +448,28 @@ export function App({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [navOpen]);
 
-  const filteredGroups = useMemo(() => {
-    const indexed = localizedNavGroups(locale).map((group, index) => ({
-      ...group,
-      index: String(index + 1).padStart(2, "0"),
-    }));
-    const q = query.trim().toLowerCase();
-    if (!q) return indexed;
-    return indexed
-      .map((group) => ({
-        ...group,
-        items: group.items.filter((item) =>
-          `${item.label} ${item.keywords} ${item.summary ?? ""}`.toLowerCase().includes(q)
-        ),
-      }))
-      .filter((group) => group.items.length > 0);
-  }, [query, locale]);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const navigateFromSearch = (slug: string) => {
+    const showMobile = platformRef.current === "mobile" && supportsMobile(slug);
+    window.history.pushState(
+      null,
+      "",
+      `${routePath(locale, slug)}${showMobile ? "?platform=mobile" : ""}`
+    );
+    startTransition(() => setLocation({ locale, slug, notFound: false }));
+    setNavOpen(false);
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  };
 
   const Page = location.notFound
     ? undefined
@@ -514,6 +520,17 @@ export function App({
             <span className="docs-brand__version">v0.7</span>
           </a>
           <span className="docs-header__spacer" />
+          <button
+            type="button"
+            className="docs-search-trigger"
+            aria-keyshortcuts="Meta+K Control+K"
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search size={14} aria-hidden="true" />
+            <span className="docs-search-trigger__label">{chrome.searchTrigger}</span>
+            <kbd className="docs-search-trigger__kbd">⌘K</kbd>
+            <span className="docs-visually-hidden">{chrome.searchShortcutLabel}</span>
+          </button>
           {mobileSupported ? (
             <PlatformSwitch
               platform={effectivePlatform}
@@ -572,53 +589,28 @@ export function App({
             data-open={navOpen ? "true" : undefined}
             aria-label={chrome.navLabel}
           >
-            <TextField
-              size="sm"
-              aria-label={chrome.searchLabel}
-              placeholder={chrome.searchPlaceholder}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              leading={<Search size={14} aria-hidden="true" />}
-              trailing={
-                query ? (
-                  <button
-                    type="button"
-                    className="docs-search-clear"
-                    aria-label={chrome.clearSearch}
-                    onClick={() => setQuery("")}
-                  >
-                    <X size={13} aria-hidden="true" />
-                  </button>
-                ) : undefined
-              }
-            />
             <ScrollArea className="docs-sidebar__scroll" scrollbar="hidden">
               <NavList aria-label={chrome.navLabel} className="docs-nav">
-                {filteredGroups.length === 0 ? (
-                  <p className="docs-nav__empty">{chrome.noResults(query.trim())}</p>
-                ) : (
-                  filteredGroups.map((group) => (
-                    <NavListGroup
-                      key={group.title}
-                      index={group.index}
-                      label={group.title}
-                      columns={group.columns ?? 1}
-                    >
-                      {group.items.map((item) => (
-                        <NavListLink
-                          key={item.slug}
-                          href={hrefWithPlatform(routePath(locale, item.slug), platform, item.slug)}
-                          current={!location.notFound && route === item.slug}
-                          onMouseEnter={() => preloadPage(item.slug)}
-                          onFocus={() => preloadPage(item.slug)}
-                          onClick={() => setNavOpen(false)}
-                        >
-                          {item.label}
-                        </NavListLink>
-                      ))}
-                    </NavListGroup>
-                  ))
-                )}
+                {localizedNavGroups(locale).map((group, index) => (
+                  <NavListGroup
+                    key={group.title}
+                    label={index === 0 ? undefined : group.title}
+                    columns={group.columns ?? 1}
+                  >
+                    {group.items.map((item) => (
+                      <NavListLink
+                        key={item.slug}
+                        href={hrefWithPlatform(routePath(locale, item.slug), platform, item.slug)}
+                        current={!location.notFound && route === item.slug}
+                        onMouseEnter={() => preloadPage(item.slug)}
+                        onFocus={() => preloadPage(item.slug)}
+                        onClick={() => setNavOpen(false)}
+                      >
+                        {item.label}
+                      </NavListLink>
+                    ))}
+                  </NavListGroup>
+                ))}
               </NavList>
             </ScrollArea>
           </aside>
@@ -676,6 +668,17 @@ export function App({
           </main>
         </div>
           </div>
+          <CommandPalette
+            open={searchOpen}
+            onOpenChange={setSearchOpen}
+            locale={locale}
+            platform={platform}
+            mode={mode}
+            chrome={chrome}
+            onNavigate={navigateFromSearch}
+            onPlatformChange={changePlatform}
+            onModeChange={setMode}
+          />
         </ToastProvider>
         </VisibleUIProvider>
       </ModeContext.Provider>

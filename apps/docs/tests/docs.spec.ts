@@ -11,7 +11,7 @@ test.describe("docs shell & routing", () => {
     await expect(page).toHaveTitle("VisibleUI — 统一主题的设计系统");
     await expect(page.getByText("简约锐利的现代 UI 组件库", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "颜色模式" })).toBeVisible();
-    await expect(page.getByLabel("搜索文档")).toBeVisible();
+    await expect(page.locator(".docs-header .docs-search-trigger")).toBeVisible();
     await expect(page.locator('.docs-link-card[href^="/zh/start/quick-start"]')).toHaveCount(1);
     await expect(page.locator(".docs-manifest")).toContainText("单一令牌源");
     await expect(page.locator(".docs-manifest")).toContainText("直角与发丝线");
@@ -195,26 +195,18 @@ test.describe("docs shell & routing", () => {
     }
   });
 
-  test("sidebar search filters pages, shows empty state and clears", async ({ page }) => {
+  test("sidebar lists pages without inline search or group indices", async ({ page }) => {
     await openRoute(page, "overview");
-    const search = page.getByLabel("搜索文档");
     await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
-
-    await search.fill("对话框");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveText("Dialog");
-
-    await search.fill("颜色");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(1);
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveText("颜色");
-
-    await search.fill("zzzz");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(0);
-    await expect(page.locator(".docs-nav__empty")).toContainText("没有匹配「zzzz」");
-
-    await page.getByRole("button", { name: "清空搜索" }).click();
-    await expect(search).toHaveValue("");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
+    await expect(page.locator("#docs-sidebar input")).toHaveCount(0);
+    await expect(page.locator("#docs-sidebar .docs-search-kbd")).toHaveCount(0);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__index")).toHaveCount(0);
+    const labels = page.locator("#docs-sidebar .vis-nav-list__label");
+    await expect(labels).toHaveCount(8);
+    await expect(labels.first()).toContainText("基础");
+    await expect(labels.first()).not.toContainText(/\d/);
+    await expect(page.locator("#docs-sidebar")).not.toContainText("01 开始");
+    await expect(page.locator(".docs-header .docs-search-trigger")).toBeVisible();
   });
 
   test("tokens page filters the manifest table", async ({ page }) => {

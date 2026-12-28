@@ -2,6 +2,15 @@
 
 VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.md`; package versions are `0.7.0-beta.1` and npm publication of the first beta is pending registry credentials. Version notes are grouped by milestone (v0.7 is the current Forge milestone, executed through M7 local closeout — full evidence in `docs/internal/blueprint-v0.7.md` §9.11).
 
+## Unreleased — 2026-12-28 · Docs 全局搜索（Cmd/Ctrl+K）
+
+- **全局命令搜索**：新增 `src/search.ts`（`searchDocs` 评分：标签/关键词/摘要/分组包含 + 标签顺序子序列模糊匹配，多 token AND）与 `src/components/CommandPalette.tsx`（VisibleUI `Dialog` + `combobox`/`listbox`，`aria-activedescendant`、↑/↓/Home/End/Enter/Esc、鼠标光标跟随、自动滚动到当前项、命中 `<mark>` 高亮、空态提示）；答案集为本地化导航页面（49 项）+ 快捷操作（切换 Web/移动端偏好、切换 Light/Dark 模式，查询非空时参与匹配）。
+- **入口**：App 全局 `keydown` 监听 `Cmd/Ctrl+K` 打开；header 新增 `.docs-search-trigger`（240px 宽：Search 图标 + 文案 + `⌘K` kbd，≤760px 仅图标）；**侧栏移除内联搜索与快捷提示，header 为唯一搜索入口**；侧栏首个分组（开始/Start）不渲染标题与分割线，其余分组去掉 01/02 数字前缀，仅保留文字标签 + 发丝分割线，并移除相关 `query`/`filteredGroups`/TextField 代码与未使用文案字段。
+- **样式/可访问性**：`.docs-command-dialog` 覆盖 Dialog 弹窗为顶部对齐搜索面板；`docs-command__*` 列表/选项/脚注样式使用 token；kbd/meta 用 fg-secondary 满足对比度；Light/Dark 打开态 axe 0 critical/serious。
+- **测试**：新增 `tests/search.spec.ts` 5 条（Ctrl+K 打开 + 方向键 + Enter 导航 + Esc 关闭；全局过滤/highlight/打开 Dialog 页；btn 模糊匹配 + 空态；快捷操作切换 Light/Dark + 弹窗 axe Light/Dark；header 为唯一入口且侧栏无内联搜索/快捷提示）；`docs.spec` 侧栏测试改为 49 链接 / 无输入框 / 无数字前缀 / 8 个分组标签（首组无标签）；刷新 visual 基线（header 搜索按钮宽度、侧栏结构、移动端 header）。
+- **验证**：全量 `pnpm check` exit 0：单测 247、E2E **325 passed（5.2m）**、a11y 204、docs 98 页 + 2 索引 / 302 链接、SEO 98 页、i18n 49×2、对比度 388、`check:pack` 5 包、体积不回归；刷新 60 张 visual 基线（header 搜索触发 / 侧栏结构 / 移动端 header），总 160 张不变；`check:cross-browser` 未重跑。
+- **文档**：README 双语、architecture、CHANGELOG、本文件与 Blueprint §9.15 同步。
+
 ## Unreleased — 2026-12-27 · Docs UX 第二轮（移除独立组件索引页、简介索引可交互、平台偏好持久化、移动端手持设备样张）
 
 - **移除侧栏 Component index 与独立路由**：`routes.ts` 移除 `start/components`，`/start/components` 重定向到简介（overview）；删除 `ComponentsIndexPage` 与 `content/start/components.ts`，侧栏/搜索/llms 与 static pages 变为 **49 路由 / 98 静态页 / 98 llms 页 / 302 链接**；quick-start / style-prompt next links、NavList 示例、P0DocsPage breadcrumb、CatalogSpecimen 内部链接替换为有效路由（overview / components/button / theming）；`generate-llms.mjs` 摘要组件数 31 → 37。

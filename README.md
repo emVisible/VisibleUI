@@ -106,6 +106,7 @@ pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, 
 - Docs routes: `/` (English introduction), `/zh` (Chinese introduction), `/start/{quick-start,desktop,style-prompt,components}`, `/foundations/{colors,typography,motion,tokens,contracts,theming}`, `/components/<name>`, `/patterns`; Chinese mirrors under `/zh/...`.
 - **Bilingual + static:** every page is pre-rendered with localized metadata, canonical/hreflang alternates, JSON-LD, sitemap and robots files.
 - **AI-readable:** `pnpm docs:generate` writes `/llms.txt`, `/zh/llms.txt` and per-page Markdown mirrors; `pnpm docs:check` fails on stale files or dead internal links.
+- **Global search:** press `⌘K` (or `Ctrl+K`) anywhere, or use the wide header search trigger, to open a keyboard-driven command palette with fuzzy page matching, highlighted results and quick Light/Dark and Web/Mobile actions. The sidebar has no duplicate inline search; its groups keep text dividers without numeric prefixes.
 - **Platform switch:** supported component pages and Quick start show a `Web / 移动端` switch in the site header (`?platform=mobile`) that swaps only the content pane. The choice is saved across navigation and reloads (and kept while visiting Web-only components) until you switch back; mobile component guides keep a distinct specimen plate and the same section rhythm.
 - **Theme Contract v1:** `/foundations/theming` documents brand overrides (Ledger example, 194 extra contrast pairs), `data-density="compact"`, `data-shape="soft"` and opt-in shadow variables while Visible stays the default.
 - **Docs Specimen:** all 38 component pages open with a numbered, live specimen plate above the fold (7 of 8 overlay pages show an open-state specimen; Combobox stays closed to keep the page accessible); the introduction embeds a 38-card live, interactive component index; mobile guides use a distinct handset specimen plate; Playground code is collapsed behind an accessible toggle.
@@ -225,6 +226,7 @@ pnpm check        # 单测、对比度、构建、类型检查、体积、打包
 - 文档路由：`/`（英文简介）、`/zh`（中文简介）、`/start/{quick-start,desktop,style-prompt,components}`、`/foundations/{colors,typography,motion,tokens,contracts,theming}`、`/components/<name>`、`/patterns`，中文位于 `/zh/...`。
 - **静态双语**：每页带本地化 metadata、canonical/hreflang、JSON-LD、sitemap 与 robots。
 - **AI 可读**：`pnpm docs:generate` 生成 `/llms.txt`、`/zh/llms.txt` 与逐页 Markdown；`pnpm docs:check` 校验过期与站内死链。
+- **全局搜索**：在任意页面按 `⌘K`（或 `Ctrl+K`），或点击加宽的 header 搜索入口，打开键盘驱动的命令面板；支持模糊匹配页面、命中高亮、快速切换 Web / 移动端与 Light / Dark。侧栏不再重复放内联搜索；分组只保留文字与分割线，不带数字前缀。
 - **平台切换**：支持的组件页与快速开始在页面 header 提供 `Web / 移动端`（`?platform=mobile`），只切换正文。选择会跨导航与刷新保存（进入仅 Web 的组件页时也保留），直到手动切回；移动端组件页带独立的手持设备样张 plate 与一致的章节间距。
 - **Theme Contract v1**：`/foundations/theming` 说明品牌覆盖（Ledger 示例，额外 194 组对比度）、`data-density="compact"`、`data-shape="soft"` 与可选阴影变量；Visible 仍是默认主题。
 - **Docs Specimen**：全部 38 个组件页首屏即编号实时样张（8 个叠层页中 7 个展示真实打开态，Combobox 保持闭合以保证页面可访问性）；简介直接内嵌 38 张可交互的活体组件索引；移动端指南使用独立的手持设备样张 plate；Playground 代码默认折叠并可通过可访问开关展开。
