@@ -354,4 +354,4 @@ tier: standard
 - **验证**：`pnpm --filter @visible-ui/docs build` **100 页**；`pnpm docs:generate` 100 篇 + 2 索引 / **382 条链接**；`pnpm docs:check` / `check:i18n` / `check:seo` / `check:style-prompt` PASS；`pnpm check` **exit 0**：单测 247（React 158）、E2E **323 passed（5.2m）**（新增 1 条 mobile plate/spacing 测试；`docs.spec` 16 passed）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 kB gzip、CSS 81.89/10.43 kB gzip；刷新 59 张 visual 全页基线与 2 张 `plate-chart-*` 基线（总 160 张不变）；`check:cross-browser` 本次未重跑。
 - **记录**：CHANGELOG / CHANGELOG-full / architecture / README / CONTRIBUTING 同步；提交与 push 后 CI 结果见下。
 
-**Docs UX 提交后 CI**：待 push 后补记。
+**Docs UX 提交后 CI**：commit `4e28420` 的 CI run `52236333644` 失败 1 条——`docs.spec.ts` 的 reduced-motion hero 测试在 Linux 冷启动时早于 hydration effect 读取 `data-hero-field`（SSR 初始 `running` 属预期，非产品缺陷）；改为 Playwright auto-retry 断言后提交 `cbc2dfa`，CI run `52237718022` **success**（9m58s，`pnpm check` 全绿含 E2E 323）。

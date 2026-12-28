@@ -10,6 +10,7 @@ VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.m
 - **移动端 docs 对齐**：`MobileDocs` 对 `components/*` 移动档渲染 `SpecimenPlate`（复用 `CatalogSpecimen`，meta `REACT NATIVE · PREVIEW`，caption 来自 catalog captions / mobile chart caption）；`.docs-mobile-doc` 改为 flex column gap 40px（≤760px 为 30px），修复 用法 / Props / 触控与无障碍 / 验证状态 直接堆叠问题。`CatalogSpecimen` 新增 `preview` 变体用于索引卡（overlay 预览以闭合/静态呈现，避免打开态 menu/popover/select 的 document 级键盘处理影响页面 Escape/inert）；索引卡改为 `div` + 单 overlay `.docs-link-card__link`（消除嵌套 `<a>` 与 hydration console error，仍整卡单链接且 38 tab 停靠）；`CatalogSpecimen` 增补 button/badge/text-field captions，chart caption 去掉 Web-only SVG 表述；Menu/Popover 标本保持 `modal={false}`。
 - **验证**：`pnpm --filter @visible-ui/docs build` 100 页；`pnpm docs:generate` 100 篇 + 2 索引 / **382 链接**；全量 `pnpm check` **exit 0**：单测 247、E2E **323 passed（5.2m）**（新增 mobile plate/spacing 测试）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 gzip、CSS 81.89/10.43 gzip 不回归；刷新 59 张 visual 基线（header v0.7 / 支持页 header 平台切换 / 简介整合 / 响应式 header）与 2 张 `plate-chart-*`（caption），总 PNG 基线仍 160。
 - **未验证**：沿用 §9.11–§9.12（npm 发布暂缓、人工读屏/Android/TalkBack、5 人盲看、Combobox 打开态样张等）；`check:cross-browser` 本次未重跑。
+- **CI 修正**：Linux CI run `52236333644` 捕获 `docs.spec.ts` reduced-motion hero 测试在 hydration effect 前读取 `data-hero-field` 的时序问题（SSR 初始 `running` 属预期）；改为 Playwright auto-retry 断言（`cbc2dfa`），run `52237718022` success（9m58s）。
 
 ## Unreleased — 2026-12-27 · v0.7 Forge（M1–M7 本地收口）
 
