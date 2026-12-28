@@ -378,4 +378,4 @@ tier: standard
 - **测试与验证**：新增 `tests/search.spec.ts` **5 条**（Ctrl+K 打开/方向键/Enter 导航/Esc 关闭；过滤+高亮+打开 Dialog 页；`btn` 模糊+空态；快捷操作切换 Light/Dark + 打开态 axe Light/Dark；header 唯一入口且侧栏无搜索）；`docs.spec` 侧栏测试改为 49 链接 / 无输入框 / 无数字前缀 / 8 个分组标签（首组无标签）；全量 `pnpm check` **exit 0**：单测 247、E2E **325 passed（5.2m）**、a11y 204、docs 98 页 + 2 索引 / 302 链接、SEO 98 页、i18n 49×2、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 gzip、CSS 81.89/10.43 gzip；刷新 60 张 visual 基线（总 160 张不变）；`check:cross-browser` 本次未重跑。
 - **记录**：README 双语、architecture、CHANGELOG、CHANGELOG-full、Blueprint 同步；CI 结果见下。
 
-**搜索提交后 CI**：待 push 后补记。
+**搜索提交后 CI**：commit `cef4e5f` 的 CI run `52264401528` **success**（11m56s，`pnpm check` 全绿，含 E2E 325）。
