@@ -365,4 +365,4 @@ tier: standard
 - **测试与基线**：docs 测试改为 49 路由 / 49 侧栏链接；platform 新增 1 条（共 8 条 + 移动档 axe）；刷新 `plate-link-*`、`plate-nav-list-*` 4 张（文案变化）与 visual 全页基线（侧栏移除、移动 plate、交互卡片等）；总 PNG 基线仍 160。
 - **验证**：`pnpm --filter @visible-ui/docs build` **98 页**；`pnpm docs:generate` 98 篇 + 2 索引 / **302 链接**；`docs:check` / `check:i18n`（49×2）/ `check:seo`（98 页 / 98 sitemap）/ `check:style-prompt` / `typecheck` PASS；全量 `pnpm check` **exit 0**：单测 247、E2E **320 passed（5.1m）**（a11y 204、platform 8、docs 16）、对比度 388、`check:pack` 5 包、React JS 101.65/23.63 kB gzip、CSS 81.89/10.43 kB gzip、docs 98 页 + 2 索引 / 302 链接、SEO 98 页 / 98 sitemap、i18n 49×2；刷新 59 张 visual 全页基线与 4 张 plate 基线（`plate-link-*` / `plate-nav-list-*`，总 160 张不变）；`check:cross-browser` 本次未重跑；未验证项沿用 §9.11–§9.12。
 
-**Docs UX 第二轮提交后 CI**：待 push 后补记。
+**Docs UX 第二轮提交后 CI**：commit `387ab61` 的 CI run `52245394113` **success**（11m14s，`pnpm check` 全绿，含 E2E 320）。
