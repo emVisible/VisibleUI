@@ -61,7 +61,7 @@ test.describe("docs shell & routing", () => {
     ).toHaveCount(38);
   });
 
-  test("patterns page switches four task pages with tabs", async ({ page }) => {
+  test("patterns page switches eight task pages with tabs", async ({ page }) => {
     await openRoute(page, "patterns");
     const tabs = page.getByRole("tablist", { name: "模式示例" });
     await expect(tabs.getByRole("tab")).toHaveCount(8);

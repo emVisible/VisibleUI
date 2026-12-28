@@ -8,7 +8,7 @@ Use @visible-ui/react and @visible-ui/charts/web inside the renderer process exa
 
 ### Same components
 
-The 31 Web components, chart presets and advanced chart primitives keep one API and one DTCG palette inside Electron, so desktop and Web share docs, tests and tokens.
+The 37 Web components, chart presets and advanced chart primitives keep one API and one DTCG palette inside Electron, so desktop and Web share docs, tests and tokens.
 
 ### Thin shell
 

@@ -38,35 +38,41 @@ test.describe("Theme Contract v1 (V7-T07–T10)", () => {
     );
   });
 
-  test("DataTable inherits compact density from an ancestor, explicit prop wins", async ({
+  test("DataTable density prop wins over an ancestor compact setting for cells and headers", async ({
     page,
   }) => {
     await openRoute(page, "components/data-table");
-    const cell = page.locator(".vis-data-table .vis-table__td").first();
+    const table = page.locator(".docs-demo .vis-data-table").first();
+    const cell = table.locator(".vis-table__td").first();
+    const header = table.locator(".vis-table__head .vis-table__th").first();
     await expect(cell).toHaveCSS("padding-top", "10px");
+    await expect(header).toHaveCSS("padding-top", "10px");
 
-    // The docs demo passes density="comfortable" explicitly; omit the prop here
-    // to simulate the default inherited case, then re-add explicit props.
+    // Simulate the omitted-prop case by moving the same demo table under a
+    // compact ancestor, then re-apply explicit density values on the table.
     await page.evaluate(() => {
-      const table = document.querySelector(".vis-data-table")!;
-      table.removeAttribute("data-density");
+      const dataTable = document.querySelector(".docs-demo .vis-data-table")!;
+      dataTable.removeAttribute("data-density");
       const wrapper = document.createElement("div");
       wrapper.dataset.density = "compact";
       wrapper.setAttribute("data-test-ancestor", "");
-      table.parentNode!.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
+      dataTable.parentNode!.insertBefore(wrapper, dataTable);
+      wrapper.appendChild(dataTable);
     });
     await expect(cell).toHaveCSS("padding-top", "6px");
+    await expect(header).toHaveCSS("padding-top", "7px");
 
     await page.evaluate(() => {
-      document.querySelector(".vis-data-table")!.setAttribute("data-density", "comfortable");
+      document.querySelector(".docs-demo .vis-data-table")!.setAttribute("data-density", "comfortable");
     });
     await expect(cell).toHaveCSS("padding-top", "10px");
+    await expect(header).toHaveCSS("padding-top", "10px");
 
     await page.evaluate(() => {
-      document.querySelector(".vis-data-table")!.setAttribute("data-density", "compact");
+      document.querySelector(".docs-demo .vis-data-table")!.setAttribute("data-density", "compact");
     });
     await expect(cell).toHaveCSS("padding-top", "6px");
+    await expect(header).toHaveCSS("padding-top", "7px");
   });
 
   test("theming page has no axe violations in Light/Dark", async ({ page }) => {

@@ -12,10 +12,10 @@ test.describe("v0.7 task recipes", () => {
     await expect(panel.getByText("请输入有效的工作邮箱。")).toBeVisible();
     await expect(panel.getByText("密码至少需要 8 个字符。")).toBeVisible();
 
-    await panel.getByLabel("工作邮箱").fill("ada@acme.test");
+    await panel.getByLabel("工作邮箱").fill("grace@acme.test");
     await panel.getByLabel("密码").fill("password123");
     await panel.getByRole("button", { name: "登录", exact: true }).click();
-    await expect(panel.getByText("已登录：ada@acme.test")).toBeVisible();
+    await expect(panel.getByText("已登录：grace@acme.test")).toBeVisible();
 
     await panel.getByRole("button", { name: "保存偏好" }).click();
     await expect(panel.getByText("本会话偏好已保存。")).toBeVisible();
@@ -42,6 +42,33 @@ test.describe("v0.7 task recipes", () => {
     await confirm.getByRole("button", { name: "删除" }).click();
     await expect(confirm).toBeHidden();
     await expect(panel.getByRole("cell", { name: "New Member" })).toHaveCount(0);
+  });
+
+  test("table CRUD keeps ids unique after deleting a row", async ({ page }) => {
+    await openRoute(page, "patterns");
+    await page.getByRole("tab", { name: "表格 CRUD" }).click();
+    const panel = page.locator(".vis-tabs__panel:not([hidden])");
+
+    const grace = panel.locator("tbody tr", { hasText: "Grace Hopper" });
+    await grace.getByRole("button", { name: "删除" }).click();
+    const confirm = page.getByRole("dialog", { name: "删除成员？" });
+    await confirm.getByRole("button", { name: "删除" }).click();
+    await expect(confirm).toBeHidden();
+
+    await panel.getByRole("button", { name: "新增成员" }).click();
+    const addDialog = page.getByRole("dialog", { name: "新增成员" });
+    await addDialog.getByLabel("姓名").fill("New Member");
+    await addDialog.getByLabel("邮箱").fill("new@acme.test");
+    await addDialog.getByRole("button", { name: "保存成员" }).click();
+    await expect(addDialog).toBeHidden();
+    await expect(panel.getByRole("cell", { name: "New Member" })).toBeVisible();
+
+    const row = panel.locator("tbody tr", { hasText: "New Member" });
+    await row.getByRole("button", { name: "删除" }).click();
+    const confirmAgain = page.getByRole("dialog", { name: "删除成员？" });
+    await confirmAgain.getByRole("button", { name: "删除" }).click();
+    await expect(panel.getByRole("cell", { name: "New Member" })).toHaveCount(0);
+    await expect(panel.getByRole("cell", { name: "Alan Turing" })).toBeVisible();
   });
 
   test("theme switch composes brand, density, shape and shadow", async ({ page }) => {

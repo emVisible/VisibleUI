@@ -12,7 +12,7 @@ import type { ComponentProps, ComponentRef, HTMLAttributes, RefObject } from "re
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
@@ -138,12 +138,12 @@ export const DialogContent = forwardRef<
   const context = useContext(DialogContext);
   const messages = useMessages();
   const resolvedCloseLabel = closeLabel ?? messages.dialogClose;
-  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
+  const portalAttrs = usePortalAttributes(Boolean(context?.open), context?.triggerRef);
 
   return (
     <DialogPrimitive.Portal container={portalContainer}>
-      <DialogPrimitive.Backdrop className="vis-dialog__backdrop" data-mode={portalMode} />
-      <DialogPrimitive.Viewport className="vis-dialog__viewport" data-mode={portalMode}>
+      <DialogPrimitive.Backdrop className="vis-dialog__backdrop" {...portalAttrs} />
+      <DialogPrimitive.Viewport className="vis-dialog__viewport" {...portalAttrs}>
         <DialogPrimitive.Popup
           ref={ref}
           className={cx("vis-dialog__popup", className)}

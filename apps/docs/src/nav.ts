@@ -336,8 +336,8 @@ const patterns: NavItem[] = [
     slug: "patterns",
     label: "模式",
     keywords:
-      "patterns 模式 设置页 settings 表单错误 form errors 确认 撤销 confirm undo 表格工具栏 table toolbar",
-    summary: "四个真实任务页，用 Tabs 切换设置、表单、确认撤销与表格工具栏。",
+      "patterns 模式 设置页 settings 表单错误 form errors 确认 撤销 confirm undo 表格工具栏 table toolbar 登录 auth 表格 CRUD 主题切换 theme switch TanStack",
+    summary: "八个真实任务页，用 Tabs 切换设置、表单、确认撤销、表格工具栏、登录安全、成员 CRUD、主题切换与 TanStack 网格。",
   },
 ];
 

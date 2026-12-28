@@ -23,7 +23,8 @@ PLATE 22ProgressWEB · REACT 19
 | --- | --- | --- | --- |
 | value | number \| null | — | 当前值；null 表示不确定态。 |
 | min / max | number | 0 / 100 | 数值范围与 aria 属性。 |
-| label / showValue | ReactNode / boolean | true | 可见标签与百分比读数。 |
+| label | ReactNode | — | 可见标签，同时为进度条命名。 |
+| showValue | boolean | true | 确定态是否显示百分比读数。 |
 | tone | "accent" \| "success" \| "warning" \| "danger" | "accent" | 语义条形颜色。 |
 | getAriaValueText / formatValue | function | — | 读屏用 aria-valuetext / 显示格式。 |
 | aria-label | string | — | 无可见标签时的无障碍名称。 |

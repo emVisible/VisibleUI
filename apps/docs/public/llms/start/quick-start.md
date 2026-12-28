@@ -24,7 +24,7 @@ Only required for repository tooling and tests, not for installing or using the 
 
 ## Install
 
-Install tokens and React components from npm; React 19 is supplied by the app. The separate @visible-ui/native package is a Preview for the React Native theme and components.
+Install tokens and React components with the command below; React 19 is supplied by the app. Registry publication of 0.7.0-beta.1 is pending, so until then use the packed tarballs (pnpm pack in packages/*) with npm overrides. The separate @visible-ui/native package is a Preview for the React Native theme and components.
 
 **Terminal**
 
@@ -32,7 +32,7 @@ Install tokens and React components from npm; React 19 is supplied by the app. T
 pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
-Version 0.7.0-beta.1 (MIT). The repository consumes the same package exports; contributor commands live in CONTRIBUTING.md.
+Version 0.7.0-beta.1 (MIT). Until npm serves this version, pnpm pack produces installable tarballs; contributor commands live in CONTRIBUTING.md.
 
 ## Import styles
 

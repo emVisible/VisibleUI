@@ -2,7 +2,7 @@
 
 - Status: accepted (2026-12-25, owner decision 5A)
 - Scope: `@visible-ui/react` `DataTable`, `Table`, docs Patterns recipe `tanstack-grid`
-- Related: `docs/blueprint-v0.7.md` V7-T19–T20
+- Related: `docs/internal/blueprint-v0.7.md` V7-T19–T20
 
 ## Context
 

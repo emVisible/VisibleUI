@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
@@ -99,7 +99,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     if (!isControlled) setInnerOpen(nextOpen);
     onOpenChange?.(nextOpen);
   };
-  const portalMode = usePortalMode(open, triggerRef);
+  const portalAttrs = usePortalAttributes(open, triggerRef);
   const setTriggerRef = (node: HTMLButtonElement | null) => {
     triggerRef.current = node;
     assignRef(ref, node);
@@ -156,7 +156,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             sideOffset={4}
             alignItemWithTrigger={alignItemWithTrigger}
             className="vis-select-positioner"
-            data-mode={portalMode}
+            {...portalAttrs}
           >
             <SelectPrimitive.Popup className="vis-select-popup">
               {options.length === 0 ? (

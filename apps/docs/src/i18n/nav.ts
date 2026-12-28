@@ -182,7 +182,7 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
   "components/pagination": { label: "Pagination", summary: "Page navigation with controlled/uncontrolled page, ellipses and localized labels." },
   patterns: {
     label: "Patterns",
-    summary: "Four real task pages, switched with tabs: settings, form errors, confirm & undo, table toolbar.",
+    summary: "Eight real task pages, switched with tabs: settings, form errors, confirm & undo, table toolbar, sign-in & security, member CRUD, theme switch and TanStack grid.",
   },
 };
 

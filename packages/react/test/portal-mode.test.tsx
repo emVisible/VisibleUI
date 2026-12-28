@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
@@ -28,6 +28,34 @@ describe("portaled layers inherit the nearest data-mode", () => {
     await user.click(screen.getByRole("combobox", { name: "Font" }));
     const listbox = await screen.findByRole("listbox");
     expect(listbox.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
+  });
+
+  it("Select listbox carries the trigger subtree density and shape", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-mode="light" data-density="compact" data-shape="soft">
+        <Select label="Font" options={options} />
+      </div>
+    );
+    await user.click(screen.getByRole("combobox", { name: "Font" }));
+    const listbox = await screen.findByRole("listbox");
+    const portal = listbox.closest("[data-density]");
+    expect(portal).toHaveAttribute("data-density", "compact");
+    expect(portal).toHaveAttribute("data-shape", "soft");
+  });
+
+  it("Select supports controlled open state and onOpenChange", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <Select label="Font" options={options} open={false} onOpenChange={onOpenChange} />
+    );
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("combobox", { name: "Font" }));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(true));
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    rerender(<Select label="Font" options={options} open onOpenChange={onOpenChange} />);
+    expect(await screen.findByRole("listbox")).toBeVisible();
   });
 
   it("Dialog backdrop and viewport carry the trigger subtree mode", async () => {

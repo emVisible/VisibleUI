@@ -30,7 +30,7 @@ pnpm test:e2e         # Playwright / axe / screenshot baselines
 
 ## React Native theme
 
-v0.1 ships an RN theme generated from the same JSON (@visible-ui/native); RN component pilots are planned for the next stage. Sizes, weights, leading and durations are converted to numbers, while font families stay as fallback arrays.
+The same JSON generates the React Native theme and 14 Preview components in @visible-ui/native (plus the /theme provider); @visible-ui/charts/native is also Preview. Sizes, weights, leading and durations are converted to numbers, while font families stay as fallback arrays.
 
 **theme.ts**
 

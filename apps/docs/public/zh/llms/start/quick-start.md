@@ -24,7 +24,7 @@ react 与 react-dom ≥ 19 作为 peerDependencies 由应用提供；行为原�
 
 ## 安装
 
-从 npm 安装令牌与 React 组件包；React 19 由应用提供。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。
+用下面的命令安装令牌与 React 组件包；React 19 由应用提供。0.7.0-beta.1 的 npm 发布暂缓，在此之前通过 pnpm pack（packages/*）生成 tarball 并用 npm overrides 安装。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。
 
 **终端**
 
@@ -32,7 +32,7 @@ react 与 react-dom ≥ 19 作为 peerDependencies 由应用提供；行为原�
 pnpm add @visible-ui/tokens @visible-ui/react
 ```
 
-版本 0.7.0-beta.1（MIT）。仓库内消费同一套包导出；贡献者命令见 CONTRIBUTING.md。
+版本 0.7.0-beta.1（MIT）。npm 暂未提供该版本前，可用 pnpm pack 生成可安装的 tarball；贡献者命令见 CONTRIBUTING.md。
 
 ## 引入样式
 

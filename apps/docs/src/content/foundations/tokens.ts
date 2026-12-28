@@ -37,7 +37,7 @@ theme.motion.duration.base;     // 220 (ms)`,
   terminalFilename: "Terminal",
   nativeTitle: "React Native theme",
   nativeDescription:
-    "v0.1 ships an RN theme generated from the same JSON (@visible-ui/native); RN component pilots are planned for the next stage. Sizes, weights, leading and durations are converted to numbers, while font families stay as fallback arrays.",
+    "The same JSON generates the React Native theme and 14 Preview components in @visible-ui/native (plus the /theme provider); @visible-ui/charts/native is also Preview. Sizes, weights, leading and durations are converted to numbers, while font families stay as fallback arrays.",
   catalogTitle: "Token catalog",
   catalogDescription:
     "Shows the current mode's semantic colors plus all primitive / scale tokens by default. Type a keyword to filter by path, CSS variable, value or description.",
@@ -94,7 +94,7 @@ theme.motion.duration.base;     // 220（ms）`,
   terminalFilename: "终端",
   nativeTitle: "React Native 主题",
   nativeDescription:
-    "v0.1 交付由同一 JSON 生成的 RN 主题（@visible-ui/native）；RN 组件试点放在下一阶段。尺寸、字重、行高与时长已转换为数值，字体族保留为可回退数组。",
+    "同一份 JSON 生成 @visible-ui/native 的 React Native 主题与 14 个 Preview 组件（含 /theme Provider）；@visible-ui/charts/native 同样为 Preview。尺寸、字重、行高与时长已转换为数值，字体族保留为可回退数组。",
   catalogTitle: "令牌目录",
   catalogDescription:
     "默认展示当前模式的语义色与全部 primitive / 尺度令牌。输入关键词可筛选路径、CSS 变量、值或说明。",

@@ -25,6 +25,8 @@ These names are a public contract (semver-stable within the 0.x line; renames re
 
 Precedence: **component-level `--vis-<component>-*` variable → public semantic variable → DTCG default**. Consumer CSS is unlayered and therefore beats the library's `@layer vis-components`; if you use layers yourself, place overrides in a layer declared after `vis-components` or leave them unlayered.
 
+Portal boundary: Dialog, Drawer, Menu, Popover, Tooltip, Select and Combobox copy the nearest trigger-subtree `data-mode`, `data-density` and `data-shape` into their portals, so compact density and soft shape reach portaled popups. Caller-defined brand variables on a subtree do not cross the portal boundary — set brand variables on `<html>` / `<body>` (or pass `portalContainer` to keep an overlay inside the themed subtree). Toast follows the document/portal root.
+
 ## Brand overrides
 
 Override the accent family, focus ring and chart series for each mode. The contract-tested example is the **Ledger** brand fixture in `packages/tokens/test/fixtures/ledger-brand.json` (cobalt accent + cool chart series), applied in `apps/docs/src/content/foundations/theming.ts` and checked by `pnpm check:contrast` (Visible 194 pairs + Ledger 194 pairs = 388 checks).

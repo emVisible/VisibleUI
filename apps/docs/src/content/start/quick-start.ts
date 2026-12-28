@@ -79,10 +79,10 @@ theme.motion.duration.base;   // 220 (ms)`,
   ],
   installTitle: "Install",
   installDescription:
-    "Install tokens and React components from npm; React 19 is supplied by the app. The separate @visible-ui/native package is a Preview for the React Native theme and components.",
+    "Install tokens and React components with the command below; React 19 is supplied by the app. Registry publication of 0.7.0-beta.1 is pending, so until then use the packed tarballs (pnpm pack in packages/*) with npm overrides. The separate @visible-ui/native package is a Preview for the React Native theme and components.",
   installFilename: "Terminal",
   installCaption:
-    "Version 0.7.0-beta.1 (MIT). The repository consumes the same package exports; contributor commands live in CONTRIBUTING.md.",
+    "Version 0.7.0-beta.1 (MIT). Until npm serves this version, pnpm pack produces installable tarballs; contributor commands live in CONTRIBUTING.md.",
   stylesTitle: "Import styles",
   stylesDescription:
     "Explicitly import token CSS and component CSS at the app entry; component styles live in @layer vis-tokens, vis-base, vis-components, vis-utils, and overrides should prefer component-level --vis-<component>-* variables.",
@@ -230,9 +230,9 @@ theme.motion.duration.base;   // 220（ms）`,
   ],
   installTitle: "安装",
   installDescription:
-    "从 npm 安装令牌与 React 组件包；React 19 由应用提供。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。",
+    "用下面的命令安装令牌与 React 组件包；React 19 由应用提供。0.7.0-beta.1 的 npm 发布暂缓，在此之前通过 pnpm pack（packages/*）生成 tarball 并用 npm overrides 安装。独立的 @visible-ui/native 为 Preview（React Native 主题与组件，非 Web 对齐）。",
   installFilename: "终端",
-  installCaption: "版本 0.7.0-beta.1（MIT）。仓库内消费同一套包导出；贡献者命令见 CONTRIBUTING.md。",
+  installCaption: "版本 0.7.0-beta.1（MIT）。npm 暂未提供该版本前，可用 pnpm pack 生成可安装的 tarball；贡献者命令见 CONTRIBUTING.md。",
   stylesTitle: "引入样式",
   stylesDescription:
     "在应用入口显式导入令牌 CSS 与组件 CSS；组件样式位于 @layer vis-tokens, vis-base, vis-components, vis-utils，覆盖优先使用组件级 --vis-<component>-* 变量。",

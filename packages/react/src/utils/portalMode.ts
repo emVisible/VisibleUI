@@ -1,11 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import type { Ref, RefObject } from "react";
 
-/**
- * Portal content mounts under <body>, so it cannot inherit CSS variables from a
- * `data-mode` set on an arbitrary subtree. Reading the nearest explicit mode
- * from the trigger lets portaled layers carry the same mode with them.
- */
 /** Where a portaled layer mounts. Defaults to `document.body` when omitted. */
 export type PortalContainer =
   | HTMLElement
@@ -13,39 +8,80 @@ export type PortalContainer =
   | RefObject<HTMLElement | ShadowRoot | null>
   | null;
 
-export function modeFromElement(element: Element | null | undefined): string | undefined {
-  return element?.closest("[data-mode]")?.getAttribute("data-mode") ?? undefined;
+export interface PortalAttributes {
+  "data-mode"?: string;
+  "data-density"?: string;
+  "data-shape"?: string;
+}
+
+const PORTAL_ATTRIBUTE_NAMES = ["data-mode", "data-density", "data-shape"] as const;
+
+/**
+ * Portal content mounts under <body>, so it cannot inherit `data-mode`,
+ * `data-density` or `data-shape` from an arbitrary subtree. Reading the nearest
+ * explicit values from the trigger lets portaled layers carry the same
+ * theme context with them.
+ */
+export function portalAttributesFromElement(element: Element | null | undefined): PortalAttributes {
+  const attributes: PortalAttributes = {};
+  if (!element) return attributes;
+  for (const name of PORTAL_ATTRIBUTE_NAMES) {
+    const value = element.closest(`[${name}]`)?.getAttribute(name);
+    if (value != null) attributes[name] = value;
+  }
+  return attributes;
 }
 
 /**
- * Track the nearest ancestor `data-mode` while a portaled layer is open.
- * Uses a layout effect + attribute observer so theme changes reach the portal
- * without a wrong-mode flash.
+ * Track the nearest trigger-subtree theme attributes while a portaled layer is
+ * open. Uses a layout effect + attribute observers so theme changes reach the
+ * portal without a wrong-theme flash.
  */
-export function usePortalMode(
+export function usePortalAttributes(
   open: boolean,
   triggerRef: RefObject<HTMLElement | null> | undefined
-): string | undefined {
-  const [mode, setMode] = useState<string | undefined>(undefined);
+): PortalAttributes {
+  const [attributes, setAttributes] = useState<PortalAttributes>({});
 
   useLayoutEffect(() => {
     if (!open) return;
     const trigger = triggerRef?.current;
     if (!trigger) {
-      setMode(undefined);
+      setAttributes({});
       return;
     }
-    const read = () => setMode(modeFromElement(trigger));
+    const read = () => {
+      const next = portalAttributesFromElement(trigger);
+      setAttributes((previous) => {
+        const previousKeys = Object.keys(previous) as (keyof PortalAttributes)[];
+        const nextKeys = Object.keys(next) as (keyof PortalAttributes)[];
+        const unchanged =
+          previousKeys.length === nextKeys.length &&
+          nextKeys.every((key) => previous[key] === next[key]);
+        return unchanged ? previous : next;
+      });
+    };
     read();
-    const ancestor = trigger.closest("[data-mode]");
-    if (!ancestor || typeof MutationObserver === "undefined") return;
-    const observer = new MutationObserver(read);
-    observer.observe(ancestor, { attributes: true, attributeFilter: ["data-mode"] });
-    return () => observer.disconnect();
+    const ancestors = new Set<Element>();
+    for (const name of PORTAL_ATTRIBUTE_NAMES) {
+      const ancestor = trigger.closest(`[${name}]`);
+      if (ancestor) ancestors.add(ancestor);
+    }
+    if (!ancestors.size || typeof MutationObserver === "undefined") return;
+    const observers = [...ancestors].map((ancestor) => {
+      const observer = new MutationObserver(read);
+      observer.observe(ancestor, {
+        attributes: true,
+        attributeFilter: [...PORTAL_ATTRIBUTE_NAMES],
+      });
+      return observer;
+    });
+    return () => observers.forEach((observer) => observer.disconnect());
   }, [open, triggerRef]);
 
-  if (!open) return undefined;
-  return mode ?? modeFromElement(triggerRef?.current);
+  if (!open) return {};
+  const live = portalAttributesFromElement(triggerRef?.current);
+  return Object.keys(attributes).length ? attributes : live;
 }
 
 export function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {

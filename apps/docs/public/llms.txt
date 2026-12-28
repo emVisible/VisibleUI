@@ -81,7 +81,7 @@ Base URL: http://localhost:4173/
 
 ## Patterns
 
-- [Patterns](/llms/patterns.md): Four real task pages, switched with tabs: settings, form errors, confirm & undo, table toolbar.
+- [Patterns](/llms/patterns.md): Eight real task pages, switched with tabs: settings, form errors, confirm & undo, table toolbar, sign-in & security, member CRUD, theme switch and TanStack grid.
 
 ## 中文
 

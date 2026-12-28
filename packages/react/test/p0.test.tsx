@@ -51,6 +51,38 @@ describe("P0 components (v0.7)", () => {
     unmount();
   });
 
+  it("merges caller aria-describedby with Field descriptions and errors", () => {
+    render(
+      <>
+        <span id="caller-hint">Caller hint</span>
+        <RadioGroup
+          label="Plan"
+          description="Choose one"
+          aria-describedby="caller-hint"
+          defaultValue="free"
+        >
+          <RadioGroupItem value="free" label="Free" />
+          <RadioCard value="team" label="Team" description="Team plan" aria-describedby="caller-hint" />
+        </RadioGroup>
+        <Slider
+          label="Opacity"
+          description="Slider help"
+          aria-describedby="caller-hint"
+          defaultValue={40}
+        />
+      </>
+    );
+    const group = screen.getByRole("radiogroup", { name: "Plan" });
+    expect(group).toHaveAccessibleDescription("Choose one Caller hint");
+    const card = screen.getByRole("radio", { name: "Team" });
+    expect(card).toHaveAccessibleDescription("Team plan Caller hint");
+    const slider = document.querySelector(".vis-slider");
+    expect(slider).toHaveAttribute("aria-describedby");
+    const describedBy = slider?.getAttribute("aria-describedby") ?? "";
+    expect(describedBy).toContain("caller-hint");
+    expect(describedBy.split(" ").length).toBeGreaterThan(1);
+  });
+
   it("Slider supports single/range values, keyboard changes and labels", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -154,14 +186,20 @@ describe("P0 components (v0.7)", () => {
     expect(screen.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
     unmount();
 
-    render(
-      <VisibleUIProvider locale="zh-CN">
-        <Pagination totalPages={10} page={5} />
-      </VisibleUIProvider>
-    );
-    expect(screen.getByRole("navigation", { name: "分页" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "第 5 页" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("button", { name: "上一页" })).toBeEnabled();
-    expect(document.querySelectorAll(".vis-pagination__ellipsis")).toHaveLength(2);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      render(
+        <VisibleUIProvider locale="zh-CN">
+          <Pagination totalPages={10} page={5} />
+        </VisibleUIProvider>
+      );
+      expect(screen.getByRole("navigation", { name: "分页" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "第 5 页" })).toHaveAttribute("aria-current", "page");
+      expect(screen.getByRole("button", { name: "上一页" })).toBeEnabled();
+      expect(document.querySelectorAll(".vis-pagination__ellipsis")).toHaveLength(2);
+      expect(consoleError.mock.calls.flat().join(" ")).not.toMatch(/same key/i);
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });

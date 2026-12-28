@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { Check, ChevronDown, LoaderCircle, X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
@@ -123,7 +123,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const [innerOpen, setInnerOpen] = useState(false);
   const isControlled = openProp !== undefined;
   const open = isControlled ? openProp : innerOpen;
-  const portalMode = usePortalMode(open, inputRef);
+  const portalAttrs = usePortalAttributes(open, inputRef);
   const descriptionId = description != null && !error ? `${inputId}-description` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   const describedBy = [descriptionId, errorId].filter(Boolean).join(" ") || undefined;
@@ -326,7 +326,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             className="vis-combobox__positioner"
             side={side}
             sideOffset={4}
-            data-mode={portalMode}
+            {...portalAttrs}
           >
             <ComboboxPrimitive.Popup
               className="vis-combobox__popup"

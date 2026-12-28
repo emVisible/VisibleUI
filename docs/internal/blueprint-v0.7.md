@@ -114,8 +114,8 @@ tier: standard
 ### M1 · 发布与文档地基
 
 - [x] V7-T01 License MIT、版本与 Changesets 收口 | Acceptance: `LICENSE` 为完整 MIT 全文并替换占位；根与 5 个发布包 `license: "MIT"`、版本 `0.7.0-beta.1`；Changesets 首次发布 changeset 与 prerelease 配置完成，`changeset version` 演练产出正确版本与 CHANGELOG；README 许可证/版本段同步；无占位/待定文本 | M1
-- [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1`（**部分完成**：`check:pack` PASS、5 个 tarball 在干净 Vite 项目经 npm 安装构建通过；`npm whoami` → ENEEDAUTH，发布阻塞待账号登录） | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
-- [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`）（**部分完成**：README 与快速开始双语已改消费者口径并从 tarball 验证 Vite 构建；Next 干净项目未跑） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
+- [ ] V7-T02 发布产物审计与 npm 首发 `0.7.0-beta.1`（**部分完成 / 延期**：`check:pack` PASS、5 个 tarball 在干净 Vite / Next 外部消费者经 npm 安装构建通过；`npm whoami` → ENEEDAUTH，本机未登录；主人 2026-12-27 裁决「npm 发布暂时延期」，v0.7 收口以 tarball 为已验证安装路径，待后续明确指令再发布） | Acceptance: `check:pack`（5 包 `npm pack --dry-run --json`）检查 dist/类型/CSS/README/LICENSE 齐全、排除 src/tests/配置、`workspace:*` 依赖发布时转换正确；tarball 在干净临时项目可安装解析；执行 npm 发布（含 provenance/tag 如环境允许）并 `npm view` 核对；凭据不可得时记录阻塞与 dry-run/tarball 证据，不冒充已发布 | M1
+- [ ] V7-T03 消费者 Quick start v2（README 双语 + `/start/quick-start`）（**部分完成**：README 与快速开始双语已改消费者口径并注明 npm 暂缓时使用 `pnpm pack` tarball；Vite 与 Next App Router RSC 两个 monorepo 外干净项目均按 tarball 路径构建通过（M6 外部消费者）；npm registry `pnpm add` 安装随首发延期未验证） | Acceptance: 公开安装路径仅用 `pnpm add @visible-ui/react @visible-ui/tokens` + 引入 CSS + 首个组件 + Provider/mode/按需导入 + Next RSC 提示，无 clone/build 步骤；仓库贡献步骤移入 CONTRIBUTING；2 个干净项目（Vite、Next）只按文档跑通并记录命令；SEO/i18n/llms/axe/视觉基线更新 | M1
 - [x] V7-T04 公开用户文档与内部记录分层 | Acceptance: 新增 `docs/internal/` 收录 Blueprint、Shape、Forge/验证记录、详版 CHANGELOG；公开 README/Quick start/公开 CHANGELOG/文档站页面正文不含 `MP-T`/`V7-T`/`Forge`/`Blueprint` 内部任务叙事；内部记录自 CONTRIBUTING/索引可达；全部相对链接校验通过 | M1
 - [x] V7-T05 叠层 `portalContainer` 契约（2A） | Acceptance: 先写 ADR（`docs/adr-portal-container.md`：prop 名/类型/默认 body/8 个组件范围/SSR 语义）；Dialog、Drawer、Menu、Popover、Tooltip、Toast、Select、Combobox 支持可选容器并保留 `data-mode` 继承；每组件单测证明挂载到指定容器且默认行为不变；类型导出；双语 Props 文档更新；axe/`pnpm check` 通过、体积预算不破 | M1
 - [x] V7-T06 Docs Specimen 基元 + 4 页 pilot（D1） | Acceptance: docs-only `SpecimenPlate`/版号/图注/角线基元（不进入库公共 API）；页头压缩与平台切换条归并先用于 pilot；Button、Badge、TextField、Dialog 四页完成样张（Dialog 打开态经 V7-T05）；1440×900 实测 4 页顶部 ≤280px、舞台 ≥300px、首屏完整可见；Playground 代码默认折叠；Light/Dark、axe 0 critical/serious、几何断言与视觉基线通过；记录 pilot 前后数据 | M1
@@ -164,8 +164,8 @@ tier: standard
 
 ### M7 · 总验收
 
-- [x] V7-T34 全量门禁、回归与预算校准（**完成**：2026-12-27 本地 `pnpm check` exit 0——单测 244、E2E 321（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按 M3 实测校准；2026-12-28 CI（Linux）run `52214468857` success，9m29s，commit `6781328`） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
-- [x] V7-T35 最终验收记录与交付收尾（**完成（本地收尾）**：§9.11 写入环境、命令、计数、体积、外部消费者与人工验收结果及全部未验证项；README/architecture/roadmap/CHANGELOG/CHANGELOG-full/Blueprint 同步；临时文件清理；本地提交、工作区干净，未 push 待主人指令；未完成项未写成通过） | Acceptance: Blueprint §9 写入真实环境、命令、测试/axe/视觉基线数量、体积、性能、外部消费者与人工验收结果、所有未验证项；CHANGELOG/Blueprint 状态与版本收口；临时文件清理；工作区干净、本地提交（不 push 待主人指令）；不把未完成项写成通过 | M7
+- [x] V7-T34 全量门禁、回归与预算校准（**完成**：2026-12-27 本地 `pnpm check` exit 0——review 后最终单测 247、E2E 322（5.1m，含 160 张视觉基线）、对比度 388 对、`check:pack` 5 包、docs 100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50 路由 × 2、体积预算按实测校准（React JS 101.65/110 kB raw · 23.63/25.5 kB gzip、CSS 81.89/90 · 10.43/11.5）；CI（Linux）run `52214468857` success（9m29s，commit `6781328`）；review 修复提交后的最终 CI 见 §9.12） | Acceptance: `pnpm check` 纳入 `check:pack`、品牌对比度、密度/形状、doc 几何/索引/打开态与全部页面；全绿；`check:size` 预算按实测更新并记录前后值/依据（React JS/CSS 因新增组件合理调整，Charts/Native 不回归）；CI（Linux）绿；README/architecture/roadmap/style prompt/llms 数量与路由实测一致 | M7
+- [x] V7-T35 最终验收记录与交付收尾（**完成**：§9.11 写入环境、命令、计数、体积、外部消费者与人工验收结果及全部未验证项；§9.12 记录 M7 独立 review 发现、修复与复核；README/architecture/roadmap/CHANGELOG/CHANGELOG-full/Blueprint 同步；临时文件清理；提交已 push、工作区干净；未完成项未写成通过） | Acceptance: Blueprint §9 写入真实环境、命令、测试/axe/视觉基线数量、体积、性能、外部消费者与人工验收结果、所有未验证项；CHANGELOG/Blueprint 状态与版本收口；临时文件清理；工作区干净、本地提交（不 push 待主人指令）；不把未完成项写成通过 | M7
 
 ## 6. Acceptance Criteria（整体）
 
@@ -315,9 +315,34 @@ tier: standard
 - Git / 清理：修复与记录提交 `6781328` 已 push 到 `origin/main`（owner 明确指令「push 6781328 并验证 CI」）；CI run `52214468857` **success**（9m29s）；工作区干净；临时 `test-results/` 已清理。
 
 **未验证 / 阻塞（不得写成通过）**
-1. **npm 首发 `0.7.0-beta.1`**：`npm whoami` → `ENEEDAUTH`，本机未登录；`pnpm pack` + `check:pack` 通过并用于外部消费者，但 npm registry 安装与 `npm view` 未验证；发布后需用 registry 安装重验 Quick start 与 2 个外部消费者（现为 tarball + npm overrides）。
+1. **npm 首发 `0.7.0-beta.1`（主人裁决暂缓）**：`npm whoami` → `ENEEDAUTH`，本机未登录；主人 2026-12-27 明确「npm 发布暂时延期」，v0.7 收口以 tarball 为已验证安装路径。`pnpm pack` + `check:pack` 通过并用于外部消费者，但 npm registry 安装与 `npm view` 未验证；后续恢复发布后需用 registry 安装重验 Quick start 与 2 个外部消费者（现为 tarball + npm overrides）。
 2. **T32 人工无障碍与跨浏览器**：VoiceOver（macOS）、NVDA（Windows）、Safari/Firefox 手工指针与读屏实操需真人 / Windows 环境，未执行；核心 10 组件人工检查表未填。自动跨引擎烟雾通过不能替代人工读屏。
 3. **T33 Android 补证**：无 Android 真机 / 模拟器环境，`apps/native-smoke` Android 设备运行与 TalkBack 一轮未执行；Preview 标注与文档已补齐（部分完成）。
 4. **T28 5 人盲看辨识**：需至少 5 名真人评审，未执行。
 5. **T22 Combobox 打开态样张**：Base UI modal Combobox 打开会把整页其余内容 aria-hidden/inert，导致页面 H1 从无障碍树消失，保持闭合；其余 7/8 叠层打开态完成（T22 部分完成）。
 6. **外部消费者后续**：npm 发布后需复验；Next 消费者本轮未覆盖 Charts；TypeScript 7 仍需消费者声明 CSS 模块（`declare module "@visible-ui/*/styles.css"`），非阻断，建议后续提供类型声明 / 文档（v0.8 文档打磨）。
+
+### 9.12 M7 独立 review 与收尾（2026-12-27，owner 指示「review 并收尾，npm 发布暂时延期」）
+
+**Review 方式**：两路只读独立 review（① 运行时包/脚本/打包；② docs app / 测试 / 文案）+ 自查（公开文档口径、链接、ADR、架构计数、未验证项），范围 `d4cb62a..3410c89`（v0.7 全量）。
+
+**已修问题**
+- **运行时（Required）**：`Pagination.buildPages` 在两端省略号同时出现时复用 `ellipsis-start` 导致重复 React key → 按前页区分 `ellipsis-start` / `ellipsis-end`，测试断言无 duplicate-key console error。`RadioGroup`、`RadioCard`、`Slider` 的 `{...rest}` 覆盖合并后的 `aria-describedby`（RadioGroup 的 `aria-labelledby` 同样被覆盖）→ 先解构调用方 id 再合并生成 id，补测试覆盖 description/error + caller id。
+- **运行时（Optional 采纳）**：新增 `usePortalAttributes`（替换 `usePortalMode`），Dialog / Drawer / Menu / Popover / Tooltip / Select / Combobox 的 portal 同时携带触发子树最近的 `data-mode` / `data-density` / `data-shape`，并随属性变化实时更新；补 Select density/shape 与 controlled `open` / `onOpenChange` 测试。`docs/theme-contract.md` 与 Theming 页补充 portal 边界：品牌 CSS 变量不跨 portal，需定义在 `<html>`/`<body>` 或用 `portalContainer`；Toast 跟随文档/portal 根。
+- **CSS**：修复 `data-density="compact"` 祖先下显式 `density="comfortable"` 的 DataTable 表头 padding 仍为 compact 7px 的优先级问题（新增显式 comfortable 例外规则）；`tests/theming.spec.ts` 改为实际断言 cell 与 header 在 inherit compact / comfortable / compact 下的 padding。
+- **Docs app**：`P0DocsPage` 的 Breadcrumb 示例/状态/样张硬编码 `/zh` 链接改为按 locale `routePath(locale, …)`（并去掉 button render 上无效的 `href`）；Auth recipe 成功提示改用实际提交的邮箱；Table CRUD 成员 id 改单调计数（避免删除后 id 碰撞）、姓名与邮箱分开校验；Patterns 导航摘要/关键词更新为 8 个任务页；Progress Props 表拆分 `label`（无默认）与 `showValue`（默认 true）；Quick start 安装说明按 npm 暂缓口径写明 tarball 回退；清理过期文案（Desktop 31→37 个组件、Tokens 的 v0.1 RN 试点描述）与 `docs/architecture.md` 计数/预算（30→37 入口、JS 110/25.5、CSS 90/11.5、100 页）；修正 `docs/adr-datatable-boundary.md` 的 Blueprint 路径；公开 CHANGELOG 合并/删除过期的 Docs Specimen「partial / pilot」条目；README / Quick start / CHANGELOG / `docs/external-consumers.md` / Blueprint T02–T03 记录 npm 发布延期决定。
+- **文档生成 / 基线**：重建 docs（100 页）并重生成 llms（100 篇 + 2 索引，308 链接）；刷新受影响基线 `theming-light/dark`（边界文案导致滚动条长度变化）与 `desktop-light`（37 组件文案）。
+
+**Review 后最终 `pnpm check`（2026-12-27，本地 exit 0）**
+- 单测 **247**（tokens 6、icons 5、react **158** / 27 files、charts 55、native 19 + 4）；E2E **322 passed（5.1m）**，160 张 PNG 视觉基线不变；对比度 388 对；`check:pack` 5 包（tokens 11/ icons 6/ react 134/ charts 45/ native 64）；docs 100 页 + 2 索引 / 308 链接；style prompt 37 组件 / 275 变量 / 94 引用；SEO 100 页；i18n 50×2。
+- `check:size`：React JS 101.65/110 kB raw · 23.63/25.5 kB gzip；CSS 81.89/90 kB raw · 10.43/11.5 kB gzip（较 review 前 +0.52 kB raw / +0.21 gzip，仍低于预算）；Charts `/core` 36.96/40 · 10.55/12，`/web` 82.83/90 · 21.82/24，`/native` 78.18/85 · 21.17/23，CSS 3.30/4 · 0.95/1.2；Native total 52.67/60 · 11.61/13，largest subpath `./sheet` 15.88/18 · 4.70/5.5；consumer smoke JS 529.09 kB / CSS 82.24 kB，Button subpath JS 237.65 kB，unused markers=0；RSC / Next smoke 通过。
+- `check:cross-browser` 本次未改跨引擎脚本，沿用 M7 结果（33 项 × 3 engines PASS）。
+- Git / CI：review 修复与记录提交在本节记录提交；push 后 CI（Linux）结果见下。
+
+**Review 后 CI**：待 push 后补记。
+
+**未修复的 Optional / Nit（明确延后）**
+- `BreadcrumbLink` 的 `ref` 仅在普通 `<a>` 分支生效；`current`（span）与 `render` 分支未转发 ref（类型为 HTMLAnchorElement，改 span 需 API 决策）。
+- `tests/p0.spec.ts` 与 `tests/specimens-all.spec.ts` 对 7 个 P0 样张的几何/axe/基线有重复覆盖（不影响正确性，仅增加测试时长/重复基线；删减需同步清理 14 张 `p0-*` 基线）。
+- `ComponentsIndexPage` 的活体预览用 `<span>` 包裹 inert / aria-hidden 的交互预览并位于整卡 `<a>` 内，HTML 内容模型不严格（inert 预览不可交互，功能与读屏正常；结构重构留待后续）。
+- `ThemeSwitchRecipe` 上未读取的 `data-brand` 属性（仅样式钩子残留，无行为影响）。

@@ -30,7 +30,7 @@ pnpm test:e2e         # Playwright / axe / 截图基线
 
 ## React Native 主题
 
-v0.1 交付由同一 JSON 生成的 RN 主题（@visible-ui/native）；RN 组件试点放在下一阶段。尺寸、字重、行高与时长已转换为数值，字体族保留为可回退数组。
+同一份 JSON 生成 @visible-ui/native 的 React Native 主题与 14 个 Preview 组件（含 /theme Provider）；@visible-ui/charts/native 同样为 Preview。尺寸、字重、行高与时长已转换为数值，字体族保留为可回退数组。
 
 **theme.ts**
 

@@ -4,7 +4,7 @@
 
 VisibleUI is a small, opinionated component library: a single DTCG token source, a Web renderer (`@visible-ui/react`), a React Native Preview renderer (`@visible-ui/native`), a platform-neutral charts package (`@visible-ui/charts`), and a bilingual docs site that doubles as the design system's showroom.
 
-Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publication of the first beta is pending registry authentication (packed tarballs are available via `pnpm pack`).
+Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publication of the first beta is deferred for now (packed tarballs are available via `pnpm pack`).
 
 > Engineering records (design records, verification logs, research, full historical changelog) live in [docs/internal/README.md](docs/internal/README.md) for contributors.
 
@@ -115,7 +115,7 @@ pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the component checklist, accessibility rules and baseline updates. `pnpm check` is the full local/CI gate; visual baselines are captured on macOS + Chrome 159.
 
 - **Verified:** unit suites, contrast gate, builds/typecheck, docs pre-render/llms/SEO/i18n, full Playwright E2E with axe and visual baselines (including all 38 specimen plates in Light/Dark), automated cross-engine smoke on Chromium, Firefox and WebKit, macOS Electron smoke and an iOS device smoke run (`apps/native-smoke/evidence`); two standalone external consumer builds (Vite SPA and Next App Router RSC) are recorded in [docs/external-consumers.md](docs/external-consumers.md).
-- **Unverified or Preview:** registry npm publication is pending authentication (tarballs are verified), VoiceOver/TalkBack spoken passes, Safari/Firefox manual pointer and screen-reader runs, Windows NVDA, Android physical devices, native per-frame profiling, Windows/Linux Electron and Tauri WebView engines; React 18 is not supported.
+- **Unverified or Preview:** registry npm publication is deferred for this closeout (tarballs are verified), VoiceOver/TalkBack spoken passes, Safari/Firefox manual pointer and screen-reader runs, Windows NVDA, Android physical devices, native per-frame profiling, Windows/Linux Electron and Tauri WebView engines; React 18 is not supported.
 - **Not planned:** universal runtime/Tailwind/NativeWind, eject/registry CLI, MCP server or Agent Skills, native desktop toolkits, RN Windows/Linux, Blur/glass surfaces, theme presets or a self-owned form-state library.
 
 ## License
@@ -128,7 +128,7 @@ MIT © 2026 VisibleUI contributors — see [LICENSE](LICENSE).
 
 **一个统一主题（`Visible` · Light / Dark）的令牌优先跨端设计系统。**
 
-VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲染器（`@visible-ui/react`）、React Native Preview 渲染器（`@visible-ui/native`）、独立图表包（`@visible-ui/charts`），以及同时充当陈列室的双语文档站。当前包版本 **`0.7.0-beta.1`**，**MIT** 许可，仅支持 React ≥ 19；首次 npm 发布待注册表认证（可用 `pnpm pack` 生成 tarball）。工程记录（设计记录、验证日志、调研与完整历史变更）在 [docs/internal/README.md](docs/internal/README.md)。
+VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲染器（`@visible-ui/react`）、React Native Preview 渲染器（`@visible-ui/native`）、独立图表包（`@visible-ui/charts`），以及同时充当陈列室的双语文档站。当前包版本 **`0.7.0-beta.1`**，**MIT** 许可，仅支持 React ≥ 19；首次 npm 发布暂缓（可用 `pnpm pack` 生成 tarball）。工程记录（设计记录、验证日志、调研与完整历史变更）在 [docs/internal/README.md](docs/internal/README.md)。
 
 ### 视觉系统
 
@@ -234,7 +234,7 @@ pnpm check        # 单测、对比度、构建、类型检查、体积、打包
 本地开发、新增组件流程、无障碍规则与视觉基线更新见 [CONTRIBUTING.md](CONTRIBUTING.md)。`pnpm check` 是完整的本地/CI 门禁；视觉基线在 macOS + Chrome 159 上生成。
 
 - **已验证**：单元测试、对比度门禁、构建/类型检查、文档预渲染/llms/SEO/i18n、完整 Playwright E2E 与 axe/视觉基线（含全部 38 页样张 Light/Dark）、Chromium / Firefox / WebKit 自动跨引擎烟雾、macOS Electron 冒烟与 iOS 真机烟雾（`apps/native-smoke/evidence`）；两个独立外部消费者构建（Vite SPA 与 Next App Router RSC）记录于 [docs/external-consumers.md](docs/external-consumers.md)。
-- **未验证 / Preview**：npm 首次发布待注册表认证（tarball 已验证）、VoiceOver/TalkBack 实机读屏、Safari/Firefox 手工指针与读屏、Windows NVDA、Android 真机、原生逐帧剖析、Windows/Linux Electron 与 Tauri WebView 引擎；不支持 React 18。
+- **未验证 / Preview**：npm 首次发布暂缓（tarball 已验证）、VoiceOver/TalkBack 实机读屏、Safari/Firefox 手工指针与读屏、Windows NVDA、Android 真机、原生逐帧剖析、Windows/Linux Electron 与 Tauri WebView 引擎；不支持 React 18。
 - **不做**：universal runtime/Tailwind/NativeWind、eject/registry CLI、MCP server 或 Agent Skills、原生桌面工具包、RN Windows/Linux、Blur/玻璃、多主题预设或自建表单状态库。
 
 ### 许可证

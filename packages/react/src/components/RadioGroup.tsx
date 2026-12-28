@@ -26,6 +26,8 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     orientation = "vertical",
     required,
     children,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
     ...rest
   },
   ref
@@ -35,7 +37,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
   const descriptionId = description != null && !error ? `vis-radio-group-${autoId}-description` : undefined;
   const errorId = error ? `vis-radio-group-${autoId}-error` : undefined;
   const describedBy =
-    [descriptionId, errorId, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
+    [descriptionId, errorId, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
 
   const group = (
     <RadioGroupPrimitive
@@ -43,9 +45,9 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
       className={cx("vis-radio-group", className)}
       data-orientation={orientation}
       required={required}
-      aria-labelledby={labelId ?? rest["aria-labelledby"]}
-      aria-describedby={describedBy}
       {...rest}
+      aria-labelledby={labelId ?? ariaLabelledBy}
+      aria-describedby={describedBy}
     >
       {children}
     </RadioGroupPrimitive>
@@ -157,12 +159,23 @@ export interface RadioCardProps extends Omit<RadioRootProps, "className" | "chil
 
 /** Optional selectable card variant built on the same Radio primitive. */
 export const RadioCard = forwardRef<HTMLElement, RadioCardProps>(function RadioCard(
-  { className, label, description, children, disabled, id, ...rest },
+  {
+    className,
+    label,
+    description,
+    children,
+    disabled,
+    id,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    ...rest
+  },
   ref
 ) {
   const autoId = useId();
   const labelId = `vis-radio-card-${autoId}-label`;
   const descriptionId = description != null ? `vis-radio-card-${autoId}-description` : undefined;
+  const describedBy = [descriptionId, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const rootRef = useRef<HTMLElement | null>(null);
   const setRef = (node: HTMLElement | null) => {
     rootRef.current = node;
@@ -179,9 +192,9 @@ export const RadioCard = forwardRef<HTMLElement, RadioCardProps>(function RadioC
         id={id}
         className="vis-radio"
         disabled={disabled}
-        aria-labelledby={labelId}
-        aria-describedby={descriptionId}
         {...rest}
+        aria-labelledby={ariaLabelledBy ?? labelId}
+        aria-describedby={describedBy}
       >
         <RadioPrimitive.Indicator className="vis-radio__indicator" />
       </RadioPrimitive.Root>

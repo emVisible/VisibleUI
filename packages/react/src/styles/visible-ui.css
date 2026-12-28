@@ -3351,6 +3351,9 @@
   }
 
   /* DataTable: an explicit density prop wins over an ancestor's compact density. */
+  [data-density="compact"] .vis-data-table[data-density="comfortable"] .vis-table__head .vis-table__th {
+    padding: var(--vis-data-table-cell-padding-y) var(--vis-data-table-cell-padding-x);
+  }
   [data-density="compact"] .vis-data-table:not([data-density]) {
     --vis-data-table-cell-padding-y: 6px;
     --vis-data-table-cell-padding-x: 10px;

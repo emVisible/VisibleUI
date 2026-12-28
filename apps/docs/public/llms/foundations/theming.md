@@ -136,7 +136,7 @@ Save changesReconciled
 
 - Radius scale — sharp: xs 0 · sm 0 · md 0 · lg 0 · xl 0; soft: 2 · 4 · 6 · 8 · 10px. --vis-radius-full stays 9999px for dots.
 - Shadow defaults — --vis-shadow-raised and --vis-shadow-overlay both resolve to var(--vis-shadow-none) until you override them.
-- Boundaries — variable names are a semver-stable public contract; contrast for custom brand values is your responsibility (the gate checks Visible and the Ledger fixture: 194 + 194 pairs). No theme presets, no runtime CSS-in-JS, no RTL claim; LTR only.
+- Boundaries — variable names are a semver-stable public contract; contrast for custom brand values is your responsibility (the gate checks Visible and the Ledger fixture: 194 + 194 pairs). Portals carry data-mode, data-density and data-shape from the trigger subtree; put brand variables on html/body or use portalContainer to theme portaled content. No theme presets, no runtime CSS-in-JS, no RTL claim; LTR only.
 
 Authoritative contract and variable catalogue: docs/theme-contract.md · contrast fixture: packages/tokens/test/fixtures/ledger-brand.json.
 

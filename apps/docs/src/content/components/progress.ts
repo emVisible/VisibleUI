@@ -18,7 +18,8 @@ const en: P0Copy = {
   props: [
     { name: "value", type: "number | null", description: "Current value; null renders the indeterminate state." },
     { name: "min / max", type: "number", default: "0 / 100", description: "Numeric range for value and aria attributes." },
-    { name: "label / showValue", type: "ReactNode / boolean", default: "true", description: "Visible label and percentage readout." },
+    { name: "label", type: "ReactNode", description: "Visible label; also names the progressbar." },
+    { name: "showValue", type: "boolean", default: "true", description: "Show the percentage readout for determinate values." },
     { name: "tone", type: '"accent" | "success" | "warning" | "danger"', default: '"accent"', description: "Semantic bar colour." },
     { name: "getAriaValueText / formatValue", type: "function", description: "Human-readable aria-valuetext / display formatting." },
     { name: "aria-label", type: "string", description: "Accessible name when no visible label is rendered." },
@@ -50,7 +51,8 @@ const zh: P0Copy = {
   props: [
     { name: "value", type: "number | null", description: "当前值；null 表示不确定态。" },
     { name: "min / max", type: "number", default: "0 / 100", description: "数值范围与 aria 属性。" },
-    { name: "label / showValue", type: "ReactNode / boolean", default: "true", description: "可见标签与百分比读数。" },
+    { name: "label", type: "ReactNode", description: "可见标签，同时为进度条命名。" },
+    { name: "showValue", type: "boolean", default: "true", description: "确定态是否显示百分比读数。" },
     { name: "tone", type: '"accent" | "success" | "warning" | "danger"', default: '"accent"', description: "语义条形颜色。" },
     { name: "getAriaValueText / formatValue", type: "function", description: "读屏用 aria-valuetext / 显示格式。" },
     { name: "aria-label", type: "string", description: "无可见标签时的无障碍名称。" },

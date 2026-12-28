@@ -11,7 +11,7 @@ const en = {
   pillars: [
     {
       title: "Same components",
-      body: "The 31 Web components, chart presets and advanced chart primitives keep one API and one DTCG palette inside Electron, so desktop and Web share docs, tests and tokens.",
+      body: "The 37 Web components, chart presets and advanced chart primitives keep one API and one DTCG palette inside Electron, so desktop and Web share docs, tests and tokens.",
     },
     {
       title: "Thin shell",
@@ -109,7 +109,7 @@ const zh: typeof en = {
   pillars: [
     {
       title: "同一套组件",
-      body: "31 个 Web 组件、图表预设与高级图表原语在 Electron 中保持同一 API 与同一套 DTCG 色板，让桌面端与 Web 共用文档、测试与令牌。",
+      body: "37 个 Web 组件、图表预设与高级图表原语在 Electron 中保持同一 API 与同一套 DTCG 色板，让桌面端与 Web 共用文档、测试与令牌。",
     },
     {
       title: "薄壳",

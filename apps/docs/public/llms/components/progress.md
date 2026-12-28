@@ -23,7 +23,8 @@ Advance the task to see the bar, percentage and completion tone update.
 | --- | --- | --- | --- |
 | value | number \| null | — | Current value; null renders the indeterminate state. |
 | min / max | number | 0 / 100 | Numeric range for value and aria attributes. |
-| label / showValue | ReactNode / boolean | true | Visible label and percentage readout. |
+| label | ReactNode | — | Visible label; also names the progressbar. |
+| showValue | boolean | true | Show the percentage readout for determinate values. |
 | tone | "accent" \| "success" \| "warning" \| "danger" | "accent" | Semantic bar colour. |
 | getAriaValueText / formatValue | function | — | Human-readable aria-valuetext / display formatting. |
 | aria-label | string | — | Accessible name when no visible label is rendered. |

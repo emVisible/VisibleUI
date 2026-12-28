@@ -20,7 +20,7 @@ import type {
 } from "@base-ui/react/drawer";
 import { X } from "@visible-ui/icons";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 import { useMessages } from "../provider";
 
@@ -150,17 +150,17 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     const context = useContext(DrawerContext);
     const messages = useMessages();
     const resolvedCloseLabel = closeLabel ?? messages.dialogClose;
-    const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
+    const portalAttrs = usePortalAttributes(Boolean(context?.open), context?.triggerRef);
 
     return (
       <DrawerPrimitive.Portal container={portalContainer}>
         <DrawerPrimitive.Backdrop
           className="vis-drawer__backdrop"
-          data-mode={portalMode}
+          {...portalAttrs}
         />
         <DrawerPrimitive.Viewport
           className="vis-drawer__viewport"
-          data-mode={portalMode}
+          {...portalAttrs}
           data-placement={placement}
         >
           <DrawerPrimitive.Popup

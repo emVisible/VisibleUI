@@ -17,6 +17,8 @@ import {
 } from "@visible-ui/react";
 import { A11y, Demo, DoDont, PageHeader, PropsTable, Section, StateGrid } from "./PageBlocks";
 import { SpecimenPlate } from "./SpecimenPlate";
+import { useDocsLocale } from "../i18n/DocsI18n";
+import { routePath } from "../routes";
 import type { P0Copy } from "../content/components/p0-types";
 
 const AVATAR_IMAGE =
@@ -113,14 +115,15 @@ function EmptyStateDemo({ copy }: { copy: P0Copy }) {
 }
 
 function BreadcrumbDemo({ copy }: { copy: P0Copy }) {
+  const locale = useDocsLocale();
   return (
     <Breadcrumb>
       <BreadcrumbItem>
-        <BreadcrumbLink href="/zh">{copy.demo.home}</BreadcrumbLink>
+        <BreadcrumbLink href={routePath(locale, "overview")}>{copy.demo.home}</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbLink href="/zh/start/components">{copy.demo.library}</BreadcrumbLink>
+        <BreadcrumbLink href={routePath(locale, "start/components")}>{copy.demo.library}</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
@@ -165,6 +168,9 @@ function DemoFor({ slug, copy }: { slug: string; copy: P0Copy }) {
 }
 
 function StatesFor({ slug, copy }: { slug: string; copy: P0Copy }) {
+  const locale = useDocsLocale();
+  const homeHref = routePath(locale, "overview");
+  const libraryHref = routePath(locale, "start/components");
   const labels = copy.stateLabels;
   let samples: React.ReactNode[] = [];
   if (slug === "components/radio-group") {
@@ -217,20 +223,20 @@ function StatesFor({ slug, copy }: { slug: string; copy: P0Copy }) {
   } else if (slug === "components/breadcrumb") {
     samples = [
       <Breadcrumb key="a">
-        <BreadcrumbItem><BreadcrumbLink href="/zh">{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={homeHref}>{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem><BreadcrumbLink current>{copy.demo.current}</BreadcrumbLink></BreadcrumbItem>
       </Breadcrumb>,
       <Breadcrumb key="b" label={labels[1]}>
-        <BreadcrumbItem><BreadcrumbLink href="/zh">{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={homeHref}>{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator>·</BreadcrumbSeparator>
-        <BreadcrumbItem><BreadcrumbLink href="/zh/start/components">{copy.demo.library}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={libraryHref}>{copy.demo.library}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator>·</BreadcrumbSeparator>
         <BreadcrumbItem><BreadcrumbLink current>{copy.demo.current}</BreadcrumbLink></BreadcrumbItem>
       </Breadcrumb>,
       <Breadcrumb key="c">
         <BreadcrumbItem>
-          <BreadcrumbLink href="/zh" render={<button type="button" className="vis-breadcrumb__link" />}>
+          <BreadcrumbLink render={<button type="button" className="vis-breadcrumb__link" />}>
             {copy.demo.home}
           </BreadcrumbLink>
         </BreadcrumbItem>
@@ -257,6 +263,10 @@ function StatesFor({ slug, copy }: { slug: string; copy: P0Copy }) {
 }
 
 function SpecimenFor({ slug, copy }: { slug: string; copy: P0Copy }) {
+  const locale = useDocsLocale();
+  const homeHref = routePath(locale, "overview");
+  const libraryHref = routePath(locale, "start/components");
+  const buttonHref = routePath(locale, "components/button");
   if (slug === "components/radio-group") {
     return (
       <div className="docs-specimen__matrix">
@@ -315,11 +325,11 @@ function SpecimenFor({ slug, copy }: { slug: string; copy: P0Copy }) {
   if (slug === "components/breadcrumb") {
     return (
       <Breadcrumb>
-        <BreadcrumbItem><BreadcrumbLink href="/zh">{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={homeHref}>{copy.demo.home}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbLink href="/zh/start/components">{copy.demo.library}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={libraryHref}>{copy.demo.library}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbLink href="/zh/components/button">{copy.demo.component}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink href={buttonHref}>{copy.demo.component}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem><BreadcrumbLink current>{copy.demo.current}</BreadcrumbLink></BreadcrumbItem>
       </Breadcrumb>

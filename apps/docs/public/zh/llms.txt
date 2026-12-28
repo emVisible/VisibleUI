@@ -81,7 +81,7 @@ Base URL: http://localhost:4173/
 
 ## 模式
 
-- [模式](/zh/llms/patterns.md): 四个真实任务页，用 Tabs 切换设置、表单、确认撤销与表格工具栏。
+- [模式](/zh/llms/patterns.md): 八个真实任务页，用 Tabs 切换设置、表单、确认撤销、表格工具栏、登录安全、成员 CRUD、主题切换与 TanStack 网格。
 
 ## English
 

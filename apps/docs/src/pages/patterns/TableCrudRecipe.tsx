@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   DataTable,
@@ -40,7 +40,8 @@ export function TableCrudRecipe() {
   const [deleting, setDeleting] = useState<Member | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [draft, setDraft] = useState({ name: "", email: "", role: "viewer" as Member["role"] });
-  const [formError, setFormError] = useState<string | undefined>();
+  const [formErrors, setFormErrors] = useState<{ name?: string; email?: string }>({});
+  const nextId = useRef(INITIAL.length + 1);
 
   const roleLabels: Record<Member["role"], string> = {
     admin: copy.roleAdmin,
@@ -51,25 +52,28 @@ export function TableCrudRecipe() {
   const openAdd = () => {
     setEditing(null);
     setDraft({ name: "", email: "", role: "viewer" });
-    setFormError(undefined);
+    setFormErrors({});
     setFormOpen(true);
   };
   const openEdit = (member: Member) => {
     setEditing(member);
     setDraft({ name: member.name, email: member.email, role: member.role });
-    setFormError(undefined);
+    setFormErrors({});
     setFormOpen(true);
   };
   const saveMember = () => {
-    if (!draft.name.trim() || !draft.email.includes("@")) {
-      setFormError(copy.emailError);
+    const errors: { name?: string; email?: string } = {};
+    if (!draft.name.trim()) errors.name = copy.nameError;
+    if (!draft.email.includes("@")) errors.email = copy.emailError;
+    if (errors.name || errors.email) {
+      setFormErrors(errors);
       return;
     }
     if (editing) {
       setRows((current) => current.map((row) => (row.id === editing.id ? { ...row, ...draft } : row)));
       toast.add({ title: copy.toastUpdated, type: "success" });
     } else {
-      setRows((current) => [...current, { id: `m${current.length + 1}`, ...draft }]);
+      setRows((current) => [...current, { id: `m${nextId.current++}`, ...draft }]);
       toast.add({ title: copy.toastCreated, type: "success" });
     }
     setFormOpen(false);
@@ -126,8 +130,27 @@ export function TableCrudRecipe() {
           </DialogHeader>
           <DialogBody>
             <div className="docs-recipe-form">
-              <TextField label={copy.memberName} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} required />
-              <TextField label={copy.memberEmail} type="email" value={draft.email} onChange={(event) => setDraft({ ...draft, email: event.target.value })} error={formError} required />
+              <TextField
+                label={copy.memberName}
+                value={draft.name}
+                onChange={(event) => {
+                  setDraft({ ...draft, name: event.target.value });
+                  if (formErrors.name) setFormErrors((current) => ({ ...current, name: undefined }));
+                }}
+                error={formErrors.name}
+                required
+              />
+              <TextField
+                label={copy.memberEmail}
+                type="email"
+                value={draft.email}
+                onChange={(event) => {
+                  setDraft({ ...draft, email: event.target.value });
+                  if (formErrors.email) setFormErrors((current) => ({ ...current, email: undefined }));
+                }}
+                error={formErrors.email}
+                required
+              />
               <Select
                 label={copy.roleLabel}
                 value={draft.role}

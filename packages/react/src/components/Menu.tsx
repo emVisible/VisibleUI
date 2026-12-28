@@ -11,7 +11,7 @@ import {
 import type { ComponentProps, ComponentRef, RefObject, ReactNode } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
@@ -132,7 +132,7 @@ export const MenuContent = forwardRef<
   ref
 ) {
   const context = useContext(MenuContext);
-  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
+  const portalAttrs = usePortalAttributes(Boolean(context?.open), context?.triggerRef);
 
   return (
     <MenuPrimitive.Portal container={portalContainer}>
@@ -142,7 +142,7 @@ export const MenuContent = forwardRef<
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         className="vis-menu-positioner"
-        data-mode={portalMode}
+        {...portalAttrs}
       >
         <MenuPrimitive.Popup ref={ref} className={cx("vis-menu", className)} {...props}>
           {children}

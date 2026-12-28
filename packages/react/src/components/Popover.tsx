@@ -11,7 +11,7 @@ import {
 import type { ComponentProps, ComponentRef, RefObject } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cx } from "../utils/cx";
-import { assignRef, usePortalMode } from "../utils/portalMode";
+import { assignRef, usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 
 type Styled<T> = Omit<T, "className"> & { className?: string };
@@ -128,7 +128,7 @@ export const PopoverContent = forwardRef<
   ref
 ) {
   const context = useContext(PopoverContext);
-  const portalMode = usePortalMode(Boolean(context?.open), context?.triggerRef);
+  const portalAttrs = usePortalAttributes(Boolean(context?.open), context?.triggerRef);
 
   return (
     <PopoverPrimitive.Portal container={portalContainer}>
@@ -138,7 +138,7 @@ export const PopoverContent = forwardRef<
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         className="vis-popover-positioner"
-        data-mode={portalMode}
+        {...portalAttrs}
       >
         <PopoverPrimitive.Popup
           ref={ref}

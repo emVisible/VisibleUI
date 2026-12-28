@@ -10,7 +10,7 @@ export function AuthRecipe() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [submitting, setSubmitting] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
 
   const [name, setName] = useState("Ametrine Workspace");
   const [digest, setDigest] = useState(true);
@@ -25,10 +25,11 @@ export function AuthRecipe() {
     setErrors(next);
     if (Object.keys(next).length) return;
     setSubmitting(true);
-    setSignedIn(false);
+    setSignedInEmail(null);
+    const submittedEmail = email;
     window.setTimeout(() => {
       setSubmitting(false);
-      setSignedIn(true);
+      setSignedInEmail(submittedEmail);
     }, 350);
   };
 
@@ -65,7 +66,7 @@ export function AuthRecipe() {
               {submitting ? copy.signInLoading : copy.signInAction}
             </Button>
           </form>
-          {signedIn ? <Alert tone="success">{copy.signInSuccess}</Alert> : null}
+          {signedInEmail ? <Alert tone="success">{copy.signInSuccess.replace("{email}", signedInEmail)}</Alert> : null}
           <p className="docs-caption">{copy.signInHint}</p>
         </CardContent>
       </Card>

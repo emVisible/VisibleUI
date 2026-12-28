@@ -4,7 +4,7 @@ import { cloneElement, isValidElement, useId, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { ComponentProps } from "react";
-import { usePortalMode } from "../utils/portalMode";
+import { usePortalAttributes } from "../utils/portalMode";
 import type { PortalContainer } from "../utils/portalMode";
 
 export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>;
@@ -57,7 +57,7 @@ export function Tooltip({
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : uncontrolledOpen;
   const triggerRef = useRef<HTMLElement | null>(null);
-  const portalMode = usePortalMode(isOpen, triggerRef);
+  const portalAttrs = usePortalAttributes(isOpen, triggerRef);
 
   const childDescribedBy = isValidElement(children)
     ? (children.props as { "aria-describedby"?: string })["aria-describedby"]
@@ -96,7 +96,7 @@ export function Tooltip({
           align={align}
           sideOffset={sideOffset}
           className="vis-tooltip__positioner"
-          data-mode={portalMode}
+          {...portalAttrs}
         >
           <TooltipPrimitive.Popup
             id={tooltipId}

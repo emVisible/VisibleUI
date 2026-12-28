@@ -109,7 +109,7 @@ const en = {
   shapeList: [
     "Radius scale — sharp: xs 0 · sm 0 · md 0 · lg 0 · xl 0; soft: 2 · 4 · 6 · 8 · 10px. --vis-radius-full stays 9999px for dots.",
     "Shadow defaults — --vis-shadow-raised and --vis-shadow-overlay both resolve to var(--vis-shadow-none) until you override them.",
-    "Boundaries — variable names are a semver-stable public contract; contrast for custom brand values is your responsibility (the gate checks Visible and the Ledger fixture: 194 + 194 pairs). No theme presets, no runtime CSS-in-JS, no RTL claim; LTR only.",
+    "Boundaries — variable names are a semver-stable public contract; contrast for custom brand values is your responsibility (the gate checks Visible and the Ledger fixture: 194 + 194 pairs). Portals carry data-mode, data-density and data-shape from the trigger subtree; put brand variables on html/body or use portalContainer to theme portaled content. No theme presets, no runtime CSS-in-JS, no RTL claim; LTR only.",
   ],
   contractDocNote:
     "Authoritative contract and variable catalogue: docs/theme-contract.md · contrast fixture: packages/tokens/test/fixtures/ledger-brand.json.",
@@ -184,7 +184,7 @@ const zh: typeof en = {
   shapeList: [
     "圆角刻度 — sharp：xs 0 · sm 0 · md 0 · lg 0 · xl 0；soft：2 · 4 · 6 · 8 · 10px；--vis-radius-full 仍为 9999px（圆点）。",
     "阴影默认 — --vis-shadow-raised 与 --vis-shadow-overlay 在覆盖前均等于 var(--vis-shadow-none)。",
-    "边界 — 变量名是 semver 稳定的公共契约；自定义品牌值的对比度由使用方负责（门禁覆盖 Visible 与 Ledger 样例：194 + 194 组）。不做多主题预设、不做运行时 CSS-in-JS、不宣称 RTL；仅 LTR。",
+    "边界 — 变量名是 semver 稳定的公共契约；自定义品牌值的对比度由使用方负责（门禁覆盖 Visible 与 Ledger 样例：194 + 194 组）。Portal 会从触发子树携带 data-mode、data-density、data-shape；品牌变量请定义在 html/body，或用 portalContainer 让浮层留在主题子树内。不做多主题预设、不做运行时 CSS-in-JS、不宣称 RTL；仅 LTR。",
   ],
   contractDocNote:
     "权威契约与变量目录：docs/theme-contract.md · 对比度样例：packages/tokens/test/fixtures/ledger-brand.json。",

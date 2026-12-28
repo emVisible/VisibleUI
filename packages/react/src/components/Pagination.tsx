@@ -24,7 +24,10 @@ function buildPages(current: number, total: number, siblings: number): PageItem[
     const previous = out[out.length - 1];
     if (typeof previous === "number") {
       if (page - previous === 2) out.push(previous + 1);
-      else if (page - previous > 2) out.push("ellipsis-start");
+      else if (page - previous > 2) {
+        // Two gaps can appear (e.g. 1 … 4 5 6 … 10); key each ellipsis distinctly.
+        out.push(previous === 1 ? "ellipsis-start" : "ellipsis-end");
+      }
     }
     out.push(page);
   }

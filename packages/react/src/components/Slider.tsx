@@ -39,6 +39,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     disabled,
     id,
     "aria-label": ariaLabel,
+    "aria-describedby": ariaDescribedBy,
     ...rest
   },
   ref
@@ -47,7 +48,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const descriptionId = description != null && !error ? `vis-slider-${autoId}-description` : undefined;
   const errorId = error ? `vis-slider-${autoId}-error` : undefined;
   const describedBy =
-    [descriptionId, errorId, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
+    [descriptionId, errorId, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const isRange = range === true || Array.isArray(value) || Array.isArray(defaultValue);
   const thumbs = isRange ? [0, 1] : [0];
 
@@ -68,9 +69,9 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         step={step}
         orientation={orientation}
         disabled={disabled}
+        {...rest}
         aria-label={label == null ? ariaLabel : undefined}
         aria-describedby={describedBy}
-        {...rest}
       >
         {label != null && ariaLabel == null ? null : null}
         {label != null || showValue ? (
