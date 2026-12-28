@@ -1,0 +1,30 @@
+{
+  "name": "folder",
+  "export": "Folder",
+  "title": {
+    "en": "Folder",
+    "zh-CN": "文件夹"
+  },
+  "description": {
+    "en": "Folder with a tab for files and groups.",
+    "zh-CN": "带标签页的文件夹，表示目录与分组。"
+  },
+  "category": "file",
+  "tags": [
+    "folder",
+    "directory",
+    "group",
+    "files",
+    "文件夹",
+    "目录",
+    "分组"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

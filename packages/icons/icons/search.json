@@ -1,0 +1,31 @@
+{
+  "name": "search",
+  "export": "Search",
+  "title": {
+    "en": "Search",
+    "zh-CN": "搜索"
+  },
+  "description": {
+    "en": "Magnifying glass for search and lookup.",
+    "zh-CN": "放大镜，用于搜索与查找。"
+  },
+  "category": "action",
+  "tags": [
+    "search",
+    "find",
+    "lookup",
+    "query",
+    "magnifier",
+    "搜索",
+    "查找",
+    "查询"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -11,3 +11,6 @@ coverage/
 .ssr/
 
 /packages/charts/bench/latest.json
+
+# generated icon components (built from packages/icons/icons)
+/packages/icons/src/generated/

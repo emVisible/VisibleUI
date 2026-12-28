@@ -1,0 +1,30 @@
+{
+  "name": "filter",
+  "export": "Filter",
+  "title": {
+    "en": "Filter",
+    "zh-CN": "筛选"
+  },
+  "description": {
+    "en": "Funnel for filtering lists and results.",
+    "zh-CN": "漏斗，用于筛选列表与结果。"
+  },
+  "category": "action",
+  "tags": [
+    "filter",
+    "funnel",
+    "refine",
+    "sort",
+    "筛选",
+    "过滤",
+    "漏斗"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -54,6 +54,12 @@ const foundations: NavItem[] = [
     summary: "衬线、无衬线、等宽三栈与字号/行高/字重阶梯。",
   },
   {
+    slug: "foundations/icons",
+    label: "图标",
+    keywords: "icons icon svg 图标 图标库 visible icons 符号 symbol 线性 stroke",
+    summary: "Visible Icons：72 个自有线性图标，24 网格、1.5px 描边、0 圆角，以及 VisibleMark。",
+  },
+  {
     slug: "foundations/motion",
     label: "动效",
     keywords: "motion animation duration easing 动画 过渡 时长 缓动",

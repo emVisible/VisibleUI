@@ -39,6 +39,7 @@ export const ROUTE_SLUGS: string[] = [
   "start/style-prompt",
   "foundations/colors",
   "foundations/typography",
+  "foundations/icons",
   "foundations/motion",
   "foundations/tokens",
   "foundations/contracts",

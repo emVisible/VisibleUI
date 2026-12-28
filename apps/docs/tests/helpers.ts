@@ -16,6 +16,7 @@ export const ROUTES: RouteInfo[] = [
   { slug: "start/style-prompt", heading: "风格提示词", navLabel: "风格提示词" },
   { slug: "foundations/colors", heading: "颜色", navLabel: "颜色" },
   { slug: "foundations/typography", heading: "字体排印", navLabel: "字体排印" },
+  { slug: "foundations/icons", heading: "图标", navLabel: "图标" },
   { slug: "foundations/motion", heading: "动效", navLabel: "动效" },
   { slug: "foundations/tokens", heading: "令牌", navLabel: "令牌" },
   { slug: "foundations/contracts", heading: "契约", navLabel: "契约" },

@@ -24,6 +24,29 @@ function walk(dir) {
   });
 }
 
+const iconsDist = join(root, "packages/icons/dist");
+if (!existsSync(join(iconsDist, "index.js")) || !existsSync(join(iconsDist, "manifest.json"))) {
+  console.error("FAIL: packages/icons/dist missing — run pnpm --filter @visible-ui/icons build first");
+  process.exit(1);
+}
+{
+  const iconJs = readFileSync(join(iconsDist, "index.js"));
+  const iconManifest = readFileSync(join(iconsDist, "manifest.json"));
+  const iconGzip = gzipSync(iconJs, { level: 9 }).length;
+  const budgets = [
+    ["index.js raw", iconJs.length, 25 * KB],
+    ["index.js gzip", iconGzip, 6 * KB],
+    ["manifest.json raw", iconManifest.length, 50 * KB],
+  ];
+  const parts = [];
+  for (const [label, value, max] of budgets) {
+    const ok = value <= max;
+    if (!ok) failed = true;
+    parts.push(`${label}=${(value / KB).toFixed(2)}kB/${(max / KB).toFixed(2)}kB${ok ? "" : " FAIL"}`);
+  }
+  console.log(`Icons package: ${parts.join(" · ")}`);
+}
+
 if (!existsSync(reactDist)) {
   console.error("FAIL: packages/react/dist missing — run pnpm --filter @visible-ui/react build first");
   process.exit(1);

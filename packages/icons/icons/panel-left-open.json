@@ -1,0 +1,31 @@
+{
+  "name": "panel-left-open",
+  "export": "PanelLeftOpen",
+  "title": {
+    "en": "Panel left open",
+    "zh-CN": "展开左侧栏"
+  },
+  "description": {
+    "en": "Window with a left sidebar and expand chevron.",
+    "zh-CN": "带左侧栏与展开箭头的面板窗口。"
+  },
+  "category": "navigation",
+  "tags": [
+    "panel",
+    "sidebar",
+    "open",
+    "expand",
+    "layout",
+    "侧栏",
+    "展开",
+    "面板"
+  ],
+  "aliases": [],
+  "direction": "mirror",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

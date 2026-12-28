@@ -1,0 +1,33 @@
+{
+  "name": "mouse-pointer",
+  "export": "MousePointer",
+  "title": {
+    "en": "Mouse pointer",
+    "zh-CN": "鼠标指针"
+  },
+  "description": {
+    "en": "Sharp pointer arrow for selection and cursor.",
+    "zh-CN": "锐利的指针箭头，表示选择与光标。"
+  },
+  "category": "navigation",
+  "tags": [
+    "pointer",
+    "cursor",
+    "select",
+    "arrow",
+    "鼠标",
+    "指针",
+    "选择",
+    "光标"
+  ],
+  "aliases": [
+    "MousePointer2"
+  ],
+  "direction": "mirror",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

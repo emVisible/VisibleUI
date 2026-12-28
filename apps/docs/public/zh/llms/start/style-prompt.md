@@ -56,7 +56,7 @@ Button (button) · IconButton (icon-button) · Checkbox (checkbox) · Combobox (
 - 行为优先基于 @base-ui/react 原语（Dialog、Drawer、Menu、Popover、Tabs、Select、Combobox、Tooltip、Checkbox、Switch、Accordion、Field/Fieldset、NumberField）；不要手写焦点陷阱、漫游焦点、typeahead 或 ARIA 关联；不要让 Base UI 私有细节泄漏到公开 Props；Portal 浮层必须通过现有 portal-mode 机制继承最近祖先的 data-mode。
 - 使用 hooks、context、ref 或客户端 API 的组件模块顶部写 "use client"；接收 ref 的根与部件用 forwardRef，导出带类型的 Props 接口并用 JSDoc 标注默认值，透传原生属性并通过仓库工具合并 className；复合组件显式导出子部件与稳定的槽位类名。
 - 按需覆盖状态：默认、hover、active、focus-visible、disabled、loading（aria-busy）、invalid（aria-invalid 配 describedby）、selected、open、空态与错误态；每个控件尤其图标按钮都要有可访问名称；支持应有的键盘模型；axe critical/serious 必须为 0。
-- 组件自有文案、占位符与 aria-label 不得硬编码：在 VisibleUIMessages 增加键，并同时提供 enUS 与 zhCN 语言包值，通过 VisibleUIProvider（useMessage / useMessages）读取；优先级为组件局部 props > Provider messages > 当前 locale 语言包 > en-US 默认；格式化用 useLocale()（如 NumberField）；当前语言仅支持 LTR。图标取自 @visible-ui/icons；装饰性图标加 aria-hidden，图标按钮必须有 aria-label。
+- 组件自有文案、占位符与 aria-label 不得硬编码：在 VisibleUIMessages 增加键，并同时提供 enUS 与 zhCN 语言包值，通过 VisibleUIProvider（useMessage / useMessages）读取；优先级为组件局部 props > Provider messages > 当前 locale 语言包 > en-US 默认；格式化用 useLocale()（如 NumberField）；当前语言仅支持 LTR。图标只取 @visible-ui/icons（Visible Icons：72 个自有 24px 线性图标，1.5px 描边、0 圆角），不混用其他图标库；图标默认 aria-hidden，有语义时传 aria-label 或 aria-labelledby，图标按钮必须有 aria-label。
 
 ## 5. Patterns 与文案调性
 - 用现有部件组合 Pattern：表单用 Field / Fieldset / FieldError 配合原生校验与外部错误；破坏性确认复用 Dialog 加 role="alertdialog"（不做第二套确认弹窗 API）；撤销用 Toast action；数据表保持 Table 纯语义，由 DataTable 组合工具栏、搜索、筛选、排序、分页、选择与密度；浮层用 Dialog、Drawer、Menu、Popover 或 Tooltip；不加表单状态库、动画库或重型 UI 依赖。

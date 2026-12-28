@@ -1,0 +1,31 @@
+{
+  "name": "check",
+  "export": "Check",
+  "title": {
+    "en": "Check",
+    "zh-CN": "对勾"
+  },
+  "description": {
+    "en": "Check mark for selection and confirmation.",
+    "zh-CN": "对勾，用于选中与确认。"
+  },
+  "category": "action",
+  "tags": [
+    "check",
+    "done",
+    "confirm",
+    "tick",
+    "对勾",
+    "完成",
+    "确认",
+    "选中"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

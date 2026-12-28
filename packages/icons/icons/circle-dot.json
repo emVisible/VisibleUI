@@ -1,0 +1,31 @@
+{
+  "name": "circle-dot",
+  "export": "CircleDot",
+  "title": {
+    "en": "Circle dot",
+    "zh-CN": "圆点"
+  },
+  "description": {
+    "en": "Circle with a centered dot for current or active state.",
+    "zh-CN": "圆圈中心带点，表示当前或激活状态。"
+  },
+  "category": "status",
+  "tags": [
+    "dot",
+    "current",
+    "active",
+    "selected",
+    "radio",
+    "圆点",
+    "当前",
+    "选中"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

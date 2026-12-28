@@ -1,0 +1,31 @@
+{
+  "name": "circle-help",
+  "export": "CircleHelp",
+  "title": {
+    "en": "Circle help",
+    "zh-CN": "圆形问号"
+  },
+  "description": {
+    "en": "Circled question mark for help and support.",
+    "zh-CN": "圆圈内的问号，用于帮助与支持。"
+  },
+  "category": "status",
+  "tags": [
+    "help",
+    "question",
+    "support",
+    "faq",
+    "帮助",
+    "问号",
+    "支持",
+    "疑问"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

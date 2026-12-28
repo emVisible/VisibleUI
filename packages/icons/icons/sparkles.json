@@ -1,0 +1,31 @@
+{
+  "name": "sparkles",
+  "export": "Sparkles",
+  "title": {
+    "en": "Sparkles",
+    "zh-CN": "星光"
+  },
+  "description": {
+    "en": "Four-point star with a small sparkle for AI and effects.",
+    "zh-CN": "四角星与小十字星，表示智能与特效。"
+  },
+  "category": "object",
+  "tags": [
+    "sparkles",
+    "star",
+    "magic",
+    "ai",
+    "shine",
+    "星光",
+    "闪烁",
+    "智能"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

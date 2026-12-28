@@ -1,0 +1,30 @@
+{
+  "name": "layers",
+  "export": "Layers",
+  "title": {
+    "en": "Layers",
+    "zh-CN": "图层"
+  },
+  "description": {
+    "en": "Stacked diamond sheets for layers and levels.",
+    "zh-CN": "叠放的菱形薄片，表示图层与层级。"
+  },
+  "category": "object",
+  "tags": [
+    "layers",
+    "stack",
+    "levels",
+    "sheets",
+    "图层",
+    "层级",
+    "堆叠"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

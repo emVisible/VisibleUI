@@ -1,0 +1,30 @@
+{
+  "name": "chevron-up",
+  "export": "ChevronUp",
+  "title": {
+    "en": "Chevron up",
+    "zh-CN": "向上折叠"
+  },
+  "description": {
+    "en": "Chevron pointing up for collapse or top.",
+    "zh-CN": "向上的折线，用于收起或回到顶部。"
+  },
+  "category": "navigation",
+  "tags": [
+    "chevron",
+    "up",
+    "collapse",
+    "top",
+    "折叠",
+    "向上",
+    "收起"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

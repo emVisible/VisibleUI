@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/emVisible/VisibleUI/packages/icons/schema/icon.schema.json",
+  "title": "Visible Icons icon metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "export",
+    "title",
+    "description",
+    "category",
+    "tags",
+    "aliases",
+    "direction",
+    "origin",
+    "introducedIn",
+    "updatedIn",
+    "author",
+    "created",
+    "updated"
+  ],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "export": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "title": { "$ref": "#/$defs/bilingual" },
+    "description": { "$ref": "#/$defs/bilingual" },
+    "category": {
+      "enum": ["navigation", "action", "status", "object", "file", "people", "time", "device", "appearance"]
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+    },
+    "direction": { "enum": ["neutral", "mirror"] },
+    "origin": { "const": "original" },
+    "introducedIn": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$" },
+    "updatedIn": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$" },
+    "author": { "type": "string", "minLength": 1 },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "updated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh-CN"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "zh-CN": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

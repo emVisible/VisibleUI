@@ -1,0 +1,32 @@
+{
+  "name": "circle-x",
+  "export": "CircleX",
+  "title": {
+    "en": "Circle X",
+    "zh-CN": "圆形关闭"
+  },
+  "description": {
+    "en": "Circled cross for errors, removal and close.",
+    "zh-CN": "圆圈内的叉号，用于错误、移除与关闭。"
+  },
+  "category": "status",
+  "tags": [
+    "close",
+    "error",
+    "remove",
+    "cancel",
+    "fail",
+    "关闭",
+    "错误",
+    "移除",
+    "取消"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

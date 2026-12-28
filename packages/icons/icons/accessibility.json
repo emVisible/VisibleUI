@@ -1,0 +1,29 @@
+{
+  "name": "accessibility",
+  "export": "Accessibility",
+  "title": {
+    "en": "Accessibility",
+    "zh-CN": "无障碍"
+  },
+  "description": {
+    "en": "Person with outstretched arms, used for accessibility settings and statements.",
+    "zh-CN": "张开双臂的人形，用于无障碍设置与说明。"
+  },
+  "category": "object",
+  "tags": [
+    "a11y",
+    "accessibility",
+    "person",
+    "无障碍",
+    "辅助功能",
+    "人形"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

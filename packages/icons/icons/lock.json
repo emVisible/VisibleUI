@@ -1,0 +1,31 @@
+{
+  "name": "lock",
+  "export": "Lock",
+  "title": {
+    "en": "Lock",
+    "zh-CN": "锁"
+  },
+  "description": {
+    "en": "Padlock for security, privacy and locked state.",
+    "zh-CN": "挂锁，表示安全、隐私与锁定状态。"
+  },
+  "category": "action",
+  "tags": [
+    "lock",
+    "secure",
+    "private",
+    "password",
+    "锁",
+    "安全",
+    "隐私",
+    "锁定"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

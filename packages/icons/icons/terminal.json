@@ -1,0 +1,31 @@
+{
+  "name": "terminal",
+  "export": "Terminal",
+  "title": {
+    "en": "Terminal",
+    "zh-CN": "终端"
+  },
+  "description": {
+    "en": "Window with a prompt chevron and cursor for CLI.",
+    "zh-CN": "带命令提示符与光标的窗口，表示终端。"
+  },
+  "category": "object",
+  "tags": [
+    "terminal",
+    "cli",
+    "console",
+    "shell",
+    "prompt",
+    "终端",
+    "命令行",
+    "控制台"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

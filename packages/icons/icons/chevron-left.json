@@ -1,0 +1,30 @@
+{
+  "name": "chevron-left",
+  "export": "ChevronLeft",
+  "title": {
+    "en": "Chevron left",
+    "zh-CN": "向左折叠"
+  },
+  "description": {
+    "en": "Chevron pointing left for previous or collapse.",
+    "zh-CN": "向左的折线，用于上一步或收起。"
+  },
+  "category": "navigation",
+  "tags": [
+    "chevron",
+    "left",
+    "previous",
+    "back",
+    "折叠",
+    "向左",
+    "上一步"
+  ],
+  "aliases": [],
+  "direction": "mirror",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

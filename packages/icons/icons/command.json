@@ -1,0 +1,30 @@
+{
+  "name": "command",
+  "export": "Command",
+  "title": {
+    "en": "Command",
+    "zh-CN": "命令键"
+  },
+  "description": {
+    "en": "Command key symbol for shortcuts.",
+    "zh-CN": "Command 键符号，用于快捷键提示。"
+  },
+  "category": "object",
+  "tags": [
+    "command",
+    "cmd",
+    "shortcut",
+    "key",
+    "命令键",
+    "快捷键",
+    "按键"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

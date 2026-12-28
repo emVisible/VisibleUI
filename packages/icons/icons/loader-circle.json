@@ -1,0 +1,31 @@
+{
+  "name": "loader-circle",
+  "export": "LoaderCircle",
+  "title": {
+    "en": "Loader circle",
+    "zh-CN": "加载圆圈"
+  },
+  "description": {
+    "en": "Open circular arc for loading and progress.",
+    "zh-CN": "不闭合的圆弧，表示加载与进行中。"
+  },
+  "category": "status",
+  "tags": [
+    "loader",
+    "loading",
+    "spinner",
+    "progress",
+    "wait",
+    "加载",
+    "加载中",
+    "进度"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

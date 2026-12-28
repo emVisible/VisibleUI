@@ -1,0 +1,30 @@
+{
+  "name": "clock",
+  "export": "Clock",
+  "title": {
+    "en": "Clock",
+    "zh-CN": "时钟"
+  },
+  "description": {
+    "en": "Clock face showing noon and a quarter past.",
+    "zh-CN": "指针指向十二点与三刻的时钟。"
+  },
+  "category": "time",
+  "tags": [
+    "clock",
+    "time",
+    "schedule",
+    "history",
+    "时钟",
+    "时间",
+    "历史"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "circle-alert",
+  "export": "CircleAlert",
+  "title": {
+    "en": "Circle alert",
+    "zh-CN": "圆形警告"
+  },
+  "description": {
+    "en": "Circled exclamation mark for warnings and errors.",
+    "zh-CN": "圆圈内的感叹号，用于警告与错误。"
+  },
+  "category": "status",
+  "tags": [
+    "alert",
+    "warning",
+    "error",
+    "exclamation",
+    "警告",
+    "错误",
+    "提醒"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "triangle-alert",
+  "export": "TriangleAlert",
+  "title": {
+    "en": "Triangle alert",
+    "zh-CN": "三角警告"
+  },
+  "description": {
+    "en": "Warning triangle with exclamation mark.",
+    "zh-CN": "带感叹号的三角警告标志。"
+  },
+  "category": "status",
+  "tags": [
+    "warning",
+    "alert",
+    "caution",
+    "triangle",
+    "警告",
+    "警示",
+    "注意",
+    "三角"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

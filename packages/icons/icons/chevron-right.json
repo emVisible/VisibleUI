@@ -1,0 +1,30 @@
+{
+  "name": "chevron-right",
+  "export": "ChevronRight",
+  "title": {
+    "en": "Chevron right",
+    "zh-CN": "向右折叠"
+  },
+  "description": {
+    "en": "Chevron pointing right for next or expand.",
+    "zh-CN": "向右的折线，用于下一步或展开。"
+  },
+  "category": "navigation",
+  "tags": [
+    "chevron",
+    "right",
+    "next",
+    "forward",
+    "折叠",
+    "向右",
+    "下一步"
+  ],
+  "aliases": [],
+  "direction": "mirror",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

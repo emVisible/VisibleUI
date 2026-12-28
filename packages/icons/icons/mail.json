@@ -1,0 +1,31 @@
+{
+  "name": "mail",
+  "export": "Mail",
+  "title": {
+    "en": "Mail",
+    "zh-CN": "邮件"
+  },
+  "description": {
+    "en": "Envelope with a V flap for messages and email.",
+    "zh-CN": "带 V 形封口的信封，表示消息与邮件。"
+  },
+  "category": "people",
+  "tags": [
+    "mail",
+    "email",
+    "envelope",
+    "message",
+    "inbox",
+    "邮件",
+    "信封",
+    "消息"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

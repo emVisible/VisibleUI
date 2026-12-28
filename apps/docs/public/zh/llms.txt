@@ -17,6 +17,7 @@ Base URL: http://localhost:4173/
 
 - [颜色](/zh/llms/foundations/colors.md): 语义色随模式切换，primitive 色板与对比度门禁。
 - [字体排印](/zh/llms/foundations/typography.md): 衬线、无衬线、等宽三栈与字号/行高/字重阶梯。
+- [图标](/zh/llms/foundations/icons.md): Visible Icons：72 个自有线性图标，24 网格、1.5px 描边、0 圆角，以及 VisibleMark。
 - [动效](/zh/llms/foundations/motion.md): 时长、缓动曲线与减少动效原则。
 - [令牌](/zh/llms/foundations/tokens.md): DTCG 单一令牌源、生成管线与完整令牌目录。
 - [契约](/zh/llms/foundations/contracts.md): 白盒组合、CSS 级联层/组件变量、文案覆写、按需导入与 RSC 边界。

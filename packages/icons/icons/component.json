@@ -1,0 +1,30 @@
+{
+  "name": "component",
+  "export": "Component",
+  "title": {
+    "en": "Component",
+    "zh-CN": "组件"
+  },
+  "description": {
+    "en": "Four diamond modules for components and building blocks.",
+    "zh-CN": "四个菱形模块，表示组件与积木。"
+  },
+  "category": "object",
+  "tags": [
+    "component",
+    "module",
+    "block",
+    "diamond",
+    "组件",
+    "模块",
+    "积木"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

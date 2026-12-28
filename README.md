@@ -21,7 +21,7 @@ Current package line: **`0.7.0-beta.1`** · **MIT** · React ≥ 19 · npm publi
 | Package | What it provides |
 | --- | --- |
 | `@visible-ui/tokens` | DTCG source → CSS variables, TS, RN theme, manifest; contrast gate |
-| `@visible-ui/icons` | 24px-grid line icons + `VisibleMark`; bundled, `currentColor`, decorative by default |
+| `@visible-ui/icons` | Visible Icons — 72 owned 24px line icons (1.5px stroke, 0 radius) + `VisibleMark`; `currentColor`, decorative by default; raw SVG + manifest |
 | `@visible-ui/react` | 37 Web components with root and per-component subpath exports, `styles.css`, TypeScript declarations |
 | `@visible-ui/native` | React Native **Preview**: DTCG-generated theme, optional `NativeThemeProvider`, 14 subpath components |
 | `@visible-ui/charts` | Platform-neutral chart core (`/core`), Web SVG + Canvas 2D renderer (`/web`), RN Skia v3 renderer (`/native`) |
@@ -144,7 +144,7 @@ VisibleUI 是一套克制、锋利的组件库：单一 DTCG 令牌源、Web 渲
 | 包 | 内容 |
 | --- | --- |
 | `@visible-ui/tokens` | DTCG 源 → CSS 变量 / TS / RN 主题 / manifest，对比度门禁 |
-| `@visible-ui/icons` | 24px 网格线性图标 + `VisibleMark`，`currentColor`，默认装饰性 |
+| `@visible-ui/icons` | Visible Icons 自有图标集——72 个 24px 线性图标（1.5px 描边、0 圆角）+ `VisibleMark`；`currentColor`，默认装饰性；附原始 SVG 与 manifest |
 | `@visible-ui/react` | 37 个 Web 组件，根入口 + 单组件子路径 + `styles.css` + 类型声明 |
 | `@visible-ui/native` | React Native **Preview**：同一源的 RN 主题、可选 Provider + 14 个组件子路径 |
 | `@visible-ui/charts` | 平台无关图表核心（`/core`）、Web SVG + Canvas 2D（`/web`）、RN Skia v3（`/native`） |

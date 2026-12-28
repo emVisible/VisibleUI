@@ -1,0 +1,31 @@
+{
+  "name": "circle-check",
+  "export": "CircleCheck",
+  "title": {
+    "en": "Circle check",
+    "zh-CN": "圆形对勾"
+  },
+  "description": {
+    "en": "Circled check mark for success and confirmation.",
+    "zh-CN": "圆圈内的对勾，用于成功与完成。"
+  },
+  "category": "status",
+  "tags": [
+    "success",
+    "done",
+    "valid",
+    "confirmed",
+    "成功",
+    "完成",
+    "对勾",
+    "确认"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

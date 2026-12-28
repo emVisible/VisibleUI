@@ -1,0 +1,29 @@
+{
+  "name": "file",
+  "export": "File",
+  "title": {
+    "en": "File",
+    "zh-CN": "文件"
+  },
+  "description": {
+    "en": "Blank document with a folded top corner.",
+    "zh-CN": "右上角折角的空白文件。"
+  },
+  "category": "file",
+  "tags": [
+    "file",
+    "document",
+    "page",
+    "文件",
+    "文档",
+    "页面"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

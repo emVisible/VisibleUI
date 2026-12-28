@@ -1,0 +1,30 @@
+{
+  "name": "smartphone",
+  "export": "Smartphone",
+  "title": {
+    "en": "Smartphone",
+    "zh-CN": "手机"
+  },
+  "description": {
+    "en": "Handset with speaker and home indicator for mobile.",
+    "zh-CN": "带听筒与底部指示条的手机，表示移动端。"
+  },
+  "category": "device",
+  "tags": [
+    "smartphone",
+    "mobile",
+    "phone",
+    "device",
+    "手机",
+    "移动端",
+    "设备"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

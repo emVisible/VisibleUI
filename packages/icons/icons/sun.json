@@ -1,0 +1,32 @@
+{
+  "name": "sun",
+  "export": "Sun",
+  "title": {
+    "en": "Sun",
+    "zh-CN": "太阳"
+  },
+  "description": {
+    "en": "Sun with eight rays for light mode and brightness.",
+    "zh-CN": "带八条光芒的太阳，表示浅色模式与亮度。"
+  },
+  "category": "appearance",
+  "tags": [
+    "sun",
+    "light",
+    "day",
+    "theme",
+    "brightness",
+    "太阳",
+    "浅色",
+    "亮色",
+    "亮度"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -82,6 +82,34 @@ test.describe("global search (Cmd/Ctrl+K)", () => {
     await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   });
 
+  test("finds a Visible Icon by name or Chinese keyword and opens its detail", async ({ page }) => {
+    await openRoute(page, "overview");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "全局搜索" });
+    const input = dialog.getByRole("combobox");
+    await input.fill("搜索");
+    const searchOption = dialog.getByRole("option").filter({ hasText: "Search" }).first();
+    await expect(searchOption).toBeVisible();
+    await expect(searchOption).toContainText("图标");
+    await searchOption.click();
+    await expect(page).toHaveURL(/\/zh\/foundations\/icons\?icon=search$/);
+    await expect(page.getByRole("heading", { level: 1, name: "图标", exact: true })).toBeVisible();
+    const detail = page.locator(".docs-icon-detail");
+    await expect(detail).toBeVisible();
+    await expect(detail.getByRole("heading", { name: "Search", exact: true })).toBeVisible();
+    await expect(dialog).toBeHidden();
+
+    await page.keyboard.press("Control+k");
+    const secondInput = page.getByRole("dialog", { name: "全局搜索" }).getByRole("combobox");
+    await secondInput.fill("trash");
+    await expect(
+      page.getByRole("dialog", { name: "全局搜索" }).getByRole("option").filter({ hasText: "Trash" }).first()
+    ).toBeVisible();
+    await secondInput.press("Enter");
+    await expect(page).toHaveURL(/\/zh\/foundations\/icons\?icon=trash$/);
+    await expect(page.locator(".docs-icon-detail").getByRole("heading", { name: "Trash", exact: true })).toBeVisible();
+  });
+
   test("header search is the single search entry; sidebar has no inline search", async ({ page }) => {
     await openRoute(page, "overview");
     await expect(page.locator("#docs-sidebar input")).toHaveCount(0);

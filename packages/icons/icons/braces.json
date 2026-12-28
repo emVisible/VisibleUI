@@ -1,0 +1,31 @@
+{
+  "name": "braces",
+  "export": "Braces",
+  "title": {
+    "en": "Braces",
+    "zh-CN": "花括号"
+  },
+  "description": {
+    "en": "Curly braces for code, tokens and interpolation.",
+    "zh-CN": "花括号，用于代码、令牌与插值。"
+  },
+  "category": "object",
+  "tags": [
+    "braces",
+    "curly",
+    "code",
+    "json",
+    "token",
+    "花括号",
+    "代码",
+    "令牌"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

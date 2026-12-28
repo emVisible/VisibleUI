@@ -1,0 +1,32 @@
+{
+  "name": "trash",
+  "export": "Trash",
+  "title": {
+    "en": "Trash",
+    "zh-CN": "删除"
+  },
+  "description": {
+    "en": "Lidded bin for delete and remove actions.",
+    "zh-CN": "带盖的垃圾桶，表示删除与移除。"
+  },
+  "category": "action",
+  "tags": [
+    "trash",
+    "delete",
+    "remove",
+    "bin",
+    "垃圾桶",
+    "删除",
+    "移除"
+  ],
+  "aliases": [
+    "Trash2"
+  ],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

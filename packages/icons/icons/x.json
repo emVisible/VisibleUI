@@ -1,0 +1,32 @@
+{
+  "name": "x",
+  "export": "X",
+  "title": {
+    "en": "X",
+    "zh-CN": "关闭"
+  },
+  "description": {
+    "en": "Cross for close, clear and dismiss.",
+    "zh-CN": "叉号，表示关闭、清除与取消。"
+  },
+  "category": "action",
+  "tags": [
+    "close",
+    "x",
+    "cancel",
+    "clear",
+    "dismiss",
+    "关闭",
+    "叉号",
+    "取消",
+    "清除"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "menu",
+  "export": "Menu",
+  "title": {
+    "en": "Menu",
+    "zh-CN": "菜单"
+  },
+  "description": {
+    "en": "Three horizontal lines for menus and navigation.",
+    "zh-CN": "三条横线，表示菜单与导航。"
+  },
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "hamburger",
+    "navigation",
+    "list",
+    "菜单",
+    "导航",
+    "汉堡"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

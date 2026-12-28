@@ -59,6 +59,10 @@ const extractPage = () => {
     ".docs-task-page",
     ".docs-contract-demo",
     ".docs-platform-switch",
+    ".docs-icons-toolbar",
+    ".docs-icon-filters",
+    ".docs-icons-layout",
+    ".docs-icon-count",
   ].join(", ");
 
   const isSkipped = (node) =>

@@ -1,0 +1,32 @@
+{
+  "name": "rotate-ccw",
+  "export": "RotateCcw",
+  "title": {
+    "en": "Rotate counterclockwise",
+    "zh-CN": "逆时针旋转"
+  },
+  "description": {
+    "en": "Counterclockwise circular arrow for reset and undo.",
+    "zh-CN": "逆时针圆弧箭头，表示重置与撤销。"
+  },
+  "category": "action",
+  "tags": [
+    "rotate",
+    "reset",
+    "undo",
+    "restore",
+    "refresh",
+    "旋转",
+    "重置",
+    "撤销",
+    "恢复"
+  ],
+  "aliases": [],
+  "direction": "mirror",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

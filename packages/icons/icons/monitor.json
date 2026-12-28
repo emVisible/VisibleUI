@@ -1,0 +1,30 @@
+{
+  "name": "monitor",
+  "export": "Monitor",
+  "title": {
+    "en": "Monitor",
+    "zh-CN": "显示器"
+  },
+  "description": {
+    "en": "Desktop monitor with stand for display and desktop.",
+    "zh-CN": "带支架的台式显示器，表示显示与桌面端。"
+  },
+  "category": "device",
+  "tags": [
+    "monitor",
+    "desktop",
+    "screen",
+    "display",
+    "显示器",
+    "桌面端",
+    "屏幕"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

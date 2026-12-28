@@ -1,0 +1,31 @@
+{
+  "name": "star",
+  "export": "Star",
+  "title": {
+    "en": "Star",
+    "zh-CN": "星标"
+  },
+  "description": {
+    "en": "Five-point star for favorites and ratings.",
+    "zh-CN": "五角星，表示收藏与评分。"
+  },
+  "category": "action",
+  "tags": [
+    "star",
+    "favorite",
+    "bookmark",
+    "rating",
+    "星标",
+    "收藏",
+    "评分",
+    "喜欢"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

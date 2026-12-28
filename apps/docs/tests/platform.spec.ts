@@ -27,8 +27,8 @@ test.describe("header platform switch", () => {
     await expect(mobileTab).toHaveAttribute("aria-selected", "false");
     await expect(page.locator(".docs-demo").first()).toBeVisible();
     await expect(page.locator("[data-mobile-doc]")).toHaveCount(0);
-    // Sidebar is untouched: 49 links, no Mobile group.
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
+    // Sidebar is untouched: 50 links, no Mobile group.
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
     await expect(page.locator("#docs-sidebar")).not.toContainText("Mobile");
 
     await mobileTab.click();
@@ -37,7 +37,7 @@ test.describe("header platform switch", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Button", exact: true })).toBeVisible();
     await expect(page.locator('.docs-mobile-doc[data-mobile-doc="components/button"]')).toBeVisible();
     await expect(page.locator(".docs-demo")).toHaveCount(0);
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
     await expect(
       page.locator("#docs-sidebar .vis-nav-list__link[aria-current='page']")
     ).toHaveAttribute("href", "/zh/components/button?platform=mobile");

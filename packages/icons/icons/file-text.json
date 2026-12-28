@@ -1,0 +1,30 @@
+{
+  "name": "file-text",
+  "export": "FileText",
+  "title": {
+    "en": "File text",
+    "zh-CN": "文本文件"
+  },
+  "description": {
+    "en": "Document with text lines for files and notes.",
+    "zh-CN": "带文字行的文件，表示文档与笔记。"
+  },
+  "category": "file",
+  "tags": [
+    "file",
+    "text",
+    "document",
+    "notes",
+    "文件",
+    "文本",
+    "文档"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

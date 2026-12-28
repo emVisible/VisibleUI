@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogTitle } from "@visible-ui/react";
 import { Search } from "@visible-ui/icons";
 import type { ChromeCopy } from "../content/chrome";
 import { localizedNavGroups } from "../i18n/nav";
+import { iconEntries } from "../icons";
 import type { DocsLocale } from "../routes";
 import type { TokenMode } from "../tokens";
 import { supportsMobile, type DocsPlatform } from "../platform";
@@ -19,7 +20,12 @@ interface ActionDoc extends SearchableDoc {
   action: "platform" | "theme";
 }
 
-type CommandDoc = PageDoc | ActionDoc;
+interface IconDoc extends SearchableDoc {
+  kind: "icon";
+  iconName: string;
+}
+
+type CommandDoc = PageDoc | ActionDoc | IconDoc;
 
 function groupLabel(title: string): string {
   return title.replace(/^[^·]+·\s*/, "");
@@ -65,6 +71,7 @@ export function CommandPalette({
   mode,
   chrome,
   onNavigate,
+  onIconSelect,
   onPlatformChange,
   onModeChange,
 }: {
@@ -75,6 +82,7 @@ export function CommandPalette({
   mode: TokenMode;
   chrome: ChromeCopy;
   onNavigate: (slug: string) => void;
+  onIconSelect: (name: string) => void;
   onPlatformChange: (platform: DocsPlatform) => void;
   onModeChange: (mode: TokenMode) => void;
 }) {
@@ -130,11 +138,35 @@ export function CommandPalette({
     ];
   }, [chrome, mode, platform]);
 
+  const iconDocs = useMemo<IconDoc[]>(() => {
+    const group = locale === "zh-CN" ? "图标" : "Icons";
+    return iconEntries.map((icon, index) => ({
+      id: `icon-${icon.name}`,
+      kind: "icon" as const,
+      iconName: icon.name,
+      label: icon.export,
+      summary:
+        locale === "zh-CN"
+          ? `${icon.title["zh-CN"]} · ${icon.title.en}`
+          : `${icon.title.en} · ${icon.title["zh-CN"]}`,
+      keywords: [
+        icon.name,
+        icon.category,
+        icon.aliases.join(" "),
+        icon.tags.join(" "),
+        icon.title.en,
+        icon.title["zh-CN"],
+      ].join(" "),
+      group,
+      order: 1000 + index,
+    }));
+  }, [locale]);
+
   const trimmed = query.trim();
   const results = useMemo<CommandDoc[]>(() => {
     if (!trimmed) return pages;
-    return searchDocs<CommandDoc>([...pages, ...actions], trimmed);
-  }, [actions, pages, trimmed]);
+    return searchDocs<CommandDoc>([...pages, ...actions, ...iconDocs], trimmed);
+  }, [actions, iconDocs, pages, trimmed]);
 
   const active = results.length > 0 ? Math.min(activeIndex, results.length - 1) : -1;
   const terms = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
@@ -162,6 +194,8 @@ export function CommandPalette({
     onOpenChange(false);
     if (result.kind === "page") {
       onNavigate(result.slug);
+    } else if (result.kind === "icon") {
+      onIconSelect(result.iconName);
     } else if (result.action === "platform") {
       onPlatformChange(platform === "mobile" ? "web" : "mobile");
     } else {

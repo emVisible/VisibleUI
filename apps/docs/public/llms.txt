@@ -17,6 +17,7 @@ Base URL: http://localhost:4173/
 
 - [Colors](/llms/foundations/colors.md): Semantic colors across Light / Dark with WCAG 2.2 contrast checks.
 - [Typography](/llms/foundations/typography.md): Serif, sans and mono stacks with size, leading and weight scales.
+- [Icons](/llms/foundations/icons.md): Visible Icons: 72 owned line icons on a 24px grid with a 1.5px stroke, plus VisibleMark.
 - [Motion](/llms/foundations/motion.md): 140–320ms durations, three easing curves and reduced-motion support.
 - [Tokens](/llms/foundations/tokens.md): A single DTCG source projected to CSS, TypeScript, React Native and a manifest.
 - [Contracts](/llms/foundations/contracts.md): White-box composition, CSS layers and variables, copy overrides, imports and RSC boundaries.

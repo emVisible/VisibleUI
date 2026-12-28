@@ -1,0 +1,31 @@
+{
+  "name": "contrast",
+  "export": "Contrast",
+  "title": {
+    "en": "Contrast",
+    "zh-CN": "对比度"
+  },
+  "description": {
+    "en": "Split circle with hatched half for contrast and theme.",
+    "zh-CN": "对半分隔的圆与半侧纹理，表示对比度与主题。"
+  },
+  "category": "appearance",
+  "tags": [
+    "contrast",
+    "brightness",
+    "theme",
+    "dark",
+    "light",
+    "对比度",
+    "明暗",
+    "主题"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

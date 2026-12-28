@@ -1,0 +1,29 @@
+{
+  "name": "download",
+  "export": "Download",
+  "title": {
+    "en": "Download",
+    "zh-CN": "下载"
+  },
+  "description": {
+    "en": "Down arrow entering a tray for download and save.",
+    "zh-CN": "向下箭头落入托盘，表示下载与保存。"
+  },
+  "category": "action",
+  "tags": [
+    "download",
+    "save",
+    "export",
+    "下载",
+    "保存",
+    "导出"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

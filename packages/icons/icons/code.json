@@ -1,0 +1,30 @@
+{
+  "name": "code",
+  "export": "Code",
+  "title": {
+    "en": "Code",
+    "zh-CN": "代码"
+  },
+  "description": {
+    "en": "Angle brackets with a slash for code and source.",
+    "zh-CN": "尖括号与斜线，表示代码或源码。"
+  },
+  "category": "object",
+  "tags": [
+    "code",
+    "source",
+    "developer",
+    "brackets",
+    "代码",
+    "源码",
+    "开发"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

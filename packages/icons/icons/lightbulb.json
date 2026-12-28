@@ -1,0 +1,31 @@
+{
+  "name": "lightbulb",
+  "export": "Lightbulb",
+  "title": {
+    "en": "Lightbulb",
+    "zh-CN": "灯泡"
+  },
+  "description": {
+    "en": "Lightbulb for ideas, tips and suggestions.",
+    "zh-CN": "灯泡，表示想法、提示与建议。"
+  },
+  "category": "object",
+  "tags": [
+    "lightbulb",
+    "idea",
+    "tip",
+    "suggest",
+    "hint",
+    "灯泡",
+    "想法",
+    "提示"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

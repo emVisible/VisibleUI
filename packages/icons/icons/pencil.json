@@ -1,0 +1,30 @@
+{
+  "name": "pencil",
+  "export": "Pencil",
+  "title": {
+    "en": "Pencil",
+    "zh-CN": "铅笔"
+  },
+  "description": {
+    "en": "Diagonal pencil for editing and writing.",
+    "zh-CN": "斜向铅笔，表示编辑与书写。"
+  },
+  "category": "action",
+  "tags": [
+    "pencil",
+    "edit",
+    "write",
+    "compose",
+    "铅笔",
+    "编辑",
+    "书写"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

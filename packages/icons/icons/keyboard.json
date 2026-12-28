@@ -1,0 +1,30 @@
+{
+  "name": "keyboard",
+  "export": "Keyboard",
+  "title": {
+    "en": "Keyboard",
+    "zh-CN": "键盘"
+  },
+  "description": {
+    "en": "Keyboard with key dots and a spacebar.",
+    "zh-CN": "带键点与空格键的键盘。"
+  },
+  "category": "object",
+  "tags": [
+    "keyboard",
+    "keys",
+    "typing",
+    "shortcut",
+    "键盘",
+    "按键",
+    "快捷键"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

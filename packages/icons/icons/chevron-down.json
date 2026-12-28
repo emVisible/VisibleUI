@@ -1,0 +1,31 @@
+{
+  "name": "chevron-down",
+  "export": "ChevronDown",
+  "title": {
+    "en": "Chevron down",
+    "zh-CN": "向下折叠"
+  },
+  "description": {
+    "en": "Chevron pointing down for expandable content.",
+    "zh-CN": "向下的折线，用于展开内容。"
+  },
+  "category": "navigation",
+  "tags": [
+    "chevron",
+    "down",
+    "expand",
+    "dropdown",
+    "折叠",
+    "向下",
+    "展开",
+    "下拉"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

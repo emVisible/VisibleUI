@@ -1,0 +1,30 @@
+{
+  "name": "eye-off",
+  "export": "EyeOff",
+  "title": {
+    "en": "Eye off",
+    "zh-CN": "隐藏"
+  },
+  "description": {
+    "en": "Eye crossed by a diagonal slash for hide.",
+    "zh-CN": "带斜线的眼睛，表示隐藏或不可见。"
+  },
+  "category": "object",
+  "tags": [
+    "eye off",
+    "hide",
+    "hidden",
+    "invisible",
+    "隐藏",
+    "不可见",
+    "关闭显示"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

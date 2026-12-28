@@ -1,0 +1,30 @@
+{
+  "name": "type",
+  "export": "Type",
+  "title": {
+    "en": "Type",
+    "zh-CN": "文字"
+  },
+  "description": {
+    "en": "Serif capital T for typography and text.",
+    "zh-CN": "带衬线的 T 形，表示字体排印与文字。"
+  },
+  "category": "object",
+  "tags": [
+    "type",
+    "text",
+    "font",
+    "typography",
+    "文字",
+    "字体",
+    "排印"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "palette",
+  "export": "Palette",
+  "title": {
+    "en": "Palette",
+    "zh-CN": "调色板"
+  },
+  "description": {
+    "en": "Painter palette with paint dots for colors and themes.",
+    "zh-CN": "带颜料点的调色板，表示颜色与主题。"
+  },
+  "category": "object",
+  "tags": [
+    "palette",
+    "colors",
+    "theme",
+    "paint",
+    "swatch",
+    "调色板",
+    "颜色",
+    "主题"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

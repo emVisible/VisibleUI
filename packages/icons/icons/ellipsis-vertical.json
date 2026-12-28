@@ -1,0 +1,31 @@
+{
+  "name": "ellipsis-vertical",
+  "export": "EllipsisVertical",
+  "title": {
+    "en": "Ellipsis vertical",
+    "zh-CN": "纵向省略号"
+  },
+  "description": {
+    "en": "Three vertical dots for more actions.",
+    "zh-CN": "纵向三个圆点，表示更多操作。"
+  },
+  "category": "object",
+  "tags": [
+    "more",
+    "ellipsis",
+    "dots",
+    "vertical",
+    "kebab",
+    "更多",
+    "省略号",
+    "纵向"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

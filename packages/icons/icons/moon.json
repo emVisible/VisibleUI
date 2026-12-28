@@ -1,0 +1,31 @@
+{
+  "name": "moon",
+  "export": "Moon",
+  "title": {
+    "en": "Moon",
+    "zh-CN": "月亮"
+  },
+  "description": {
+    "en": "Crescent moon for dark mode and night.",
+    "zh-CN": "弯月，表示深色模式与夜间。"
+  },
+  "category": "appearance",
+  "tags": [
+    "moon",
+    "dark",
+    "night",
+    "theme",
+    "月亮",
+    "深色",
+    "夜间",
+    "暗色"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

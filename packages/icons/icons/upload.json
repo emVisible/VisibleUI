@@ -1,0 +1,30 @@
+{
+  "name": "upload",
+  "export": "Upload",
+  "title": {
+    "en": "Upload",
+    "zh-CN": "上传"
+  },
+  "description": {
+    "en": "Up arrow leaving a tray for upload and import.",
+    "zh-CN": "向上箭头离开托盘，表示上传与导入。"
+  },
+  "category": "action",
+  "tags": [
+    "upload",
+    "import",
+    "publish",
+    "send",
+    "上传",
+    "导入",
+    "发布"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

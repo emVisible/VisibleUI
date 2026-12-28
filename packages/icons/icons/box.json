@@ -1,0 +1,30 @@
+{
+  "name": "box",
+  "export": "Box",
+  "title": {
+    "en": "Box",
+    "zh-CN": "箱子"
+  },
+  "description": {
+    "en": "Geometric box or package outline.",
+    "zh-CN": "几何箱体，表示包裹或容器。"
+  },
+  "category": "object",
+  "tags": [
+    "box",
+    "package",
+    "cube",
+    "container",
+    "箱子",
+    "包裹",
+    "容器"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

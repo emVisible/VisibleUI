@@ -1,0 +1,32 @@
+{
+  "name": "eye",
+  "export": "Eye",
+  "title": {
+    "en": "Eye",
+    "zh-CN": "查看"
+  },
+  "description": {
+    "en": "Eye with pupil for show, view and visibility.",
+    "zh-CN": "带瞳孔的眼睛，表示显示、查看与可见。"
+  },
+  "category": "object",
+  "tags": [
+    "eye",
+    "view",
+    "show",
+    "visible",
+    "preview",
+    "眼睛",
+    "查看",
+    "显示",
+    "可见"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

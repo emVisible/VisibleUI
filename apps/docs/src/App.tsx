@@ -57,6 +57,8 @@ export const PAGE_LOADERS: Record<string, () => Promise<PageModule>> = {
     import("./pages/Colors").then((m) => ({ default: m.ColorsPage })),
   "foundations/typography": () =>
     import("./pages/Typography").then((m) => ({ default: m.TypographyPage })),
+  "foundations/icons": () =>
+    import("./pages/IconsPage").then((m) => ({ default: m.IconsPage })),
   "foundations/motion": () =>
     import("./pages/Motion").then((m) => ({ default: m.MotionPage })),
   "foundations/tokens": () =>
@@ -471,6 +473,20 @@ export function App({
     mainScrollRef.current?.scrollTo({ top: 0 });
   };
 
+  const openIconFromSearch = (name: string) => {
+    const href = `${routePath(locale, "foundations/icons")}?icon=${encodeURIComponent(name)}`;
+    const alreadyThere = route === "foundations/icons";
+    if (alreadyThere) {
+      window.history.replaceState(window.history.state, "", href);
+    } else {
+      window.history.pushState(null, "", href);
+    }
+    startTransition(() => setLocation({ locale, slug: "foundations/icons", notFound: false }));
+    setNavOpen(false);
+    mainScrollRef.current?.scrollTo({ top: 0 });
+    window.dispatchEvent(new CustomEvent("vis-docs:icon", { detail: name }));
+  };
+
   const Page = location.notFound
     ? undefined
     : pageOverride?.slug === route
@@ -676,6 +692,7 @@ export function App({
             mode={mode}
             chrome={chrome}
             onNavigate={navigateFromSearch}
+            onIconSelect={openIconFromSearch}
             onPlatformChange={changePlatform}
             onModeChange={setMode}
           />

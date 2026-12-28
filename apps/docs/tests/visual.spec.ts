@@ -50,6 +50,16 @@ test.describe("visual baselines", () => {
     await expect(page).toHaveScreenshot("colors-dark.png");
   });
 
+  test("foundations: icons light and dark", async ({ page }) => {
+    await openRoute(page, "foundations/icons");
+    await settle(page);
+    await expect(page).toHaveScreenshot("icons-light.png");
+
+    await setMode(page, "dark");
+    await settle(page);
+    await expect(page).toHaveScreenshot("icons-dark.png");
+  });
+
   test("foundations: theming light and dark", async ({ page }) => {
     await openRoute(page, "foundations/theming");
     await settle(page);

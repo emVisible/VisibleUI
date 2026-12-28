@@ -1,0 +1,30 @@
+{
+  "name": "square",
+  "export": "Square",
+  "title": {
+    "en": "Square",
+    "zh-CN": "方形"
+  },
+  "description": {
+    "en": "Sharp square outline for shape and stop controls.",
+    "zh-CN": "锐利的正方形轮廓，表示形状与停止。"
+  },
+  "category": "object",
+  "tags": [
+    "square",
+    "shape",
+    "stop",
+    "box",
+    "方形",
+    "正方形",
+    "形状"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

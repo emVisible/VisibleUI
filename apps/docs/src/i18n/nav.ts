@@ -49,6 +49,10 @@ const ITEMS_EN: Record<string, { label: string; summary: string }> = {
     label: "Typography",
     summary: "Serif, sans and mono stacks with size, leading and weight scales.",
   },
+  "foundations/icons": {
+    label: "Icons",
+    summary: "Visible Icons: 72 owned line icons on a 24px grid with a 1.5px stroke, plus VisibleMark.",
+  },
   "foundations/motion": {
     label: "Motion",
     summary: "140–320ms durations, three easing curves and reduced-motion support.",

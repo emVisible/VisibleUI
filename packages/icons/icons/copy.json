@@ -1,0 +1,29 @@
+{
+  "name": "copy",
+  "export": "Copy",
+  "title": {
+    "en": "Copy",
+    "zh-CN": "复制"
+  },
+  "description": {
+    "en": "Two overlapping sheets for copy and duplicate.",
+    "zh-CN": "两张叠放的纸，表示复制与拷贝。"
+  },
+  "category": "action",
+  "tags": [
+    "copy",
+    "duplicate",
+    "clipboard",
+    "复制",
+    "拷贝",
+    "副本"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}

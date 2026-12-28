@@ -90,7 +90,7 @@ test.describe("docs shell & routing", () => {
     await expect(page.locator(".vis-tabs__panel:not([hidden]) .docs-demo").first()).toBeVisible();
   });
 
-  test("renders all 49 pages with required sections and updates title/nav", async ({
+  test("renders all 50 pages with required sections and updates title/nav", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -197,7 +197,7 @@ test.describe("docs shell & routing", () => {
 
   test("sidebar lists pages without inline search or group indices", async ({ page }) => {
     await openRoute(page, "overview");
-    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(49);
+    await expect(page.locator("#docs-sidebar .vis-nav-list__link")).toHaveCount(50);
     await expect(page.locator("#docs-sidebar input")).toHaveCount(0);
     await expect(page.locator("#docs-sidebar .docs-search-kbd")).toHaveCount(0);
     await expect(page.locator("#docs-sidebar .vis-nav-list__index")).toHaveCount(0);

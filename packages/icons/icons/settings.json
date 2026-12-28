@@ -1,0 +1,31 @@
+{
+  "name": "settings",
+  "export": "Settings",
+  "title": {
+    "en": "Settings",
+    "zh-CN": "设置"
+  },
+  "description": {
+    "en": "Eight-tooth gear for settings and configuration.",
+    "zh-CN": "八齿轮，表示设置与配置。"
+  },
+  "category": "action",
+  "tags": [
+    "settings",
+    "gear",
+    "config",
+    "preferences",
+    "cog",
+    "设置",
+    "齿轮",
+    "配置"
+  ],
+  "aliases": [],
+  "direction": "neutral",
+  "origin": "original",
+  "introducedIn": "0.7.0-beta.1",
+  "updatedIn": "0.7.0-beta.1",
+  "author": "VisibleUI",
+  "created": "2026-12-28",
+  "updated": "2026-12-28"
+}
