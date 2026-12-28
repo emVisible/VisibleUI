@@ -1,6 +1,17 @@
 # Changelog
 
-VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.md`; package versions remain `0.1.0` and are not published to npm yet. Version notes are grouped by milestone (v0.6 is the current multi-platform Forge milestone; v0.5 remains the last fully completed release gate).
+VisibleUI milestones follow the Forge blueprints in `docs/internal/blueprint-*.md`; package versions are `0.7.0-beta.1` and npm publication of the first beta is pending registry credentials. Version notes are grouped by milestone (v0.7 is the current Forge milestone, executed through M7 local closeout — full evidence in `docs/internal/blueprint-v0.7.md` §9.11).
+
+## Unreleased — 2026-12-27 · v0.7 Forge（M1–M7 本地收口）
+
+- **M1 发布与文档地基**：`LICENSE` 替换为 MIT 全文，根与 5 个发布包统一 `0.7.0-beta.1` / `MIT`，Changesets 预发布演练产出 beta；`check:pack` 5 包（tokens 11/ icons 6/ react 134/ charts 45/ native 64 files）与 tarball 安装通过；npm 首发仍阻塞（`npm whoami` → `ENEEDAUTH`，未登录）。README/Quick start 改为消费者口径，内部记录迁入 `docs/internal/`（索引、Blueprint/Shape、研究、完整 changelog），公开文档无内部任务号。`portalContainer` 可选挂载容器落地（ADR + 8 个叠层组件 + 9 单测）。Docs Specimen 基元与 4 页 pilot 完成（Button/Badge/TextField/Dialog，top ≤280 / stage ≥300）。
+- **M2 主题契约**：`docs/theme-contract.md` + `/foundations/theming` 双语页（43 路由 / 86 页）；`data-density="comfortable|compact"`、`data-shape="sharp|soft"`、可选 `--vis-shadow-raised/overlay`、Ledger 品牌样例与 194 + 194 = **388 组对比度**门禁；React 148 tests。
+- **M3 P0 组件**：新增 `RadioGroup`（含 `RadioCard`）、`Slider`、`Progress`、`Avatar`、`EmptyState`、`Breadcrumb`、`Pagination`，DataTable 页脚复用 Pagination；组件 30 → **37**（+ Chart = 38 路由）；docs 50 路由 / **100 页 / 100 llms 页 / 308 链接**；React 155 tests；体积预算按实测校准为 JS ≤110 kB / 25.5 kB gzip、CSS ≤90 kB / 11.5 kB gzip。
+- **M4 DataTable 边界与 Recipes**：`docs/adr-datatable-boundary.md`；Patterns 页新增登录/安全、表格 CRUD（DataTable + Dialog + Toast）、主题切换与 TanStack 网格（`@tanstack/react-table@9.3.7` 仅 docs devDependency）四个 tab。
+- **M5 Docs Specimen 全量**：38/38 组件页上线 SpecimenPlate（4 pilot + 7 P0 + 27 `CatalogSpecimen`），Playground 代码默认折叠；8 个叠层页 **7/8 打开态**（Dialog/Drawer/Menu/Popover/Tooltip/Toast/Select 经 `portalContainer` 挂入画心；Combobox 因 Base UI modal 会把整页其余内容 aria-hidden/inert 保持闭合并记录）；`/start/components` 改为 **38 张活体图册卡片**（预览 inert + aria-hidden，挂载后渲染）；llms 跳过装饰预览并重生成；`tests/specimens-all.spec.ts` 覆盖 38 页几何、7 打开态、索引 38 卡、38 页 × Light/Dark axe（0 critical/serious）、索引 axe 与 **76 张样张明暗基线**。
+- **M6 外部证明与诚实化（部分）**：monorepo 外独立 git 仓库 `vite-ledger`（`b7e4ee4`，Vite 8 / React 19.3 / TS 7，CSS 92.65/12.80 gzip、JS 455.78/148.87 gzip）与 `next-ledger`（`77cf4b9`，Next 16.5.3 / React 19.3，Server Component + client island 静态预渲染）通过 tarball 安装构建；报告 `docs/external-consumers.md`（无阻断包缺陷；TS7 需消费者 CSS 模块声明，非阻断）；README/Quick Start/MobileDocs 页首/native 与 charts README 标注 Preview。人工 VoiceOver/NVDA、Safari/Firefox 手工实操（T32）与 Android 真机/TalkBack（T33）未执行，如实保留。
+- **M7 总验收（本地）**：修复 CI run `51779464825` 的 3 个失败（Popover 打开态断言按 dialog 名称定位；Chart 页断言 scope 到 `.docs-chart-card` 5 张演示图）并同步 `check-cross-browser.mjs`；`check:cross-browser` 在 Chromium 159 / Firefox 162 / WebKit 27.2 **33 项 PASS**；刷新 M6 Preview 图注导致的 `platform-mobile-button` 过期基线。最终 `pnpm check` **exit 0**：单测 244、对比度 388 对、5 包 pack、100 页 + 2 索引 / 308 链接、style prompt 37 组件 / 275 变量 / 94 引用、SEO 100 页、i18n 50×2、E2E **321 passed（5.1m）**含 **160 张 PNG 视觉基线**（76 全量样张 + 14 P0 + 8 pilot + 62 全页/视觉）。README/architecture/roadmap/CHANGELOG/Blueprint §9.11 同步，工作区干净，本地提交未 push。
+- **未验证 / 阻塞**：npm 首发（凭据）、人工 VoiceOver/NVDA/Safari/Firefox（T32 部分）、Android 真机/TalkBack（T33 部分）、5 人盲看（T28）、Combobox 打开态样张（T22 部分）、CI Linux（待 push 后确认；T34 部分）、外部消费者 npm 发布后复验与 Next Charts 覆盖、消费者 CSS 类型声明（v0.8 打磨）。
 
 ## Unreleased — 2026-12-24 · 多端扩展（Mobile · Charts · Desktop）
 

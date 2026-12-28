@@ -105,15 +105,16 @@ test.describe("right-hand platform switch", () => {
     const errors = collectPageErrors(page);
     await page.goto("/zh/components/chart");
     await expect(page.getByRole("heading", { level: 1, name: "Chart", exact: true })).toBeVisible();
-    await expect(page.locator(".vis-chart")).toHaveCount(5);
-    await expect(page.locator('.vis-chart .vis-chart__surface[data-renderer="canvas"]').first()).toBeVisible();
-    await expect(page.locator(".vis-chart__svg").first()).toBeVisible();
-    const firstPlot = page.locator(".vis-chart__plot").first();
+    const chartGrid = page.locator(".docs-chart-card");
+    await expect(chartGrid.locator(".vis-chart")).toHaveCount(5);
+    await expect(chartGrid.locator('.vis-chart .vis-chart__surface[data-renderer="canvas"]').first()).toBeVisible();
+    await expect(chartGrid.locator(".vis-chart__svg").first()).toBeVisible();
+    const firstPlot = chartGrid.locator(".vis-chart__plot").first();
     await firstPlot.focus();
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".vis-chart__tooltip").first()).toBeVisible();
-    await expect(page.locator(".vis-chart__tooltip").first()).toContainText("Jan");
-    await expect(page.locator(".vis-chart__sr table").first()).toContainText("Desktop");
+    await expect(chartGrid.locator(".vis-chart__tooltip").first()).toBeVisible();
+    await expect(chartGrid.locator(".vis-chart__tooltip").first()).toContainText("Jan");
+    await expect(chartGrid.locator(".vis-chart__sr table").first()).toContainText("Desktop");
 
     await page.getByRole("tab", { name: "移动端", exact: true }).click();
     await expect(page).toHaveURL(/\/zh\/components\/chart\?platform=mobile$/);
@@ -121,7 +122,7 @@ test.describe("right-hand platform switch", () => {
     await expect(mobile).toContainText("react-native-skia@^3");
     await expect(mobile).toContainText("Vulkan 1.1");
     await expect(mobile).toContainText("CustomMark");
-    await expect(page.locator(".vis-chart")).toHaveCount(0);
+    await expect(page.locator(".docs-chart-card .vis-chart")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 

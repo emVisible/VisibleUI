@@ -76,7 +76,7 @@ test.describe("axe in open overlays", () => {
   test("popover open", async ({ page }) => {
     await openRoute(page, "components/popover");
     await page.locator(".docs-demo").first().getByRole("button", { name: "筛选" }).click();
-    await expect(page.locator(".vis-popover")).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "筛选组件" })).toBeVisible();
     // Let Base UI settle focus guards and the enter transition before measuring.
     await page.waitForTimeout(250);
     expect(await seriousViolations(page)).toEqual([]);

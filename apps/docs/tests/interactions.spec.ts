@@ -445,7 +445,7 @@ test.describe("component interactions", () => {
     await openRoute(page, "components/popover");
     const demo = page.locator(".docs-demo").first();
     const trigger = demo.getByRole("button", { name: "筛选" });
-    const popover = page.locator(".vis-popover");
+    const popover = page.getByRole("dialog", { name: "筛选组件" });
 
     await trigger.click();
     await expect(popover).toBeVisible();

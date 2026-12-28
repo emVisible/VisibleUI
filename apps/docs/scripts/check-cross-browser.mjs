@@ -58,7 +58,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     );
 
     await go("/zh/components/chart");
-    const chartGrid = page.locator(".docs-chart-grid");
+    const chartGrid = page.locator(".docs-chart-card");
     const chartCount = await chartGrid.locator(".vis-chart").count();
     const svgCount = await chartGrid.locator(".vis-chart__surface[data-renderer='svg']").count();
     const canvasCount = await chartGrid.locator(".vis-chart__surface[data-renderer='canvas']").count();

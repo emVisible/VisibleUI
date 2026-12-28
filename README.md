@@ -93,7 +93,7 @@ theme.motion.duration.base;
 | Feedback & layout | `Alert`, `EmptyState`, `Progress`, `Toast`, `Card`, `Accordion` |
 | Navigation & overlays | `NavList`, `Breadcrumb`, `Tabs`, `Pagination`, `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
 
-Each component page in the docs includes a live demo, states, Props, accessibility & keyboard notes, and Do / Don't.
+Each component page opens with a live specimen plate and includes a Playground, states, Props, accessibility & keyboard notes, and Do / Don't.
 
 ## Documentation
 
@@ -108,14 +108,14 @@ pnpm check        # unit tests, contrast, build, typecheck, budgets, pack gate, 
 - **AI-readable:** `pnpm docs:generate` writes `/llms.txt`, `/zh/llms.txt` and per-page Markdown mirrors; `pnpm docs:check` fails on stale files or dead internal links.
 - **Platform switch:** supported component pages and Quick start include a right-hand `Web / 移动端` switch (`?platform=mobile`) that swaps only the content pane.
 - **Theme Contract v1:** `/foundations/theming` documents brand overrides (Ledger example, 194 extra contrast pairs), `data-density="compact"`, `data-shape="soft"` and opt-in shadow variables while Visible stays the default.
-- **Docs Specimen:** component pages open with a numbered, live specimen plate above the fold (pilot live on Button, Badge, TextField and Dialog); Playground code is collapsed behind an accessible toggle.
+- **Docs Specimen:** all 38 component pages open with a numbered, live specimen plate above the fold (7 of 8 overlay pages show an open-state specimen; Combobox stays closed to keep the page accessible); `/start/components` is a 38-card live contact sheet, and Playground code is collapsed behind an accessible toggle.
 
 ## Contributing, verification and boundaries
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the component checklist, accessibility rules and baseline updates. `pnpm check` is the full local/CI gate; visual baselines are captured on macOS + Chrome 159.
 
-- **Verified:** unit suites, contrast gate, builds/typecheck, docs pre-render/llms/SEO/i18n, Playwright interactions/axe/visual baselines, macOS Electron smoke and an iOS device smoke run (`apps/native-smoke/evidence`).
-- **Unverified or Preview:** VoiceOver/TalkBack spoken passes, Safari/Firefox manual pointer and screen-reader runs, Windows NVDA, Android physical devices, native per-frame profiling, Windows/Linux Electron and Tauri WebView engines; React 18 is not supported.
+- **Verified:** unit suites, contrast gate, builds/typecheck, docs pre-render/llms/SEO/i18n, full Playwright E2E with axe and visual baselines (including all 38 specimen plates in Light/Dark), automated cross-engine smoke on Chromium, Firefox and WebKit, macOS Electron smoke and an iOS device smoke run (`apps/native-smoke/evidence`); two standalone external consumer builds (Vite SPA and Next App Router RSC) are recorded in [docs/external-consumers.md](docs/external-consumers.md).
+- **Unverified or Preview:** registry npm publication is pending authentication (tarballs are verified), VoiceOver/TalkBack spoken passes, Safari/Firefox manual pointer and screen-reader runs, Windows NVDA, Android physical devices, native per-frame profiling, Windows/Linux Electron and Tauri WebView engines; React 18 is not supported.
 - **Not planned:** universal runtime/Tailwind/NativeWind, eject/registry CLI, MCP server or Agent Skills, native desktop toolkits, RN Windows/Linux, Blur/glass surfaces, theme presets or a self-owned form-state library.
 
 ## License
@@ -212,7 +212,7 @@ theme.radius.md;
 | 反馈与布局 | `Alert`、`EmptyState`、`Progress`、`Toast`、`Card`、`Accordion` |
 | 导航与浮层 | `NavList`、`Breadcrumb`、`Tabs`、`Pagination`、`Dialog`、`Drawer`、`Menu`、`Popover`、`Tooltip` |
 
-每个组件文档页包含实时示例、状态、Props、无障碍与键盘说明以及 Do / Don't。
+每个组件文档页以实时样张开篇，并包含 Playground、状态、Props、无障碍与键盘说明以及 Do / Don't。
 
 ### 文档站
 
@@ -227,14 +227,14 @@ pnpm check        # 单测、对比度、构建、类型检查、体积、打包
 - **AI 可读**：`pnpm docs:generate` 生成 `/llms.txt`、`/zh/llms.txt` 与逐页 Markdown；`pnpm docs:check` 校验过期与站内死链。
 - **平台切换**：支持的组件页与快速开始在右侧正文提供 `Web / 移动端`（`?platform=mobile`），只切换正文。
 - **Theme Contract v1**：`/foundations/theming` 说明品牌覆盖（Ledger 示例，额外 194 组对比度）、`data-density="compact"`、`data-shape="soft"` 与可选阴影变量；Visible 仍是默认主题。
-- **Docs Specimen**：组件页首屏即编号样张（Button、Badge、TextField、Dialog 已上线 pilot）；Playground 代码默认折叠并可通过可访问开关展开。
+- **Docs Specimen**：全部 38 个组件页首屏即编号实时样张（8 个叠层页中 7 个展示真实打开态，Combobox 保持闭合以保证页面可访问性）；`/start/components` 为 38 张活体图册卡片，Playground 代码默认折叠并可通过可访问开关展开。
 
 ### 贡献、验证与边界
 
 本地开发、新增组件流程、无障碍规则与视觉基线更新见 [CONTRIBUTING.md](CONTRIBUTING.md)。`pnpm check` 是完整的本地/CI 门禁；视觉基线在 macOS + Chrome 159 上生成。
 
-- **已验证**：单元测试、对比度门禁、构建/类型检查、文档预渲染/llms/SEO/i18n、Playwright 交互/axe/视觉基线、macOS Electron 冒烟与 iOS 真机烟雾（`apps/native-smoke/evidence`）。
-- **未验证 / Preview**：VoiceOver/TalkBack 实机读屏、Safari/Firefox 手工指针与读屏、Windows NVDA、Android 真机、原生逐帧剖析、Windows/Linux Electron 与 Tauri WebView 引擎；不支持 React 18。
+- **已验证**：单元测试、对比度门禁、构建/类型检查、文档预渲染/llms/SEO/i18n、完整 Playwright E2E 与 axe/视觉基线（含全部 38 页样张 Light/Dark）、Chromium / Firefox / WebKit 自动跨引擎烟雾、macOS Electron 冒烟与 iOS 真机烟雾（`apps/native-smoke/evidence`）；两个独立外部消费者构建（Vite SPA 与 Next App Router RSC）记录于 [docs/external-consumers.md](docs/external-consumers.md)。
+- **未验证 / Preview**：npm 首次发布待注册表认证（tarball 已验证）、VoiceOver/TalkBack 实机读屏、Safari/Firefox 手工指针与读屏、Windows NVDA、Android 真机、原生逐帧剖析、Windows/Linux Electron 与 Tauri WebView 引擎；不支持 React 18。
 - **不做**：universal runtime/Tailwind/NativeWind、eject/registry CLI、MCP server 或 Agent Skills、原生桌面工具包、RN Windows/Linux、Blur/玻璃、多主题预设或自建表单状态库。
 
 ### 许可证
